@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Water Breathing ~ Shark Charmer",
+    "name": "Water Breathing",
+    "description": "%1 day for up to %2 rounds",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Water Breathing ~ Shark Charmer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WaterBreathingTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WaterBreathingDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 day for up to %2 rounds|WaterBreathingTimes|WaterBreathingDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WaterBreathingTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WaterBreathingDuration|CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class_prestige.lst",
+    "sha256": "ae49c1b6c7e953ecd7764a14202e08eabb1d684d79b75449f011bc92e17ecbb0",
+    "line": 55,
+    "record_key": "Water Breathing ~ Shark Charmer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

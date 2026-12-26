@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Sending",
+    "name": "Sending",
+    "description": "Delivers short message anywhere, instantly.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=4|Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) round; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "Delivers short message anywhere, instantly.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1221,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You contact a particular creature with which you are familiar and send a short message of twenty-five words or less to the subject. The subject recognizes you if it knows you. It can answer in like manner immediately. A creature with an Intelligence score as low as 1 can understand the sending, though the subject's ability to react is limited as normal by its Intelligence score. Even if the sending is received, the subject is not obligated to act upon it in any manner. If the creature in question is not on the same plane of existence as you are, there is a 5%% chance that the sending does not arrive. [Local conditions on other planes may worsen this chance considerably.] Arcane Material Component: A short piece of fine copper wire.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=4|Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) round; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "Delivers short message anywhere, instantly.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You contact a particular creature with which you are familiar and send a short message of twenty-five words or less to the subject. The subject recognizes you if it knows you. It can answer in like manner immediately. A creature with an Intelligence score as low as 1 can understand the sending, though the subject's ability to react is limited as normal by its Intelligence score. Even if the sending is received, the subject is not obligated to act upon it in any manner. If the creature in question is not on the same plane of existence as you are, there is a 5%% chance that the sending does not arrive. [Local conditions on other planes may worsen this chance considerably.] Arcane Material Component: A short piece of fine copper wire.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 478,
+    "record_key": "Sending"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

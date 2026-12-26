@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Silence",
+    "name": "Silence",
+    "description": "Negates sound in 15-ft. radius.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Cleric=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "15-ft.-radius emanation centered on a creature, object, or point in space"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates or none (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes or no (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellss"
+      },
+      {
+        "key": "DESC",
+        "value": "Negates sound in 15-ft. radius."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_spells.lst",
+    "sha256": "8deae2d3e2123f9967c1390465643b9ac6b42d688ab4922588111a3c38732f20",
+    "line": 494,
+    "record_key": "Silence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

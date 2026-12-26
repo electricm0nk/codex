@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "S W Schofield",
+    "name": "S W Schofield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "S&W Schofield"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|S W Schofield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Pistol.Ballistic.Personal.Semiauto.Container.Projectile"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=1"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "2.5"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.205"
+      },
+      {
+        "key": "SPROP",
+        "value": "6 cyl"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_equip_weap.lst",
+    "sha256": "c4c11fcf016e307ce28d9050bf92ffc3c862d6604430244aa05c0d8b48f5ecdb",
+    "line": 17,
+    "record_key": "S W Schofield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Gargoyle ~ Freeze",
+    "name": "Freeze",
+    "description": "A gargoyle can hold itself so still it appears to be a statue. An observer must succeed on a DC 20 Spot check to notice the gargoyle is really alive.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gargoyle ~ Freeze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GargoyleRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A gargoyle can hold itself so still it appears to be a statue. An observer must succeed on a DC 20 Spot check to notice the gargoyle is really alive."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1734,
+    "record_key": "Gargoyle ~ Freeze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

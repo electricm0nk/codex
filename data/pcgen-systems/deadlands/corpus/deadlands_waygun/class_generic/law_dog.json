@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Law Dog",
+    "name": "Law Dog",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|max((classlevel(\"APPLIEDAS=NONEPIC\")-1)/2,0)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Lwd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 96,
+        "head": "CLASS:Law Dog",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Diplomacy=4,Gunplay=6,Ride=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "CLASS:Law Dog",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Diplomacy|Gamblin'|Gather Information|Gunplay|Holdout|Intimidate|TYPE=Knowledge|TYPE=Profession|Ride|Ridicule|Search|Sense Motive|Speed Load|Spot|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Firearms Proficiency (Pistol)|Firearms Proficiency (Rifle)|Firearms Proficiency (Shotgun)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Law o'the West"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Law Dog First Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Law Man (Town/City)"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Outlaw Eye"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Call Posse %|CallPosse"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CallPosse|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CallPosse|0"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Law Dog Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Law Dog Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Law Dog Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunclasses.lst",
+    "sha256": "2394ac2a981301b8668ffb8dac7770ee739a22f39221028a02c03fc0832b34d2",
+    "line": 94,
+    "record_key": "Law Dog"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

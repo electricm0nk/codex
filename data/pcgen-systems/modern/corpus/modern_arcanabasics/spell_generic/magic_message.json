@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Magic Message",
+    "name": "Magic Message",
+    "description": "Device delivers a message of 25 words or less when specific conditions are met.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Full round action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object [see text]"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Device delivers a message of 25 words or less when specific conditions are met.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 167,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell imbues a modern device such as a television, radio, computer monitor, or news ticker with a message you set that's delivered when a specified event occurs. The message, which must be 25 words or less, is delivered in a manner appropriate to the device targeted by the spell. A newscaster on a targeted television will appear to speak the message. A stereo plays the message as a repetitive song lyric. An electronic traffic sign displays the message for all motorists to see. The spell functions when specific conditions are fulfilled according to your command as set in the spell. Commands can be as general or specific as desired, although only visiual and audible triggers can be used such as the following: *Deliver the message when a man in a dark suit walks past with a gun drawn.* Triggers react to what appears to be the case. Disguises and illusions can fool them. Normal darkness does not defeat a visual trigger (it's common for a television to flicker to life in a dark apartment, delivering a magic message). Magical darkness and invisibility will defeat a visual trigger, however, and silent movement and magical silence defeats audible triggers. Audible triggers can be keyed to general types of noises (footsteps, elevator music) or to a specific noise or a spoken work. Actions can serve as triggers if they are visible or audible. For example, \"Deliver the message when any creature picks up the talking doll\" is an acceptable command if the creature is visible. A magic message cannot distinguish class, level, Hit Dice, or allegiance. The range limit of a trigger is 15 feet per caster level, so a 6th-level caster can command a magic message to respond to triggers up to 90 feet away. Regardless of range, the magic message can respond only to visible or audible triggers and actions in line of sight or within hearing distance. Material Component: A carved jade figurine (purchase DC 8).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Full round action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object [see text]"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Device delivers a message of 25 words or less when specific conditions are met.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell imbues a modern device such as a television, radio, computer monitor, or news ticker with a message you set that's delivered when a specified event occurs. The message, which must be 25 words or less, is delivered in a manner appropriate to the device targeted by the spell. A newscaster on a targeted television will appear to speak the message. A stereo plays the message as a repetitive song lyric. An electronic traffic sign displays the message for all motorists to see. The spell functions when specific conditions are fulfilled according to your command as set in the spell. Commands can be as general or specific as desired, although only visiual and audible triggers can be used such as the following: *Deliver the message when a man in a dark suit walks past with a gun drawn.* Triggers react to what appears to be the case. Disguises and illusions can fool them. Normal darkness does not defeat a visual trigger (it's common for a television to flicker to life in a dark apartment, delivering a magic message). Magical darkness and invisibility will defeat a visual trigger, however, and silent movement and magical silence defeats audible triggers. Audible triggers can be keyed to general types of noises (footsteps, elevator music) or to a specific noise or a spoken work. Actions can serve as triggers if they are visible or audible. For example, \"Deliver the message when any creature picks up the talking doll\" is an acceptable command if the creature is visible. A magic message cannot distinguish class, level, Hit Dice, or allegiance. The range limit of a trigger is 15 feet per caster level, so a 6th-level caster can command a magic message to respond to triggers up to 90 feet away. Regardless of range, the magic message can respond only to visible or audible triggers and actions in line of sight or within hearing distance. Material Component: A carved jade figurine (purchase DC 8).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 28,
+    "record_key": "Magic Message"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

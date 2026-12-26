@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Power Focus",
+    "name": "Power Focus",
+    "description": "Choose a school of power, such as Stength or Dexterity. Your powers of that school are more potent than normal",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a school of power, such as Stength or Dexterity. Your powers of that school are more potent than normal"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SCHOOLS|ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.%LIST|1|TYPE=PowerFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_feats.lst",
+    "sha256": "a37f10ab243790750e7ee7be2bbbe20cb936ba8d30c1d3407a698eef9e63fdd8",
+    "line": 10,
+    "record_key": "Power Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

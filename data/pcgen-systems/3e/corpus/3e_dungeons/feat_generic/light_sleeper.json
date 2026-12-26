@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:46Z",
+  "data": {
+    "key": "Light Sleeper",
+    "name": "Light Sleeper",
+    "description": "While sleeping you can make listen checks as if you were awake.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "While sleeping you can make listen checks as if you were awake."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dungeons/dungeonsfeats.lst",
+    "sha256": "cf395399e9445909e3ab483f97b5a969fa76c0577e356d006dd07c38c8572724",
+    "line": 15,
+    "record_key": "Light Sleeper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Maniac",
+    "name": "Maniac",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "DR",
+        "value": "5/-"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Maniac Fine|Maniac Diminutive|Maniac Tiny|Maniac Small|Maniac Medium-size|Maniac Large|Maniac Huge|Maniac Gargantuan|Maniac Colossal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|2|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ability Surge|Resistance To Massive Damage"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Damage Threshold|Toughness"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_templates.lst",
+    "sha256": "426183117e8fbaf0dd6c3499de35a29c8016d5c8e69ee6e09eff2877174a2b03",
+    "line": 9,
+    "record_key": "Maniac"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

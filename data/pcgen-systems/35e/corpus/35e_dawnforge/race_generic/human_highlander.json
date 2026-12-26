@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Human (Highlander)",
+    "name": "Human (Highlander)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Human"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Barbarian"
+      },
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Highlander Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Highlander Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Dorlian"
+      },
+      {
+        "key": "SAB",
+        "value": "Clan Honor Code: Characters from the highlands come from one of the region's many clans, and each warlord establishes an honor code that binds all who follows him"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+    "sha256": "5a9346200c53304c2c9e63bbdc931ce9d464d6ce9aa13703fec1e2c010be4074",
+    "line": 13,
+    "record_key": "Human (Highlander)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

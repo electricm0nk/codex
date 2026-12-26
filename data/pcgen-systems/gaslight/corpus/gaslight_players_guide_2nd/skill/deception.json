@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Deception",
+    "name": "Deception",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.Base.Standard.LevelMod"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Deception\"),Skill_Rank_Cap_Deception"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.151"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Deception|var(\"SKILL.Deception.MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Deception|skillinfo(\"TOTALRANK\", \"Deception\")|TYPE=Base"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+        "line": 122,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "Disguise"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.Base.Standard.LevelMod"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Deception\"),Skill_Rank_Cap_Deception"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.151"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Deception|var(\"SKILL.Deception.MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Deception|skillinfo(\"TOTALRANK\", \"Deception\")|TYPE=Base"
+      },
+      {
+        "key": "SITUATION",
+        "value": "Disguise"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 24,
+    "record_key": "Deception"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

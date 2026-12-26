@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Control Air",
+    "name": "Control Air",
+    "description": "You have some control over wind speed and direction",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(1000+(500*CASTERLEVEL))-ft.-radius spread"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You have some control over wind speed and direction|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 386,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester has some control over wind speed and direction. The speed of air within the area can be increased or decreased by up to 10 +5/level miles per hour. The manifester can alter the direction of any wind that moves at this speed or less by up to 90 degrees from its original direction.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(1000+(500*CASTERLEVEL))-ft.-radius spread"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You have some control over wind speed and direction|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester has some control over wind speed and direction. The speed of air within the area can be increased or decreased by up to 10 +5/level miles per hour. The manifester can alter the direction of any wind that moves at this speed or less by up to 90 degrees from its original direction.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 69,
+    "record_key": "Control Air"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,431 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicBarbarian",
+      "EpicCleric",
+      "EpicFighter",
+      "EpicMonk",
+      "EpicPaladin",
+      "EpicBlackguard",
+      "EpicDragonDisciple",
+      "EpicDwarvenDefender",
+      "EpicEldritchKnight",
+      "EpicHorizonWalker",
+      "DivineEmissary",
+      "HighProselytizer",
+      "LegendaryDreadnought"
+    ],
+    "key": "Armor Skin",
+    "name": "Armor Skin",
+    "description": "Gain a +1 natural armor bonus.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 natural armor bonus."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.REPLACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 227,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 278,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 347,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 386,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 414,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 599,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 626,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDragonDisciple"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 661,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDwarvenDefender"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 684,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 723,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicHorizonWalker"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 876,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 931,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 969,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "LegendaryDreadnought"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 60,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 129,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 168,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 196,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 381,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 408,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDragonDisciple"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 443,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDwarvenDefender"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 466,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 505,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicHorizonWalker"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 658,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 713,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 751,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "LegendaryDreadnought"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 natural armor bonus."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.REPLACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBarbarian"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCleric"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicFighter"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMonk"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicPaladin"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBlackguard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDragonDisciple"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDwarvenDefender"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicEldritchKnight"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicHorizonWalker"
+      },
+      {
+        "key": "TYPE",
+        "value": "DivineEmissary"
+      },
+      {
+        "key": "TYPE",
+        "value": "HighProselytizer"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryDreadnought"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 6,
+    "record_key": "Armor Skin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

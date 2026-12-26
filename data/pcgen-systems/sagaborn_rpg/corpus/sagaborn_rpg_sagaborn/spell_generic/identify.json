@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Identify",
+    "name": "Identify",
+    "description": "The spell determines all magic properties of a single magic item, including how to activate those functions (if appropriate), and how many charges are left (if any). Identify does not function when used on an artifact.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One touched object"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "The spell determines all magic properties of a single magic item, including how to activate those functions (if appropriate), and how many charges are left (if any). Identify does not function when used on an artifact."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 101,
+    "record_key": "Identify"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

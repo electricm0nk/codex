@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Heal",
+    "name": "Heal",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Heal"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Heal"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes surgery, psychotherapy, acupuncture, herbalism, minor magical rituals of healing, and advanced medicine. Users with at least four ranks may attempt a DC 15/25/35 check to reproduce the effects of a L1/L2/L3 curative spell up to (Wis Mod) times per day - although they may not \"take 20? on this check. Each +5 ranks adds one use per day."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 18,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Heal|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Heal),Full Skill Buy (Alt Rule Skill ~ Heal)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Heal"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Heal"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes surgery, psychotherapy, acupuncture, herbalism, minor magical rituals of healing, and advanced medicine. Users with at least four ranks may attempt a DC 15/25/35 check to reproduce the effects of a L1/L2/L3 curative spell up to (Wis Mod) times per day - although they may not \"take 20? on this check. Each +5 ranks adds one use per day."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Heal|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Heal),Full Skill Buy (Alt Rule Skill ~ Heal)"
+      }
+    ],
+    "description": "Includes surgery, psychotherapy, acupuncture, herbalism, minor magical rituals of healing, and advanced medicine. Users with at least four ranks may attempt a DC 15/25/35 check to reproduce the effects of a L1/L2/L3 curative spell up to (Wis Mod) times per day - although they may not \"take 20? on this check. Each +5 ranks adds one use per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 13,
+    "record_key": "Alt Rule Skill ~ Heal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

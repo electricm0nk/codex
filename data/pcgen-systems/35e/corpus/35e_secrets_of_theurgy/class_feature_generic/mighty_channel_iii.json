@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Mighty Channel III",
+    "name": "Mighty Channel III",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mighty Channel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HierophantTheurgeAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead,Rebuke Undead"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Mighty Channel I,Mighty Channel II"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HierophantTheurgeLevel,5"
+      },
+      {
+        "key": "SAB",
+        "value": "Mighty Channel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesUndead|9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_abilities_class.lst",
+    "sha256": "26fde4dfbb8151387f5a8c00a5a6457353729adcd31872d6e3405e25b65e315b",
+    "line": 86,
+    "record_key": "Mighty Channel III"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

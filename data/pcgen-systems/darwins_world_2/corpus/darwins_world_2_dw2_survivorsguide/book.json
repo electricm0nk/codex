@@ -1,0 +1,590 @@
+{
+  "campaign": "Darwin's World 2nd Edition - Survivors Guide",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "_universal/datacontrols_no_align.lst",
+      "_universal/races.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_class.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_talents.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_ability_categories_core.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_advanced.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_npc.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_pc.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_armor.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ammo.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_melee.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_languages.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_skills.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_templates.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_weaponprofs.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_talents_mod.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst"
+    ],
+    "not_enumerated": [
+      "dw2sg__saves.lst",
+      "dw2sg__sizes.lst",
+      "dw2sg__stats.lst",
+      "dw2sg_ability_categories.lst",
+      "dw2sg_companionmods.lst",
+      "dw2sg_kits.lst",
+      "dw2sg_profs_armor.lst",
+      "dw2sg_profs_weapon.lst"
+    ],
+    "not_ingested": {
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__saves.lst": {
+        "rows": 3,
+        "tag": "SAVE"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__sizes.lst": {
+        "rows": 85,
+        "tag": "SIZE"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__stats.lst": {
+        "rows": 6,
+        "tag": "STAT"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_ability_categories.lst": {
+        "rows": 101,
+        "tag": "ABILITYCATEGORY"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_companionmods.lst": {
+        "rows": 12,
+        "tag": "COMPANIONMOD"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_kits.lst": {
+        "rows": 22,
+        "tag": "KIT"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_weapon.lst": {
+        "rows": 84,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_class.lst|(EXCLUDE:CATEGORY=Special Ability,Electronic Mastercraft,Mechanical Mastercraft)",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_npc.lst|(EXCLUDE:Magical Beast)",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_advanced.lst|(INCLUDE:Soldier|Martial Artist|Gunslinger)",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst|(EXCLUDE:Clothing Outfit (Normal Everday)|Clothing Outfit (Business)|Clothing Outfit (Casual)|Clothing Outfit (Formal)|Fatigues|Uniform|Camera (Film Developing (Roll))|Cell Phone|Modem (Broadband)|Modem (Cellular)|Portable Satellite Phone|Car opening Kit|Evidence Kit (Basic)|Evidence Kit (Deluxe)|Black Box|Caller ID Defeater|Cellular Interceptor|Lineman's Buttset|Tap Detector|Telephone Tap (Line Tap)|Telephone Tap (Receiver Tap)|Telephone Tap (Telephone Line Tracer)|GPS Receiver)",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_melee.lst|(EXCLUDE:Sword Cane)",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged.lst|(EXCLUDE:Taser)",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst|(EXCLUDE:Colt Double Eagle (10mm autoloader)|Colt M1911 (.45 autoloader)|Derringer (.45)|MAC Ingram M10 (.45 machine pistol)|Pathfinder (.22 revolver)|Ruger Service-Six (.385 revolver)|SITES M9 (9mm autoloader)|TEC-9 (9mm machine pistol)|Walther PPK (.32 autoloader)|Benelli 121 M1 (12-gague shotgun)|Beretta M3P (12 gauge shotgun)|Browning BPS (10 gauge shotgun)|HK G3 (7.62 assault rifle)|HK MP5K (9mm submachine gun)|HK PSG1 (7.62 sniper rifle)|M4 Carbine (5.56mm assault rifle)|Mossberg (12 gauge shotgun)|Remington 700 (7.62 hunting rifle)|Steyr AUG (5.56mm assault rifle)|Uzi (9mm submachine gun))",
+      "@/modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst|(INCLUDE:CATEGORY=FEAT,Action Boost,Armor Proficiency (Powered),Charismatic Plus,Dedicated Plus,Fast Plus,Nerve Pinch,Smart Plus,Strong Plus,Tough Plus)"
+    ],
+    "own": [
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__saves.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__stats.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__sizes.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_ability_categories.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_companionmods.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_arms_armor.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_vehicles.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equipmods.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_feats.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_languages.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_kits.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_armor.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_weapon.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_races.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_skills.lst",
+      "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Darwins_World_2",
+  "generated_by": "scripts/book_lane.py",
+  "id": "darwins_world_2_dw2_survivorsguide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 163,
+      "pcgen": 163
+    },
+    "class": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 141,
+      "pcgen": 141
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 292,
+      "pcgen": 292
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "feat": {
+      "excluded": {},
+      "held": 112,
+      "pcgen": 112
+    },
+    "language": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 101,
+      "pcgen": 101
+    },
+    "skill": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "held": 47,
+      "pcgen": 47
+    }
+  },
+  "license": {
+    "copyright_lines": 17,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 1,
+    "pi_review": "not needed",
+    "records_processed": 1244,
+    "records_redacted": 8,
+    "third_party_copyright_lines": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "PCC:homebrew/conversion_support/conversion_support.pcc",
+      "path": "homebrew/conversion_support/conversion_support.pcc",
+      "reason": "homebrew: never ingested (a PCGen support include)",
+      "status": "excluded"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc",
+  "rows": {
+    "mod_rows_as_records": 320,
+    "mod_rows_merged": 58,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "CATEGORY:Internal row no written record points to": [
+        "dw2sg_abilities_race.lst:347",
+        "dw2sg_abilities_race.lst:348",
+        "dw2sg_abilities_race.lst:349"
+      ],
+      "CATEGORY:Internal row with no ABILITY, BONUS, AUTO or TEMPLATE token": [
+        "dw2sg_abilities_race.lst:351"
+      ],
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "dw2sg_classes.lst:100",
+        "dw2sg_classes.lst:101",
+        "dw2sg_classes.lst:102",
+        "dw2sg_classes.lst:103",
+        "dw2sg_classes.lst:112",
+        "dw2sg_classes.lst:113",
+        "dw2sg_classes.lst:114",
+        "dw2sg_classes.lst:115",
+        "dw2sg_classes.lst:117",
+        "dw2sg_classes.lst:118",
+        "dw2sg_classes.lst:119",
+        "dw2sg_classes.lst:12",
+        "dw2sg_classes.lst:121",
+        "dw2sg_classes.lst:122",
+        "dw2sg_classes.lst:130",
+        "dw2sg_classes.lst:132",
+        "dw2sg_classes.lst:133",
+        "dw2sg_classes.lst:134",
+        "dw2sg_classes.lst:135",
+        "dw2sg_classes.lst:136",
+        "dw2sg_classes.lst:137",
+        "dw2sg_classes.lst:14",
+        "dw2sg_classes.lst:145",
+        "dw2sg_classes.lst:147",
+        "dw2sg_classes.lst:148",
+        "dw2sg_classes.lst:149",
+        "dw2sg_classes.lst:15",
+        "dw2sg_classes.lst:157",
+        "dw2sg_classes.lst:159",
+        "dw2sg_classes.lst:160",
+        "dw2sg_classes.lst:161",
+        "dw2sg_classes.lst:162",
+        "dw2sg_classes.lst:163",
+        "dw2sg_classes.lst:171",
+        "dw2sg_classes.lst:173",
+        "dw2sg_classes.lst:174",
+        "dw2sg_classes.lst:175",
+        "dw2sg_classes.lst:176",
+        "dw2sg_classes.lst:177",
+        "dw2sg_classes.lst:178",
+        "dw2sg_classes.lst:179",
+        "dw2sg_classes.lst:187",
+        "dw2sg_classes.lst:189",
+        "dw2sg_classes.lst:190",
+        "dw2sg_classes.lst:191",
+        "dw2sg_classes.lst:192",
+        "dw2sg_classes.lst:193",
+        "dw2sg_classes.lst:201",
+        "dw2sg_classes.lst:202",
+        "dw2sg_classes.lst:204",
+        "dw2sg_classes.lst:205",
+        "dw2sg_classes.lst:206",
+        "dw2sg_classes.lst:214",
+        "dw2sg_classes.lst:215",
+        "dw2sg_classes.lst:217",
+        "dw2sg_classes.lst:218",
+        "dw2sg_classes.lst:219",
+        "dw2sg_classes.lst:220",
+        "dw2sg_classes.lst:228",
+        "dw2sg_classes.lst:230",
+        "dw2sg_classes.lst:231",
+        "dw2sg_classes.lst:232",
+        "dw2sg_classes.lst:233",
+        "dw2sg_classes.lst:234",
+        "dw2sg_classes.lst:235",
+        "dw2sg_classes.lst:236",
+        "dw2sg_classes.lst:244",
+        "dw2sg_classes.lst:245",
+        "dw2sg_classes.lst:247",
+        "dw2sg_classes.lst:248",
+        "dw2sg_classes.lst:249",
+        "dw2sg_classes.lst:258",
+        "dw2sg_classes.lst:260",
+        "dw2sg_classes.lst:262",
+        "dw2sg_classes.lst:263",
+        "dw2sg_classes.lst:264",
+        "dw2sg_classes.lst:265",
+        "dw2sg_classes.lst:273",
+        "dw2sg_classes.lst:275",
+        "dw2sg_classes.lst:276",
+        "dw2sg_classes.lst:277",
+        "dw2sg_classes.lst:278",
+        "dw2sg_classes.lst:279",
+        "dw2sg_classes.lst:280",
+        "dw2sg_classes.lst:288",
+        "dw2sg_classes.lst:290",
+        "dw2sg_classes.lst:291",
+        "dw2sg_classes.lst:292",
+        "dw2sg_classes.lst:293",
+        "dw2sg_classes.lst:294",
+        "dw2sg_classes.lst:295",
+        "dw2sg_classes.lst:296",
+        "dw2sg_classes.lst:307",
+        "dw2sg_classes.lst:308",
+        "dw2sg_classes.lst:309",
+        "dw2sg_classes.lst:310",
+        "dw2sg_classes.lst:311",
+        "dw2sg_classes.lst:312",
+        "dw2sg_classes.lst:313",
+        "dw2sg_classes.lst:314",
+        "dw2sg_classes.lst:315",
+        "dw2sg_classes.lst:324",
+        "dw2sg_classes.lst:325",
+        "dw2sg_classes.lst:326",
+        "dw2sg_classes.lst:327",
+        "dw2sg_classes.lst:328",
+        "dw2sg_classes.lst:329",
+        "dw2sg_classes.lst:330",
+        "dw2sg_classes.lst:331",
+        "dw2sg_classes.lst:340",
+        "dw2sg_classes.lst:341",
+        "dw2sg_classes.lst:342",
+        "dw2sg_classes.lst:343",
+        "dw2sg_classes.lst:344",
+        "dw2sg_classes.lst:345",
+        "dw2sg_classes.lst:346",
+        "dw2sg_classes.lst:347",
+        "dw2sg_classes.lst:348",
+        "dw2sg_classes.lst:349",
+        "dw2sg_classes.lst:358",
+        "dw2sg_classes.lst:359",
+        "dw2sg_classes.lst:360",
+        "dw2sg_classes.lst:361",
+        "dw2sg_classes.lst:362",
+        "dw2sg_classes.lst:363",
+        "dw2sg_classes.lst:364",
+        "dw2sg_classes.lst:365",
+        "dw2sg_classes.lst:374",
+        "dw2sg_classes.lst:375",
+        "dw2sg_classes.lst:376",
+        "dw2sg_classes.lst:377",
+        "dw2sg_classes.lst:378",
+        "dw2sg_classes.lst:379",
+        "dw2sg_classes.lst:380",
+        "dw2sg_classes.lst:381",
+        "dw2sg_classes.lst:382",
+        "dw2sg_classes.lst:383",
+        "dw2sg_classes.lst:392",
+        "dw2sg_classes.lst:393",
+        "dw2sg_classes.lst:394",
+        "dw2sg_classes.lst:395",
+        "dw2sg_classes.lst:396",
+        "dw2sg_classes.lst:397",
+        "dw2sg_classes.lst:398",
+        "dw2sg_classes.lst:399",
+        "dw2sg_classes.lst:408",
+        "dw2sg_classes.lst:409",
+        "dw2sg_classes.lst:410",
+        "dw2sg_classes.lst:411",
+        "dw2sg_classes.lst:412",
+        "dw2sg_classes.lst:413",
+        "dw2sg_classes.lst:414",
+        "dw2sg_classes.lst:415",
+        "dw2sg_classes.lst:416",
+        "dw2sg_classes.lst:417",
+        "dw2sg_classes.lst:426",
+        "dw2sg_classes.lst:427",
+        "dw2sg_classes.lst:428",
+        "dw2sg_classes.lst:429",
+        "dw2sg_classes.lst:430",
+        "dw2sg_classes.lst:431",
+        "dw2sg_classes.lst:432",
+        "dw2sg_classes.lst:433",
+        "dw2sg_classes.lst:434",
+        "dw2sg_classes.lst:435",
+        "dw2sg_classes.lst:58",
+        "dw2sg_classes.lst:74",
+        "dw2sg_classes.lst:76",
+        "dw2sg_classes.lst:77",
+        "dw2sg_classes.lst:78",
+        "dw2sg_classes.lst:79",
+        "dw2sg_classes.lst:80",
+        "dw2sg_classes.lst:81",
+        "dw2sg_classes.lst:83",
+        "dw2sg_classes.lst:84",
+        "dw2sg_classes.lst:85",
+        "dw2sg_classes.lst:86",
+        "dw2sg_classes.lst:95",
+        "dw2sg_classes.lst:97",
+        "dw2sg_classes.lst:98",
+        "dw2sg_classes.lst:99"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "dw2sg_classes.lst:21",
+        "dw2sg_classes.lst:25",
+        "dw2sg_classes.lst:29",
+        "dw2sg_classes.lst:33",
+        "dw2sg_classes.lst:37",
+        "dw2sg_classes.lst:41"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "dw2sg_classes.lst:10",
+        "dw2sg_classes.lst:108",
+        "dw2sg_classes.lst:110",
+        "dw2sg_classes.lst:127",
+        "dw2sg_classes.lst:129",
+        "dw2sg_classes.lst:142",
+        "dw2sg_classes.lst:144",
+        "dw2sg_classes.lst:154",
+        "dw2sg_classes.lst:156",
+        "dw2sg_classes.lst:168",
+        "dw2sg_classes.lst:170",
+        "dw2sg_classes.lst:184",
+        "dw2sg_classes.lst:186",
+        "dw2sg_classes.lst:198",
+        "dw2sg_classes.lst:200",
+        "dw2sg_classes.lst:211",
+        "dw2sg_classes.lst:213",
+        "dw2sg_classes.lst:225",
+        "dw2sg_classes.lst:227",
+        "dw2sg_classes.lst:241",
+        "dw2sg_classes.lst:243",
+        "dw2sg_classes.lst:255",
+        "dw2sg_classes.lst:257",
+        "dw2sg_classes.lst:270",
+        "dw2sg_classes.lst:272",
+        "dw2sg_classes.lst:285",
+        "dw2sg_classes.lst:287",
+        "dw2sg_classes.lst:303",
+        "dw2sg_classes.lst:305",
+        "dw2sg_classes.lst:320",
+        "dw2sg_classes.lst:322",
+        "dw2sg_classes.lst:336",
+        "dw2sg_classes.lst:338",
+        "dw2sg_classes.lst:354",
+        "dw2sg_classes.lst:356",
+        "dw2sg_classes.lst:370",
+        "dw2sg_classes.lst:372",
+        "dw2sg_classes.lst:388",
+        "dw2sg_classes.lst:390",
+        "dw2sg_classes.lst:404",
+        "dw2sg_classes.lst:406",
+        "dw2sg_classes.lst:422",
+        "dw2sg_classes.lst:424",
+        "dw2sg_classes.lst:48",
+        "dw2sg_classes.lst:50",
+        "dw2sg_classes.lst:55",
+        "dw2sg_classes.lst:57",
+        "dw2sg_classes.lst:65",
+        "dw2sg_classes.lst:67",
+        "dw2sg_classes.lst:92",
+        "dw2sg_classes.lst:94"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 113,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|SpecialSuppressor"
+      },
+      {
+        "line": 116,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|MutantAbility|EnergyResist"
+      },
+      {
+        "line": 119,
+        "tag": "COMPANIONLIST",
+        "text": "COMPANIONLIST:Mount|ANY"
+      },
+      {
+        "line": 120,
+        "tag": "COMPANIONLIST",
+        "text": "COMPANIONLIST:Follower|ANY"
+      },
+      {
+        "line": 123,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:RACE|Bat,Cat,Cynemie,Desert Horse,Ferret,Fraxx Steed,Gront,Hawk,Lurking Panther,Owl,Rad Wolf,Rat,Ravening Hound,Snake (Tiny/Viper),Snoffle Hog,Toad,Two Headed Mutant Bear"
+      },
+      {
+        "line": 124,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:SKILL|Profession"
+      },
+      {
+        "line": 125,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:ARMORPROF|Chainmail Shirt,Concealable Vest,Forced Entry Unit,Leather Armor,Leather Jacket,Light Undercover Shirt,Light-Duty Vest,Plate Mail,Pull-up Pouch Vest,Special Response Vest,Tactical Vest,Undercover Vest"
+      },
+      {
+        "line": 126,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:SHIELDPROF|Shield"
+      },
+      {
+        "line": 127,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:WEAPONPROF|Axe (Raider Double),Dagger,Plasma Rifle,Remington Streetsweeper"
+      },
+      {
+        "line": 128,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:ABILITY=Wealth|Starting Wealth"
+      },
+      {
+        "line": 129,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:ABILITY=Special Ability|Incorporeal Traits"
+      },
+      {
+        "line": 132,
+        "tag": "ALLOWDUPES",
+        "text": "ALLOWDUPES:LANGUAGE"
+      }
+    ],
+    "source_rows": 1544
+  },
+  "schema_version": 1,
+  "system": "darwins_world_2",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_ability_categories.lst\"",
+      "what": "101 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_companionmods.lst\"",
+      "what": "12 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_kits.lst\"",
+      "what": "22 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__saves.lst\"",
+      "what": "3 row(s) of 1 SAVE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__saves.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__sizes.lst\"",
+      "what": "85 row(s) of 1 SIZE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__sizes.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__stats.lst\"",
+      "what": "6 row(s) of 1 STAT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg__stats.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_weapon.lst\"",
+      "what": "84 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_profs_weapon.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/darwins_world_2/corpus/darwins_world_2_dw2_survivorsguide -path '*_mod/*.json' | wc -l",
+      "what": "320 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "dw2sg_abilities_race.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(ALLOWDUPES|COMPANIONLIST|FORWARDREF|HIDETYPE):' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc\"",
+      "what": "12 .pcc rule line(s) (ALLOWDUPES, COMPANIONLIST, FORWARDREF, HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc"
+    },
+    {
+      "command": "grep -n -F 'PCC:@/homebrew/conversion_support/conversion_support.pcc' \"$PCGEN_CORPUS_ROOT/darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc\"",
+      "what": "needed campaign 'PCC:homebrew/conversion_support/conversion_support.pcc' excluded: homebrew: never ingested (a PCGen support include)",
+      "where": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2_survivorsguide.pcc"
+    }
+  ]
+}

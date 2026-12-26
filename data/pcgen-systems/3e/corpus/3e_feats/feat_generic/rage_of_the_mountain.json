@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Rage of the Mountain",
+    "name": "Rage of the Mountain",
+    "description": "You can continue fighting, despite grievous wounds.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=FEAT,Great Fortitude,Heart of the Mountain,Iron Will,Toughness"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,STR=15,CON=15"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can continue fighting, despite grievous wounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 484,
+    "record_key": "Rage of the Mountain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

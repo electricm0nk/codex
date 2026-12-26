@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:06Z",
+  "data": {
+    "key": "Hobgoblin (Mongoose)",
+    "name": "Hobgoblin (Mongoose)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Hobgoblin"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Fighter"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Giant,Gnome,Ogre,Orc,Troll,Undercommon"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Listen|Spot|Hide|Move Silently"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Goblinoid"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Alertness"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/hobgoblins/slayershobgobraces.lst",
+    "sha256": "f2ad91c7e5ad87dd7794581acef150cb916c9582de2b244bfb33d26d8485ee36",
+    "line": 5,
+    "record_key": "Hobgoblin (Mongoose)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

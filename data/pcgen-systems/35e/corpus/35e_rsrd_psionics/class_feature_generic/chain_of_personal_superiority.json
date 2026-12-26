@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Chain of Personal Superiority",
+    "name": "Chain of Personal Superiority",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SuperiorityChain|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|SuperiorityChain"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+    "sha256": "37bf3ee076acbb2d4592ed499477cffb712bc132e60cbf2f1cff0cc8777e8e60",
+    "line": 166,
+    "record_key": "Chain of Personal Superiority"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

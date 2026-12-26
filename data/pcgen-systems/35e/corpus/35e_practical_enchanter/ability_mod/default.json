@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Default",
+      "category": "Internal"
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "SpiritOfWolfSpell|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spirit of the Wolf Spell|PREVARGTEQ:SpiritOfWolfSpell,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 11,
+    "record_key": "CATEGORY=Internal|Default.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Duster",
+    "name": "Duster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,35"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Touch,Weapon.Natural.Melee.Bludgeoning,*1,Water drain"
+      },
+      {
+        "key": "SAB",
+        "value": "Water drain(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Dowsing(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Camouflage(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Water vulnerability(Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "3,6"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesd.lst",
+    "sha256": "e6ef4f945769283a50592d6cca4dbdc4746f19df14de87c133efa8b6302866d5",
+    "line": 11,
+    "record_key": "Duster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

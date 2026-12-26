@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "French Window Gun",
+    "name": "French Window Gun",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|French Window Gun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Exotic.Firearm.HeavyWeapon.Ballistic.Container.Projectile"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet"
+      },
+      {
+        "key": "COST",
+        "value": "23"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lined ammunition"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_equipment.lst",
+    "sha256": "5356a690376484968d183b51edbbb1eb7ddc60400235b2e2f32bcc04b7ee1131",
+    "line": 21,
+    "record_key": "French Window Gun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

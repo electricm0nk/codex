@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Valour ~ Warband",
+    "name": "Way of Valour / Warband",
+    "description": "(+6 CP, requires The Rightful King). Choose a circle of up to five close allies and trusted friends. For every 5 character levels you have over an individual, he or she gains +1 Positive Level (page 86).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Valour ~ Warband"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_3e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfValor"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Valour ~ The Rightful King"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires The Rightful King). Choose a circle of up to five close allies and trusted friends. For every 5 character levels you have over an individual, he or she gains +1 Positive Level (page 86)."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 225,
+    "record_key": "Way of Valour ~ Warband"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

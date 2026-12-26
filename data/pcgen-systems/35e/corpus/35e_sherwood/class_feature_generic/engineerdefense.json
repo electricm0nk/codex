@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "EngineerDefense",
+    "name": "EngineerDefense",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EngineerDefense|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|EngineerDefense|TYPE=ClassBonus.REPLACE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_ability_class.lst",
+    "sha256": "6734ffeeaae53189a16c29b891d28969f6d54c410da2ed04e8bbb870d0e8bf51",
+    "line": 7,
+    "record_key": "EngineerDefense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Wing Jockey Mount",
+    "name": "Wing Jockey Mount",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wing Jockey (Mounted Defense)|Wing Jockey (Riding Style/Mount)|Wing Jockey (Riding Style Mastery/Mount)"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_templates.lst",
+    "sha256": "652f5e055b40c423d949c3b852bb39d155d87d790e4393345cd40a9e42456c0b",
+    "line": 13,
+    "record_key": "Wing Jockey Mount"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

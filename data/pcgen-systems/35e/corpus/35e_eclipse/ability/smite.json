@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Smite ~ Eclipse",
+    "name": "Smite",
+    "description": "The character adds his or her Charisma Modifier [+%1] to Hit, and level [+%2] to damage, against a chosen type of foe 1/day. Most characters take this with Bonus Uses. See page 52 for some possible enemy types.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smite ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "The character adds his or her Charisma Modifier [+%1] to Hit, and level [+%2] to damage, against a chosen type of foe 1/day. Most characters take this with Bonus Uses. See page 52 for some possible enemy types.|CHA|TL"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 235,
+    "record_key": "Smite ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

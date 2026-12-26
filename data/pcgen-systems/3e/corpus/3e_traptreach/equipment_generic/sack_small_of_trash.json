@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Sack (Small/Of Trash)",
+    "name": "Sack (Small/Of Trash)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "10000"
+      },
+      {
+        "key": "WT",
+        "value": "0.125"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_wondrousitems.lst",
+    "sha256": "0f294c37bfed2248d9b20fa92e89e8ed9f9b85a904b418a67664596b0be1fa4e",
+    "line": 9,
+    "record_key": "Sack (Small/Of Trash)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

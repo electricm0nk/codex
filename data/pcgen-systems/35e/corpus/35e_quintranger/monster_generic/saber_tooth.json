@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Saber-Tooth",
+    "name": "Saber-Tooth",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Hide,Move Silently|6|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Hide|Listen|Move Silently|Spot|Swim"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Low-light Vision|Pounce|Puncture|Rake|Scent|Tooth Breaking"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,1d8|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,2d8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:5"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "10"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_races_animals.lst",
+    "sha256": "8da089e736636e6d7719cf3ce117d158ff60a9f9cdb257a3dc3e719f77d2bd35",
+    "line": 11,
+    "record_key": "Saber-Tooth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

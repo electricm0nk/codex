@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Misdirection",
+    "name": "Misdirection",
+    "description": "Misleads divinations for one creature or object.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature or object, up to a 10-ft. cube in size"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsM-O"
+      },
+      {
+        "key": "DESC",
+        "value": "Misleads divinations for one creature or object.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1111,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "By means of this spell, you misdirect the information from divination spells that reveal auras [detect evil, detect magic, discern lies, and the like]. On casting the spell, you choose another object within range. For the duration of the spell, the subject of misdirection is detected as if it were the other object. [Neither the subject nor the other object gets a saving throw against this effect.] Detection spells provide information based on the second object rather than on the actual target of the detection unless the caster of the detection succeeds on a Will save. For instance, you could make yourself detect as a tree if one were within range at casting: not evil, not lying, not magical, neutral in alignment, and so forth. This spell does not affect other types of divination magic [augury, detect thoughts, clairaudience/clairvoyance, and the like].|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1433,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Assassin=3"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature or object, up to a 10-ft. cube in size"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsM-O"
+      },
+      {
+        "key": "DESC",
+        "value": "Misleads divinations for one creature or object.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "By means of this spell, you misdirect the information from divination spells that reveal auras [detect evil, detect magic, discern lies, and the like]. On casting the spell, you choose another object within range. For the duration of the spell, the subject of misdirection is detected as if it were the other object. [Neither the subject nor the other object gets a saving throw against this effect.] Detection spells provide information based on the second object rather than on the actual target of the detection unless the caster of the detection succeeds on a Will save. For instance, you could make yourself detect as a tree if one were within range at casting: not evil, not lying, not magical, neutral in alignment, and so forth. This spell does not affect other types of divination magic [augury, detect thoughts, clairaudience/clairvoyance, and the like].|PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Assassin=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 366,
+    "record_key": "Misdirection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

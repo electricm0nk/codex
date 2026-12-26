@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Storm",
+    "name": "Storm",
+    "description": "Storm blocks all sight (even Darkvision) within it and causes the ground in the area to be icy. A creature can walk within or through the area of sleet at half normal speed with a DC 10 Balance check. Failure means it can't move in that round, while failure by 5 or more means it falls. The Storm spell extinguishes torches and small fires.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long (400')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cylinder 40' radius, 20' high"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "Storm blocks all sight (even Darkvision) within it and causes the ground in the area to be icy. A creature can walk within or through the area of sleet at half normal speed with a DC 10 Balance check. Failure means it can't move in that round, while failure by 5 or more means it falls. The Storm spell extinguishes torches and small fires."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 198,
+    "record_key": "Storm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

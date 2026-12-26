@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Telekinesis",
+    "name": "Telekinesis",
+    "description": "Lifts or moves (CASTERLEVEL*25) lb. at long range.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration [up to (CASTERLEVEL) rounds] or instantaneous [see text]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object) (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object) (see text)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Lifts or moves (CASTERLEVEL*25) lb. at long range."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 251,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Lifts or moves 25 lb./level at long range.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 371,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster can move objects or creatures by concentrating on them. Depending on the version selected, the spell can provide either a gentle, sustained force or a single short, violent thrust. Sustained Force: A sustained force moves a creature or object weighing up to 25 pounds per caster level up to 20 feet per round. A creature can negate the effect against itself or against an object it possesses with a successful Will save or with spell resistance. This version of the spell lasts up to 1 round per caster level, but it ends if the caster ceases concentration. The weight can be moved vertically, horizontally, or both. An object cannot be moved beyond the caster's range. The spell ends if the object is forced beyond the range. If the caster ceases concentration for any reason, the object falls or stops. An object can be telekinetically manipulated as if with one hand, if the force required is within the weight limitation.  Violent Thrust: Alternatively, the spell energy can be expended in a single round. The caster can hurl one or more objects or creatures that are within range and all within 10 feet of each other toward any target within 10 feet/level of all the objects. The caster can hurl up to a total weight of 25 pounds per caster level. The caster must succeed at attack rolls (one per creature or object thrown) to hit the target with the items, using his or her base attack bonus + Intelligence modifier. Weapons deal their normal damage (with no Strength bonus). Other objects cause damage ranging from 1 point per 25 pounds (for less dangerous objects) to 1d6 points of damage per 25 pounds (for hard, dense objects). Creatures who fall within the weight capacity of the spell can be hurled, but they are allowed Will saves to negate the effect, as are those whose held possessions are targeted by the spell. If a telekinesed creature is hurled against a solid surface, it takes damage as if it had fallen 10 feet. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration [up to (CASTERLEVEL) rounds] or instantaneous [see text]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object) (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object) (see text)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Lifts or moves (CASTERLEVEL*25) lb. at long range."
+      },
+      {
+        "key": "DESC",
+        "value": "Lifts or moves 25 lb./level at long range.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster can move objects or creatures by concentrating on them. Depending on the version selected, the spell can provide either a gentle, sustained force or a single short, violent thrust. Sustained Force: A sustained force moves a creature or object weighing up to 25 pounds per caster level up to 20 feet per round. A creature can negate the effect against itself or against an object it possesses with a successful Will save or with spell resistance. This version of the spell lasts up to 1 round per caster level, but it ends if the caster ceases concentration. The weight can be moved vertically, horizontally, or both. An object cannot be moved beyond the caster's range. The spell ends if the object is forced beyond the range. If the caster ceases concentration for any reason, the object falls or stops. An object can be telekinetically manipulated as if with one hand, if the force required is within the weight limitation.  Violent Thrust: Alternatively, the spell energy can be expended in a single round. The caster can hurl one or more objects or creatures that are within range and all within 10 feet of each other toward any target within 10 feet/level of all the objects. The caster can hurl up to a total weight of 25 pounds per caster level. The caster must succeed at attack rolls (one per creature or object thrown) to hit the target with the items, using his or her base attack bonus + Intelligence modifier. Weapons deal their normal damage (with no Strength bonus). Other objects cause damage ranging from 1 point per 25 pounds (for less dangerous objects) to 1d6 points of damage per 25 pounds (for hard, dense objects). Creatures who fall within the weight capacity of the spell can be hurled, but they are allowed Will saves to negate the effect, as are those whose held possessions are targeted by the spell. If a telekinesed creature is hurled against a solid surface, it takes damage as if it had fallen 10 feet. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 120,
+    "record_key": "Telekinesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

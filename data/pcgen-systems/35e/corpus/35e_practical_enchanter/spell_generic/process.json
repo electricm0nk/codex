@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Process",
+    "name": "Process",
+    "description": "The various Process spells are each quite specific, and each can perform a particular, tedious bit of resource-processing. For example, Process [Card] pulls stickers, insects, and other contaminants out of wool. Process [Spin] turns raw fiber into thread. Process [Weave] turns fibers into cloth, and so on. Process does not provide materials, and does not bypass the need for the relevant tools or skill; it simply saves time. Fortunately, while each variant of Process is a separate spell, they're so much alike that anyone who leans one variant can be presumed to have also mastered four others. Alchemists and ritualists often have good uses for Process, since it can greatly reduce the tedium of their activities.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One cubic foot of material per level"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous, Components: V, S, MF [the relevant tools]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "The various Process spells are each quite specific, and each can perform a particular, tedious bit of resource-processing. For example, Process [Card] pulls stickers, insects, and other contaminants out of wool. Process [Spin] turns raw fiber into thread. Process [Weave] turns fibers into cloth, and so on. Process does not provide materials, and does not bypass the need for the relevant tools or skill; it simply saves time. Fortunately, while each variant of Process is a separate spell, they're so much alike that anyone who leans one variant can be presumed to have also mastered four others. Alchemists and ritualists often have good uses for Process, since it can greatly reduce the tedium of their activities."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 657,
+    "record_key": "Process"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

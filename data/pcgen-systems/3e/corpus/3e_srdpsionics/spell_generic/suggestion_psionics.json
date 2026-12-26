@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Suggestion (Psionics)",
+    "name": "Suggestion",
+    "description": "Compels subject to follow suggested action",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Suggestion (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Language-Dependent|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours or until completed"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Compels subject to follow suggested action|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 576,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester influences the actions of the subject creature by suggesting a course of action (limited to a sentence or two). The suggestion must be worded in such a manner as to make the action sound reasonable. Asking the creature to do some other obviously harmful act automatically negates the effect of the power. The suggested course of action can continue for the entire duration. If the suggested action can be completed in a shorter time, the power ends when the subject finishes what he or she was asked to do. The manifester can instead specify conditions that will trigger a special action during the duration. If the condition is not met before the power expires, the action is not performed. A very reasonable suggestion causes the saving throw to be made with a penalty (such as -1, -2, and so on) at the discretion of the DM.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Suggestion (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Language-Dependent|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours or until completed"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Compels subject to follow suggested action|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester influences the actions of the subject creature by suggesting a course of action (limited to a sentence or two). The suggestion must be worded in such a manner as to make the action sound reasonable. Asking the creature to do some other obviously harmful act automatically negates the effect of the power. The suggested course of action can continue for the entire duration. If the suggested action can be completed in a shorter time, the power ends when the subject finishes what he or she was asked to do. The manifester can instead specify conditions that will trigger a special action during the duration. If the condition is not met before the power expires, the action is not performed. A very reasonable suggestion causes the saving throw to be made with a penalty (such as -1, -2, and so on) at the discretion of the DM.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 275,
+    "record_key": "Suggestion (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

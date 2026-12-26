@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_35e_war_warspells_lst_8)",
+    "name": "Codex-Named Unit (spell_35e_war_warspells_lst_8)",
+    "description": "Conceals the caster's thoughts from penetration by magical means to the extent that other casters may not detect his true loyalties unless he chooses to reveal them.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=1|Cleric=2|Wizard=3"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Trickery=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Caster"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      },
+      {
+        "key": "DESC",
+        "value": "Conceals the caster's thoughts from penetration by magical means to the extent that other casters may not detect his true loyalties unless he chooses to reveal them."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warspells.lst",
+    "sha256": "bae1c95f9ba5d96ea24e38cb7e4e0c6189afe8f11090d7f6cb2e86f628d54e02",
+    "line": 8,
+    "record_key": "Codex-Named Unit (spell_35e_war_warspells_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_war:warspells.lst:8"
+  }
+}

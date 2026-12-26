@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Teleport (Psionics)",
+    "name": "Teleport",
+    "description": "Instantly transports you anywhere",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teleport (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal and touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures weighing up to (50*CASTERLEVEL) lbs."
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Instantly transports you anywhere|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 584,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power instantly transports the manifester to a designated destination. Distance is not a factor, but interplanar travel is not possible. The manifester can bring along objects and willing creatures totaling up to 50 pounds per manifester level. Only objects held or in use (attended) by another person receive saving throws and power resistance. The manifester must have some clear idea of the location and layout of the destination. The clearer the mental image, the more likely the teleportation works. Areas of strong physical, psionic, or magical energies may make teleportation more hazardous or even impossible. Note: Teleportation is instantaneous travel through the Astral Plane. Anything that blocks astral travel also blocks teleportation. To see how well the teleportation works, roll d%% and consult the table below. Familiarity: \"Very familiar\" is a place where the manifester has been very often and where he or she feels at home. \"Studied carefully\" is a place known well, either because the manifester has been there often or has used other means  to study the place. \"Seen casually\" is a place that the manifester has seen more than once but with which he or she is not very familiar. \"Viewed once\" is a place that the manifester has seen once, possibly using psionics. \"Description\" is a place whose location and appearance are know through someone else's description, perhaps even from a precise map. \"False destination\" is a place that doesn't exist. When traveling to a false destination, roll 1d20+80 to obtain results on the table, rather than rolling d%%, since there is no real destination for the manifester to arrive at or even be off target from. On Target: The manifester appears where he or she wants to be. Off Target: The manifester appears safely a random distance away from the destination in a random direction. Distance off target is 1d10x1d10%% of the distance that was to be traveled. Similar Area: The manifester winds up in an area that's visually or thematically similar to the target area. Generally, the manifester appears in the closest similar place, but since the power has no range limit, he or she could conceivably wind up somewhere else across the globe. Mishap: The manifester and anyone else teleporting with him or her have gotten \"scrambled.\" Each character suffers 1d10 points of damage, and reroll on the chart to see where the characters wind up. For these rerolls, roll 1d20+80. Each time \"Mishap\" comes up, the characters suffer more damage and must reroll.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teleport (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal and touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures weighing up to (50*CASTERLEVEL) lbs."
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Instantly transports you anywhere|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power instantly transports the manifester to a designated destination. Distance is not a factor, but interplanar travel is not possible. The manifester can bring along objects and willing creatures totaling up to 50 pounds per manifester level. Only objects held or in use (attended) by another person receive saving throws and power resistance. The manifester must have some clear idea of the location and layout of the destination. The clearer the mental image, the more likely the teleportation works. Areas of strong physical, psionic, or magical energies may make teleportation more hazardous or even impossible. Note: Teleportation is instantaneous travel through the Astral Plane. Anything that blocks astral travel also blocks teleportation. To see how well the teleportation works, roll d%% and consult the table below. Familiarity: \"Very familiar\" is a place where the manifester has been very often and where he or she feels at home. \"Studied carefully\" is a place known well, either because the manifester has been there often or has used other means  to study the place. \"Seen casually\" is a place that the manifester has seen more than once but with which he or she is not very familiar. \"Viewed once\" is a place that the manifester has seen once, possibly using psionics. \"Description\" is a place whose location and appearance are know through someone else's description, perhaps even from a precise map. \"False destination\" is a place that doesn't exist. When traveling to a false destination, roll 1d20+80 to obtain results on the table, rather than rolling d%%, since there is no real destination for the manifester to arrive at or even be off target from. On Target: The manifester appears where he or she wants to be. Off Target: The manifester appears safely a random distance away from the destination in a random direction. Distance off target is 1d10x1d10%% of the distance that was to be traveled. Similar Area: The manifester winds up in an area that's visually or thematically similar to the target area. Generally, the manifester appears in the closest similar place, but since the power has no range limit, he or she could conceivably wind up somewhere else across the globe. Mishap: The manifester and anyone else teleporting with him or her have gotten \"scrambled.\" Each character suffers 1d10 points of damage, and reroll on the chart to see where the characters wind up. For these rerolls, roll 1d20+80. Each time \"Mishap\" comes up, the characters suffer more damage and must reroll.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 283,
+    "record_key": "Teleport (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Create Water",
+    "name": "Create Water",
+    "description": "Creates (CASTERLEVEL*2) gallons of pure water.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL*2) gallons of water"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates (CASTERLEVEL*2) gallons of pure water."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 165,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Creates 2 gallons/level of pure water.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 285,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell generates wholesome, drinkable water, just like clean rainwater. Water can be created in an area as small as will actually contain the liquid, or in an area three times as large. Note: This spell cannot create water within a creature. Water weighs about 8 pounds per gallon. One cubic foot of water contains roughly 8 gallons and weighs about 60 pounds.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL*2) gallons of water"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates (CASTERLEVEL*2) gallons of pure water."
+      },
+      {
+        "key": "DESC",
+        "value": "Creates 2 gallons/level of pure water.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell generates wholesome, drinkable water, just like clean rainwater. Water can be created in an area as small as will actually contain the liquid, or in an area three times as large. Note: This spell cannot create water within a creature. Water weighs about 8 pounds per gallon. One cubic foot of water contains roughly 8 gallons and weighs about 60 pounds.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 33,
+    "record_key": "Create Water"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

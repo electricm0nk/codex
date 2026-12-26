@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Variant Rule - Use Reputation",
+    "name": "Variant Rule - Use Reputation",
+    "description": "Level based reputation score %1, additional reputation %2, total reputation = %3",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AltRules.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReputationScoreAdditional|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReputationScoreTotal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReputationScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Level based reputation score %1, additional reputation %2, total reputation = %3|ReputationScore|ReputationScoreAdditional|ReputationScoreTotal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScoreTotal|ReputationScore+ReputationScoreAdditional"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|classlevel(\"Commoner\")-1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|BarbarianLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|DruidLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|MonkLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|RangerLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|RogueLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|WarriorLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|ClericLVL+1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|FighterLVL+1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|SorcererLVL+1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|WizardLVL+1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|classlevel(\"Adept\")+1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|classlevel(\"Expert\")+1/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|1+(BardLVL-1/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|1+(PaladinLVL-1/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|1+(classlevel(\"Aristocrat\")-1/4)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 6,
+    "record_key": "Variant Rule - Use Reputation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

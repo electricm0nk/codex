@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Horned Devil ~ Summon Devil",
+    "name": "Summon Devil",
+    "description": "Once per day a horned devil can attempt to summon 2d10 lemures or 1d6 bearded devils with a 50%% chance of success, 1d6 barbed devils with a 35%% chance of success, or another horned devil with a 20%% chance of success. This ability is the equivalent of a 6th-level spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Horned Devil ~ Summon Devil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Horned DevilRaceTrait.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day a horned devil can attempt to summon 2d10 lemures or 1d6 bearded devils with a 50%% chance of success, 1d6 barbed devils with a 35%% chance of success, or another horned devil with a 20%% chance of success. This ability is the equivalent of a 6th-level spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1491,
+    "record_key": "Horned Devil ~ Summon Devil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

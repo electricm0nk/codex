@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Two-Weapon Fighting",
+    "name": "Two-Weapon Fighting",
+    "description": "The character's penalties for fighting with two weapons are reduced by 2.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREHANDSEQ",
+        "value": "2"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2|TYPE=NotRanged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 174,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "The character's penalties for fighting with two weapons are reduced by 2."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREHANDSEQ",
+        "value": "2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2|TYPE=NotRanged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DESC",
+        "value": "The character's penalties for fighting with two weapons are reduced by 2."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 99,
+    "record_key": "Two-Weapon Fighting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

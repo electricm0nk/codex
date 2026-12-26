@@ -1,0 +1,196 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Haste",
+    "name": "Haste",
+    "description": "(CASTERLEVEL) creatures moves faster, +1 on attack rolls, AC, and Reflex saves.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "(CASTERLEVEL) creatures moves faster, +1 on attack rolls, AC, and Reflex saves.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 681,
+        "raw_tokens": [
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|SAVE|Reflex|1|TYPE=Dodge"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|COMBAT|AC|1|TYPE=Dodge"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|COMBAT|ATTACKS|1|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|COMBAT|TOHIT|1|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|POSTMOVEADD|TYPE.Walk,TYPE.Fly,TYPE.Burrow,TYPE.Swim,TYPE.Climb|MIN(MOVEBASE,30)|TYPE=Enhancement"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1004,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The transmuted creatures move and act more quickly than normal. This extra speed has several effects. When making a full attack action, a hasted creature may make one extra attack with any weapon he is holding. The attack is made using the creature's full base attack bonus, plus any modifiers appropriate to the situation. [This effect is not cumulative with similar effects, such as that provided by a weapon of speed, nor does it actually grant an extra action, so you can't use it to cast a second spell or otherwise take an extra action in the round.] A hasted creature gains a +1 bonus on attack rolls and a +1 dodge bonus to AC and Reflex saves. Any condition that makes you lose your Dexterity bonus to Armor Class [if any] also makes you lose dodge bonuses. All of the hasted creature's modes of movement [including land movement, burrow, climb, fly, and swim] increase by 30 feet, to a maximum of twice the subject's normal speed using that form of movement. This increase counts as an enhancement bonus, and it affects the creature's jumping distance as normal for increased speed. Multiple haste effects don't stack. Haste dispels and counters slow. Material Component: A shaving of licorice root.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "(CASTERLEVEL) creatures moves faster, +1 on attack rolls, AC, and Reflex saves.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|Reflex|1|TYPE=Dodge"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|1|TYPE=Dodge"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|ATTACKS|1|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT|1|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|POSTMOVEADD|TYPE.Walk,TYPE.Fly,TYPE.Burrow,TYPE.Swim,TYPE.Climb|MIN(MOVEBASE,30)|TYPE=Enhancement"
+      },
+      {
+        "key": "DESC",
+        "value": "The transmuted creatures move and act more quickly than normal. This extra speed has several effects. When making a full attack action, a hasted creature may make one extra attack with any weapon he is holding. The attack is made using the creature's full base attack bonus, plus any modifiers appropriate to the situation. [This effect is not cumulative with similar effects, such as that provided by a weapon of speed, nor does it actually grant an extra action, so you can't use it to cast a second spell or otherwise take an extra action in the round.] A hasted creature gains a +1 bonus on attack rolls and a +1 dodge bonus to AC and Reflex saves. Any condition that makes you lose your Dexterity bonus to Armor Class [if any] also makes you lose dodge bonuses. All of the hasted creature's modes of movement [including land movement, burrow, climb, fly, and swim] increase by 30 feet, to a maximum of twice the subject's normal speed using that form of movement. This increase counts as an enhancement bonus, and it affects the creature's jumping distance as normal for increased speed. Multiple haste effects don't stack. Haste dispels and counters slow. Material Component: A shaving of licorice root.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 258,
+    "record_key": "Haste"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

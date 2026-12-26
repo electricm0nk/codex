@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Glorious Touch ~ The Inner Fire",
+    "name": "The Glorious Touch / The Inner Fire",
+    "description": "(6 CP). You may spend a Channeling attempt to fill yourself with sacred flames, burning away all parasites, diseases, and toxins. You gain fire resistance of (Intensity/3) and can inflict 2d6 fire damage with unarmed attacks for the next (Magnitude) rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Glorious Touch ~ The Inner Fire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_1g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.GloriousTouch"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Positive,The Glorious Touch ~ Invigoration"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may spend a Channeling attempt to fill yourself with sacred flames, burning away all parasites, diseases, and toxins. You gain fire resistance of (Intensity/3) and can inflict 2d6 fire damage with unarmed attacks for the next (Magnitude) rounds."
+      },
+      {
+        "key": "DESC",
+        "value": "You may opt to apply this to an ally instead.|PREABILITY:1,CATEGORY=Special Ability,The Glorious Touch ~ The Inner Fire on Ally"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 89,
+    "record_key": "The Glorious Touch ~ The Inner Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

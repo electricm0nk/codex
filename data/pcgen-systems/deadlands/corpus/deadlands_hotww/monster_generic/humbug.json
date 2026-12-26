@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Humbug",
+    "name": "Humbug",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Climb,5,Fly,70"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-5"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Sonic attack(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Camouflage(Ex)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Vermin:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesh.lst",
+    "sha256": "6e592a6bf5c27a497b098172f4212c9470877306c485635b8200ec61f4380218",
+    "line": 14,
+    "record_key": "Humbug"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

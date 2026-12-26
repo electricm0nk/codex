@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:27Z",
+  "data": {
+    "key": "Construct (Psicrystal)",
+    "name": "Construct (Psicrystal)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Construct"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Improving_Monsters"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Psicrystal Traits"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Psicrystal Skills (Spot)|Psicrystal Skills (Listen)|Psicrystal Skills (Move Silently)|Psicrystal Skills (Search)"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Construct (Psicrystal)",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Construct"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Construct (Psicrystal)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Spot|Listen|Move Silently|Search"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "4:REPEATLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psicrystal Ability Progression|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_classes_psicrystals.lst",
+    "sha256": "bed670471690108cd02b69bd22b3e562fa111804c023f8b2954b6b3afa5ad69b",
+    "line": 5,
+    "record_key": "Construct (Psicrystal)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

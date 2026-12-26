@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Painful Strike",
+    "name": "Painful Strike",
+    "description": "You know how to hit where it counts. When making an attack, you aim your blows to hit sensitive areas, causing tremendous pain in your target.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Back Alley Brawler"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "DESC",
+        "value": "You know how to hit where it counts. When making an attack, you aim your blows to hit sensitive areas, causing tremendous pain in your target."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 422,
+    "record_key": "Painful Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

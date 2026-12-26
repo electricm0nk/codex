@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Battle Howl",
+    "name": "Battle Howl",
+    "description": "Once per day you can let loose a terrifying battle cry during a charge action. The target of the charge must make a Will save at DC 10 + your Cha bonus or suffer -1 morale on to hit rolls for 1d4 rounds.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day you can let loose a terrifying battle cry during a charge action. The target of the charge must make a Will save at DC 10 + your Cha bonus or suffer -1 morale on to hit rolls for 1d4 rounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsfeats.lst",
+    "sha256": "96d44553d2992ab642039ed42b212ad86efb4702c7db1e20a44e76b3270b21f4",
+    "line": 6,
+    "record_key": "Battle Howl"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

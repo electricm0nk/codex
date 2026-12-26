@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "member_types": [
+      "Artificer"
+    ],
+    "key": "Heighten Spell",
+    "name": "Heighten Spell",
+    "description": "You can cast a spell as if it were a higher level than it actually is",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic.Mage.Acolyte"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast a spell as if it were a higher level than it actually is"
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|FEATBONUS|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+        "line": 50,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Artificer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic.Mage.Acolyte"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast a spell as if it were a higher level than it actually is"
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|FEATBONUS|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "Artificer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 48,
+    "record_key": "Heighten Spell"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

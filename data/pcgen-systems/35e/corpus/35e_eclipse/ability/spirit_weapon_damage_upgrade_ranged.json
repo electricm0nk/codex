@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spirit Weapon ~ Damage Upgrade ~ Ranged",
+    "name": "Spirit Weapon / Damage Upgrade / Ranged",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spirit Weapon ~ Damage Upgrade ~ Ranged"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CombatEnhancements.Corruptable.SpiritWeaponDamage"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "SpiritWeaponRangedDieSize,12"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 256,
+    "record_key": "Spirit Weapon ~ Damage Upgrade ~ Ranged"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

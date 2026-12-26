@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Shield Other",
+    "name": "Shield Other",
+    "description": "The caster takes half of subject's damage.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellss"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster takes half of subject's damage."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants armor and saving throw bonus."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|ALL|1|TYPE=Resistance"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|1|TYPE=Deflection"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 996,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Blessed=2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellss"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster takes half of subject's damage."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants armor and saving throw bonus."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|ALL|1|TYPE=Resistance"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|1|TYPE=Deflection"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Blessed=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 490,
+    "record_key": "Shield Other"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

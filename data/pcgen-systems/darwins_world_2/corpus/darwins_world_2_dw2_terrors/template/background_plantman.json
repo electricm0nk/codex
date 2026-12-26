@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:41Z",
+  "data": {
+    "key": "Background (Plantman)",
+    "name": "Background (Plantman)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Hide"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Simple Weapons Proficiency"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/terrors_of_twisted_earth/dw2tte_templates.lst",
+    "sha256": "9d0c8ecc5e34136eaa387359e7be3cfd2094b6d36250d95b7e8d12178dff3d96",
+    "line": 40,
+    "record_key": "Background (Plantman)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

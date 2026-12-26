@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Incantator",
+    "name": "Incantator",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.2, Incantator"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Inc"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 83,
+        "head": "CLASS:Incantator",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Iron Will,Skill Focus (Concentration),Skill Focus (Knowledge (Arcana)),Skill Focus (Spellcraft)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "5,Concentration=8,Knowledge (Arcana)=8,Spellcraft=8,Hide=15,Move Silently=15"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "CLASS:Incantator",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Concentration|Climb|TYPE=Craft|Disable Device|Disguise|Escape Artist|Gather Information|Heal|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Knowledge (Arcana)|Listen|Move Silently|Open Lock|Pick Pocket|Read Lips|Ride|Search|Sense Motive|Spellcraft|Spot|Swim|Tumble|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Incantator I|1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Incantator II|1"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Incantator III|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Incantator IV|1"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Incantator V|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_legendary.lst",
+    "sha256": "6b5672288a6e93d969a381ea7301696cb18c47748558cc771e8079ec2683d02a",
+    "line": 81,
+    "record_key": "Incantator"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

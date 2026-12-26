@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:52Z",
+  "data": {
+    "key": "War Beast",
+    "name": "War Beast",
+    "raw_tokens": [
+      {
+        "key": "DR",
+        "value": "5/Magic"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Animal,RACETYPE=Magical Beast"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Improved Natural Attack|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Weapon Focus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Magic|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT,WIS,CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus,FireResistanceBonus|10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Poison|Resistance to Acid|Resistance to Cold|Resistance to Electricity|Resistance to Fire"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Initiative|Toughness"
+      },
+      {
+        "key": "SR",
+        "value": "max(10+TL,35)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|True Strike"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_templates.lst",
+    "sha256": "7a89af7bbcdf6307b92332ddf2c0693768de5da976179e9aaf3b25595308757b",
+    "line": 20,
+    "record_key": "War Beast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Titan (Elder)",
+    "name": "Titan (Elder)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Titan, [NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,150"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "30"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|32|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|24|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|16"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Concentration|Decipher Script|Diplomacy|Gather Information|Intimidate|Jump|Listen|Sense Motive|Speak Language|Spellcraft|Spot|TYPE=Craft|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Javelin|Warhammer|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Titan Elder ~ Spells"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SR",
+        "value": "40"
+      },
+      {
+        "key": "DR",
+        "value": "20/Epic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:70"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Extraplanar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Extraplanar"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "140"
+      },
+      {
+        "key": "CR",
+        "value": "30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=29|Alter Self,12+CHA|Analyze Dweomer,16+CHA|Commune,15+CHA|Cure Critical Wounds,14+CHA|Eyebite,16+CHA|Fly,13+CHA|Fog Cloud,12+CHA|Freedom of Movement,14+CHA|Produce Flame,11+CHA|Protection from Energy,13+CHA|Read Magic,10+CHA|Remove Curse,14+CHA|Sanctuary,11+CHA|Sending,15+CHA|Soften Earth and Stone,12+CHA|Speak with Animals,11+CHA|Speak with Plants,13+CHA|Teleport (Greater),17+CHA|Wind Wall,13+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=29|Antilife Shell,16+CHA|Astral Projection,19+CHA|Contact Other Plane,15+CHA|Dispel Magic (Greater),16+CHA|Invisibility Purge,13+CHA|Plane Shift,17+CHA|Scrying (Greater),17+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 113,
+    "record_key": "Titan (Elder)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

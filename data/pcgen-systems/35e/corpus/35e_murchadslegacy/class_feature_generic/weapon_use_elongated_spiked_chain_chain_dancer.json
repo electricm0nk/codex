@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Weapon Use (Elongated Spiked Chain) ~ Chain Dancer",
+    "name": "Weapon Use (Elongated Spiked Chain)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Use (Elongated Spiked Chain) ~ Chain Dancer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 11,
+    "record_key": "Weapon Use (Elongated Spiked Chain) ~ Chain Dancer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

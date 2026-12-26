@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Scroll (Hammer of Akmon)",
+    "name": "Scroll (Hammer of Akmon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Scroll of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Scroll.Consumable.Arcane"
+      },
+      {
+        "key": "COST",
+        "value": "1650"
+      },
+      {
+        "key": "WT",
+        "value": "0.01"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_equip_potionsscrolls.lst",
+    "sha256": "ca6f0a8fc59c158434f5a6dd4d03de483b90c41f227b1b7260abefc379a9fbf0",
+    "line": 65,
+    "record_key": "Scroll (Hammer of Akmon)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

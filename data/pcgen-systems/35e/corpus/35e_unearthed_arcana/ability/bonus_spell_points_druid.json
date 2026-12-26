@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points (Druid)",
+    "name": "Bonus Spell Points (Druid)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Druid_Bonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidSpellStatScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidSpellLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 12|PREVAREQ:DruidSpellStatScore,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 14|PREVAREQ:DruidSpellStatScore,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 16|PREVAREQ:DruidSpellStatScore,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 18|PREVAREQ:DruidSpellStatScore,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 20|PREVAREQ:DruidSpellStatScore,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 22|PREVAREQ:DruidSpellStatScore,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 24|PREVAREQ:DruidSpellStatScore,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 26|PREVAREQ:DruidSpellStatScore,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 28|PREVAREQ:DruidSpellStatScore,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 30|PREVAREQ:DruidSpellStatScore,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 32|PREVAREQ:DruidSpellStatScore,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 34|PREVAREQ:DruidSpellStatScore,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 36|PREVAREQ:DruidSpellStatScore,13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 38|PREVAREQ:DruidSpellStatScore,14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 40|PREVAREQ:DruidSpellStatScore,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 42|PREVAREQ:DruidSpellStatScore,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 44|PREVAREQ:DruidSpellStatScore,17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 46|PREVAREQ:DruidSpellStatScore,18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 48|PREVAREQ:DruidSpellStatScore,19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Druid 50|PREVARGTEQ:DruidSpellStatScore,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DruidSpellStatScore|(WISSCORE-10)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DruidSpellLVL|1+((DruidLVL)/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 123,
+    "record_key": "Bonus Spell Points (Druid)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

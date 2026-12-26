@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "DFNS_IMP_DMG_CTRL",
+    "name": "Improved Damage Control",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DFNS_IMP_DMG_CTRL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "DamageControl"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL6,PL7,PL8,PL9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense (Improved Damage Control System 2d10)|PRETYPE:1,Ultralight"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense (Improved Damage Control System 3d10)|PRETYPE:1,Light"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense (Improved Damage Control System 4d10)|PRETYPE:1,Mediumweight"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense (Improved Damage Control System 5d10)|PRETYPE:1,Heavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense (Improved Damage Control System 6d10)|PRETYPE:1,Superheavy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 176,
+    "record_key": "DFNS_IMP_DMG_CTRL"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

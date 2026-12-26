@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Danger Sense",
+    "name": "Danger Sense",
+    "description": "You are adept at sensing danger, or when trouble is about to begin.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=FEAT,Alertness,Dodge,Lightning Reflexes,Mobility"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at sensing danger, or when trouble is about to begin."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device|2|TYPE=Insight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 14,
+    "record_key": "Danger Sense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

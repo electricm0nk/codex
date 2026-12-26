@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Environment - Low Gravity - No Zero G Training",
+    "name": "Environment - Low Gravity - No Zero G Training",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEnvironments"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Apply this if you are in a Low Gravity Environment and do not have Zero G Training."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT|-2|TYPE=LowG"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|MOVEADD|TYPE.Walk|5|TYPE=LowG"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|TYPE.Strength|10|TYPE=LowG"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_templates_environments.lst",
+    "sha256": "fafedf36d28492f48952ba4bcf6b00d1a0235372387470150ab8f5bd5ac0df03",
+    "line": 7,
+    "record_key": "Environment - Low Gravity - No Zero G Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

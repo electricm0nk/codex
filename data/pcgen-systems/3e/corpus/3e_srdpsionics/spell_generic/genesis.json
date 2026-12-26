@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Genesis",
+    "name": "Genesis",
+    "description": "You instigate a new demiplane in the Astral plane",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 week (see text)"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(10*CASTERLEVEL)-ft. radius (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You instigate a new demiplane in the Astral plane|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 459,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester creates a finite plane with limited access: a demiplane. Demiplanes created by this power are very small, very minor planes. This power should be manifested only while the manifester is on the Ethereal or Astral Plane. At first, the fledgling plane grows at a rate of 1 foot in radius per day to an initial maximum radius of 10 feet per manifester level. Once the new demiplane reaches its maximum size, it doesn't really stop growing, but its growth rate decreases dramatically to only 1/2 inch in radius per week (just over 2 feet per year). The environment within the demiplane is determined by the manifester when genesis is first manifested, reflecting most any desire the psion can visualize, as long as the DM approves (although no environmental effect within the plane can duplicate effects greater than those of 3rd-level powers). Factors such as solid ground, air, water, and temperature must be determined by the manifester. This power cannot create life, nor can it create construction; such particulars must be introduced to the demiplane in some other fashion. All demiplanes created with genesis are in contact with the Astral and Ethereal Planes. Antigenesis: It is possible to manifest genesis on normal planes and demiplanes, but only the most perverse or evil shaper would consider doing so. If genesis is manifested within a normal plane or demiplane, the power takes effect according to the speed noted above; however, the energies of the new plane are exactly canceled by the energies of the original plane, creating a growing dead spot like on the original plane. The expanding boundary of the dead spot utterly wipes away all construction, crumbles natural land forms, and evaporates water, leaving behind a uniformly level plain of inert dust. Living things that pass the boundary of the growing dead spot are not directly harmed. But plants can find no sustenance in the dust of the dead spot, marine creatures die even more quickly when water turns to dust, and mobile animals know enough to leave the area alone. An antigenesis wave dies out after 100d10 years, or can be canceled by yet another manifestation of genesis.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 week (see text)"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(10*CASTERLEVEL)-ft. radius (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You instigate a new demiplane in the Astral plane|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester creates a finite plane with limited access: a demiplane. Demiplanes created by this power are very small, very minor planes. This power should be manifested only while the manifester is on the Ethereal or Astral Plane. At first, the fledgling plane grows at a rate of 1 foot in radius per day to an initial maximum radius of 10 feet per manifester level. Once the new demiplane reaches its maximum size, it doesn't really stop growing, but its growth rate decreases dramatically to only 1/2 inch in radius per week (just over 2 feet per year). The environment within the demiplane is determined by the manifester when genesis is first manifested, reflecting most any desire the psion can visualize, as long as the DM approves (although no environmental effect within the plane can duplicate effects greater than those of 3rd-level powers). Factors such as solid ground, air, water, and temperature must be determined by the manifester. This power cannot create life, nor can it create construction; such particulars must be introduced to the demiplane in some other fashion. All demiplanes created with genesis are in contact with the Astral and Ethereal Planes. Antigenesis: It is possible to manifest genesis on normal planes and demiplanes, but only the most perverse or evil shaper would consider doing so. If genesis is manifested within a normal plane or demiplane, the power takes effect according to the speed noted above; however, the energies of the new plane are exactly canceled by the energies of the original plane, creating a growing dead spot like on the original plane. The expanding boundary of the dead spot utterly wipes away all construction, crumbles natural land forms, and evaporates water, leaving behind a uniformly level plain of inert dust. Living things that pass the boundary of the growing dead spot are not directly harmed. But plants can find no sustenance in the dust of the dead spot, marine creatures die even more quickly when water turns to dust, and mobile animals know enough to leave the area alone. An antigenesis wave dies out after 100d10 years, or can be canceled by yet another manifestation of genesis.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 144,
+    "record_key": "Genesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

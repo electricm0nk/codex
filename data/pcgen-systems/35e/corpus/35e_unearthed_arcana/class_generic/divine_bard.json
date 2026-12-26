@@ -1,0 +1,542 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Divine Bard",
+    "name": "Divine Bard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DvnBrd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 95,
+        "head": "CLASS:Divine Bard",
+        "raw_tokens": [
+          {
+            "key": "!PRECLASS",
+            "value": "1,Bard=1,Bardic Sage=1,Savage Bard=1"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "CLASS:Divine Bard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Concentration|TYPE=Craft|Decipher Script|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Jump|TYPE=Knowledge|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Sense Motive|Sleight of Hand|Speak Language|Spellcraft|Swim|Tumble|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "CLASS:Divine Bard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Divine Bard|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "2|Bard|Divine Bard"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.BardProficiencies"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Knowledge|!PREABILITY:1,CATEGORY=ACF,TYPE.BardBardicKnowledge"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Music|!PREABILITY:1,CATEGORY=ACF,TYPE.BardBardicMusic"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=0|Create Water,Cure Minor Wounds"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=1|Detect Evil,Detect Good,Detect Law,Protection from Evil,Protection from Good,Protection from Law"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=2|Consecrate,Desecrate,Gentle Repose"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=3|Magic Circle Against Evil,Magic Circle Against Good,Magic Circle Against Law,Prayer"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=4|Remove Disease,Sending,Speak with Dead"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=5|Divination,Restoration"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Divine Bard=6|Commune,Hallow,Raise Dead,Unhallow"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "DESCRIPTOR.Lawful"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "DESCRIPTOR.Chaotic|PREALIGN:TN"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "DESCRIPTOR.Good|PREALIGN:NE,CE,TN"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "DESCRIPTOR.Evil|PREALIGN:NG,CG,TN"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,2"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,3"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,3"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,4,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,5,4,4"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,5,5,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 93,
+    "record_key": "Divine Bard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

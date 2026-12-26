@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Animal Companion ~ Link",
+    "name": "Link",
+    "description": "A druid can handle her animal companion as a free action, or push it as a move action, even if she doesn't have any ranks in the Handle Animal skill. The druid gains a +4 circumstance bonus on all wild empathy checks and Handle Animal checks made regarding an animal companion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Companion ~ Link"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.Animal CompanionClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A druid can handle her animal companion as a free action, or push it as a move action, even if she doesn't have any ranks in the Handle Animal skill. The druid gains a +4 circumstance bonus on all wild empathy checks and Handle Animal checks made regarding an animal companion."
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 212,
+    "record_key": "Animal Companion ~ Link"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

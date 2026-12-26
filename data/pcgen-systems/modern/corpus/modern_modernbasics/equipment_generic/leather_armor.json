@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Leather Armor",
+    "name": "Leather Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Leather Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Archaic"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SOURCEPAGE:msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)|TYPE=Armor.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_armor.lst",
+    "sha256": "45ecad033566fe7cc8ec3bb733109525dca9660ea2dc9282a152a1c108268948",
+    "line": 9,
+    "record_key": "Leather Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

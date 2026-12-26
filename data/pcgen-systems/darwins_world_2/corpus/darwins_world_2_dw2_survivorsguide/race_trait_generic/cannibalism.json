@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Cannibalism",
+    "name": "Cannibalism",
+    "description": "You need to consume %1 pounds of flesh or blood from your own species every 24 hours or suffer a %2 to Str, Dex, and Con cumulative per day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Defect"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Defect"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "cannLbs|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "cannPen|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You need to consume %1 pounds of flesh or blood from your own species every 24 hours or suffer a %2 to Str, Dex, and Con cumulative per day|cannLbs|cannPen"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|cannLbs|(count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Cannibalism\")/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|cannPen|-(count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Cannibalism\"))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 31,
+    "record_key": "Cannibalism"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

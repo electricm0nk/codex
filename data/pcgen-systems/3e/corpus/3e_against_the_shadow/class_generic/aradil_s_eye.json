@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Aradil's Eye",
+    "name": "Aradil's Eye",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ArEye"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 31,
+        "head": "CLASS:Aradil's Eye",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Inconspicuous"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "7,Bluff=8,Gather Information=8,Hide=8,Disguise=5,Move Silently=5,Sense Motive=5,Spot=5"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must be a Caransil that is judged completely loyal to the Witch Queen."
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "CLASS:Aradil's Eye",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Pick Pocket|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AlterEgoLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Alter Ego"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mindbond"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Closed Mind"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Aradil's Eye Spy"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Still Mind"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Hide in Plain Sight ~ Aradil's Eye"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Slippery Mind"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_prestige.lst",
+    "sha256": "3db6d51bba9ed0efbb645c348dc8ffc661ca1caf4312f53ad73a8a14b1489fc1",
+    "line": 29,
+    "record_key": "Aradil's Eye"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

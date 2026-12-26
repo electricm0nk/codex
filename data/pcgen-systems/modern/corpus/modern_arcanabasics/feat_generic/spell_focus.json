@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "member_types": [
+      "Mystic",
+      "TechnoMage"
+    ],
+    "key": "Spell Focus",
+    "name": "Spell Focus",
+    "description": "Choose a school of magic, such as Evocation or Illusion. Your spells of that school are more potent than normal",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mage.Acolyte"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a school of magic, such as Evocation or Illusion. Your spells of that school are more potent than normal"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SCHOOLS|ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.%LIST|1|TYPE=SpellFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+        "line": 85,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mystic.TechnoMage"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mage.Acolyte"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a school of magic, such as Evocation or Illusion. Your spells of that school are more potent than normal"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SCHOOLS|ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.%LIST|1|TYPE=SpellFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic.TechnoMage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 33,
+    "record_key": "Spell Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

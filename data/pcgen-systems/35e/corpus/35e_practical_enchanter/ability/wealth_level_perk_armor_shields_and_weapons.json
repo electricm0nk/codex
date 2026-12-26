@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wealth Template ~ Affluent Equipment",
+    "name": "Wealth Level Perk / Armor, Shields, and Weapons",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wealth Template ~ Affluent Equipment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTAffluent"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.187"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Are all treated as being \"masterwork.\" The character can readily afford to buy specialized equipment from high-quality crafters."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 120,
+    "record_key": "Wealth Template ~ Affluent Equipment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

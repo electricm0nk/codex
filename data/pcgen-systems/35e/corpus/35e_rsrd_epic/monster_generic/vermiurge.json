@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Vermiurge",
+    "name": "Vermiurge",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50,Fly,90"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|24|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|24"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Heal|Hide|Jump|Knowledge (Nature)|Listen|Move Silently|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aura of Doom|Concealing Aura|Fast Healing|Flight Maneuverability|Frightful Presence ~ Su|Immunity To All Mind Affecting Effects|Poison|Scent"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Sting,Weapon.Natural.Melee.Finesseable.Piercing.Poison,*1,1d6|Pincer,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*4,2d8|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing.Poison,*1,3d6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "SR",
+        "value": "34"
+      },
+      {
+        "key": "DR",
+        "value": "10/Epic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Aberration:42"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Aberration"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "52,70"
+      },
+      {
+        "key": "CR",
+        "value": "24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 121,
+    "record_key": "Vermiurge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

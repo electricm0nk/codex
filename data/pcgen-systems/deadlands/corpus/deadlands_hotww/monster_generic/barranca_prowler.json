@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Barranca Prowler",
+    "name": "Barranca Prowler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,35,Climb,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-3"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6|Bite,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,1d6"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Beast:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "4,9"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesb.lst",
+    "sha256": "8017f96be01ce6bf06157b3efefbb11902c89ca2f83af5bc0457a213147fdffe",
+    "line": 4,
+    "record_key": "Barranca Prowler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

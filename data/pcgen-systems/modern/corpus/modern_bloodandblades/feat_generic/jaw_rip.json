@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Jaw Rip",
+    "name": "Jaw Rip",
+    "description": "The Slasher can rip an opponent's jaw off in one smooth motion.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stalker"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Brawl,Improved Grapple"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,STR=13,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The Slasher can rip an opponent's jaw off in one smooth motion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats.lst",
+    "sha256": "d41ae2a7a0b83a8a6bcf67f9de79c8f50bacb1f70212eabf4df081ac9547ceeb",
+    "line": 28,
+    "record_key": "Jaw Rip"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

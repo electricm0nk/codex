@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Feat Conversion to CP ~ 6",
+    "name": "Feat Conversion to CP ~ 6",
+    "description": "&nl;Covert regular feat to six Character Points",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "PointBuySystem"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Covert regular feat to six Character Points"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Points|6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_feats.lst",
+    "sha256": "42fa5439015f87636754feca1ad857899340967d687ad8e2f40365b607b0a2b7",
+    "line": 8,
+    "record_key": "Feat Conversion to CP ~ 6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

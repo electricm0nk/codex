@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Spring Attack",
+    "name": "Spring Attack",
+    "description": "When using an attack action with a melee weapon, the character can move both before and after the attack, provided that the total distance moved is not greater than the charater's speed",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Daredevil"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Dodge,Mobility"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "DESC",
+        "value": "When using an attack action with a melee weapon, the character can move both before and after the attack, provided that the total distance moved is not greater than the charater's speed"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 118,
+    "record_key": "Spring Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

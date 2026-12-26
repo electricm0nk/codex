@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Calm Shark",
+    "name": "Calm Shark",
+    "description": "2d4+%1 HD for %2 minutes (Will save DC %3)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CalmSharkHD|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CalmSharkDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CalmSharkDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CalmSharkLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "2d4+%1 HD for %2 minutes (Will save DC %3)|CalmSharkHD|CalmSharkDuration|CalmSharkDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalmSharkDC|11+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalmSharkHD|min(8,floor(CalmSharkLVL/2)*2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalmSharkDuration,CalmSharkDC|CalmSharkLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.136"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class_prestige.lst",
+    "sha256": "ae49c1b6c7e953ecd7764a14202e08eabb1d684d79b75449f011bc92e17ecbb0",
+    "line": 47,
+    "record_key": "Calm Shark"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Storm of Vitriol",
+    "name": "Storm of Vitriol",
+    "description": "Causes acid, unnamed and Dex damage to a large area.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Acid"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "one mile"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "100 foot radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes/No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      },
+      {
+        "key": "DESC",
+        "value": "Causes acid, unnamed and Dex damage to a large area."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_spells.lst",
+    "sha256": "ba820acffdc7ec3c508a31def1d0ad53587ef827fdb9dfdfb5362e13aa70412f",
+    "line": 612,
+    "record_key": "Storm of Vitriol"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

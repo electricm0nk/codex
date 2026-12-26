@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot (Biomorph/Gargantuan)",
+    "name": "Robot (Biomorph/Gargantuan)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|G"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0,Fly,0,Swim,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|3*(var(\"CL=Robot\")-16)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|40"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Robot:16"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct.Robot"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Robot|Gargantuan Robot|Mindless Robot"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_races.lst",
+    "sha256": "0d95b5687e308c408d2c53d8743ab29671c27311fedebc86f889e5899268e55f",
+    "line": 27,
+    "record_key": "Robot (Biomorph/Gargantuan)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

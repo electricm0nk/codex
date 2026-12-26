@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Black Regiment",
+    "name": "Black Regiment",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Gunslinger"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Rifle Bayonet|Rifle"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Undead(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Officers(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesb.lst",
+    "sha256": "8017f96be01ce6bf06157b3efefbb11902c89ca2f83af5bc0457a213147fdffe",
+    "line": 5,
+    "record_key": "Black Regiment"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

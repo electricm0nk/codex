@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Cool Under Pressure",
+    "name": "Cool Under Pressure",
+    "description": "When making a check with %1, the Acolyte can take 10 even when distracted or under duress.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.AcolyteTalent.Insightful Talent Tree"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,Aware,Faith"
+      },
+      {
+        "key": "DESC",
+        "value": "When making a check with %1, the Acolyte can take 10 even when distracted or under duress.|%LIST"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=3|SKILL|TYPE=Charisma|TYPE=Constitution|TYPE=Dexterity|TYPE=Intelligence|TYPE=Strength|TYPE=Wisdom"
+      },
+      {
+        "key": "SELECT",
+        "value": "3+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 150,
+    "record_key": "Cool Under Pressure"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

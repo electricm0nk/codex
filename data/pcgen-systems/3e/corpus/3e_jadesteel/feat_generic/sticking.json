@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Sticking",
+    "name": "Sticking",
+    "description": "Martial artists can stick to oponent receiving +2 to Disarm, Grapple and Trip",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Improved Grapple (JS),Improved Trip"
+      },
+      {
+        "key": "DESC",
+        "value": "Martial artists can stick to oponent receiving +2 to Disarm, Grapple and Trip"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelfeats.lst",
+    "sha256": "59a40a26d6c75bd4d2148e54102b70c13a7804b241e40473b99b836769452463",
+    "line": 10,
+    "record_key": "Sticking"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

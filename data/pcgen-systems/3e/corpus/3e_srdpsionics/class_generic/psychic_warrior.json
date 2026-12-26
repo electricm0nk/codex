@@ -1,0 +1,560 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Psychic Warrior",
+    "name": "Psychic Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Psionic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicclasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PsyWar"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 71,
+        "head": "CLASS:Psychic Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Balance|Climb|Concentration|Jump|Stabilize Self|Swim|Tumble|Use Psionic Device"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "CLASS:Psychic Warrior",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Psychic Warrior|classlevel(\"APPLIEDAS=NONEPIC\")"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychicWarriorML|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychicWarriorML|var(\"BL=Psychic Warrior\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PsychicWarriorML|0"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychicWarriorML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychicWarriorML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychicWarriorML,4"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3|PREVARGTEQ:PsychicWarriorML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3|PREVARGTEQ:PsychicWarriorML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsychicWarriorML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsychicWarriorML,8"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PsychicWarriorML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PsychicWarriorML,10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PsychicWarriorML,11"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PsychicWarriorML,12"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PsychicWarriorML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PsychicWarriorML,14"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PsychicWarriorML,15"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:PsychicWarriorML,16"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:PsychicWarriorML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:PsychicWarriorML,18"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:PsychicWarriorML,19"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:PsychicWarriorML,20"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency Output|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsyWarFreePowers|classlevel(\"APPLIEDAS=NONEPIC\")+var(\"BL=Psychic Warrior\")+2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsychicWarriorBasePowers"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|2"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,2"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|VIRTUAL|Weapon Specialization"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,4,3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,4,3,3,3,3,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_classes_psionic.lst",
+    "sha256": "ebb1823e3d44c2385abc734612c6c3c62bbfb3135eb9c1991ef9187bb3931e48",
+    "line": 69,
+    "record_key": "Psychic Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

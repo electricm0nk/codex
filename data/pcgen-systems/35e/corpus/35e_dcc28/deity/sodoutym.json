@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:06Z",
+  "data": {
+    "key": "Sodoutym",
+    "name": "Sodoutym",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Evil,Law,Trickery|PREALIGN:LE,LN,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "The Dark Foe, Blackhammer, Hellbeard. He is the lawful evil god of averice and tyranny."
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Swarm of attacking bats"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|DCC|Dwarven"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ],
+    "description": "The Dark Foe, Blackhammer, Hellbeard. He is the lawful evil god of averice and tyranny."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/goodman_games/dungeon_crawl_classics/028_into_the_wilds/dcc28_deity.lst",
+    "sha256": "b74fc4b063a1184e777c387d1166dbb59703b90ea70a0d31cb93d3ef1564b6e5",
+    "line": 4,
+    "record_key": "Sodoutym"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

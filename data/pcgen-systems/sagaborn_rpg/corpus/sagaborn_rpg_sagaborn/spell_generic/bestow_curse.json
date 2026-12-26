@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bestow Curse",
+    "name": "Bestow Curse",
+    "description": "You place a curse on the subject. Choose one of the following three effects:- A -6 penalty to an ability score (minimum ability score 1). - A -4 penalty to attack rolls, saves, ability checks, and skill checks. - Each turn, the target has a 50%% chance to act normally; otherwise, it takes no action. You may also invent your own curse, but it should be no more powerful than those described above.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "You place a curse on the subject. Choose one of the following three effects:- A -6 penalty to an ability score (minimum ability score 1). - A -4 penalty to attack rolls, saves, ability checks, and skill checks. - Each turn, the target has a 50%% chance to act normally; otherwise, it takes no action. You may also invent your own curse, but it should be no more powerful than those described above."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 15,
+    "record_key": "Bestow Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

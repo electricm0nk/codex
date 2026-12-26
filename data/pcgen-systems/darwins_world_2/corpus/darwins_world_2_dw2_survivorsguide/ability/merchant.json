@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Merchant",
+    "name": "Merchant",
+    "description": "Merchants are those who ensure that the various communities have the items that the community needs or wants.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Merchants are those who ensure that the various communities have the items that the community needs or wants."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Merchant Occupation Skills|1"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Funds_8d12_10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Occupations"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 65,
+    "record_key": "Merchant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Walkin' Fossil",
+    "name": "Walkin' Fossil",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,70"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-1"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,1d6|Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d8"
+      },
+      {
+        "key": "SAB",
+        "value": "Trample(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Undead(Su)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "11,30"
+      },
+      {
+        "key": "CR",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesw.lst",
+    "sha256": "4545818909415bcef3a25fe765c1e03cbb6bcad262205ae1547c20ff9448e676",
+    "line": 5,
+    "record_key": "Walkin' Fossil"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

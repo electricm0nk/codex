@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Automaton",
+    "name": "Automaton",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,15"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-3"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Gatling Gun"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Pincer Claw,Weapon.Natural.Melee.Piercing.Bludgeoning,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Self-destruct(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell Immunity(Ex)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Construct"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "4,9"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesa.lst",
+    "sha256": "6b9b970b5a200653b93e5cada85a382841781590d864a5353b5ba4bb891a0722",
+    "line": 11,
+    "record_key": "Automaton"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

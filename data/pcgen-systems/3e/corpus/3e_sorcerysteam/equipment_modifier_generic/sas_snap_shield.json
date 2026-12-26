@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "SAS_SNAP_SHIELD",
+    "name": "Snap Shield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SAS_SNAP_SHIELD"
+      },
+      {
+        "key": "TYPE",
+        "value": "Steamcraft"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|-2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spell Failure reduced by 15, Armor Check and AC reduced by 2 when Snap Shield is retracted"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equipmods_armor.lst",
+    "sha256": "4d45355d24571564f9e9b890af04835458f12aa40cb600253f1d67c923f990bc",
+    "line": 34,
+    "record_key": "SAS_SNAP_SHIELD"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

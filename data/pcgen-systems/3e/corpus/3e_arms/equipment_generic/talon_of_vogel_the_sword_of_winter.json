@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Talon of Vogel ~ The Sword of Winter",
+    "name": "The Sword of Winter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talon of Vogel ~ The Sword of Winter"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sword (Short)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Weapon.Martial.Melee.Piercing.Metal.Sword"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Sword (Short)"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "KEEN.PLUS5W"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sword of Winter|TIMES=ATWILL|CASTERLEVEL=20|Fly|Gaseous Form"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sword of Winter|TIMES=1|CASTERLEVEL=20|Whirlwind"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sword of Winter|TIMES=3|CASTERLEVEL=20|Chain Lightning|Cone of Cold|Control Winds"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,CON|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,WIS,CHA|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Upon a successful critical hit the target is frozen and shattered into a thousand shards. Immune to damage or effects from wind, electricity, or cold. Once per day the bearer can cast whirlwind and three times per day can cast chain lightning, control winds, and cone of cold."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+    "sha256": "1a6885817dc2ab9326bc09b574fd427899c01c9c00df5cbee436c69fb3c02b79",
+    "line": 149,
+    "record_key": "Talon of Vogel ~ The Sword of Winter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

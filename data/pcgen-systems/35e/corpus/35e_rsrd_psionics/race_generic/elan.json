@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Elan",
+    "name": "Elan",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Psion"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusPowerPoints|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceBonusPP|2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Elan"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base.Aberration"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "psionic races"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_races.lst",
+    "sha256": "edcd3e69d317444412f218adbde1e98c3a5c39845ce8c2e6a025adce35525e79",
+    "line": 9,
+    "record_key": "Elan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

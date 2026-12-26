@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "Psionatrix (Metacreativity)",
+    "name": "Psionatrix (Metacreativity)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Psionatric of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic.Universal.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "8000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Metacreativity|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equip.lst",
+    "sha256": "ee850ecc645aa11c2141e634000009f03791ca2fddac722ceaf34c432e75b01f",
+    "line": 84,
+    "record_key": "Psionatrix (Metacreativity)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Dedicate Site",
+    "name": "Dedicate Site",
+    "description": "Makes a particular place, building or structure particular attuned to a specific allegiance",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Incantation"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Good"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, SC, B"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "6 hours (minimum)"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "120-ft.-radius emanation centered on touched point"
+      },
+      {
+        "key": "DURATION",
+        "value": "One year"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "See text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaIncantations"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes a particular place, building or structure particular attuned to a specific allegiance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells_incantations.lst",
+    "sha256": "906bb46579430926b416fc299a9c42fb8e2f420578951d91caa98af2c921882f",
+    "line": 14,
+    "record_key": "Dedicate Site"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

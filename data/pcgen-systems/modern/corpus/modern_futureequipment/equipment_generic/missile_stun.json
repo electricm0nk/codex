@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Missile (stun)",
+    "name": "Missile (stun)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Missile, stun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Missile.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "17"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Burst Radius 10', Mil(+3), any creature within its 15' burst radius that fails a Reflex save (DC 18) must make a Fort save (DC 15) or be stunned for 1d4 rounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weap.lst",
+    "sha256": "6ad0b46ea8e004671ca8306a264de625aa6de50c0af82515db8134a68312f818",
+    "line": 36,
+    "record_key": "Missile (stun)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

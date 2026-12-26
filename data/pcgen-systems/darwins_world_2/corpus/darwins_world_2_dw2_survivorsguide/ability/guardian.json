@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Guardian",
+    "name": "Guardian",
+    "description": "Guardian background characters come from a community that are the self-styled guardians of all things Ancient. Such communities fully understand the culture and technology of the Ancients and utilize it to keep the upper hand in the wasteland. They can create, repair, and use advanced energy devices whenever the resources are available.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Guardian background characters come from a community that are the self-styled guardians of all things Ancient. Such communities fully understand the culture and technology of the Ancients and utilize it to keep the upper hand in the wasteland. They can create, repair, and use advanced energy devices whenever the resources are available."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Background (Guardian)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 14,
+    "record_key": "Guardian"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

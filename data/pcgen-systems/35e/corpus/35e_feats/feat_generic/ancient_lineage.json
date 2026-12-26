@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Ancient Lineage",
+    "name": "Ancient Lineage",
+    "description": "Yours is the blood of heroes, born from a line of renowned warriors.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=FEAT,TYPE.Bloodgift],[PREPCLEVEL:MAX=1]"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Yours is the blood of heroes, born from a line of renowned warriors."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Intimidate|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_background.lst",
+    "sha256": "41ef274bdf85d5c06cd748a1c395091cfd0c83131d8eebd663b292836e532edc",
+    "line": 13,
+    "record_key": "Ancient Lineage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

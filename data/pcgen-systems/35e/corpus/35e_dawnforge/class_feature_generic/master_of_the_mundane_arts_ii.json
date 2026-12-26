@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Master of the Mundane Arts II",
+    "name": "Master of the Mundane Arts II",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryMasterMundaneArts.MasterArcanistLPL2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryMasterMundaneArts"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Master Arcanist=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Master of the Mundane Arts II"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Alchemy),Knowledge (Arcana),Spellcraft|10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary.lst",
+    "sha256": "e5521efd1bc9776093e608b39f26a2d6f7217b14319dfbe7546c3b1c0e6ff609",
+    "line": 211,
+    "record_key": "Master of the Mundane Arts II"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

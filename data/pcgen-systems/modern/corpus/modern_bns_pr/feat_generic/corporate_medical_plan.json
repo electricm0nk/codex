@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Corporate Medical Plan",
+    "name": "Corporate Medical Plan",
+    "description": "You have access to the best health care money can buy.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have an allegiance to a Megacorp or makea  Wealth check DC 20"
+      },
+      {
+        "key": "DESC",
+        "value": "You have access to the best health care money can buy."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 9,
+    "record_key": "Corporate Medical Plan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

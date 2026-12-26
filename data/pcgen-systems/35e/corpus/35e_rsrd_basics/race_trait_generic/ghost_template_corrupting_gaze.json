@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ghost Template ~ Corrupting Gaze",
+    "name": "Corrupting Gaze",
+    "description": "A ghost can blast living beings with a glance, at a range of up to 30 feet. Creatures that meet the ghost's gaze must succeed on a Fortitude save or take 2d10 points of damage and 1d4 points of Charisma damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghost Template ~ Corrupting Gaze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost TemplateRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A ghost can blast living beings with a glance, at a range of up to 30 feet. Creatures that meet the ghost's gaze must succeed on a Fortitude save or take 2d10 points of damage and 1d4 points of Charisma damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1768,
+    "record_key": "Ghost Template ~ Corrupting Gaze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

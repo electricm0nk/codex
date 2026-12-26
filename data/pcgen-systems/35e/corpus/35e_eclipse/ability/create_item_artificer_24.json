@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Item ~ Artificer (24)",
+    "name": "Create Item / Artificer (24)",
+    "description": "(+24 CP)reduces the GP or the XP cost for making items by 75%%. This talent is commonly Specialized, but you can't get Double Effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Item ~ Artificer (24)"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Create Item_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Create Item"
+      },
+      {
+        "key": "DESC",
+        "value": "(+24 CP)reduces the GP or the XP cost for making items by 75%%. This talent is commonly Specialized, but you can't get Double Effect."
+      },
+      {
+        "key": "COST",
+        "value": "24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 195,
+    "record_key": "Create Item ~ Artificer (24)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

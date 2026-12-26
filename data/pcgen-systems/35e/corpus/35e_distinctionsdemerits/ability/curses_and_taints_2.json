@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Curses_2",
+    "name": "Curses and Taints / 2",
+    "description": "are all too common. It's a rare adventurer who doesn't have at least a few minor curses on them - although most have no particular power. Common curses include an unnatural aura (It could be sinister, tend to frighten domestic animals, be of weird magic, attract attacks (Very dangerous), repel those who talk to you, or \"detect\" as something you are not), being typecast (Often more humorous then deadly - but it's usually a pain to have everyone you meet simply assume that you're a whatever-it-is), occasionally involuntarily broadcasting your thoughts, suffering from a strange degeneration or disease, being doomed to some horrible fate, slowly turning into some awful creature, being demon-touched (and thus affected by relevant spells), and so on.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Curses_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "are all too common. It's a rare adventurer who doesn't have at least a few minor curses on them - although most have no particular power. Common curses include an unnatural aura (It could be sinister, tend to frighten domestic animals, be of weird magic, attract attacks (Very dangerous), repel those who talk to you, or \"detect\" as something you are not), being typecast (Often more humorous then deadly - but it's usually a pain to have everyone you meet simply assume that you're a whatever-it-is), occasionally involuntarily broadcasting your thoughts, suffering from a strange degeneration or disease, being doomed to some horrible fate, slowly turning into some awful creature, being demon-touched (and thus affected by relevant spells), and so on."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 235,
+    "record_key": "Demerit_Curses_2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

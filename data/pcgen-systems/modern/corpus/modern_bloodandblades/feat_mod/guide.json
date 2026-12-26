@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Guide",
+    "name": "Guide",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Guide",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Mundane"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_mods.lst",
+    "sha256": "a4c790ed9ccd8e3dc7ce54c8d8d7745d0373aa502bbfb31469eb5545e7c97ee7",
+    "line": 34,
+    "record_key": "CATEGORY=FEAT|Guide.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:31Z",
+  "data": {
+    "key": "Crippling Strike",
+    "name": "Crippling Strike",
+    "description": "Class Special Ability",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "CovertHeroTalent.OffensiveTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Sneak Attack"
+      },
+      {
+        "key": "SAB",
+        "value": "Crippling Strike (Ex)"
+      },
+      {
+        "key": "DESC",
+        "value": "Class Special Ability"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_hidden.lst",
+    "sha256": "95d5990aa4d6f6221a49bcb86b6a63ca19acc2e088da216e34f150b113860461",
+    "line": 12,
+    "record_key": "Crippling Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

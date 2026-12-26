@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Crawfordsville Monster (Advanced)",
+    "name": "Crawfordsville Monster (Advanced)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Advanced Crawfordsville Monster"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|G"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5,Fly,30"
+      },
+      {
+        "key": "FACE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS,CHA|-10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Acidic Enzymes|Engulf|Immunity To Piercing|Natural Invisibility|Vulnerability To Sonic"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,*1,2d8"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Ooze:19"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Ooze"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesA-I"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_races_a-i.lst",
+    "sha256": "c2cc0326a68d95e27f82809f0e962b54f2fd15dc07b3765ff95112ee19abbe4c",
+    "line": 36,
+    "record_key": "Crawfordsville Monster (Advanced)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

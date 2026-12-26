@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Flanking Horse",
+    "name": "Flanking Horse",
+    "description": "You are so well-trained in fighting from your horse that you are able to effectively flank a target while mounted - without the need for an ally on the target's opposite side.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mounted Combat"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Ride=10"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "DESC",
+        "value": "You are so well-trained in fighting from your horse that you are able to effectively flank a target while mounted - without the need for an ally on the target's opposite side."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+    "sha256": "462e939b7c0dfac71975b066718dd97f6f8e48908db74f33057fad47fae5fd5f",
+    "line": 13,
+    "record_key": "Flanking Horse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

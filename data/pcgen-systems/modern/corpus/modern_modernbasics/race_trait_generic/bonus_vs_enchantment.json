@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Bonus vs Enchantment",
+    "name": "Bonus vs Enchantment",
+    "description": "+2 species bonus against Enchantment spells or effects",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "+2 species bonus against Enchantment spells or effects"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 species bonus against Enchantment spells or effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 261,
+    "record_key": "Bonus vs Enchantment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

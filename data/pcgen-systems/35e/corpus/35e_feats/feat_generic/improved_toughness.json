@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Improved Toughness",
+    "name": "Improved Toughness",
+    "description": "Your resilience is notable.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Toughness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Toughness"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your resilience is notable."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 295,
+    "record_key": "Improved Toughness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

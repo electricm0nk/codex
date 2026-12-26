@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Hunter",
+    "name": "Hunter",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Survival"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Track"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Track as a bonus feat.  Add Survival to your list of class skills."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hunter=1|Detect Animals or Plants|Hunter=2|Snare|Hunter=3|Darkvision|Hunter=4|Locate Creature|Hunter=5|Commune with Nature|Hunter=6|Find the Path|Hunter=7|Scrying (Greater)|Hunter=8|Discern Location|Hunter=9|Sympathy"
+      }
+    ],
+    "description": "You gain Track as a bonus feat.  Add Survival to your list of class skills."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 23,
+    "record_key": "Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

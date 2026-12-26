@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Launhym",
+    "name": "Launhym",
+    "description": "You are from Launhym and identify strongly with that country.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Cultural"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must follow Druidism."
+      },
+      {
+        "key": "DESC",
+        "value": "You are from Launhym and identify strongly with that country."
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Launhymian|Remarian"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Longbow"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex,Will|1|TYPE=Culture"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Longbow|TOHIT|1|TYPE=Culture"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Local/Launhym)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 35,
+    "record_key": "Launhym"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

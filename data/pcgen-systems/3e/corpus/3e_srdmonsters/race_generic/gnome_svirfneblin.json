@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T20:32:35Z",
+  "data": {
+    "key": "Gnome (Svirfneblin)",
+    "name": "Gnome (Svirfneblin)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Wizard.Illusionist"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (120')|Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Drow"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Dodge"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex,Will|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Alchemy,Hide|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Gnome|Common|Terran|Undercommon"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Gnome Attacks|Hide in Darkened Areas|Nondetection|Stonecunning"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SR",
+        "value": "11+TL"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersfg"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=min(TL,1)|Blindness,12|Blur,12|Change Self,11|PRESTAT:1,INT=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_gh.lst",
+    "sha256": "b71fa2668315e6c114382ff1ca3e44d620f6b8de45d0bb653ee097955ee230b1",
+    "line": 6,
+    "record_key": "Gnome (Svirfneblin)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

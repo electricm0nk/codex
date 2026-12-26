@@ -1,0 +1,382 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Negative Plane",
+    "name": "Negative Plane",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 248,
+        "head": "CLASS:Negative Plane",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "CLASS:Negative Plane",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Negative Plane|CL"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=0|Black Dart,Detect Undead,Inflict Minor Wounds,Touch of Fatigue"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=1|Chill Touch,Death Knell,Deathwatch,Inflict Light Wounds"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=2|Command Undead,Desecrate,Inflict Moderate Wounds,Ray of Exhaustion"
+          }
+        ]
+      },
+      {
+        "line": 254,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=3|Animate Dead,Death Link,Halt Undead,Inflict Serious Wounds"
+          }
+        ]
+      },
+      {
+        "line": 255,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=4|Death Ward,Enervation,Inflict Critical Wounds"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=5|Blight,Inflict Light Wounds (Mass),Waves of Fatigue"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=6|Create Undead,Harm,Inflict Moderate Wounds (Mass)"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=7|Control Undead,Inflict Serious Wounds (Mass),Waves of Exhaustion"
+          }
+        ]
+      },
+      {
+        "line": 259,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=8|Create Greater Undead,Inflict Critical Wounds (Mass)"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Negative Plane=9|Energy Drain,Soul Bind"
+          }
+        ]
+      },
+      {
+        "line": 262,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 263,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          }
+        ]
+      },
+      {
+        "line": 264,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          }
+        ]
+      },
+      {
+        "line": 266,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 267,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 268,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 269,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 270,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 271,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 272,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 273,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 274,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 275,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 276,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 277,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 278,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 279,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 280,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 281,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_classes.lst",
+    "sha256": "6ae1eb0ea8a0567483d9d2bc91023460a8a3883cd5c3dbc3e7b18f00a7335aab",
+    "line": 246,
+    "record_key": "Negative Plane"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

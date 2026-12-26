@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Scalywrath",
+    "name": "Innate Enchantment / Scalywrath",
+    "description": "(1400 GP) Allows the user to take on the basic abilities of a lizard-folk warrior (+5 Natural Armor, 1d4 natural weapons, +4 racial bonus to Balance, Jump, and Swim checks) at the price of giving up any natural armor, weapons, or skill bonuses of their base race and assuming a rather monstrous-looking form.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Scalywrath"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Scalywrath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(1400 GP) Allows the user to take on the basic abilities of a lizard-folk warrior (+5 Natural Armor, 1d4 natural weapons, +4 racial bonus to Balance, Jump, and Swim checks) at the price of giving up any natural armor, weapons, or skill bonuses of their base race and assuming a rather monstrous-looking form."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+        "line": 262,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Jump,Swim|4|TYPE=Racial"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Scalywrath"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Scalywrath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(1400 GP) Allows the user to take on the basic abilities of a lizard-folk warrior (+5 Natural Armor, 1d4 natural weapons, +4 racial bonus to Balance, Jump, and Swim checks) at the price of giving up any natural armor, weapons, or skill bonuses of their base race and assuming a rather monstrous-looking form."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Jump,Swim|4|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 408,
+    "record_key": "Innate Enchantment ~ L1 ~ Scalywrath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Drill Instructor",
+    "name": "Drill Instructor",
+    "description": "The character is adept at winning friends and influencing people. All who meet him, especially those who study under his gentle tutelage, will love him.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Smart.StarshipMarine"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is adept at winning friends and influencing people. All who meet him, especially those who study under his gentle tutelage, will love him."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+    "sha256": "e7c1cc0ed690dd2f1185cb24dd4f053ba1ebac2d69b8e2c5c02074dc45e02e66",
+    "line": 10,
+    "record_key": "Drill Instructor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

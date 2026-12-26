@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Orcish",
+    "name": "Orcish",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_languages.lst",
+    "sha256": "98a25e195895264cd82f36a128e9cf9bb4ebc25913da8c678b627743d1d51d93",
+    "line": 21,
+    "record_key": "Orcish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

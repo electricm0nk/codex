@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Decipher Script(+1 to skill)",
+    "name": "Decipher Script(+1 to skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Academic_Skills.Investigative_Skills.Magus_Assistant_Skills.Religious_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Decipher Script (class skill)"
+      },
+      {
+        "key": "PRECSKILL",
+        "value": "1,Decipher Script"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Decipher Script|1|TYPE=Competance"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Decipher Script"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 87,
+    "record_key": "Decipher Script(+1 to skill)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

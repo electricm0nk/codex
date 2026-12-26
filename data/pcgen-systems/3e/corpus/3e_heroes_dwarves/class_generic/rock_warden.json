@@ -1,0 +1,236 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Rock-Warden",
+    "name": "Rock-Warden",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RWarden"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 82,
+        "head": "CLASS:Rock-Warden",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Blind-Fight"
+          },
+          {
+            "key": "PRELANG",
+            "value": "1,Terran"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Animal Empathy=8,Scry=8,Wilderness Lore=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=2"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "CLASS:Rock-Warden",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Climb|Concentration|TYPE=Craft|Handle Animal|Heal|Intuit Direction|Knowledge (Nature)|Scry|Spellcraft|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Companion"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RockWardenWildShape|CL/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rock-Warden Wild Shape"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stony Stride"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Blindsight (60')"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Subterranean Empathy"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Poison"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_classes.lst",
+    "sha256": "3681ac4a99a1eec125d8060e0149afce21d4ccb7d62674cc8d14d4c24f02345c",
+    "line": 80,
+    "record_key": "Rock-Warden"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

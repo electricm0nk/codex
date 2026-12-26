@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Zero-G Tolerance",
+    "name": "Zero-G Tolerance",
+    "description": "You are well adapted to zero-g environments",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Pilot.Mechanist"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Freefall=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You are well adapted to zero-g environments"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats.lst",
+    "sha256": "017dbf4b18adae048acb65546a4be9cce0e3aa532c6697205069f3aa0d835fa5",
+    "line": 51,
+    "record_key": "Zero-G Tolerance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

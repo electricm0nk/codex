@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Spells ~ Drow Paragon",
+    "name": "Spells per Day",
+    "description": "At 1st and 3rd level, a female drow paragon gains new spells per day as if she had also gained a level in cleric. A male drow paragon instead gains new spells per day as if he had gained a level of wizard. The paragon does not, however, gain any other benefit a character of that class would have gained (bonus metamagic feats, and so on). This essentially means that the character adds the level of drow paragon to her level in cleric or wizard, then determines spells per day and caster level accordingly. If the drow paragon is female and has no levels in cleric, or is male and has no levels in wizard, this class feature has no effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spells ~ Drow Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st and 3rd level, a female drow paragon gains new spells per day as if she had also gained a level in cleric. A male drow paragon instead gains new spells per day as if he had gained a level of wizard. The paragon does not, however, gain any other benefit a character of that class would have gained (bonus metamagic feats, and so on). This essentially means that the character adds the level of drow paragon to her level in cleric or wizard, then determines spells per day and caster level accordingly. If the drow paragon is female and has no levels in cleric, or is male and has no levels in wizard, this class feature has no effect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 270,
+    "record_key": "Spells ~ Drow Paragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

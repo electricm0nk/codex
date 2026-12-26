@@ -1,0 +1,192 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Juju Doctor",
+    "name": "Juju Doctor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Reputation|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Wealth|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1+(CL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ActionLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6+(CL/2)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|JujuD"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 127,
+        "head": "CLASS:Juju Doctor",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Juju Medicine"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Treat Injury=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "CLASS:Juju Doctor",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Decipher Script|Diplomacy|Gather Information|Intimidate|Knowledge (Behavioral Sciences)|Knowledge (Earth and Life Sciences)|Knowledge (Mutant Lore)|Knowledge (Technology)|Listen|TYPE=Perform|Read/Write Language|Research|Sense Motive|Speak Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Juju Doctor Feat|(CL/3)"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Juju Doctor Class Feature|AUTOMATIC|Juju Doctor ~ Juju Specialist"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Juju Doctor Class Feature|AUTOMATIC|Juju Doctor ~ Brew Potion"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Juju Doctor Class Feature|AUTOMATIC|Juju Doctor ~ Expert Healer"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Juju Doctor Class Feature|AUTOMATIC|Juju Doctor ~ Juju Mastery"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Juju Doctor Class Feature|AUTOMATIC|Juju Doctor ~ Potion Mastery"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Juju Doctor Class Feature|AUTOMATIC|Juju Doctor ~ Juju Miracle"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 125,
+    "record_key": "Juju Doctor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Grey Hand",
+    "name": "Grey Hand",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.2, Grey Hand"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3+1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|GrHa"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 51,
+        "head": "CLASS:Grey Hand",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Improved Critical,Weapon Focus,Skill Focus"
+          },
+          {
+            "key": "PRESA",
+            "value": "1,Death Attack"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Disguise=10,Intimidate=10,Hide=15,Move Silently=15"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "9"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "SneakAttackDice,5"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "CLASS:Grey Hand",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Pick Pocket|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Grey Hand I|1"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Grey Hand II|1"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Grey Hand III|1"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Grey Hand IV|1"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Grey Hand V|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_legendary.lst",
+    "sha256": "6b5672288a6e93d969a381ea7301696cb18c47748558cc771e8079ec2683d02a",
+    "line": 49,
+    "record_key": "Grey Hand"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

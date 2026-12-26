@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Ghost ~ Ectoplasmic Existence",
+    "name": "Ectoplasmic Existence",
+    "description": "Ghosts can manipulate objects crudely, enough to open doors and lift objects but not with enough strength to use them very efficiently. Ghosts never apply Strength bonuses in combat when wielding non-etheric weapons. The only items that they can handle well enough to use their Strength score's potential are objects made from ectoplasm or weapons with the etheric ability. The starting equipment of a ghost represents items that were once part of the character's life and are now made of ectoplasm. He cannot gain additional equipment unless it fulfills the above prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghost ~ Ectoplasmic Existence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Ghosts can manipulate objects crudely, enough to open doors and lift objects but not with enough strength to use them very efficiently. Ghosts never apply Strength bonuses in combat when wielding non-etheric weapons. The only items that they can handle well enough to use their Strength score's potential are objects made from ectoplasm or weapons with the etheric ability. The starting equipment of a ghost represents items that were once part of the character's life and are now made of ectoplasm. He cannot gain additional equipment unless it fulfills the above prerequisites."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 41,
+    "record_key": "Ghost ~ Ectoplasmic Existence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

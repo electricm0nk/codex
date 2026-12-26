@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Corrupting Magic",
+    "name": "Corrupting Magic",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeature.Extraordinary.CorruptingMagic"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=5|USERINPUT|TITLE=Corrupting Magic Cursed Spells"
+      },
+      {
+        "key": "SELECT",
+        "value": "5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_abilities_class.lst",
+    "sha256": "8c11cc7c6ddd618a0998f45bba27956a55a6163d5dcd5e2064c23210a0e38a3c",
+    "line": 33,
+    "record_key": "Corrupting Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Gossamer Line (25 ft.)",
+    "name": "Gossamer Line (25 ft.)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Thief"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "WT",
+        "value": "1.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.4, The Rogue's Tools"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_equip.lst",
+    "sha256": "32e6e4b8bb2531e5a89c5f7bafb37b0b84eab9761b03f5bf54eee1f18f467039",
+    "line": 8,
+    "record_key": "Gossamer Line (25 ft.)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

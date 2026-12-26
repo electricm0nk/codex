@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Hard of Hearing",
+    "name": "Hard of Hearing",
+    "description": "You have a slight hearing impairment, and to compensate, you have become more in tune with your other senses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Hard of Hearing"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a slight hearing impairment, and to compensate, you have become more in tune with your other senses."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +1 bonus on Spot checks. Drawback - You take a -2 penalty on Listen checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 288,
+    "record_key": "Trait ~ Hard of Hearing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

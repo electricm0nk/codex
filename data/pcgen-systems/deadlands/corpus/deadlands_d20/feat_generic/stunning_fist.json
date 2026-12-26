@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Stunning Fist",
+    "name": "Stunning Fist",
+    "description": "Declare that the character is using the feat before making an attack roll. It forces a foe damaged by the character's unarmed attack to make a Fortitude saving throw in addition to dealing damage normally. If the defender fails his saving throw, he is stunned for 1 round. %1/day (DC %2)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistAttack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|10+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|TL/2|TYPE=NoStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistAttack|TL/4|TYPE=NoStack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 169,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "Declare that the character is using the feat before making an attack roll. It forces a foe damaged by the character's unarmed attack to make a Fortitude saving throw in addition to dealing damage normally. If the defender fails his saving throw, he is stunned for 1 round. %1/day (DC %2)|StunningFistAttack|StunningFistDC"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistAttack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistDC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|10+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|TL/2|TYPE=NoStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistAttack|TL/4|TYPE=NoStack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DESC",
+        "value": "Declare that the character is using the feat before making an attack roll. It forces a foe damaged by the character's unarmed attack to make a Fortitude saving throw in addition to dealing damage normally. If the defender fails his saving throw, he is stunned for 1 round. %1/day (DC %2)|StunningFistAttack|StunningFistDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 94,
+    "record_key": "Stunning Fist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

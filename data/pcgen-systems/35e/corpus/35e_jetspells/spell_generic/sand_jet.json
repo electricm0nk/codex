@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:30Z",
+  "data": {
+    "key": "Sand Jet",
+    "name": "Sand Jet",
+    "description": "A punishing blast of sand and wind spirals forth in a focused blast from the caster's hand dealing (min(CASTERLEVEL/2,5))d4 abrasion damage.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Omar's [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid,Sorcerer,Wizard=2|Ranger=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Jet"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray that may be focused on one target per round"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DESC",
+        "value": "A punishing blast of sand and wind spirals forth in a focused blast from the caster's hand dealing (min(CASTERLEVEL/2,5))d4 abrasion damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/st_cooley_publishing/shaheens_scratchpad/arcane_arsenal/jetspells/jetspells_spells.lst",
+    "sha256": "9362bcfa27b4adb009b42bf932cd8f16a716c97992b42c3e798169e74df7f38a",
+    "line": 11,
+    "record_key": "Sand Jet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

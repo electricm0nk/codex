@@ -1,0 +1,117 @@
+{
+  "campaign": "RPGObjects - Blood and Space - Starship Construction Manual",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "starshipconstruction_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_weaponprofs.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_classes_advanced.lst",
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_feats_mods.lst",
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_starships.lst",
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_equip_weap_ranged_starships.lst",
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_equipmods_starships.lst",
+      "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_starshipconstruction",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 25,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "RPGObjects - Blood and Space - High Flyers and Ground Pounders",
+      "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp.pcc",
+      "status": "held:modern_bns_hfngp"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction.pcc",
+  "rows": {
+    "mod_rows_as_records": 20,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "starshipconstruction_classes_advanced.lst:11",
+        "starshipconstruction_classes_advanced.lst:12",
+        "starshipconstruction_classes_advanced.lst:13",
+        "starshipconstruction_classes_advanced.lst:14",
+        "starshipconstruction_classes_advanced.lst:15",
+        "starshipconstruction_classes_advanced.lst:16",
+        "starshipconstruction_classes_advanced.lst:25",
+        "starshipconstruction_classes_advanced.lst:26",
+        "starshipconstruction_classes_advanced.lst:27",
+        "starshipconstruction_classes_advanced.lst:28",
+        "starshipconstruction_classes_advanced.lst:29",
+        "starshipconstruction_classes_advanced.lst:30"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "starshipconstruction_classes_advanced.lst:10",
+        "starshipconstruction_classes_advanced.lst:22",
+        "starshipconstruction_classes_advanced.lst:24",
+        "starshipconstruction_classes_advanced.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 41
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_weaponprofs.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_starshipconstruction -path '*_mod/*.json' | wc -l",
+      "what": "20 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "starshipconstruction_feats_mods.lst"
+    }
+  ]
+}

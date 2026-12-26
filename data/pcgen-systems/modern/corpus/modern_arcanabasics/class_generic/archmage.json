@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Archmage",
+    "name": "Archmage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaAdvancedClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+5)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|floor(CL*7+CL/2*CL/2)"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Archmage",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Arcane Lore)=12,Concentration=12,Spellcraft=12"
+          },
+          {
+            "key": "PRESPELLCAST",
+            "value": "TYPE=Arcane"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Archmage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Concentration|Craft (Chemical)|Craft (Electronic)|Craft (Mechanical)|Craft (Pharmaceutical)|Decipher Script|Demolitions|Disable Device|Investigate|Knowledge (Arcane Lore)|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Business)|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Earth and Life Sciences)|Knowledge (History)|Knowledge (Physical Sciences)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Technology)|Knowledge (Theology and Philosophy)|Profession|Read/Write Language|Repair|Research|SPEAK LANGUAGE|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Total Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|IncreasedSpellsProgression|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Increased Spells"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Gifted Incantations"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|IncreasedSpellsProgression|1"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Granted Incantations"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_classes_prestige.lst",
+    "sha256": "54ea04b1dd3f2cfb084627530763af6f197a5c797da1872588edf18245d92af5",
+    "line": 6,
+    "record_key": "Archmage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

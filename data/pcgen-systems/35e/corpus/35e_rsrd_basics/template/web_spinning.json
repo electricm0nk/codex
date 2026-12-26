@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Web Spinning",
+    "name": "Web Spinning",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersVermin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebBreakDC|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|2|PRESIZEEQ:T"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|4|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|6|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|12|PRESIZEEQ:L"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|14|PRESIZEEQ:H"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|16|PRESIZEEQ:G"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebHp|18|PRESIZEEQ:C"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|0|PRESIZEEQ:T"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|0|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|1|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|2|PRESIZEEQ:L"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|4|PRESIZEEQ:H"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|8|PRESIZEEQ:G"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC|16|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Monstrous Spider ~ Web"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Web Spinning"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Hide,Move Silently|8|TYPE=Racial"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 815,
+    "record_key": "Web Spinning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

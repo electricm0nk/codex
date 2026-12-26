@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Pistol (As Melee Weapon)",
+    "name": "Pistol (As Melee Weapon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Mace"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Bludgeoning.Standard.Metal.Firearms"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_weap_melee.lst",
+    "sha256": "cac943fc43385f804547e0a1730d0cb4dcb3ada481b54096ae4326d6ae3008e8",
+    "line": 28,
+    "record_key": "Pistol (As Melee Weapon)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

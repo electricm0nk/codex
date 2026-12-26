@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:45Z",
+  "data": {
+    "key": "Negative Energy Sheild",
+    "name": "Negative Energy Sheild",
+    "description": "Aura of negative energy drains attackers who hit the subject",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "Aura of negative energy drains attackers who hit the subject"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/bloodstone_press/god_spells/godspells_spells.lst",
+    "sha256": "d57b0f0c5b79dd3f69c218b9913e01683ae26daf5dc902fb4f4cd16519ae9ee3",
+    "line": 37,
+    "record_key": "Negative Energy Sheild"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

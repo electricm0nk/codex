@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Hallucinatory Terrain",
+    "name": "Hallucinatory Terrain",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Hallucinatory Terrain",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Verman Corrupter=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesspells.lst",
+    "sha256": "4743bea2eed7b0f3c8274545416683271f0a67a2fc03a2a6a955d3f84ccb28c9",
+    "line": 34,
+    "record_key": "Hallucinatory Terrain.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

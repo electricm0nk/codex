@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Call Element",
+    "name": "Call Element",
+    "description": "The caster calls down a rain of a chosen element on a 15' radius area. They may call fire, ice, earth, or water.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "50'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "15' AoE"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instant"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex for half damage"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster calls down a rain of a chosen element on a 15' radius area. They may call fire, ice, earth, or water."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 20,
+    "record_key": "Call Element"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

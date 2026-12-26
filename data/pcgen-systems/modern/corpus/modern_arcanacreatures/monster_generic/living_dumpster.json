@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Living Dumpster",
+    "name": "Living Dumpster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|L"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|12|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Swallow Whole|Wall Smash|Wheels"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,*1,1d8"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Construct"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "19,24"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+    "sha256": "41a5fed10e6ad7e0e0a709cc6cf42a747368a8a244b1da638e068ce0e60d0eae",
+    "line": 34,
+    "record_key": "Living Dumpster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

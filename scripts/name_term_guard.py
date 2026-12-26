@@ -34,7 +34,26 @@ NEW_FOLDERS = [
 # SHA-256 of the exact path of each file whose added lines are not scanned: one rules record of a licensed
 # equipment book whose own title word is a guarded word (the path holds the word, so only its hash is kept).
 # The same word anywhere else still fails.
-ALLOWED_PATH_HASHES = {"282f904d5bea61e1c6976efdf42c62402a8ef947bac2addef2933230a3c9dd54"}
+_ALLOWED_BUILTIN = {"282f904d5bea61e1c6976efdf42c62402a8ef947bac2addef2933230a3c9dd54"}
+# More exact files, one SHA-256 of an exact repo-relative path per line (no folder rule, no pattern): the files of
+# the parked system data that an operator ruling allows (the ruling and its date are the file's comment line).
+ALLOWED_PATHS_FILE = REPO_ROOT / "scripts/name_term_allowed_path_hashes.txt"
+
+
+def load_allowed_paths(path):
+    """The path hashes of an allow file; a missing file is none; a line that is not SHA-256 hex is an error."""
+    try:
+        lines = Path(path).read_text().splitlines()
+    except FileNotFoundError:
+        return set()
+    hashes = {l.strip().lower() for l in lines if l.strip() and not l.lstrip().startswith("#")}
+    bad = [h for h in hashes if not re.fullmatch(r"[0-9a-f]{64}", h)]
+    if bad:
+        raise ValueError(f"{path}: {len(bad)} lines not SHA-256 hex")
+    return hashes
+
+
+ALLOWED_PATH_HASHES = _ALLOWED_BUILTIN | load_allowed_paths(ALLOWED_PATHS_FILE)
 SKIP_DIRS = {"node_modules", "target", ".git"}
 
 LETTER_RUN = re.compile(r"[A-Za-z]+")

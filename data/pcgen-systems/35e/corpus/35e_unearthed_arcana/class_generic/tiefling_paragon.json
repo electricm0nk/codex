@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tiefling Paragon",
+    "name": "Tiefling Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Paragon"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TieflingParagonLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TieflingParagonLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Par"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1080,
+        "head": "CLASS:Tiefling Paragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Planetouched (Tiefling%"
+          }
+        ]
+      },
+      {
+        "line": 1082,
+        "head": "CLASS:Tiefling Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|TYPE=Craft|Disguise|Hide|Knowledge (the Planes)|Listen|Move Silently|TYPE=Profession|Sleight of Hand|Spot"
+          }
+        ]
+      },
+      {
+        "line": 1084,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Resistance ~ Tiefling Paragon|Weapon and Armor Proficiency ~ Tiefling Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1085,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Darkness ~ Tiefling Paragon|Skill Bonus ~ Tiefling Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1086,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ability Boost ~ Tiefling Paragon"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1078,
+    "record_key": "Tiefling Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

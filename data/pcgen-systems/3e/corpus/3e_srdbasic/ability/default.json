@@ -1,0 +1,506 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "GauntletOS|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "UnarmedLethal|0"
+          },
+          {
+            "key": "AUTO",
+            "value": "EQUIP|Gauntlet|PREARMORTYPE:1,TYPE.Heavy"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GauntletOS|1|PREARMORTYPE:1,TYPE.Heavy"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UnarmedLethal|GauntletOS"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+        "line": 8,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FractionalHD|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Fractional HD Progression|AUTOMATIC|Fractional Hit Die|PREVARGTEQ:FractionalHD,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Low-Light Vision|PREMULT:1,[PREVARGTEQ:LowLightRange,1],[PREVARGTEQ:HasLowlightVision,1]"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Darkvision|PREVARGTEQ:DarkvisionRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 27,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blindsense|PREVARGTEQ:BlindsenseRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blindsight|PREVARGTEQ:BlindsightRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tremorsense|PREVARGTEQ:TremorsenseRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Keen Scent|PREVARGTEQ:KeenScentRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 31,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|See Etheral|PREVARGTEQ:SeeEtheralRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 32,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|See Invisibility|PREVARGTEQ:SeeInvisibilityRange,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 33,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "LowLightRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DarkvisionRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HasLowLightVision|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TremorsenseRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BlindsenseRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BlindsightRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SeeInvisibilityRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SeeEtheralRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "KeenScentRange|0"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "RacialStatStr|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatDex|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatCon|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatInt|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatWis|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatCha|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|RacialStatStr|TYPE=Racial"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX|RacialStatDex|TYPE=Racial"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|RacialStatCon|TYPE=Racial"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|RacialStatInt|TYPE=Racial"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|RacialStatWis|TYPE=Racial"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|RacialStatCha|TYPE=Racial"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Select Racial Traits"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 57,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "RacialStatStr|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatDex|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatCon|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatInt|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatWis|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialStatCha|0"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Select Racial Traits"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 59,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "HasDarkvision|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Vision ~ Darkvision|PREVARGTEQ:HasDarkvision,1"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 60,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "HasLowlightVision|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialVision|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Vision ~ Low-Light|PREVARGTEQ:HasLowlightVision,1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GauntletOS|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnarmedLethal|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Gauntlet|PREARMORTYPE:1,TYPE.Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GauntletOS|1|PREARMORTYPE:1,TYPE.Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmedLethal|GauntletOS"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FractionalHD|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fractional HD Progression|AUTOMATIC|Fractional Hit Die|PREVARGTEQ:FractionalHD,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|PREMULT:1,[PREVARGTEQ:LowLightRange,1],[PREVARGTEQ:HasLowlightVision,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Darkvision|PREVARGTEQ:DarkvisionRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blindsense|PREVARGTEQ:BlindsenseRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blindsight|PREVARGTEQ:BlindsightRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Tremorsense|PREVARGTEQ:TremorsenseRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Keen Scent|PREVARGTEQ:KeenScentRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|See Etheral|PREVARGTEQ:SeeEtheralRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|See Invisibility|PREVARGTEQ:SeeInvisibilityRange,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LowLightRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkvisionRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HasLowLightVision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TremorsenseRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlindsenseRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlindsightRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeeInvisibilityRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeeEtheralRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KeenScentRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatStr|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatDex|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatCon|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatInt|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatWis|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatCha|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|RacialStatStr|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|RacialStatDex|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|RacialStatCon|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|RacialStatInt|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|RacialStatWis|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|RacialStatCha|TYPE=Racial"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Select Racial Traits"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HasDarkvision|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vision ~ Darkvision|PREVARGTEQ:HasDarkvision,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HasLowlightVision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialVision|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vision ~ Low-Light|PREVARGTEQ:HasLowlightVision,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+    "sha256": "0fe14be815f26398d1dd5ba80473250feded3fb23d60e3d36166fba917a8b556",
+    "line": 4,
+    "record_key": "Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

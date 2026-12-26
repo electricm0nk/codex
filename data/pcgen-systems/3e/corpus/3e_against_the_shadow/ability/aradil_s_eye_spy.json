@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Aradil's Eye Spy",
+    "name": "Aradil's Eye Spy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "SAB",
+        "value": "Spy Initiate|PRECLASS:1,Aradil's Eye=5"
+      },
+      {
+        "key": "SAB",
+        "value": "Spy|PREMULT:2,[PRECLASS:1,Aradil's Eye=5],[!PRECLASS:1,Aradil's Eye=10]"
+      },
+      {
+        "key": "SAB",
+        "value": "Master Spy|PRECLASS:1,Aradil's Eye=10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElvenDiplomacyBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElvenDiplomacyBonus|4|PRECLASS:1,Aradil's Eye=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElvenDiplomacyBonus|4|PRECLASS:1,Aradil's Eye=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElvenDiplomacyBonus|2|PRECLASS:1,Aradil's Eye=10"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Bonus when dealing with elves and their allies"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Diplomacy|ElvenDiplomacyBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 363,
+    "record_key": "Aradil's Eye Spy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

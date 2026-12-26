@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Polychromatimorph Silliness",
+    "name": "Polychromatimorph Silliness",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|7485"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|54900"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|3325"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|4988"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Jump,Swim|6657"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_templates.lst",
+    "sha256": "cd294d2a05ffad7867cf385434cb9b744c51ab4c1c796d537f9fd0e5c0f4a706",
+    "line": 6,
+    "record_key": "Polychromatimorph Silliness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,236 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Warden of the Watch",
+    "name": "Warden of the Watch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|WWa"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 55,
+        "head": "CLASS:Warden of the Watch",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "3,[PRESKILL:1,Knowledge (History)=5],[PRESKILL:3,TYPE.Strength=5,TYPE.Dexterity=5,TYPE.Constitution=5,TYPE.Intelligence=5,TYPE.Wisdom=5,TYPE.Charisma=5],[PRESKILL:2,TYPE.Strength=8,TYPE.Dexterity=8,TYPE.Constitution=8,TYPE.Intelligence=8,TYPE.Wisdom=8,TYPE.Charisma=8]"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Dawn),Elf (Ghost),Elf (Moon),Elf (Wood)(DF)"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=2"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "See Text."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          },
+          {
+            "key": "PREWEAPONPROF",
+            "value": "1,TYPE.Sword"
+          },
+          {
+            "key": "PREWEAPONPROF",
+            "value": "1,TYPE.Shortbow,TYPE.Longbow"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "CLASS:Warden of the Watch",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|Concentration|TYPE=Craft|Handle Animal|Intimidate|Jump|Knowledge (geography)|Knowledge (Local Sildanyr)|Knowledge (Local Valhedar Dominion)|Listen|TYPE=Profession|Ride|Sense Motive|Spellcraft|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Mind the Pattern"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Direct Fire (+%)|DirectFire"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DirectFire|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DirectFire|0"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Words of Command"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Songs of Trust"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "True Sight"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=ATWILL|Detect Evil"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_classes_prestige.lst",
+    "sha256": "ef65c2a4db5acabf83dc2a81ad18366d5d21ef98c3baed834eb1eac4300f63d4",
+    "line": 53,
+    "record_key": "Warden of the Watch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

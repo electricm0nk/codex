@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Imbue With Positive Energy",
+    "name": "Imbue With Positive Energy",
+    "description": "This spell channels the raw energy of the Positive Energy plane into the body of the caster and causes a beautiful and awesome transformation.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=9"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Light=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Church of Light"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Self"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Self"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*2) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell channels the raw energy of the Positive Energy plane into the body of the caster and causes a beautiful and awesome transformation."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_spells.lst",
+    "sha256": "c570cbf3e69e9840bc54df60500530058e1dc0c68ae361cf676766900dba6565",
+    "line": 20,
+    "record_key": "Imbue With Positive Energy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

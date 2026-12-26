@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T20:30:37Z",
+  "data": {
+    "key": "Sprite",
+    "name": "Sprite",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Cleric"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Fly,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Auran,Celestial,Elven"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Sprite|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|CLASS.Sprite|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialTraitsECL|(TL+9)/8|PRELEVEL:MIN=3"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Fae|Fey|Sylvan|Common"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fey Blood|Fey Racial - Sprite|Halt Aging"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialTraitsECL|0"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Sprite Racial Traits"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "1"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=max(TL,1)|Charm Person,11+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=max(TL,1)|Good Luck|Invisibility,12+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_races.lst",
+    "sha256": "341d3086aa7acb71c4e9cbbfa0e42d6910d8fe9faae0945a642617c0b62472c2",
+    "line": 16,
+    "record_key": "Sprite"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

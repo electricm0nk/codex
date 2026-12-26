@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Paralyzing Bolt",
+    "name": "Paralyzing Bolt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ammunition.Specific.Bolt"
+      },
+      {
+        "key": "COST",
+        "value": "647"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_weapammospecific.lst",
+    "sha256": "f3e0ad1a0395397087c30383567631873a1c58af9a23eeb24cdeecfded507697",
+    "line": 6,
+    "record_key": "Paralyzing Bolt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

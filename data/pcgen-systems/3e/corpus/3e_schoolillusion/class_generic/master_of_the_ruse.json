@@ -1,0 +1,246 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:31Z",
+  "data": {
+    "key": "Master of the Ruse",
+    "name": "Master of the Ruse",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MRus"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 123,
+        "head": "CLASS:Master of the Ruse",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Enlarge Spell,Extend Spell,Spell Focus (Illusion)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Bluff=8,Disguise=8,Hide=8,Spellcraft=8"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Displacement"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "2,Arcane=3"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "See text"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "CLASS:Master of the Ruse",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Disguise|Diplomacy|Escape Artist|Forgery|Gather Information|Hide|Intimidate|TYPE=Knowledge|Listen|Move Silently|Perform|TYPE=Profession|Scry|Sense Motive|Spellcraft|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of the Ruse|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fool Me (one failure for -%)|FoolMe"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FoolMe|-2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FoolMe|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of the Ruse|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FoolMe|-2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of the Ruse|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shadow Duplicate"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Unassailable Ruse"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of the Ruse|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/schoolillusion_classes.lst",
+    "sha256": "bd4db9273a87ffc75c9e21a50597d5b5aa651f9eb685ec1beb81afcc53f01e3d",
+    "line": 121,
+    "record_key": "Master of the Ruse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

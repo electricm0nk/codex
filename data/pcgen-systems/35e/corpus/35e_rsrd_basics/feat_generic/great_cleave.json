@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Great Cleave",
+    "name": "Great Cleave",
+    "description": "This feat works like Cleave, except that there is no limit to the number of times you can use it per round.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.AttackOption"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Power Attack,Cleave"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "DESC",
+        "value": "This feat works like Cleave, except that there is no limit to the number of times you can use it per round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 49,
+    "record_key": "Great Cleave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

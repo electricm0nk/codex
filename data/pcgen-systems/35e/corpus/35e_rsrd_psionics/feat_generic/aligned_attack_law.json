@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Aligned Attack (Law)",
+    "name": "Aligned Attack (Law)",
+    "description": "Your melee or ranged attack overcomes your opponent's alignment-based damage reduction and deals additional damage.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Psionic"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "DESC",
+        "value": "Your melee or ranged attack overcomes your opponent's alignment-based damage reduction and deals additional damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_feats.lst",
+    "sha256": "bdc6c04de56c86c24c8fa24d2c445186d161ef1815fc280026cdaa45204d0ea7",
+    "line": 17,
+    "record_key": "Aligned Attack (Law)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

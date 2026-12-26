@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Spot(+1 to skill)",
+    "name": "Spot(+1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Spot(+1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Explorer_Skills.Primitive_Skills.Psychic_Roaring_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_abilities_occupations.lst",
+    "sha256": "670aa2a6ac447befd3b0a217e695142f3c4f555ff645d3d757eec2a351190a82",
+    "line": 100,
+    "record_key": "CATEGORY=Starting Occupation|Spot(+1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

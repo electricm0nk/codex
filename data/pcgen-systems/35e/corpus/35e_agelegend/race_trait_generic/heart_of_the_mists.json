@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Heart of the Mists",
+    "name": "Heart of the Mists",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GhostElfRacialTransformation.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeartoftheMists|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day|HeartoftheMists"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeartoftheMists|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_abilities_racial.lst",
+    "sha256": "7c322833f6a2fa525d82ca571ec9de511e5fbce5f5ba54ffb7582d2ec50e2d1a",
+    "line": 61,
+    "record_key": "Heart of the Mists"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

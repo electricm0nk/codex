@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Variant Rule - Use Honor",
+    "name": "Variant Rule - Use Honor",
+    "description": "Honor Score %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AltRules.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HonorScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Honor Score %1|HonorScore"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|25|TYPE=AlignmentBase|PREALIGN:LG"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|20|TYPE=AlignmentBase|PREALIGN:NG"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|15|TYPE=AlignmentBase|PREALIGN:CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|20|TYPE=AlignmentBase|PREALIGN:LN"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|10|TYPE=AlignmentBase|PREALIGN:TN"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|5|TYPE=AlignmentBase|PREALIGN:CN"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|15|TYPE=AlignmentBase|PREALIGN:LE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|5|TYPE=AlignmentBase|PREALIGN:NE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HonorScore|0|TYPE=AlignmentBase|PREALIGN:CE"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 12,
+    "record_key": "Variant Rule - Use Honor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

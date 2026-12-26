@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Knowledge (Metallurgy)",
+    "name": "Knowledge (Metallurgy)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_skills.lst",
+    "sha256": "a02f5eedaa1e2cfa6c702d70b7f1d877a7acc798713b1f3fa71e4a9c60e9b716",
+    "line": 109,
+    "record_key": "Knowledge (Metallurgy)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

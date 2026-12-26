@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Treant (Elder)",
+    "name": "Treant (Elder)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Treant, [NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "30"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NG"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|40|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|38"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|24"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Diplomacy|Hide|Intimidate|Jump|Listen|Sense Motive|Spot|Survival|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Treant|Common|Sylvan"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Animate Trees|Trample|Triple Damage Against Objects"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,10d6"
+      },
+      {
+        "key": "SR",
+        "value": "29"
+      },
+      {
+        "key": "DR",
+        "value": "10/-"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Plant:50"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Plant"
+      },
+      {
+        "key": "TYPE",
+        "value": "Plant"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Plant"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "150"
+      },
+      {
+        "key": "CR",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=23|Animal Messenger,12+CHA|Command,11+CHA|Speak with Plants,13+CHA|Stone Tell,16+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=23|Cure Light Wounds (Mass),15+CHA|Plant Growth,13+CHA|Sunburst,18+CHA|Wall of Thorns,15+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=23|Shambler,19+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 114,
+    "record_key": "Treant (Elder)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

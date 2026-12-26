@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Springfield .58 (Rifle)",
+    "name": "Springfield .58 (Rifle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Firearm.Rifle.CnB.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "45"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equip_weap_ranged.lst",
+    "sha256": "949ca48d4458f609698be8c5cb252d7440cea3e68afdf6d9da9ee884a4ae7ed6",
+    "line": 41,
+    "record_key": "Springfield .58 (Rifle)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

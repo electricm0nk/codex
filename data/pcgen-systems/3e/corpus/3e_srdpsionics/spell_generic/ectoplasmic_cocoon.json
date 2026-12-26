@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Ectoplasmic Cocoon",
+    "name": "Ectoplasmic Cocoon",
+    "description": "Wrap up subject like a mummy in ectoplasm",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Wrap up subject like a mummy in ectoplasm|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 426,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Strands of ectoplasm wrap up the subject like a mummy. The subject can still breathe but is otherwise helpless, being unable to see or take any physical actions. The subject cannot speak because the ectoplasmic strands muffle sounds, but the subject's nostrils are clear. The subject can execute purely mental actions (such as manifesting powers). The writhing, regenerating nature of the cocoon prevents its occupant from making a physical bid for escape. However, cutting or damaging a large enough strand can free the cocooned victim. The strands have hardness 17 and 30 hit points. Creatures that are cocooned high in the air fall, and cocooned swimmers may drown.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Wrap up subject like a mummy in ectoplasm|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Strands of ectoplasm wrap up the subject like a mummy. The subject can still breathe but is otherwise helpless, being unable to see or take any physical actions. The subject cannot speak because the ectoplasmic strands muffle sounds, but the subject's nostrils are clear. The subject can execute purely mental actions (such as manifesting powers). The writhing, regenerating nature of the cocoon prevents its occupant from making a physical bid for escape. However, cutting or damaging a large enough strand can free the cocooned victim. The strands have hardness 17 and 30 hit points. Creatures that are cocooned high in the air fall, and cocooned swimmers may drown.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 111,
+    "record_key": "Ectoplasmic Cocoon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

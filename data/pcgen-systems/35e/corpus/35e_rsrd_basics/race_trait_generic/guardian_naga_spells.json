@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Guardian Naga ~ Spells",
+    "name": "Spells",
+    "description": "Guardian nagas cast spells as 9th-level sorcerers, and can also cast spells from the cleric list and from the Good and Law domains. The cleric spells and domain spells are considered arcane spells for a guardian naga, meaning that the creature does not need a divine focus to cast them. &nl; Typical Spells Known (6/7/7/7/5; save DC 14 + spell level): 0- cure minor wounds, daze, detect magic, light, mage hand, open/close, ray of frost, read magic; 1st-cure light wounds, divine favor, expeditious retreat, mage armor, magic missile; 2nd-detect thoughts, lesser restoration, see invisibility, scorching ray; 3rd-cure serious wounds, dispel magic, lightning bolt; 4th-divine power, greater invisibility.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Guardian Naga ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guardian NagaRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GoodDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LawDomainAllowed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Guardian nagas cast spells as 9th-level sorcerers, and can also cast spells from the cleric list and from the Good and Law domains. The cleric spells and domain spells are considered arcane spells for a guardian naga, meaning that the creature does not need a divine focus to cast them."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Spells Known (6/7/7/7/5; save DC 14 + spell level): 0- cure minor wounds, daze, detect magic, light, mage hand, open/close, ray of frost, read magic; 1st-cure light wounds, divine favor, expeditious retreat, mage armor, magic missile; 2nd-detect thoughts, lesser restoration, see invisibility, scorching ray; 3rd-cure serious wounds, dispel magic, lightning bolt; 4th-divine power, greater invisibility."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GoodDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LawDomainAllowed|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2142,
+    "record_key": "Guardian Naga ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

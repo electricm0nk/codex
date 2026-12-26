@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "DEFLECTN_FLD4",
+    "name": "Deflection Field Mk 4(PL8)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DEFLECTN_FLD4"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Deflection"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- Deflection Field Mk 4 - SLOTS (1), ACTIVATION: None or Free action, RANGE: Touch, TARGET: You, DURATION: Persistent, SAVING THROW: None, Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 176,
+    "record_key": "DEFLECTN_FLD4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

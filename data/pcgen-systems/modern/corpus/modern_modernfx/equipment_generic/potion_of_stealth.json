@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Potion of Stealth",
+    "name": "Potion of Stealth",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Potion.Magic.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "24"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Improves drinkers ability to move quietly and stay out of sight, granting a +5 circumstance bonus on her Hide and Move Silently checks for 1 hour."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+    "sha256": "d488e31c8d8f1efd9cfa2467e38955d8b3881b410f66180e321ef993a5266b10",
+    "line": 54,
+    "record_key": "Potion of Stealth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

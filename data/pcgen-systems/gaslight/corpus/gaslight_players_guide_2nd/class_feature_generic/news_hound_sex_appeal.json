@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "News Hound ~ Sex Appeal",
+    "name": "Sex Appeal",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "News Hound ~ Sex Appeal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.124"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 552,
+    "record_key": "News Hound ~ Sex Appeal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

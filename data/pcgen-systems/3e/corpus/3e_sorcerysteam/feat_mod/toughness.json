@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Toughness",
+    "name": "Toughness",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Toughness",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Brawler"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_feats_mods.lst",
+    "sha256": "43214ebd213ab2280095423cf4a26eac681e67493ccdba00dcdd518dfa48326c",
+    "line": 50,
+    "record_key": "CATEGORY=FEAT|Toughness.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

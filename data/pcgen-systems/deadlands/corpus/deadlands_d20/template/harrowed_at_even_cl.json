@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Harrowed (at even CL)",
+    "name": "Harrowed (at even CL)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "SAB",
+        "value": "Harrowed(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Death wounds(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Decay(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Regeneration(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Sleep(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Nightmares(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Grit(Ex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Harrowed|TL/2"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_templates.lst",
+    "sha256": "e8e90e148e26e62621bd06e6d3ae7be01cb1283060d022df70160f9da3a69651",
+    "line": 6,
+    "record_key": "Harrowed (at even CL)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

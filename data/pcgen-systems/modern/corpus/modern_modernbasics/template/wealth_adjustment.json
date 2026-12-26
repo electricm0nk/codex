@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Wealth Adjustment",
+    "name": "Wealth Adjustment",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdwealth"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Over the course of play, the hero's Wealth bonus will decrease as the hero purchases expensive items and increase as the hero gains levels."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|Wealth|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=-10|MAX=10|TITLE=Adjust Wealth Score by this much"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_templates.lst",
+    "sha256": "dc4975c0b7b632b59f0fca508a4fe7df51bb5c053103132ffd7e24034b1e02d8",
+    "line": 53,
+    "record_key": "Wealth Adjustment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

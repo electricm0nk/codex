@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Salamander (Average)",
+    "name": "Salamander (Average)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Salamander"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Blacksmithing)|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tail|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Craft (Blacksmithing)|Diplomacy|Disguise|Hide|Intimidate|Listen|Move Silently|Search|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Ignan"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Spear|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Salamander (Average)"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "HANDS",
+        "value": "3"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tail,Weapon.Natural.Melee.Finesseable.Bludgeoning.Fire,*1,2d6"
+      },
+      {
+        "key": "DR",
+        "value": "10/Magic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:9"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Extraplanar|Fire"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "14"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "5"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 361,
+    "record_key": "Salamander (Average)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

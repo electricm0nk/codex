@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Sentinel Sphere",
+    "name": "Sentinel Sphere",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,50"
+      },
+      {
+        "key": "FACE",
+        "value": "2.5,2.5"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|2|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|1|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Hide|Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Alertness|Weapon Finesse(Brain Drill)"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Brain Drill,Weapon.Natural.Melee.Piercing,*1,0"
+      },
+      {
+        "key": "SAB",
+        "value": "Attach(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Brain Drill(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Construct Traits"
+      },
+      {
+        "key": "SAB",
+        "value": "Open Portal"
+      },
+      {
+        "key": "SAB",
+        "value": "Vulnerability to Sonic"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct (Possessed):1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=8|Plane Shift (Psionic),15+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_races.lst",
+    "sha256": "7eec5256b32215577edb514084ba43c49eac176058c2f6d33943195da555fa5e",
+    "line": 18,
+    "record_key": "Sentinel Sphere"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

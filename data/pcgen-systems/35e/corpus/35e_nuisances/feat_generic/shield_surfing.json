@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Shield Surfing",
+    "name": "Shield Surfing",
+    "description": "A character with this Feat is able to use a shield as a means of transportation under certain circumstances. Cinematic characters with this feat include the Elf Legolas.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Shield Proficiency"
+      },
+      {
+        "key": "PRECHECKBASE",
+        "value": "1,Reflex=2"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this Feat is able to use a shield as a means of transportation under certain circumstances. Cinematic characters with this feat include the Elf Legolas."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 49,
+    "record_key": "Shield Surfing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

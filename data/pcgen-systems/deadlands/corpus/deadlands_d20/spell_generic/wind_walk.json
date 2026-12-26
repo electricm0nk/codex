@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Wind Walk",
+    "name": "Wind Walk",
+    "description": "The caster and the caster's allies turn vaporous and travel fast.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "The character and (CASTERLEVEL/3) touched creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No and Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsuvwxyz"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster and the caster's allies turn vaporous and travel fast."
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 1099,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Shaman (DL)=7"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "The character and (CASTERLEVEL/3) touched creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No and Will negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsuvwxyz"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster and the caster's allies turn vaporous and travel fast."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Shaman (DL)=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 606,
+    "record_key": "Wind Walk"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

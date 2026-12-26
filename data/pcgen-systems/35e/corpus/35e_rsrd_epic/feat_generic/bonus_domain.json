@@ -1,0 +1,197 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicCleric",
+      "EpicMysticTheurge",
+      "HighProselytizer"
+    ],
+    "key": "Bonus Domain",
+    "name": "Bonus Domain",
+    "description": "You can choose an additional domain from your deity's domain list and use it as normal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Divine=9"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=21"
+      },
+      {
+        "key": "DESC",
+        "value": "You can choose an additional domain from your deity's domain list and use it as normal."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 282,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 778,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 935,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 64,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 560,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 717,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Divine=9"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=21"
+      },
+      {
+        "key": "DESC",
+        "value": "You can choose an additional domain from your deity's domain list and use it as normal."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCleric"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMysticTheurge"
+      },
+      {
+        "key": "TYPE",
+        "value": "HighProselytizer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 10,
+    "record_key": "Bonus Domain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

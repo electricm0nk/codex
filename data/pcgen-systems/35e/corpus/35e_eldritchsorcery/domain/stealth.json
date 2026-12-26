@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Stealth",
+    "name": "Stealth",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Hide|Move Silently"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "Hide and Move Silently are class skills."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Stealth=1|Expeditious Retreat|Stealth=2|Cat's Grace|Stealth=3|Displacement|Stealth=4|Freedom of Movement|Stealth=5|Invisibility (Greater)|Stealth=6|Mislead|Stealth=7|Invisibility (Mass)|Stealth=8|Sequester|Stealth=9|Mind Blank"
+      }
+    ],
+    "description": "Hide and Move Silently are class skills."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 30,
+    "record_key": "Stealth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

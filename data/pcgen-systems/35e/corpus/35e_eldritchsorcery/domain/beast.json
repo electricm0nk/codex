@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Beast",
+    "name": "Beast",
+    "raw_tokens": [
+      {
+        "key": "SAB",
+        "value": "Scent (Ex)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Scent as an extraordinary ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Beast=1|Claws of the Beast (ES)|Beast=2|Bull's Strength|Beast=3|Magic Fang (Greater)|Beast=4|Rage|Beast=5|Summon Animals|Beast=6|Hold Monster|Beast=7|Claws of Digging|Beast=8|Animal Shapes|Beast=9|Shapechange"
+      }
+    ],
+    "description": "You gain Scent as an extraordinary ability."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 16,
+    "record_key": "Beast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

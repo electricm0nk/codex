@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Mobility",
+    "name": "Mobility",
+    "description": "You get a +4 dodge bonus to Armor Class against attacks of opportunity caused when you move out of or within a threatened area.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.ModifyAC"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Dodge"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You get a +4 dodge bonus to Armor Class against attacks of opportunity caused when you move out of or within a threatened area."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 81,
+    "record_key": "Mobility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

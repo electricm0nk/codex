@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Specialist ~ Eclipse",
+    "name": "Specialist",
+    "description": "(3 CP). Specialist grants a +4 bonus on any one of the following checks: Grapple, Trip, Sunder, Disarm, Strength-based Overrun checks, or another specialty attack the GM allows.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Specialist ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Specialist grants a +4 bonus on any one of the following checks: Grapple, Trip, Sunder, Disarm, Strength-based Overrun checks, or another specialty attack the GM allows."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Specialist Combat Selection|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 237,
+    "record_key": "Specialist ~ Eclipse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

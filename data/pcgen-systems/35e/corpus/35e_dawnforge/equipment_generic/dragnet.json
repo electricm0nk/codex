@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Dragnet",
+    "name": "Dragnet",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dragnet"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Standard.Trueborn.Thrown"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "RANGE",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_equip_weap.lst",
+    "sha256": "ade1b1fef9c994a9bc3f22928d8a059b4b22c0deffd49f806fc27ddc49cc0977",
+    "line": 27,
+    "record_key": "Dragnet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

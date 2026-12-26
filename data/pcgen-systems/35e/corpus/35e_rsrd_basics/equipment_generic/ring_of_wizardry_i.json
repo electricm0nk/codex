@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Ring of Wizardry I",
+    "name": "Ring of Wizardry I",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Ring of Wizardry 01"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "20000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsIII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst",
+    "sha256": "96ba07aa564c1d358957a25c5324d4d3bdd0c06721fe6776eaf60c031d3d7eae",
+    "line": 183,
+    "record_key": "Ring of Wizardry I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

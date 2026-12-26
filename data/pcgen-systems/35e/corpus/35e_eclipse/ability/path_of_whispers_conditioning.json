@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Whispers ~ Conditioning",
+    "name": "Path of Whispers / Conditioning",
+    "description": "(+6 CP, Requires Subliminal). Longterm exposure to your art will have deep effects on the mind. Static art normally induces a particular belief, obsession, or compulsion. Performance art allows complete mental reprogramming, altering the victim' attitudes, alignment, and beliefs pretty much as desired as well as instilling compulsions, mental triggers, and split personalities, or wiping memories. Unfortunately, this requires months or years (for higher-level targets) to complete and can be temporarily resisted or overridden with Will Saves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Whispers ~ Conditioning"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_6b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfWhispers"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Whispers ~ Subliminal"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Subliminal). Longterm exposure to your art will have deep effects on the mind. Static art normally induces a particular belief, obsession, or compulsion. Performance art allows complete mental reprogramming, altering the victim' attitudes, alignment, and beliefs pretty much as desired as well as instilling compulsions, mental triggers, and split personalities, or wiping memories. Unfortunately, this requires months or years (for higher-level targets) to complete and can be temporarily resisted or overridden with Will Saves."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 393,
+    "record_key": "Path of Whispers ~ Conditioning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:36Z",
+  "data": {
+    "key": "Large Weapon Mastery",
+    "name": "Large Weapon Mastery",
+    "description": "You are exceptionaly deadly with this weapon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AssassinSpecialAbilities"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Assassin (CW)=2"
+      },
+      {
+        "key": "PRESIZEGTEQ",
+        "value": "L"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AssassinDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AssassinToHit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AssassinCritical|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are exceptionaly deadly with this weapon"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|WEAPONPROFICIENCY|EQUIPMENT[TYPE=Dagger]|Longsword|Rapier|Scimitar|Sword (Short)"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AssassinDamage|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|DAMAGE|AssassinDamage"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT|AssassinToHit"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|CRITMULTADD|AssassinCritical"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_feats_hidden.lst",
+    "sha256": "6f18cbd8751ec68d47a342dbed9d7a5107657a7cd2875757632f26cc0290d67f",
+    "line": 10,
+    "record_key": "Large Weapon Mastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

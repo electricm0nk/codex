@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Lesser Concussion",
+    "name": "Lesser Concussion",
+    "description": "Mentally pummel target for 1d6 damage.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Battle Mind=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Constitution"
+      },
+      {
+        "key": "COMPS",
+        "value": "Audible"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One individual"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdpsionics"
+      },
+      {
+        "key": "DESC",
+        "value": "Mentally pummel target for 1d6 damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_powers.lst",
+    "sha256": "24e6514c02ea9ab31d9c1b09c3d25affb42bfd8fab8875b0a49e806b993cc367",
+    "line": 37,
+    "record_key": "Lesser Concussion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

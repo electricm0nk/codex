@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Air Becomes Fist",
+    "name": "Air Becomes Fist",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "EleMage.EleVoidMage"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elemental Mage (Air),Elemental Mage (Earth),Elemental Mage (Fire),Elemental Mage (Water),Void Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Air"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Elemental"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One Creature (L or smaller)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "CT",
+        "value": "41"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "special"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignspells.lst",
+    "sha256": "ccf00974dbf39432ecbc93e403d5d65f83f8bb371c353ee42eb5935023cf1f07",
+    "line": 5,
+    "record_key": "Air Becomes Fist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

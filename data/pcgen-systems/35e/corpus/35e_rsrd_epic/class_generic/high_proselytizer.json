@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "High Proselytizer",
+    "name": "High Proselytizer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hig"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 77,
+        "head": "CLASS:High Proselytizer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Leadership,Epic Leadership"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:1,Knowledge (Religion)=24,Knowledge (Nature)=24],[PRESKILL:1,Diplomacy=12]"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=5"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "CLASS:High Proselytizer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Diplomacy|Heal|Knowledge (Arcana)|Knowledge (Religion)|Sense Motive|Spellcraft|TYPE=Craft|TYPE=Profession"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HPProsetilyze|ceil(CL/10)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|High Proselytizer ~ Proselytize"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "2:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=((var(\"CL=High Proselytizer\")+2)/4)|CASTERLEVEL=(TL)|Heal,16+WIS"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HPProsetilyzeDT|(CL+7)/10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|High Proselytizer ~ Deific Touch"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "4:REPEATLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|High Proselytizer Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HPProsetilyzeDW|(CL+5)/10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|High Proselytizer ~ Deific Word"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HPProsetilyzeDF|(CL+3)/10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|High Proselytizer ~ Deific Face"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HPProsetilyzeDA|(CL+1)/10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|High Proselytizer ~ Deific Aura"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 75,
+    "record_key": "High Proselytizer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

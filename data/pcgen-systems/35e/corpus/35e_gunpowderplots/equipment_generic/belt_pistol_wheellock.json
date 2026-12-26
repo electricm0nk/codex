@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:37Z",
+  "data": {
+    "key": "Belt Pistol - Wheellock",
+    "name": "Belt Pistol - Wheellock",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Belt Pistol - Wheellock"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Simple.Gunpowder.Wheellock.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "175"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d4"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "SPROP",
+        "value": " 1 charge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_equip_weap_ranged.lst",
+    "sha256": "c2a8a73552a3e77815fab18086822f7e98414c5fe088ab4914eabf94dcc34e59",
+    "line": 13,
+    "record_key": "Belt Pistol - Wheellock"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

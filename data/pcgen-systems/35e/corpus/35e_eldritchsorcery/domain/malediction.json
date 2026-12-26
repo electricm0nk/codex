@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Malediction",
+    "name": "Malediction",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "You may place a hex on one living creature touched.  The target takes a -2 profane penalty on attack rolls, checks, and saves for 1 minute.  This Supernatural ability may be used once per day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Malediction=1|Doom|Malediction=2|Touch of Idiocy|Malediction=3|Bestow Curse|Malediction=4|Paralyze|Malediction=5|Feeblemind|Malediction=6|Harm|Malediction=7|Symbol of Weakness|Malediction=8|Symbol of Insanity|Malediction=9|Imprisonment"
+      }
+    ],
+    "description": "You may place a hex on one living creature touched.  The target takes a -2 profane penalty on attack rolls, checks, and saves for 1 minute.  This Supernatural ability may be used once per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 24,
+    "record_key": "Malediction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

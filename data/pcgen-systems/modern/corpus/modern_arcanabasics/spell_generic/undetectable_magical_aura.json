@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Undetectable Magical Aura",
+    "name": "Undetectable Magical Aura",
+    "description": "Masks a magic item's aura from detection.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched weighing up to (CASTERLEVEL*5) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 136,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Masks a magic item's aura from detection.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 198,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This glamer allows you to mask a magic item's aura from detection. It fools detect magical aura spells such that the item appears nonmagical. If the object bearing undetectable magical aura has instant identify cast on it, the examiner recognizes that the aura is false and detects the object's actual qualities if he succeeds at a Will save. Focus: A small square of silk that must be passed over the object.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched weighing up to (CASTERLEVEL*5) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Masks a magic item's aura from detection.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This glamer allows you to mask a magic item's aura from detection. It fools detect magical aura spells such that the item appears nonmagical. If the object bearing undetectable magical aura has instant identify cast on it, the examiner recognizes that the aura is false and detects the object's actual qualities if he succeeds at a Will save. Focus: A small square of silk that must be passed over the object.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 58,
+    "record_key": "Undetectable Magical Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

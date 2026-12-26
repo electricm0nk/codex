@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Engineer",
+    "name": "Engineer",
+    "description": "The engineering profession attracts people who immerse themselves in building and tinkering with machinery more complicated than a simple tool, or constructing great edifices and public works.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 23+"
+      },
+      {
+        "key": "DESC",
+        "value": "The engineering profession attracts people who immerse themselves in building and tinkering with machinery more complicated than a simple tool, or constructing great edifices and public works."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Engineer Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 36,
+    "record_key": "Engineer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

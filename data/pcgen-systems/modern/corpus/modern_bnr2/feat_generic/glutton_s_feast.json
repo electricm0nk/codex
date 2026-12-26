@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Glutton's Feast",
+    "name": "Glutton's Feast",
+    "description": "By succumbing to gluttony during a specially prepared feast, you gain power.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ProfaneRitual"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Black Mass,Perdition's Prayer"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Arcane Lore)=5"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Gluttony Allegiance"
+      },
+      {
+        "key": "DESC",
+        "value": "By succumbing to gluttony during a specially prepared feast, you gain power."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 44,
+    "record_key": "Glutton's Feast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

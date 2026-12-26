@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Emotion",
+    "name": "Emotion",
+    "description": "This spell arouses a single emotion of your choice in the subjects. You can choose any one of the following versions:Despair The enchanted creatures suffer a -2 morale penalty to saving throws, attack rolls, ability checks, skill checks, and weapon damage rolls. Emotion:Despair dispels Emotion:Hope. Fear The enchanted creatures flee from you whenever they are in sight of you. Emotion:Fear dispels Emotion:Rage. Friendship The enchanted creatures react more positively toward others. Their attitude shifts to the next more favorable reaction (hostile to unfriendly, unfriendly to indifferent, indifferent to friendly, or friendly to helpful). Creatures involved in combat, however, continue to fight back normally. Emotion:Friendship dispels Emotion:Hate. Hate The enchanted creatures react more negatively toward others. Their attitude shifts to the next less favorable reaction (helpful to friendly, friendly to indifferent, indifferent to unfriendly, or unfriendly to hostile). Emotion:Hate dispels Emotion:Friendship. Hope The enchanted creatures gain a +2 morale bonus to saving throws, attack rolls, ability checks, skill checks, and weapon damage rolls. Emotion:Hope dispels Emotion:Despair. Rage The enchanted creatures gain a +2 morale bonus to Strength and Constitution scores, a +1 morale bonus on Will saves, and a -1 penalty to AC. They are compelled to fight heedless of danger. Emotion:Rage does not stack with barbarian Rage or with itself. Emotion:Rage dispels Emotion:Fear.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "All creatures in 15' radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell arouses a single emotion of your choice in the subjects. You can choose any one of the following versions:Despair The enchanted creatures suffer a -2 morale penalty to saving throws, attack rolls, ability checks, skill checks, and weapon damage rolls. Emotion:Despair dispels Emotion:Hope. Fear The enchanted creatures flee from you whenever they are in sight of you. Emotion:Fear dispels Emotion:Rage. Friendship The enchanted creatures react more positively toward others. Their attitude shifts to the next more favorable reaction (hostile to unfriendly, unfriendly to indifferent, indifferent to friendly, or friendly to helpful). Creatures involved in combat, however, continue to fight back normally. Emotion:Friendship dispels Emotion:Hate. Hate The enchanted creatures react more negatively toward others. Their attitude shifts to the next less favorable reaction (helpful to friendly, friendly to indifferent, indifferent to unfriendly, or unfriendly to hostile). Emotion:Hate dispels Emotion:Friendship. Hope The enchanted creatures gain a +2 morale bonus to saving throws, attack rolls, ability checks, skill checks, and weapon damage rolls. Emotion:Hope dispels Emotion:Despair. Rage The enchanted creatures gain a +2 morale bonus to Strength and Constitution scores, a +1 morale bonus on Will saves, and a -1 penalty to AC. They are compelled to fight heedless of danger. Emotion:Rage does not stack with barbarian Rage or with itself. Emotion:Rage dispels Emotion:Fear."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 58,
+    "record_key": "Emotion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

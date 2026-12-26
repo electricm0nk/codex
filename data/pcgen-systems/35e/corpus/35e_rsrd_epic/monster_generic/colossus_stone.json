@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Colossus (Stone)",
+    "name": "Colossus (Stone)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "30"
+      },
+      {
+        "key": "VISION",
+        "value": "Normal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|45|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Jump"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Antimagic Field|Immunity To Magic|Immunity To Magic|Shatter"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,8d6"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "DR",
+        "value": "10/Epic and Adamantine"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct (Mindless):64"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Construct"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "192"
+      },
+      {
+        "key": "CR",
+        "value": "24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(A-E)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 31,
+    "record_key": "Colossus (Stone)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

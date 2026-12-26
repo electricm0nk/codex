@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:59Z",
+  "data": {
+    "key": "Abyssal Vortex",
+    "name": "Abyssal Vortex",
+    "description": "Cone inflicts 10d4 acid damage, inflicts 2 negative levels, and stuns for 1d4 rounds",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Acid|Death|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, s"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cone"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous and (1+(CASTERLEVEL/3)) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DESC",
+        "value": "Cone inflicts 10d4 acid damage, inflicts 2 negative levels, and stuns for 1d4 rounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/bloodstone_press/spellbinders_sourcebook_2/spellbinder2_spells.lst",
+    "sha256": "6947426e150c99a6ceec0f74dcee9a5b8dc3e4d2b4f31d9659ab3d149ddc4deb",
+    "line": 6,
+    "record_key": "Abyssal Vortex"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

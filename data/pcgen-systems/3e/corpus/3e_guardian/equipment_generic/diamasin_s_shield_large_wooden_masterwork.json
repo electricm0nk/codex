@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:33Z",
+  "data": {
+    "key": "Diamasin's Shield (Large/Wooden/Masterwork)",
+    "name": "Diamasin's Shield (Large/Wooden/Masterwork)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield (Heavy)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Standard.Wooden.Elven.Masterwork"
+      },
+      {
+        "key": "COST",
+        "value": "157"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardianequiparmorshields.lst",
+    "sha256": "661d1e243ea715a968aa8084cf711756385ffb752958a8a60e257dc30a02b17d",
+    "line": 7,
+    "record_key": "Diamasin's Shield (Large/Wooden/Masterwork)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

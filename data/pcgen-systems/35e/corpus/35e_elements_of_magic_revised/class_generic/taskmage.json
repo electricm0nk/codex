@@ -1,0 +1,266 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Taskmage",
+    "name": "Taskmage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.EOM"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|((classlevel(\"APPLIEDAS=NONEPIC\")+3)*2)/5"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|TskMge"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 73,
+        "head": "CLASS:Taskmage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=ElementsOfMagic|Concentration|TYPE=Craft|Knowledge (arcana)|TYPE=Profession"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "CLASS:Taskmage",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "YES"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Taskmage|EOMCasterLevel"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Elements of Magic"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Expert Class Skills|10"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FamiliarLVL|(CL*3)/4"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EOMCasterLevel|(CL*3)/4"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CantripsPerDay|EOMCasterlevel/2+2"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BaseSpellPoints|5"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BaseSpellPoints|6"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BaseSpellPoints|6"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,100"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Mage"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spell Lists|6"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Magical Boon Moderate|1"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Magical Boon Moderate|1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Magical Boon Moderate|1"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Taskmage Feat|(CL+4)/4"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Taskmage Skill Mastery|CL/9"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_class_core.lst",
+    "sha256": "8b987ab5cd6090a03623147a43132d97b5807ac457363949ee43a4003dfa190b",
+    "line": 71,
+    "record_key": "Taskmage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

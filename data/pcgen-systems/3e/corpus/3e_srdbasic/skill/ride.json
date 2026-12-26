@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Ride",
+    "name": "Ride",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "ACHECK",
+        "value": "NONPROF"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdskillsii"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|SynergyBonus|PRESKILL:1,Handle Animal=5|TYPE=Synergy.STACK"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "If you are riding bareback, or attempt to ride a creature that is ill suited as a mount, you take a -5 penalty on Ride checks."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Ride|-5|TYPE=Circumstance|!PREITEM:1,TYPE=Saddle"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_skills.lst",
+    "sha256": "885925d9af96ae9f18b2df31a883c606300c27cdb184fe4922dac5128a96be4a",
+    "line": 90,
+    "record_key": "Ride"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

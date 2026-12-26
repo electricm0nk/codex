@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Politician",
+    "name": "Politician",
+    "description": "Politicians are born deal-makers. Usually found in thriving towns or municipalities, they may sometimes seize opportunities out on any frontier.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 21+"
+      },
+      {
+        "key": "DESC",
+        "value": "Politicians are born deal-makers. Usually found in thriving towns or municipalities, they may sometimes seize opportunities out on any frontier."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Politician Occupation Skills|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Politician Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 47,
+    "record_key": "Politician"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

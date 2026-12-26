@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Saddle Warrior",
+    "name": "Saddle Warrior",
+    "description": "You have a natural ability to fight from the saddle",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter.General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Skill Focus (Ride),Mounted Combat"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Ride=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a natural ability to fight from the saddle"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|2|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 35,
+    "record_key": "Saddle Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

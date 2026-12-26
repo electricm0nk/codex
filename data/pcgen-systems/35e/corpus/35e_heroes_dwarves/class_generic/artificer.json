@@ -1,0 +1,297 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Artificer",
+    "name": "Artificer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ArtF"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/dwarves_35e/heroes_dwarves_classes_35e.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Alchemy"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Scry"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ArtF"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 202,
+        "head": "CLASS:Artificer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Craft Magic Arms and Armor"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PREPROFWITHARMOR:1,TYPE.Heavy],[PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)]"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PREABILITY:1,CATEGORY=FEAT,Shield Proficiency],[PREPROFWITHSHIELD:1,TYPE.Shield,TYPE.Buckler,TYPE.Tower,TYPE.Light,TYPE.Heavy]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Craft (Armorsmithing)=9,Craft (Weaponsmithing)=9,Spellcraft=9"
+          },
+          {
+            "key": "PREWEAPONPROF",
+            "value": "2,TYPE.Simple,TYPE.Martial"
+          }
+        ]
+      },
+      {
+        "line": 204,
+        "head": "CLASS:Artificer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Knowledge (arcana)|TYPE=Profession|Scry|Spellcraft|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Magical Craftsman"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Curse Resistance"
+          }
+        ]
+      },
+      {
+        "line": 207,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Magical Familiarity"
+          }
+        ]
+      },
+      {
+        "line": 208,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 209,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MagicDecon|25"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Magical Deconstruction"
+          }
+        ]
+      },
+      {
+        "line": 210,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MagicDecon|25"
+          }
+        ]
+      },
+      {
+        "line": 212,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "10+INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MagicDecon|25"
+          }
+        ]
+      },
+      {
+        "line": 214,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spell Absorption"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_classes.lst",
+    "sha256": "7f1581e8c5ba98b5530bfda8afd5188bddd7126685cc94fc05367c4bcc279deb",
+    "line": 200,
+    "record_key": "Artificer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

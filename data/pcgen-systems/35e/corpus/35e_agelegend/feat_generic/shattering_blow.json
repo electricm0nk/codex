@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Shattering Blow",
+    "name": "Shattering Blow",
+    "description": "You know the weaknesses of weapons, especially those forged of ice",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Improved Sunder,Power Attack"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Skyhome)"
+      },
+      {
+        "key": "DESC",
+        "value": "You know the weaknesses of weapons, especially those forged of ice"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 78,
+    "record_key": "Shattering Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

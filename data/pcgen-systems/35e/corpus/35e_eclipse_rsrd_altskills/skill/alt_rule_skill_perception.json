@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Perception",
+    "name": "Perception",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Perception"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Perception"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Search, Spot, Listen, and (for that matter) smell checks. Optionally, characters with at least (Level) ranks in Perception may receive a +1 Synergy Bonus on Reflex Saves. Perception is so useful that it doesn't really need sweetening, but that seems reasonable."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 21,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Perception|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Perception),Full Skill Buy (Alt Rule Skill ~ Perception)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Perception"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Perception"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Search, Spot, Listen, and (for that matter) smell checks. Optionally, characters with at least (Level) ranks in Perception may receive a +1 Synergy Bonus on Reflex Saves. Perception is so useful that it doesn't really need sweetening, but that seems reasonable."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Perception|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Perception),Full Skill Buy (Alt Rule Skill ~ Perception)"
+      }
+    ],
+    "description": "Includes Search, Spot, Listen, and (for that matter) smell checks. Optionally, characters with at least (Level) ranks in Perception may receive a +1 Synergy Bonus on Reflex Saves. Perception is so useful that it doesn't really need sweetening, but that seems reasonable."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 16,
+    "record_key": "Alt Rule Skill ~ Perception"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

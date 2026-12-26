@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Perform (Percussion Instruments)",
+    "name": "Perform (Percussion Instruments)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Perform (Percussion Instruments)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillTotal|skillinfo(\"TOTAL\",\"Perform (Percussion Instruments)\")|TYPE=PerformSkill|PREABILITY:1,CATEGORY=Special Ability,TYPE.MysticArtistDefault"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_mods.lst",
+    "sha256": "858b8e47df370c50ead8b58b6cde30ce1ddc3b98a272bc995fb63deafb5b1ca4",
+    "line": 95,
+    "record_key": "Perform (Percussion Instruments).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

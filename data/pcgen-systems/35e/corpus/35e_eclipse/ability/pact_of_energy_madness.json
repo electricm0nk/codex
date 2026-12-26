@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Energy ~ Madness",
+    "name": "Pact of Energy / Madness",
+    "description": "stems from truly unnatural magic. A character who spends more than his or her (Wis Score) in Power on Witchery each day goes just a little bit nuts. While it starts off as mere eccentricity, this grows a bit towards true insanity each time the character overspends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Energy ~ Madness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_3b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "stems from truly unnatural magic. A character who spends more than his or her (Wis Score) in Power on Witchery each day goes just a little bit nuts. While it starts off as mere eccentricity, this grows a bit towards true insanity each time the character overspends."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 640,
+    "record_key": "Pact ~ Energy ~ Madness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

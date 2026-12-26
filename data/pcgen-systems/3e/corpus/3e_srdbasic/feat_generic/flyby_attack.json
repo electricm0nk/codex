@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Flyby Attack",
+    "name": "Flyby Attack",
+    "description": "When flying, the creature can take a move action (including a dive) and another standard action at any point during the move.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Dragon"
+      },
+      {
+        "key": "PREMOVE",
+        "value": "1,Fly=1"
+      },
+      {
+        "key": "DESC",
+        "value": "When flying, the creature can take a move action (including a dive) and another standard action at any point during the move."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats_monster.lst",
+    "sha256": "2a6842b08842ed0bb4577f7d9903797596a19f00ed9317b3fcb1f398c1f460e3",
+    "line": 7,
+    "record_key": "Flyby Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

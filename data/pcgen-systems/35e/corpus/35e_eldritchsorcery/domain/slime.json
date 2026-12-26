@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Slime",
+    "name": "Slime",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|Rebuke Ooze"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can summon level-equivalent oozes rather than fiendish or celestial monsters with your Summon Monster spells.  Also you can rebuke or command oozes as an evil cleric rebukes undead.  You can use this ability a number of times per day equal to 3 + your Charisma modifier."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Slime=1|Green Water|Slime=2|Ooze Bolt|Slime=3|Muck|Slime=4|Mucus Mask|Slime=5|Slime Bucket|Slime=6|Turn to Ooze|Slime=7|Slimeball|Slime=8|Word of Chaos|Slime=9|Summon Monster IX"
+      }
+    ],
+    "description": "You can summon level-equivalent oozes rather than fiendish or celestial monsters with your Summon Monster spells.  Also you can rebuke or command oozes as an evil cleric rebukes undead.  You can use this ability a number of times per day equal to 3 + your Charisma modifier."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 29,
+    "record_key": "Slime"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

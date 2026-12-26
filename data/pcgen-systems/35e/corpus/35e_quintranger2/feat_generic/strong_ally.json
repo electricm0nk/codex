@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Strong Ally",
+    "name": "Strong Ally",
+    "description": "Your animal companion is more powerful than that of other rangers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Animal Companion"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "2,CHECKMULT,CATEGORY=FEAT,Strong Ally"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your animal companion is more powerful than that of other rangers."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerAnimalCompanionLVL|-(var(\"CL=Ranger\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVL|var(\"CL=Ranger\")+var(\"CL=The Bowman\")+var(\"CL=The Chameleon\")+var(\"CL=King of the Wilderness\")+var(\"CL=The Mighty Hunter\")+var(\"CL=The Obsessed Hunter\")+var(\"CL=The Wolf Master\")-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVL|2|PREABILITY:2,CHECKMULT,CATEGORY=FEAT,Strong Ally"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_feats.lst",
+    "sha256": "7bba6316ae4a4510b2f5bd9219bf0fae397d340a017e418858bc32fbba302d69",
+    "line": 37,
+    "record_key": "Strong Ally"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

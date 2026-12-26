@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Butcher",
+    "name": "Butcher",
+    "description": "Butcher allows a body - ranging from that of a squirrel up to that of a rhinoceros (a whale or dinosaur may take several castings) to be cut up, deboned, and reduced to chops, slices, sausages, and assorted meat by-products in short order - in fact, in only one-quarter of the usual time, with very little mess, and with a simple knife. While this is useful to hunters, butchers, and similar individuals - who will be able to produce the freshest, tastiest, cuts with little effort [and without spending a lot of time surrounded by meat and covered in insect and predator-attracting blood] - adventurers occasionally use it to dispose of inconvenient corpses as well.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One dead body"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Butcher allows a body - ranging from that of a squirrel up to that of a rhinoceros (a whale or dinosaur may take several castings) to be cut up, deboned, and reduced to chops, slices, sausages, and assorted meat by-products in short order - in fact, in only one-quarter of the usual time, with very little mess, and with a simple knife. While this is useful to hunters, butchers, and similar individuals - who will be able to produce the freshest, tastiest, cuts with little effort [and without spending a lot of time surrounded by meat and covered in insect and predator-attracting blood] - adventurers occasionally use it to dispose of inconvenient corpses as well."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 633,
+    "record_key": "Butcher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,254 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Sailor",
+    "name": "Sailor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")-1)/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|sv4"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 81,
+        "head": "CLASS:Sailor",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Intuit Direction|Jump|Knowledge (Nature)|Literacy|PROFESSION (SAILOR)|Speak Language|Spot|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sailor Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailor Weapon Bonus|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Climb,Profession (Sailor),Use Rope|2"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Feat|AUTOMATIC|Improvised Weapon"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailor Weapon Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Extraordinary Tolerance"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DirtyBlow|(CL-4)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dirty Blow"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailor Weapon Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Feat|AUTOMATIC|Superior Improvised Weapon"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailor Weapon Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Follow Up Strike"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Extraordinary Balance"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailor Weapon Bonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Improved Evasion"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereign_classes.lst",
+    "sha256": "deaaba8a82d0b49d3f49aa8fbaf781b100c36cd7e13f70fcf68a2aff5905a762",
+    "line": 79,
+    "record_key": "Sailor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

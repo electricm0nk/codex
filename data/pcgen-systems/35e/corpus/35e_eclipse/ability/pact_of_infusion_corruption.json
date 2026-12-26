@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Infusion ~ Corruption",
+    "name": "Pact of Infusion / Corruption",
+    "description": "gradually transforms the Witch into a fitting host as he or she goes up in level. Aside from the physical transformation, the GM gets 2 CP out of the character's pool every level to spend on whatever he or she pleases. Fortunately, the GM actually spends 3 CP, meaning the player gets a small bonus overall. Of course, gradually transforming into an alien being makes you stand out a bit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Infusion ~ Corruption"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_2u"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "gradually transforms the Witch into a fitting host as he or she goes up in level. Aside from the physical transformation, the GM gets 2 CP out of the character's pool every level to spend on whatever he or she pleases. Fortunately, the GM actually spends 3 CP, meaning the player gets a small bonus overall. Of course, gradually transforming into an alien being makes you stand out a bit."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 631,
+    "record_key": "Pact ~ Infusion ~ Corruption"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

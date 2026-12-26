@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ranger",
+    "name": "Ranger",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Ranger",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Urban Lore"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 93,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|TT Ranger Choice|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|.CLEAR.Track"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)|Shield Proficiency|Simple Weapon Proficiency"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_classes.lst",
+    "sha256": "8d54d5f02d71eba875016cb51aba275d2d163409381661b31ab578ae90fd9113",
+    "line": 92,
+    "record_key": "CLASS:Ranger.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

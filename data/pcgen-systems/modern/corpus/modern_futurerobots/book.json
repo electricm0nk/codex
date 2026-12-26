@@ -1,0 +1,172 @@
+{
+  "campaign": "Future - Robots",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "futurerobots_kits.lst",
+      "futurerobots_profs_armor.lst",
+      "futurerobots_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_kits.lst": {
+        "rows": 65,
+        "tag": "KIT"
+      },
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_weaponprofs.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_abilities.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_classes.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equip_robotics.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equipmods.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_kits.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_profs_armor.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_races.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_templates.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_futurerobots",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 247,
+      "pcgen": 247
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 44,
+      "pcgen": 44
+    },
+    "monster": {
+      "excluded": {},
+      "held": 45,
+      "pcgen": 45
+    },
+    "race": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 364,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Future - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics.pcc",
+      "status": "held:modern_futurebasics"
+    },
+    {
+      "campaign": "MSRD - Future",
+      "path": "modern/wizards_of_the_coast/msrd/future/msrd_future.pcc",
+      "status": "campaign:modern_msrd_future"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "futurerobots_classes.lst:12",
+        "futurerobots_classes.lst:13"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "futurerobots_classes.lst:11",
+        "futurerobots_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 40,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|SkillChipSoftware1|SkillChipSoftware2|SkillChipSoftware3|SkillChipSoftware4|SkillChipSoftware5|SkillChipSoftware6|SkillChipSoftware7|SkillChipSoftware8"
+      },
+      {
+        "line": 41,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|SkillProgitSoftware4|SkillProgitSoftware8|SkillProgitSoftware12"
+      },
+      {
+        "line": 42,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|SkillNetSoftware4|SkillNetSoftware8|SkillNetSoftware12"
+      },
+      {
+        "line": 43,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|LocomotionWalk|LocomotionFly|LocomotionSwim"
+      },
+      {
+        "line": 44,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|FeatSoftware"
+      }
+    ],
+    "source_rows": 368
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_kits.lst\"",
+      "what": "65 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_weaponprofs.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_weaponprofs.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HIDETYPE):' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots.pcc\"",
+      "what": "5 .pcc rule line(s) (HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots.pcc"
+    }
+  ]
+}

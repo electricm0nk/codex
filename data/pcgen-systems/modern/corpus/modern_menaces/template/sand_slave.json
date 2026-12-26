@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Sand Slave",
+    "name": "Sand Slave",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10|PREMOVE:1,Walk=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Swim|10|PREMOVE:1,Swim=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Climb|10|PREMOVE:1,Climb=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Burrow|10|PREMOVE:1,Burrow=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Fly|10|PREMOVE:1,Fly=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|4|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElectricityResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealingRate|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing|Fortification|Fugue|Hot Running|Immunity To Disease|Immunity To Poison|Network Mind|Resistance To Electricity|Self-Destruct|Stasis|Telepathy"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_templates.lst",
+    "sha256": "426183117e8fbaf0dd6c3499de35a29c8016d5c8e69ee6e09eff2877174a2b03",
+    "line": 11,
+    "record_key": "Sand Slave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

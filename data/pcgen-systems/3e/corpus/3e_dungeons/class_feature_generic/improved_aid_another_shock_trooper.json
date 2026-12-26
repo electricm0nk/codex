@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:46Z",
+  "data": {
+    "key": "Improved Aid Another ~ Shock Trooper",
+    "name": "Improved Aid Another",
+    "description": "+4 vs. size large or bigger",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Aid Another ~ Shock Trooper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 vs. size large or bigger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "588330803d02a81ec923abcb9e60e164e32fd8aaef17a49c8da089cf7abe17da",
+    "line": 20,
+    "record_key": "Improved Aid Another ~ Shock Trooper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

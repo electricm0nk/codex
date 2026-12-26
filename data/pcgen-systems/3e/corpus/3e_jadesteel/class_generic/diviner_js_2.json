@@ -1,0 +1,202 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Diviner ~JS",
+    "name": "Diviner ~JS",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Divination)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=8,Scry=8"
+      },
+      {
+        "key": "PRESPELLSCHOOL",
+        "value": "7,Divination=3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 44,
+        "head": "CLASS:Diviner ~JS",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Decipher Script|Gather Information|TYPE=Knowledge|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "CLASS:Diviner ~JS",
+        "raw_tokens": [
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Augury"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Insight %|DivInsight"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DivInsight|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DivInsight|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Divination"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Inspiration %|Inspiration"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Inspiration|(CL-1)/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Inspiration|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Find The Path"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelclasses.lst",
+    "sha256": "6f834705f69ab843c7c29cc07a1a5a434fb7cc001bf714d90ccca9e8b849ccaf",
+    "line": 42,
+    "record_key": "Diviner ~JS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

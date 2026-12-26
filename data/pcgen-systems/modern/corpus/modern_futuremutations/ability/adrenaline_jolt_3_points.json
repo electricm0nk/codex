@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:49Z",
+  "data": {
+    "key": "Adrenaline Jolt (3 points)",
+    "name": "Adrenaline Jolt (3 points)",
+    "description": "Increase either your Strength or your Dexterity by 1d4+1 points for %1 rounds once/day",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Adrenaline Jolt"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MinorMutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Increase either your Strength or your Dexterity by 1d4+1 points for %1 rounds once/day|3+CON"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Adrenaline Jolt (Strength)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Adrenaline Jolt (Dexterity)"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_feats.lst",
+    "sha256": "da5ab48e408d9ad4467ccab8caea8a2c92b3aaaefb7572c0213ba9663b7e8e81",
+    "line": 21,
+    "record_key": "Adrenaline Jolt (3 points)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

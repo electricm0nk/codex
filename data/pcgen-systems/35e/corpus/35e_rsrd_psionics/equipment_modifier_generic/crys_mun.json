@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "CRYS_MUN",
+    "name": "Crystal (Mundane)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "CRYS_MUN"
+      },
+      {
+        "key": "TYPE",
+        "value": "MasterworkQuality.Weapon.Armor.Shield.Ammunition.BaseMaterial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Crystal.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "MWORKW,MWORKA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1|TYPE=ENHANCEMENT|PRETYPE:1,ARMOR"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.WEAPON|300"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.ARMOR|150"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.SHIELD|150"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.AMMUNITION|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1|TYPE=ENHANCEMENT|PRETYPE:1,WEAPON,AMMUNITION"
+      },
+      {
+        "key": "SPROP",
+        "value": "25hp/inch and 8 hardness"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equipmods.lst",
+    "sha256": "d5e423b71b458b554bb4c49b06115323c62870b1a3916cf302122f92c359614b",
+    "line": 15,
+    "record_key": "CRYS_MUN"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

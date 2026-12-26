@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Unplug Drains",
+    "name": "Unplug Drains",
+    "description": "Unplug Drains does just that, sending a rotating telekinetic force with a strength equal to one-half the user's intelligence speeding through a length of pipe. Pipes larger than six inches in diameter, longer than a hundred feet, or extremely solidly plugged, may require repeated applications. Adventurers, of course, are noted for using it in unintended ways - to spray tubes full of oil or greek fire upon enemies, to clear fouled guns and cannon, and even [in a few cases] as an attack on the digestive system [personally I don't let this work, but your tastes may differ].",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Unplug Drains does just that, sending a rotating telekinetic force with a strength equal to one-half the user's intelligence speeding through a length of pipe. Pipes larger than six inches in diameter, longer than a hundred feet, or extremely solidly plugged, may require repeated applications. Adventurers, of course, are noted for using it in unintended ways - to spray tubes full of oil or greek fire upon enemies, to clear fouled guns and cannon, and even [in a few cases] as an attack on the digestive system [personally I don't let this work, but your tastes may differ]."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 629,
+    "record_key": "Unplug Drains"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "SPIKES~GA",
+    "name": "Spikes",
+    "description": "Can launch a deadly spike from magazines on its wrists",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPIKES~GA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Can launch a deadly spike from magazines on its wrists"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_race.lst",
+    "sha256": "0264974e9be7109cb6e1c4b26296626cc8be448c98e7b47e1aeba6c0b8dd3bbd",
+    "line": 18,
+    "record_key": "SPIKES~GA"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

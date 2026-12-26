@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:14Z",
+  "data": {
+    "key": "Armor Padding (Large)",
+    "name": "Armor Padding (Large)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Shirt"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PCGen Docs - PCGen OGC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/pcgen/fantasy/pcgen_ogc_equip.lst",
+    "sha256": "68f66494b9a32ec2c0e1e4192936d677b4568ff911515dae86eafb290e1dde5e",
+    "line": 27,
+    "record_key": "Armor Padding (Large)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

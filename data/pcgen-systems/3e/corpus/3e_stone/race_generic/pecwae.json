@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Pecwae",
+    "name": "Pecwae",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Elemental Mage (Earth)"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Bahk,Elder Speak,Fae"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Listen,Move Silently,Wilderness Lore|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Tirniv|Twithil"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SAB",
+        "value": "Speak with Animals at will"
+      },
+      {
+        "key": "SAB",
+        "value": "Sprint 1/day for 1 minute"
+      },
+      {
+        "key": "SAB",
+        "value": "+1 Spellcasting bonus to Earth Magic"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|Speak with Animals"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignraces.lst",
+    "sha256": "e325d20a3faea5ffdeedae68341936ffd64407bd8f3bf3d166b3c7c9655037fe",
+    "line": 6,
+    "record_key": "Pecwae"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,274 @@
+{
+  "campaign": "Paradigm Concepts - Codex Arcanis",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "ca_abilitycategories.lst",
+      "codexarcanis_bioset.lst",
+      "codexarcanis_weapprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/paradigm_concepts/arcanis/codex_arcanis/ca_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_bioset.lst": {
+        "rows": 58,
+        "tag": "BIOSET"
+      },
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_weapprofs.lst": {
+        "rows": 7,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/paradigm_concepts/arcanis/codex_arcanis/ca_abilitycategories.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_bioset.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_deities.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_domains.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_equip.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_equipmods.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats_val.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_language.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_races.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_skills.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_templates.lst",
+      "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_weapprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_codexarcanis",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "deity": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "domain": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "feat": {
+      "excluded": {},
+      "held": 74,
+      "pcgen": 74
+    },
+    "language": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    },
+    "race": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "skill": {
+      "excluded": {},
+      "held": 92,
+      "pcgen": 92
+    },
+    "spell": {
+      "excluded": {},
+      "held": 28,
+      "pcgen": 28
+    },
+    "template": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": false,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 18,
+    "pi_review": "not needed",
+    "records_processed": 714,
+    "records_redacted": 142,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis.pcc",
+  "rows": {
+    "mod_rows_as_records": 353,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      ".FORGET row (it removes an object; no record of its own)": [
+        "codexarcanis_feats.lst:43"
+      ],
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "codexarcanis_classes.lst:106",
+        "codexarcanis_classes.lst:107",
+        "codexarcanis_classes.lst:108",
+        "codexarcanis_classes.lst:109",
+        "codexarcanis_classes.lst:11",
+        "codexarcanis_classes.lst:110",
+        "codexarcanis_classes.lst:12",
+        "codexarcanis_classes.lst:121",
+        "codexarcanis_classes.lst:122",
+        "codexarcanis_classes.lst:123",
+        "codexarcanis_classes.lst:124",
+        "codexarcanis_classes.lst:125",
+        "codexarcanis_classes.lst:126",
+        "codexarcanis_classes.lst:127",
+        "codexarcanis_classes.lst:13",
+        "codexarcanis_classes.lst:138",
+        "codexarcanis_classes.lst:139",
+        "codexarcanis_classes.lst:14",
+        "codexarcanis_classes.lst:140",
+        "codexarcanis_classes.lst:141",
+        "codexarcanis_classes.lst:142",
+        "codexarcanis_classes.lst:143",
+        "codexarcanis_classes.lst:144",
+        "codexarcanis_classes.lst:145",
+        "codexarcanis_classes.lst:146",
+        "codexarcanis_classes.lst:147",
+        "codexarcanis_classes.lst:148",
+        "codexarcanis_classes.lst:149",
+        "codexarcanis_classes.lst:15",
+        "codexarcanis_classes.lst:160",
+        "codexarcanis_classes.lst:161",
+        "codexarcanis_classes.lst:162",
+        "codexarcanis_classes.lst:163",
+        "codexarcanis_classes.lst:164",
+        "codexarcanis_classes.lst:165",
+        "codexarcanis_classes.lst:166",
+        "codexarcanis_classes.lst:167",
+        "codexarcanis_classes.lst:168",
+        "codexarcanis_classes.lst:169",
+        "codexarcanis_classes.lst:170",
+        "codexarcanis_classes.lst:181",
+        "codexarcanis_classes.lst:182",
+        "codexarcanis_classes.lst:183",
+        "codexarcanis_classes.lst:184",
+        "codexarcanis_classes.lst:185",
+        "codexarcanis_classes.lst:24",
+        "codexarcanis_classes.lst:25",
+        "codexarcanis_classes.lst:26",
+        "codexarcanis_classes.lst:27",
+        "codexarcanis_classes.lst:28",
+        "codexarcanis_classes.lst:37",
+        "codexarcanis_classes.lst:38",
+        "codexarcanis_classes.lst:39",
+        "codexarcanis_classes.lst:40",
+        "codexarcanis_classes.lst:41",
+        "codexarcanis_classes.lst:42",
+        "codexarcanis_classes.lst:51",
+        "codexarcanis_classes.lst:52",
+        "codexarcanis_classes.lst:53",
+        "codexarcanis_classes.lst:54",
+        "codexarcanis_classes.lst:55",
+        "codexarcanis_classes.lst:64",
+        "codexarcanis_classes.lst:73",
+        "codexarcanis_classes.lst:74",
+        "codexarcanis_classes.lst:75",
+        "codexarcanis_classes.lst:76",
+        "codexarcanis_classes.lst:77",
+        "codexarcanis_classes.lst:78",
+        "codexarcanis_classes.lst:87",
+        "codexarcanis_classes.lst:88",
+        "codexarcanis_classes.lst:89",
+        "codexarcanis_classes.lst:90",
+        "codexarcanis_classes.lst:91",
+        "codexarcanis_classes.lst:92",
+        "codexarcanis_classes.lst:93",
+        "codexarcanis_classes.lst:94",
+        "codexarcanis_classes.lst:95",
+        "codexarcanis_classes.lst:96",
+        "codexarcanis_classes.lst:97"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "codexarcanis_classes.lst:10",
+        "codexarcanis_classes.lst:103",
+        "codexarcanis_classes.lst:105",
+        "codexarcanis_classes.lst:116",
+        "codexarcanis_classes.lst:118",
+        "codexarcanis_classes.lst:120",
+        "codexarcanis_classes.lst:133",
+        "codexarcanis_classes.lst:135",
+        "codexarcanis_classes.lst:137",
+        "codexarcanis_classes.lst:155",
+        "codexarcanis_classes.lst:157",
+        "codexarcanis_classes.lst:159",
+        "codexarcanis_classes.lst:176",
+        "codexarcanis_classes.lst:178",
+        "codexarcanis_classes.lst:180",
+        "codexarcanis_classes.lst:21",
+        "codexarcanis_classes.lst:23",
+        "codexarcanis_classes.lst:34",
+        "codexarcanis_classes.lst:36",
+        "codexarcanis_classes.lst:48",
+        "codexarcanis_classes.lst:50",
+        "codexarcanis_classes.lst:61",
+        "codexarcanis_classes.lst:63",
+        "codexarcanis_classes.lst:70",
+        "codexarcanis_classes.lst:72",
+        "codexarcanis_classes.lst:8",
+        "codexarcanis_classes.lst:84",
+        "codexarcanis_classes.lst:86"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 822
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/paradigm_concepts/arcanis/codex_arcanis/ca_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/paradigm_concepts/arcanis/codex_arcanis/ca_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_bioset.lst\"",
+      "what": "58 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_bioset.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_weapprofs.lst\"",
+      "what": "7 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_weapprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_codexarcanis -path '*_mod/*.json' | wc -l",
+      "what": "353 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "codexarcanis_classes.lst"
+    }
+  ]
+}

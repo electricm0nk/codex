@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Adept ~ Summon Familiar",
+    "name": "Summon Familiar",
+    "description": "At 2nd level, an adept can call a familiar, just as a sorcerer or wizard can. See the sidebar on page 52 of the Player's Handbook for more information.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Adept ~ Summon Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.AdeptClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, an adept can call a familiar, just as a sorcerer or wizard can. See the sidebar on page 52 of the Player's Handbook for more information."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Familiar (Base)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarLVL|AdeptLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "NPCClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 603,
+    "record_key": "Adept ~ Summon Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

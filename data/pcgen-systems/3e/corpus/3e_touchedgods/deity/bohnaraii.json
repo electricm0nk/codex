@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Bohnaraii",
+    "name": "Bohnaraii",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Good,Luck,Nobility-p|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "DESC",
+        "value": "Patroness of Nobility"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Large hands between which stands a bearded man in a loincloth with upraised hands."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Penumbra"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Rapier"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ],
+    "description": "Patroness of Nobility"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsdeities.lst",
+    "sha256": "cdcc35a964dd6c2baba282c7c8e20bb3ea07ac4711506836b93e4724a730608e",
+    "line": 9,
+    "record_key": "Bohnaraii"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

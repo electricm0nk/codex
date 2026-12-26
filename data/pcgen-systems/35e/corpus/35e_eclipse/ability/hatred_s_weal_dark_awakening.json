@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hatred's Weal ~ Dark Awakening",
+    "name": "Hatred's Weal / Dark Awakening",
+    "description": "(6 CP). You may gradually infuse one or more corpses with negative energy, transforming them into undead with a maximum Challenge Rating equal to (Intensity) and a Hit Die total equal to (Magnitude). This process requires at least three days, but does provide some influence over such creations: the user may employ social skills such as Diplomacy to influence undead created in this fashion and they have a base attitude of Neutral towards him or her. As a note, this ability also allows the user to return as an undead three days to a week after being killed. The user must sacrifice character levels to apply an undead template of his or her choice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hatred's Weal ~ Dark Awakening"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_2a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HatredsWeal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Channeling ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may gradually infuse one or more corpses with negative energy, transforming them into undead with a maximum Challenge Rating equal to (Intensity) and a Hit Die total equal to (Magnitude). This process requires at least three days, but does provide some influence over such creations: the user may employ social skills such as Diplomacy to influence undead created in this fashion and they have a base attitude of Neutral towards him or her. As a note, this ability also allows the user to return as an undead three days to a week after being killed. The user must sacrifice character levels to apply an undead template of his or her choice."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 103,
+    "record_key": "Hatred's Weal ~ Dark Awakening"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

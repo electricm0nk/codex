@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Inspiring Word",
+    "name": "Innate Enchantment / Inspiring Word",
+    "description": "provides a +1 Morale Bonus on saves, attacks, checks, and damage (Unlimited Use-Activated, L1 at CL1, Personal Only, 1400 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Inspiring Word"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Inspiring Word"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "provides a +1 Morale Bonus on saves, attacks, checks, and damage (Unlimited Use-Activated, L1 at CL1, Personal Only, 1400 GP)."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT,DAMAGE|1|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|1|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.AdeptChoice|1|TYPE=Morale"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 108,
+    "record_key": "Innate Enchantment ~ L1 ~ Inspiring Word"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

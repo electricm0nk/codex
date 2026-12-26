@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mental Barrier",
+    "name": "Mental Barrier",
+    "description": "Construct of dissembling thoughts that shields the mind",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Defense Mode"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Defense Mode"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccombat"
+      },
+      {
+        "key": "DESC",
+        "value": "Construct of dissembling thoughts that shields the mind|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 623,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A manifester can raise mental barrier as a reaction in response to a psionic attack mode, even if he or she has already taken the full allotment of actions for the round (unless the manifester is flat-footed or out of power points). Cross-reference this defense with the attack mode on Table: Psionic Combat DC Modifiers to get the appropriate modifier to the Will save DC. The manifester also gains mental hardness 2, which is applied against any temporary ability damage dealt by the attack mode if the manifester fails his or her Will save (except against id insinuation).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Defense Mode"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Defense Mode"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccombat"
+      },
+      {
+        "key": "DESC",
+        "value": "Construct of dissembling thoughts that shields the mind|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A manifester can raise mental barrier as a reaction in response to a psionic attack mode, even if he or she has already taken the full allotment of actions for the round (unless the manifester is flat-footed or out of power points). Cross-reference this defense with the attack mode on Table: Psionic Combat DC Modifiers to get the appropriate modifier to the Will save DC. The manifester also gains mental hardness 2, which is applied against any temporary ability damage dealt by the attack mode if the manifester fails his or her Will save (except against id insinuation).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 322,
+    "record_key": "Mental Barrier"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

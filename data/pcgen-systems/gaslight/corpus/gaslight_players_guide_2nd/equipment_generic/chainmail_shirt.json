@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Chainmail Shirt",
+    "name": "Chainmail Shirt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chainmail Shirt"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Suit.Archaic"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.217"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)|TYPE=Armor.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_equipment.lst",
+    "sha256": "cfdffbfa8fca14ed9bf53d8eef30f38b1f505fa7d95e3f38e3df6ea613183888",
+    "line": 34,
+    "record_key": "Chainmail Shirt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

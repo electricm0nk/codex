@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Weapon Familiarity (Dwarven weapons)",
+    "name": "Weapon Familiarity (Dwarven weapons)",
+    "description": "Dwonomes raised in a dwarven community may treat dwarven waraxes and dwarven urgroshes as martial weapon, rather than exotic weapons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DwonomeFamiliarity"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Dwonomes raised in a dwarven community may treat dwarven waraxes and dwarven urgroshes as martial weapon, rather than exotic weapons."
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Urgrosh (Dwarven),Waraxe (Dwarven)=Martial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_race.lst",
+    "sha256": "d88082144ad43944e3449b40dbfba5751bca5079f55afa580dcb160a25910770",
+    "line": 10,
+    "record_key": "Weapon Familiarity (Dwarven weapons)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Belt (Monk's)",
+    "name": "Belt (Monk's)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Belt, Monk's"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Belt"
+      },
+      {
+        "key": "COST",
+        "value": "13000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsV"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Monk ~ AC Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk ~ Unarmed Damage"
+      },
+      {
+        "key": "BONUS",
+        "value": "UDAM|CLASS.Monk|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkACLVL|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistAttack|1|PREABILITY:1,CATEGORY=FEAT,Stunning Fist"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkUnarmedDamageLVL|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst",
+    "sha256": "96ba07aa564c1d358957a25c5324d4d3bdd0c06721fe6776eaf60c031d3d7eae",
+    "line": 1246,
+    "record_key": "Belt (Monk's)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

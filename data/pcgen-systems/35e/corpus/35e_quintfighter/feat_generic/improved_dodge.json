@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Improved Dodge",
+    "name": "Improved Dodge",
+    "description": "Your ability to dodge all opponents in battle has saved your life more times than you care to remember.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Dodge,Lightning Reflexes"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ability to dodge all opponents in battle has saved your life more times than you care to remember."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "bdb72b2f11bedd3ae0dedeb1d91e15400ca3198fafe6b3835ba36577a6e9e73e",
+    "line": 21,
+    "record_key": "Improved Dodge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

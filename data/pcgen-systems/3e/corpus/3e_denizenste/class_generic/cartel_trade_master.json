@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:33Z",
+  "data": {
+    "key": "Cartel Trade Master",
+    "name": "Cartel Trade Master",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25, 26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|CTM"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 35,
+        "head": "CLASS:Cartel Trade Master",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN,NE,CN"
+          },
+          {
+            "key": "PRELANG",
+            "value": "1,Trade"
+          },
+          {
+            "key": "PRESA",
+            "value": "1,Spit Polish"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Bluff=7,Diplomacy=7"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=15"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "CLASS:Cartel Trade Master",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Gather Information|Innuendo|Intimidate|Sense Motive|Speak Language"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Skill Focus(Diplomacy)"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Make a Deal"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Wise Man Speaks"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Peacemaker"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Bluff,Diplomacy,Innuendo,Intimidate,Sense Motive|8"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Sandwalker"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/denizens/denizensteclasses.lst",
+    "sha256": "20af3820f6365181de7d75028140bfa293a3fa2c26badfbf7f45f62d357ae60b",
+    "line": 33,
+    "record_key": "Cartel Trade Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

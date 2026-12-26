@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Unarmored Defense Proficiency",
+    "name": "Unarmored Defense Proficiency",
+    "description": "You have a general knack for protecting yourself when unarmored.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnarmoredDefenseProficiency|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a general knack for protecting yourself when unarmored."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|UnarmoredDefenseProficiency|TYPE=Armor|!PREEQUIP:1,TYPE.Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmoredDefenseProficiency|1|PRELEVEL:MIN=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 666,
+    "record_key": "Unarmored Defense Proficiency"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

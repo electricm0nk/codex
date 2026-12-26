@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Ensnare",
+    "name": "Ensnare",
+    "description": "The juggler is able to surround creatures within a loop of flying objects. Any creature attempting to escape suffers attacks from half the items being juggled. All attack rolls are made with the same bonus to hit as the arcane juggler's full attack bonus. To ensnare a creature (or many creatures depending on the size of the creature), the arcane juggler must make a ranged touch attack. If the arcane juggler has an arcane juggle in effect, add a +4 magical bonus to the attack roll. If successful, the target is encircled by a 10-foot radius circle of flying objects. For a trapped creature to escape without suffering attacks from the flying objects, they must succeed an Escape Artist check (DC equal to 10 + arcane juggler's level + arcane juggler's Charisma modifier).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ensnare"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.ArcaneJugglerImprovedArcaneJuggle"
+      },
+      {
+        "key": "DESC",
+        "value": "The juggler is able to surround creatures within a loop of flying objects. Any creature attempting to escape suffers attacks from half the items being juggled. All attack rolls are made with the same bonus to hit as the arcane juggler's full attack bonus. To ensnare a creature (or many creatures depending on the size of the creature), the arcane juggler must make a ranged touch attack. If the arcane juggler has an arcane juggle in effect, add a +4 magical bonus to the attack roll. If successful, the target is encircled by a 10-foot radius circle of flying objects. For a trapped creature to escape without suffering attacks from the flying objects, they must succeed an Escape Artist check (DC equal to 10 + arcane juggler's level + arcane juggler's Charisma modifier)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 18,
+    "record_key": "Ensnare"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

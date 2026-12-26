@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Kiriton Flight (Good)",
+    "name": "Kiriton Flight (Good)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_race.lst",
+    "sha256": "d88082144ad43944e3449b40dbfba5751bca5079f55afa580dcb160a25910770",
+    "line": 30,
+    "record_key": "Kiriton Flight (Good)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

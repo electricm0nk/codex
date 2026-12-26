@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Magic Bullets",
+    "name": "Magic Bullets",
+    "description": "Enchants bullets with the power to cure light wounds or inflict light wounds (Divine), or knock out or panic targets (Arcane).",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage,Mystic,Techno Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "50 bullets, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 102,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Enchants bullets with the power to cure light wounds or inflict light wounds (Divine), or knock out or panic targets (Arcane).|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 164,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You enhance up to 50 individual bullets of the same caliber or a single magazine of up to 50 rounds with the power of a 1stlevel spell you already know. The bullets must be fired from a gun for the subsidiary magical effects to take hold. The related spells you must know to create magic bullets of a particular type are listed below. Each time you cast the spell, all the bullets receive the same enchantment, but afterward it is possible to mix magic bullets with different effects in the same magazine. Be sure to note the order in which the bullets are loaded to correctly track the effect of each shot. Unless otherwise noted, magic bullets deal normal damage before they impart their magical effect. This spell can be used to create one type of bullet (as noted in the chart below), or others at the GM's discretion.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage,Mystic,Techno Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "50 bullets, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Enchants bullets with the power to cure light wounds or inflict light wounds (Divine), or knock out or panic targets (Arcane).|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You enhance up to 50 individual bullets of the same caliber or a single magazine of up to 50 rounds with the power of a 1stlevel spell you already know. The bullets must be fired from a gun for the subsidiary magical effects to take hold. The related spells you must know to create magic bullets of a particular type are listed below. Each time you cast the spell, all the bullets receive the same enchantment, but afterward it is possible to mix magic bullets with different effects in the same magazine. Be sure to note the order in which the bullets are loaded to correctly track the effect of each shot. Unless otherwise noted, magic bullets deal normal damage before they impart their magical effect. This spell can be used to create one type of bullet (as noted in the chart below), or others at the GM's discretion.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 25,
+    "record_key": "Magic Bullets"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

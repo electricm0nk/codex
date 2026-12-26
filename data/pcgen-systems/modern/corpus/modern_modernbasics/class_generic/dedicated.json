@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Dedicated",
+    "name": "Dedicated",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DedicatedLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedLvl|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(((CL+6)*2)/5)-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|((CL-1)/3)+1"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Dedi"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 68,
+        "head": "CLASS:Dedicated",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Craft (Pharmaceutical)|Craft (Visual Art)|Craft (Writing)|Gamble|Investigate|Knowledge (Arcane Lore)|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Business)|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Earth and Life Sciences)|Knowledge (History)|Knowledge (Physical Sciences)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Tactics)|Knowledge (Technology)|Knowledge (Theology and Philosophy)|Listen|Profession|Read/Write Language|Sense Motive|SPEAK LANGUAGE|Spot|Survival|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "SUBCLASS:Dedicated Ordinary",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Ordinary CR"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "SUBCLASS:Dedicated Hero",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dedicated Talent|(CL+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Action|CL*5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Action|floor((TL-MonsterLevel)/2*(TL-MonsterLevel)/2)|TYPE=NonStackingAP"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "SUBCLASSLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dedicated Feat|CL/2"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wealth|AUTOMATIC|Starting Wealth"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapons Proficiency"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Occupation"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_pc.lst",
+    "sha256": "91f8ca41ccfcec76a1554a56cabdb11f690583256458294767ebcbe62112d170",
+    "line": 66,
+    "record_key": "Dedicated"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

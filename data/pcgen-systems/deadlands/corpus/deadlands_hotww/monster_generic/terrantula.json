@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Terrantula",
+    "name": "Terrantula",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "D"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,35,Climb,15"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-5"
+      },
+      {
+        "key": "SAB",
+        "value": "Swarm(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison(Ex)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Vermin:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "2,22"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracest.lst",
+    "sha256": "5436cf4f66cf3f1e98d6fa57d9bc3b0aece94c20663045674c1760547449b18f",
+    "line": 8,
+    "record_key": "Terrantula"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

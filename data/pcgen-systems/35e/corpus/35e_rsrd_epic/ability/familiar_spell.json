@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Familiar Spell",
+    "name": "Familiar Spell",
+    "description": "Your familiar can cast a spell once per day as a spell-like ability",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FamiliarSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Your familiar can cast a spell once per day as a spell-like ability"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|SPELLTYPE=Arcane[LEVELMAX=8]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_epic_companions.lst",
+    "sha256": "7dccb508536fde24d9b315ac951e52a011e6a4f3b2421429488f3d005cf68461",
+    "line": 8,
+    "record_key": "Familiar Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

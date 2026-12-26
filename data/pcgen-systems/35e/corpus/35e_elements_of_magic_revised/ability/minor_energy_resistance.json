@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Minor Energy Resistance",
+    "name": "Minor Energy Resistance",
+    "description": "Resistance %1 to %2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.MinorBoon.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ResistanceBonusMinor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Resistance %1 to %2|ResistanceBonusMinor|%LIST"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Acid|Air|Crystal|Death|Earth|Fire|Force|Ice|Lava|Life|Light|Lightning|Metal|Mist|Nature|Ooze|Shadow|Sound|Space|Time|Void|Water"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ResistanceBonusMinor|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_abilities.lst",
+    "sha256": "596482a0d76e4846805f81fd323b656ae14834548b2832a3fb36a8f27f8fc832",
+    "line": 24,
+    "record_key": "Minor Energy Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Convert Feat to Talent Virtual Gold",
+    "name": "Convert Feat to Talent Virtual Gold",
+    "description": "Converts a feat to 10,000 virtual gold to be spent on talents.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.TalentChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "Converts a feat to 10,000 virtual gold to be spent on talents."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|10000"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_feats.lst",
+    "sha256": "d34be78e8406e77cb0a00c549c4a6d781614369e699b279bbb564ec54943e89a",
+    "line": 8,
+    "record_key": "Convert Feat to Talent Virtual Gold"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

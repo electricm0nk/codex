@@ -1,0 +1,192 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Rogue",
+    "name": "Rogue",
+    "description": "The rogue has mastered the art of using wit and agility to overcome adversity and to get what is wanted. A rogue can be the thief sneaking past guards to steal a bag of gold or a small-statured person who has learned clever ways to come out on top in a fight. They will use whatever tools are at their disposal, often in clever and novel ways.",
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseAlternateBABProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Fortitude|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Reflex|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Will|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The rogue has mastered the art of using wit and agility to overcome adversity and to get what is wanted. A rogue can be the thief sneaking past guards to steal a bag of gold or a small-statured person who has learned clever ways to come out on top in a fight. They will use whatever tools are at their disposal, often in clever and novel ways."
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rog"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Scout"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 155,
+        "head": "CLASS:Rogue",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MAX=8"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "CLASS:Rogue",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Class"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Rogue Class Feature|AUTOMATIC|Rogue ~ Sneak Attack|Rogue ~ Trapfinder"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Rogue Class Feature|AUTOMATIC|Rogue ~ Evasion"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Rogue Class Feature|AUTOMATIC|Rogue ~ Incredible Dodge"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Rogue Class Feature|AUTOMATIC|Rogue ~ Advanced Thieving"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Rogue Class Feature|AUTOMATIC|Rogue ~ Improved Incredible Dodge|Rogue ~ Immobilize Enemy"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|2"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Ability_Point|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_classes.lst",
+    "sha256": "b7962d51cdf8a45317650dd8f8cba55b847a35cbc87a489373f01ea6627413a0",
+    "line": 153,
+    "record_key": "Rogue"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

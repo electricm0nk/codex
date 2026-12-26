@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Tulthara",
+    "name": "Tulthara",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Talisman"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.202"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalismanCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "These create temporary \"weapons\" made of magical energy. These are considered magical and can do either stun or normal damage, but are otherwise equal to normal weapons. How they look is, however, more or less up to the maker. If you want a \"holy book that fires bolts of black lightning\" (likely equal to a bow of some sort), you can get one."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 224,
+    "record_key": "Tulthara"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

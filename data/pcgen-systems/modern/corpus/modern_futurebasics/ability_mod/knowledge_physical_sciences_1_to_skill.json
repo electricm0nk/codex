@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Knowledge (Physical Sciences - +1 to skill)",
+    "name": "Knowledge (Physical Sciences - +1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Knowledge (Physical Sciences - +1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Astronaut_Trainee_Skills.Colonist_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_occupations.lst",
+    "sha256": "4684caa945c961badd62ea9a47c13575cab9f1d4845ae5aaa15acca956c90b85",
+    "line": 92,
+    "record_key": "CATEGORY=Starting Occupation|Knowledge (Physical Sciences - +1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

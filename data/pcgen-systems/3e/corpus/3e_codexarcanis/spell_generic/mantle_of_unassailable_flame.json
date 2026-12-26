@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Mantle of Unassailable Flame",
+    "name": "Mantle of Unassailable Flame",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Wizard=2|Cleric=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Self or one creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(3*CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.183"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+    "sha256": "c5ce6354bc6b1c4fc23bf0106828da32f17c566d4d93dd64e10e3fbf79e80564",
+    "line": 21,
+    "record_key": "Mantle of Unassailable Flame"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

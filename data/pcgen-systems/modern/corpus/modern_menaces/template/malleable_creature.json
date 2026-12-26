@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Malleable Creature",
+    "name": "Malleable Creature",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "DR",
+        "value": "5/Bludgeoning"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Grapple|4|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|1|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|4|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Escape Artist|10|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Malleable Form"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Nimble"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_templates.lst",
+    "sha256": "426183117e8fbaf0dd6c3499de35a29c8016d5c8e69ee6e09eff2877174a2b03",
+    "line": 8,
+    "record_key": "Malleable Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

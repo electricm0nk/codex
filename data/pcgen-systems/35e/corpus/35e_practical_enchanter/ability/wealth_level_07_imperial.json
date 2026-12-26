@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wealth Template ~ Imperial",
+    "name": "Wealth Level / 07 Imperial",
+    "description": "You're richer than many kings. You can afford to rebuild kingdoms, fund crusades, dispatch agents to the far corners of the world, grant great boons, and erect massive monuments. Seizing the horde of a legendary dragon, control of a mighty kingdom, the direct backing of a god, or some combination of similar events, will raise someone to this level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wealth Template ~ Imperial"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTImperial"
+      },
+      {
+        "key": "DESC",
+        "value": "You're richer than many kings. You can afford to rebuild kingdoms, fund crusades, dispatch agents to the far corners of the world, grant great boons, and erect massive monuments. Seizing the horde of a legendary dragon, control of a mighty kingdom, the direct backing of a god, or some combination of similar events, will raise someone to this level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.188"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 140,
+    "record_key": "Wealth Template ~ Imperial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

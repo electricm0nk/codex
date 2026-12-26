@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Artistic Mastery ~ Touch the Soul",
+    "name": "Path of Artistic Mastery / Touch the Soul",
+    "description": "(+6 CP, requires Song of Power). The power of your arts may touch the world, resonating thru the hearts and souls of every sentient being. You may apply the effects of Influence throughout the world. Once per year you may attempt to use Acclaim on a global basis, either affecting the entire world or gaining a full Wish. Once per millennia you may Call the Assembly (page 149).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Artistic Mastery ~ Touch the Soul"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_5f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfArtisticMastery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Artistic Mastery ~ Song of Power"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Song of Power). The power of your arts may touch the world, resonating thru the hearts and souls of every sentient being. You may apply the effects of Influence throughout the world. Once per year you may attempt to use Acclaim on a global basis, either affecting the entire world or gaining a full Wish. Once per millennia you may Call the Assembly (page 149)."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 389,
+    "record_key": "Path of Artistic Mastery ~ Touch the Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

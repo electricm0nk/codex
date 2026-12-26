@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Duelist",
+    "name": "Duelist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DuelistLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DuelistLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Dul"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 688,
+        "head": "CLASS:Duelist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Dodge,Mobility,Weapon Finesse"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,TYPE.Perform=3,Tumble=5"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 690,
+        "head": "CLASS:Duelist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Escape Artist|Jump|Listen|TYPE=Perform|Sense Motive|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 692,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 693,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Canny Defense"
+          }
+        ]
+      },
+      {
+        "line": 694,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Improved Reaction"
+          }
+        ]
+      },
+      {
+        "line": 695,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Enhanced Mobility"
+          }
+        ]
+      },
+      {
+        "line": 696,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Grace"
+          }
+        ]
+      },
+      {
+        "line": 697,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Precise Strike"
+          }
+        ]
+      },
+      {
+        "line": 698,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Acrobatic Charge"
+          }
+        ]
+      },
+      {
+        "line": 699,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Elaborate Parry"
+          }
+        ]
+      },
+      {
+        "line": 700,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Duelist Class Feature|AUTOMATIC|Duelist ~ Deflect Arrows"
+          }
+        ]
+      },
+      {
+        "line": 702,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MIN=20"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 686,
+    "record_key": "Duelist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

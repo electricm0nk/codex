@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Keen Edge",
+    "name": "Keen Edge",
+    "description": "This spell makes a weapon magically keen, improving its ability to deal telling blows. This transmutation doubles the critical hit range of the weapon. A threat range of 20 becomes 19-20, a threat range of 19-20 becomes 17-20, and a threat range of 18-20 becomes 15-20. The spell can be cast only on piercing or slashing weapons. If cast on arrows or crossbow bolts, the Keen Edge on a particular projectile ends after one use, whether or not the missile strikes its intended target. (Treat shuriken as arrows, rather than as thrown weapons, for the purpose of this spell.) Multiple effects that increase a weapon's threat range (such as the Keen Edge spell and the Improved Critical feat) don't stack. You can't cast this spell on a natural weapon, such as a claw.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close (30')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One weapon or fifty projectiles, all of which must be in contact with each other at the time of casting"
+      },
+      {
+        "key": "DURATION",
+        "value": "10 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell makes a weapon magically keen, improving its ability to deal telling blows. This transmutation doubles the critical hit range of the weapon. A threat range of 20 becomes 19-20, a threat range of 19-20 becomes 17-20, and a threat range of 18-20 becomes 15-20. The spell can be cast only on piercing or slashing weapons. If cast on arrows or crossbow bolts, the Keen Edge on a particular projectile ends after one use, whether or not the missile strikes its intended target. (Treat shuriken as arrows, rather than as thrown weapons, for the purpose of this spell.) Multiple effects that increase a weapon's threat range (such as the Keen Edge spell and the Improved Critical feat) don't stack. You can't cast this spell on a natural weapon, such as a claw."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 111,
+    "record_key": "Keen Edge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

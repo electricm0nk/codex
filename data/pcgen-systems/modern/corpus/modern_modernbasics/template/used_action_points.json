@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Used Action Points",
+    "name": "Used Action Points",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdactionpoints"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ActionRemain,1"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Use this to record the Action Points that the character spent. If you have more than 10 this can be applied multiple times."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|ActionUsed|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=min(10,ActionRemain)|TITLE=Used Action Points"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_templates.lst",
+    "sha256": "dc4975c0b7b632b59f0fca508a4fe7df51bb5c053103132ffd7e24034b1e02d8",
+    "line": 55,
+    "record_key": "Used Action Points"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

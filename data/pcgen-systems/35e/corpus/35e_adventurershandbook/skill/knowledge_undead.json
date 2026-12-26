@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Knowledge (Undead)",
+    "name": "Knowledge (Undead)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_skills.lst",
+        "line": 87,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Knowledge (Incorporeal Undead)|skillinfo(\"TOTALRANK\",\"Knowledge (Undead)\")|TYPE=SkillGranted|PRERULE:1,DISPLAYSKILLUSE|PRESKILL:1,Knowledge (Spirits)=5"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Knowledge (Incorporeal Undead)|skillinfo(\"TOTALRANK\",\"Knowledge (Undead)\")|TYPE=SkillGranted|PRERULE:1,DISPLAYSKILLUSE|PRESKILL:1,Knowledge (Spirits)=5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_skills.lst",
+    "sha256": "ccf019ea447f4d02f4f093c88b19e78b5d3d644abeaf4171469fe2071104877e",
+    "line": 51,
+    "record_key": "Knowledge (Undead)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

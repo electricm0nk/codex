@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Scroll (Ethereal Jaunt)",
+    "name": "Scroll (Ethereal Jaunt)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Scroll.Arcane.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2275"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SCROLL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsscrolls"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_scrolls.lst",
+    "sha256": "2eb7ae2b5f7d2a09c8fa87677a6afc47506d590c9b7571eb40793df483b3ecb8",
+    "line": 162,
+    "record_key": "Scroll (Ethereal Jaunt)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

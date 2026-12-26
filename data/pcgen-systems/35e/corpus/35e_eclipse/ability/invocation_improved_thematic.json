@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Invocation ~ Improved Thematic",
+    "name": "Invocation / Improved Thematic",
+    "description": "(+3 CP) requires Thematic and makes a slot with Thematic even more versatile. Even if a character prepares a spell in the slot it can still be used for spontaneous spellcasting within the theme.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invocation ~ Improved Thematic"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Invocation_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Invocation ~ Thematic"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) requires Thematic and makes a slot with Thematic even more versatile. Even if a character prepares a spell in the slot it can still be used for spontaneous spellcasting within the theme."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 342,
+    "record_key": "Invocation ~ Improved Thematic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

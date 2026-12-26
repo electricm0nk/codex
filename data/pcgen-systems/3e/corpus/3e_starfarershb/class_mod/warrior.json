@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Warrior",
+    "name": "Warrior",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Warrior",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Demolitions|Freefall|Pilot"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 181,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Technical Deficiency|!PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|HighTechMartial Weapon Proficiency|HighTechSimple Weapon Proficiency|PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (HighTechHeavy)|Armor Proficiency (HighTechLight)|Armor Proficiency (HighTechMedium)|Armor Proficiency (HighTechPowered)|PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_mods.lst",
+    "sha256": "1bcf38d09ca1cb0318e71a4f96bd58d1b865e395132c46706f8849864c6dbffb",
+    "line": 180,
+    "record_key": "CLASS:Warrior.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

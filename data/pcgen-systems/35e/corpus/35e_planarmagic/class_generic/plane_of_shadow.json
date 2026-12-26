@@ -1,0 +1,382 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Plane of Shadow",
+    "name": "Plane of Shadow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 324,
+        "head": "CLASS:Plane of Shadow",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      },
+      {
+        "line": 326,
+        "head": "CLASS:Plane of Shadow",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Plane of Shadow|CL"
+          }
+        ]
+      },
+      {
+        "line": 327,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=0|Control Shadow,Dim Illumination,Night-Vision,Startle"
+          }
+        ]
+      },
+      {
+        "line": 328,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=1|Cause Fear,Chill Touch,Ray of Enfeeblement,Wall of Darkness"
+          }
+        ]
+      },
+      {
+        "line": 329,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=2|Blur,Darkness,Darkvision,Scare"
+          }
+        ]
+      },
+      {
+        "line": 330,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=3|Blindness/Deafness,Deeper Darkness,Displacement,Phantom Steed"
+          }
+        ]
+      },
+      {
+        "line": 331,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=4|Fear,Phantasmal Killer,Shadow Conjuration"
+          }
+        ]
+      },
+      {
+        "line": 332,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=5|Dimension Door,Shadow Evocation,True Seeing"
+          }
+        ]
+      },
+      {
+        "line": 333,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=6|Shadow Walk,Simulacrum,Symbol of Fear"
+          }
+        ]
+      },
+      {
+        "line": 334,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=7|Power Word Blind,Project Image,Shadow Conjuration (Greater)"
+          }
+        ]
+      },
+      {
+        "line": 335,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=8|Nightfall,Shadow Evocation (Greater)"
+          }
+        ]
+      },
+      {
+        "line": 336,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Plane of Shadow=9|Shades,Weird"
+          }
+        ]
+      },
+      {
+        "line": 338,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 339,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          }
+        ]
+      },
+      {
+        "line": 340,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          }
+        ]
+      },
+      {
+        "line": 341,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          }
+        ]
+      },
+      {
+        "line": 342,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 343,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 344,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 345,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 346,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 347,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 348,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 349,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 350,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 351,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 352,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 353,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 354,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 355,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 356,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 357,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_classes.lst",
+    "sha256": "6ae1eb0ea8a0567483d9d2bc91023460a8a3883cd5c3dbc3e7b18f00a7335aab",
+    "line": 322,
+    "record_key": "Plane of Shadow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

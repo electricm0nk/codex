@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Master Tinkerer",
+    "name": "Master Tinkerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*7"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MTnkr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 293,
+        "head": "CLASS:Master Tinkerer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Cautious,Gearhead"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:2,Computer Use=14,Disable Device=14],[PRESKILL:1,Craft (Electronic)=14,Craft (Mechanical)=14]"
+          }
+        ]
+      },
+      {
+        "line": 295,
+        "head": "CLASS:Master Tinkerer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Craft (Electronic)|Craft (Mechanical)|Craft (Structural)|Demolitions|Disable Device|Drive|Knowledge (Behavioral Sciences)|Knowledge (Current Events)|Knowledge (Earth and Life Sciences)|Knowledge (History)|Knowledge (Physical Sciences)|Knowledge (Popular Culture)|Knowledge (Technology)|Navigate|Profession|READ/WRITE LANGUAGE|Repair|Research|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 296,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Build Small Robot"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|Special Ability|NORMAL|Electronic Mastercraft,Mechanical Mastercraft"
+          },
+          {
+            "key": "QUALIFY",
+            "value": "ABILITY=Special Ability|Electronic Mastercraft|Mechanical Mastercraft"
+          }
+        ]
+      },
+      {
+        "line": 297,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Jury Rig +%|Mstr_Tnkr_Rig|PREVARLT:TechieRig,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TechieRig|Mstr_Tnkr_Rig|PREVARGTEQ:TechieRig,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Mstr_Tnkr_Rig|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Mstr_Tnkr_Rig|0"
+          }
+        ]
+      },
+      {
+        "line": 298,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Build Medium Robot"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|Special Ability|NORMAL|Electronic Mastercraft,Mechanical Mastercraft"
+          }
+        ]
+      },
+      {
+        "line": 299,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "A.I."
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Mstr_Tnkr_Rig|2"
+          }
+        ]
+      },
+      {
+        "line": 300,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Build Large Robot"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|Special Ability|NORMAL|Electronic Mastercraft,Mechanical Mastercraft"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 291,
+    "record_key": "Master Tinkerer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

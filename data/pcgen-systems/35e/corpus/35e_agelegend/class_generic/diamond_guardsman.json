@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Diamond Guardsman",
+    "name": "Diamond Guardsman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DGu"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 17,
+        "head": "CLASS:Diamond Guardsman",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Endurance,Diehard"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,NG,TN"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Dwarf (DF)"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must be accepted for membership by the Diamond Guard of Aradath."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "CLASS:Diamond Guardsman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Concentration|Diplomacy|Jump|Listen|TYPE=Profession|Sense Motive|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Murblade|Urgrosh (Dwarven)|Waraxe (Dwarven)|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency|Tower Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Soul Blade (+%)|SoulBlade"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SoulBlade|(CL+1)/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SoulBlade|0"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shield Brother (full round action)|PREVARLT:CL,4"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Combat Expertise"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shield Brother (standard action)|PREVARLT:CL,6"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shield Brother (move action)"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Greater Combat Expertise"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|Foresight"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_classes_prestige.lst",
+    "sha256": "ef65c2a4db5acabf83dc2a81ad18366d5d21ef98c3baed834eb1eac4300f63d4",
+    "line": 15,
+    "record_key": "Diamond Guardsman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

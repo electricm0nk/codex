@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Shield of Shelter",
+    "name": "Shield of Shelter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Shield.Standard.Wooden.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "11365"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_armorshieldsspecific.lst",
+    "sha256": "caeacf70f854f944cbdfa9b6753685dda00aea9310452142b68fc374dd759593",
+    "line": 13,
+    "record_key": "Shield of Shelter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

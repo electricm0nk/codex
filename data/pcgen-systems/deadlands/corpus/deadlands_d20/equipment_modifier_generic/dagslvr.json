@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "DAGSLVR",
+    "name": "Silvered",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DAGSLVR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dagger"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Silvered"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equipmods.lst",
+    "sha256": "91ed99236e4968ba771f3846cfae88596c1e990afb24d511551a751fe6f9eb33",
+    "line": 17,
+    "record_key": "DAGSLVR"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

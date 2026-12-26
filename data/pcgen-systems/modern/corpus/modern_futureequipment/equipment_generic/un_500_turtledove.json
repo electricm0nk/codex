@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "UN-500 Turtledove",
+    "name": "UN-500 Turtledove",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Military.PL6.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*5"
+      },
+      {
+        "key": "COST",
+        "value": "48"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vt_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vdefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE_FUTURE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureVehicles"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vt_speed|360"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|46"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mil(+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_vehicles.lst",
+    "sha256": "35d05e37f5ca72c11cdabb11b8b8e282f380786480ee8e6b7546c4edc18ca5c8",
+    "line": 41,
+    "record_key": "UN-500 Turtledove"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

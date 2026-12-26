@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Human",
+    "name": "Human",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "HIGHESTLEVELCLASS"
+      },
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_races.lst",
+    "sha256": "2761139b89efa520266e93cecc3946dcb0560aba4906dcf0bb493cee28902a27",
+    "line": 6,
+    "record_key": "Human"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

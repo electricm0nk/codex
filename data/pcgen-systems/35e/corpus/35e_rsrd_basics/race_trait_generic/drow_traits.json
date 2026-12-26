@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Drow Traits",
+    "name": "Drow Traits",
+    "description": "These traits are in addition to the high elf traits, except where noted. &nl; +2 Intelligence, +2 Charisma. &nl;Darkvision out to 120 feet. This trait replaces the high elf's low-light vision. &nl;Spell resistance equal to 11 + class levels. &nl; +2 racial bonus on Will saves against spells and spell-like abilities. &nl;Spell-Like Abilities: Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow's class levels. &nl;Weapon Proficiency: A drow is automatically proficient with the hand crossbow, the rapier, and the short sword. This trait replaces the high elf 's weapon proficiency. &nl;Automatic Languages: Common, Elven, Undercommon. Bonus Languages: Abyssal, Aquan, Draconic, Drow Sign Language, Gnome, Goblin. This trait replaces the high elf 's automatic and bonus languages.&nl;Light Blindness: Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds drow for 1 round. On subsequent rounds, they are dazzled as long as they remain in the affected area.&nl;Favored Class: Wizard (male) or cleric (female). This trait replaces the high elf 's favored class.&nl;Level adjustment +2. These traits are in addition to the high elf traits, except where noted. &nl;Darkvision out to 120 feet. This trait replaces the high elf's low-light vision. &nl;Spell resistance equal to 11 + class levels. &nl;+2 racial bonus on Will saves against spells and spell-like abilities. &nl;Spell-Like Abilities: Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow's class levels. &nl;Weapon Proficiency: A drow is automatically proficient with the hand crossbow, the rapier, and the short sword. This trait replaces the high elf 's weapon proficiency. &nl;Light Blindness: Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds drow for 1 round. On subsequent rounds, they are dazzled as long as they remain in the affected area.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.ElfRaceTrait.DrowRaceTrait.SpecialQuality.Extraordinary.ElfLowLightVision.ElfWeaponProficiency.ElfLanguage.ElfFavoredClass"
+      },
+      {
+        "key": "DESC",
+        "value": "These traits are in addition to the high elf traits, except where noted. &nl; +2 Intelligence, +2 Charisma. &nl;Darkvision out to 120 feet. This trait replaces the high elf's low-light vision. &nl;Spell resistance equal to 11 + class levels. &nl; +2 racial bonus on Will saves against spells and spell-like abilities. &nl;Spell-Like Abilities: Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow's class levels. &nl;Weapon Proficiency: A drow is automatically proficient with the hand crossbow, the rapier, and the short sword. This trait replaces the high elf 's weapon proficiency. &nl;Automatic Languages: Common, Elven, Undercommon. Bonus Languages: Abyssal, Aquan, Draconic, Drow Sign Language, Gnome, Goblin. This trait replaces the high elf 's automatic and bonus languages.&nl;Light Blindness: Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds drow for 1 round. On subsequent rounds, they are dazzled as long as they remain in the affected area.&nl;Favored Class: Wizard (male) or cleric (female). This trait replaces the high elf 's favored class.&nl;Level adjustment +2."
+      },
+      {
+        "key": "DESC",
+        "value": "These traits are in addition to the high elf traits, except where noted."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Darkvision out to 120 feet. This trait replaces the high elf's low-light vision."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Spell resistance equal to 11 + class levels."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Will saves against spells and spell-like abilities."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Spell-Like Abilities: Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow's class levels."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Weapon Proficiency: A drow is automatically proficient with the hand crossbow, the rapier, and the short sword. This trait replaces the high elf 's weapon proficiency."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Light Blindness: Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds drow for 1 round. On subsequent rounds, they are dazzled as long as they remain in the affected area."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 570,
+    "record_key": "Drow Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

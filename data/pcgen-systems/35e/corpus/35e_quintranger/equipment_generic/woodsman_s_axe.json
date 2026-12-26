@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Woodsman's Axe",
+    "name": "Woodsman's Axe",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Woodsman's Axe"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Slashing.Axe"
+      },
+      {
+        "key": "TYPE",
+        "value": "1,Masterwork"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Woodsman)|1|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Woodsman)|2|TYPE=Equipment|PRETYPE:1,MasterWork"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_equip.lst",
+    "sha256": "cc4ce2fc29067c571d671a9b34cd7d4a1d4c7bc415bf3a86e6aec1e7e614044e",
+    "line": 10,
+    "record_key": "Woodsman's Axe"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

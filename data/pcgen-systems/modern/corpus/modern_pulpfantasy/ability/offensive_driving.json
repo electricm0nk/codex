@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Offensive Driving",
+    "name": "Offensive Driving",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.FastTalent.NeedForSpeed"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Talent,Surface Vehicle Operation,Driven to Drive"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Drive=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Offensive Driving"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities.lst",
+    "sha256": "6748a8edbc6b720ff7070c97343b6b6fc81e39a07fa9c4fc390bd1dc888c9f1f",
+    "line": 64,
+    "record_key": "Offensive Driving"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

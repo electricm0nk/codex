@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inherent Spell",
+    "name": "Inherent Spell",
+    "description": "(6 CP). A character with this ability possesses a natural spell or psychic power of up to level 3. It's usable once per day if it's level 3, twice per day if it's level 2, and includes two different spells usable twice per day each if they're level 1. These spell-like abilities are cast as if by a Sorcerer or Psion of the character's level. Inherent spells generally have a minimum level requirement of ([Spell Level x 2] -1), but the Game Master may opt to allow exceptions for very low-level characters and/or non-combative inherent spells. A first level character with Scrying is much less of a problem than one with Fireball in most games. You may take this ability multiple times. Upgrades do not carry over; each base ability begins its own sequence of related abilities.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Inherent Spell_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inherent Spell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with this ability possesses a natural spell or psychic power of up to level 3. It's usable once per day if it's level 3, twice per day if it's level 2, and includes two different spells usable twice per day each if they're level 1. These spell-like abilities are cast as if by a Sorcerer or Psion of the character's level. Inherent spells generally have a minimum level requirement of ([Spell Level x 2] -1), but the Game Master may opt to allow exceptions for very low-level characters and/or non-combative inherent spells. A first level character with Scrying is much less of a problem than one with Fireball in most games."
+      },
+      {
+        "key": "DESC",
+        "value": "You may take this ability multiple times. Upgrades do not carry over; each base ability begins its own sequence of related abilities."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Inherent Spell Selection|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 313,
+    "record_key": "Inherent Spell"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

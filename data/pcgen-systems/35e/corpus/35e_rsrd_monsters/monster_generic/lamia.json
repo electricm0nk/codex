@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Lamia",
+    "name": "Lamia",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Hide|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,INT,CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Disguise|Hide|Intimidate|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Dagger"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Lamia"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Touch,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,1d4|Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,1d4"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:9"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "13,27"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "4"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersK-L"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=9|Disguise Self,11+CHA|Ventriloquism,11+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=9|Deep Slumber,13+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=9|Charm Monster,14+CHA|Major Image,13+CHA|Mirror Image,12+CHA|Suggestion,13+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 272,
+    "record_key": "Lamia"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

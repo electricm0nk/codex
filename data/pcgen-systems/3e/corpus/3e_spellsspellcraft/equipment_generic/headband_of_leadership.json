@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Headband of Leadership",
+    "name": "Headband of Leadership",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "16000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.170"
+      },
+      {
+        "key": "SPROP",
+        "value": "When worn by a character who has the Leadership feat this headband increases the wearer's Leadership score by 2."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_wondrousitems.lst",
+    "sha256": "3f92441faae8fdb9a2415a3f47aeaf6a43a87e76c826ae204069bf3ff5aa4e5b",
+    "line": 16,
+    "record_key": "Headband of Leadership"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

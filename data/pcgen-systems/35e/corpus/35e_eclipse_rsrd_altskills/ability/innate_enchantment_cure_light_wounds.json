@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Cure Light Wounds",
+    "name": "Innate Enchantment / Cure Light Wounds",
+    "description": "Cure Light Wounds (2000 GP). May cure 1d8+1 points of damage 5/day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Cure Light Wounds"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Cure Light Wounds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=5|CASTERLEVEL=1|Cure Light Wounds,11+WIS"
+      },
+      {
+        "key": "DESC",
+        "value": "Cure Light Wounds (2000 GP). May cure 1d8+1 points of damage 5/day."
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 341,
+    "record_key": "Innate Enchantment ~ L1 ~ Cure Light Wounds"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Earth Mephit ~ Change Size",
+    "name": "Change Size",
+    "description": "Once per hour, an earth mephit can magically change its size. This works just like an enlarge person spell, except that the power works only on the earth mephit. This is the equivalent of a 2nd-level spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Earth Mephit ~ Change Size"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Earth MephitRaceTrait.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per hour, an earth mephit can magically change its size. This works just like an enlarge person spell, except that the power works only on the earth mephit. This is the equivalent of a 2nd-level spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2068,
+    "record_key": "Earth Mephit ~ Change Size"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

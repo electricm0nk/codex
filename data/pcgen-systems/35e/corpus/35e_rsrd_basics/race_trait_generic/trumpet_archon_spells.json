@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Trumpet Archon ~ Spells",
+    "name": "Spells",
+    "description": "Trumpet archons can cast divine spells as 14th-level clerics. A trumpet archon has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based. Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; DC 13 + spell level) 0-detect magic, light, purify food and drink, read magic, resistance (2); 1st-bless (2), divine favor (2), protection from chaos*, sanctuary, shield of faith; 2nd-aid*, bull's strength (2), consecrate, lesser restoration, owl's wisdom (2); 3rd-daylight, invisibility purge, magic circle against chaos*, magic vestment, protection from energy (2); 4th- dismissal, divine power, holy smite*, neutralize poison, spell immunity; 5th-dispel evil*, mass cure light wounds, plane shift, raise dead; 6th- blade barrier*, banishment, heal, undeath to death; 7th-dictum*, holy word, mass cure serious wounds. *Domain spell. Domains: Good and Law.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trumpet Archon ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trumpet ArchonRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Trumpet archons can cast divine spells as 14th-level clerics. A trumpet archon has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based. Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; DC 13 + spell level) 0-detect magic, light, purify food and drink, read magic, resistance (2); 1st-bless (2), divine favor (2), protection from chaos*, sanctuary, shield of faith; 2nd-aid*, bull's strength (2), consecrate, lesser restoration, owl's wisdom (2); 3rd-daylight, invisibility purge, magic circle against chaos*, magic vestment, protection from energy (2); 4th- dismissal, divine power, holy smite*, neutralize poison, spell immunity; 5th-dispel evil*, mass cure light wounds, plane shift, raise dead; 6th- blade barrier*, banishment, heal, undeath to death; 7th-dictum*, holy word, mass cure serious wounds. *Domain spell. Domains: Good and Law."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1186,
+    "record_key": "Trumpet Archon ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

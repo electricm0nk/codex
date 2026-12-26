@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Ki Block",
+    "name": "Martial Arts Occult / Ki Block",
+    "description": "(-2 Con) You may make a DC 20 Reflex check to block or dodge a single successful melee attack OR may make a second save (DC 15) against any attack which normally allows a Reflex save. If either save succeeds the effect is normal for a successful save. If both do the effect is entirely negated.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Ki Block"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_4e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.OccultMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.OccultMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,11"
+      },
+      {
+        "key": "DESC",
+        "value": "(-2 Con) You may make a DC 20 Reflex check to block or dodge a single successful melee attack OR may make a second save (DC 15) against any attack which normally allows a Reflex save. If either save succeeds the effect is normal for a successful save. If both do the effect is entirely negated."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 316,
+    "record_key": "Martial Arts Skill ~ Ki Block"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

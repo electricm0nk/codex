@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Pool",
+    "name": "Spell Pool",
+    "description": "(6 CP). A character with Spell Pool adds up all available spell levels (level 0 spells count as 1/2 spell level) from a single chosen progression and uses them as \"spell points.\" Each spell uses a number of points equal to its level. This does not bypass the limitations of the level of spells which may be cast. The maximum number of spells of any one level which can be cast or memorized equals ([spellcasting attribute/2] - Spell Level). For example, a Wizard with 16 Intelligence could cast a maximum of seven 1st level spells, six second level spells, five 3rd level spells, four 4th level spells, and so on.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with Spell Pool adds up all available spell levels (level 0 spells count as 1/2 spell level) from a single chosen progression and uses them as \"spell points.\" Each spell uses a number of points equal to its level. This does not bypass the limitations of the level of spells which may be cast. The maximum number of spells of any one level which can be cast or memorized equals ([spellcasting attribute/2] - Spell Level). For example, a Wizard with 16 Intelligence could cast a maximum of seven 1st level spells, six second level spells, five 3rd level spells, four 4th level spells, and so on."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 785,
+    "record_key": "Spell Pool"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

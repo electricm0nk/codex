@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Shaman's Guardian Spirit (Coyote 4)",
+    "name": "Shaman's Guardian Spirit (Coyote 4)",
+    "description": "Once per day, you can lower a target's Wisdom by a number of points equal to your class level for 5 rounds with a successful ranged touch attack, at a DC of 15 + your Charisma modifier.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guardian4"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaman's Guardian Spirit (Coyote 3)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shaman (DL)=20"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=20"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can lower a target's Wisdom by a number of points equal to your class level for 5 rounds with a successful ranged touch attack, at a DC of 15 + your Charisma modifier."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 189,
+    "record_key": "Shaman's Guardian Spirit (Coyote 4)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

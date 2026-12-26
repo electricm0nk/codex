@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Compound Bow",
+    "name": "Compound Bow",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Compound Bow",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "CLOTHYRD_SHAFT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equip_weap_ranged.lst",
+    "sha256": "67e3c7df35015424063e912bdf8f919774c6444a35fb8787fab4909abd7fc43b",
+    "line": 18,
+    "record_key": "Compound Bow.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

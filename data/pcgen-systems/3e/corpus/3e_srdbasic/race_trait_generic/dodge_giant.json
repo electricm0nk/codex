@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Dodge Giant",
+    "name": "+4 dodge bonus against giants.",
+    "description": "+%1 dodge bonus against giants.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dodge Giant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.DwarfRacialTrait.DwarfRacialDefault.DwarfDodgeBonus.ModifyAC"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfDodgeGiantBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 dodge bonus against giants.|DwarfDodgeGiantBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfDodgeGiantBonus|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 152,
+    "record_key": "Dodge Giant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

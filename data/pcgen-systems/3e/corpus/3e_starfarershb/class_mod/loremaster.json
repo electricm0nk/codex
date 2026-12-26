@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Loremaster",
+    "name": "Loremaster",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Loremaster",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Cryptography|Research|Use Device"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 143,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Research|CL|TYPE=Competance|PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Technical Deficiency|!PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_mods.lst",
+    "sha256": "1bcf38d09ca1cb0318e71a4f96bd58d1b865e395132c46706f8849864c6dbffb",
+    "line": 142,
+    "record_key": "CLASS:Loremaster.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

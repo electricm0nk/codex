@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Mentalist Powers Known",
+    "name": "Mentalist Powers Known",
+    "description": "Mentalist Level %1, Base Powers Known %2, Powers Known %3",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistBasePowersKnown|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistPowersKnown|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Mentalist Level %1, Base Powers Known %2, Powers Known %3|MentalistLvl|MentalistBasePowersKnown|MentalistPowersKnown"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistBasePowersKnown|1|PREVARGTEQ:MentalistLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistBasePowersKnown|1|PREVARGTEQ:MentalistLvl,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistBasePowersKnown|1|PREVARGTEQ:MentalistLvl,12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class.lst",
+    "sha256": "b185c3cf6682e6aa4642c89b146b9882f6c9860d1638b8ffafa0f047f7f4a3c2",
+    "line": 31,
+    "record_key": "Mentalist Powers Known"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

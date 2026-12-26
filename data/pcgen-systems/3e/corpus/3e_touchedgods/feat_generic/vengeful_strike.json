@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Vengeful Strike",
+    "name": "Vengeful Strike",
+    "description": "When reduced to 0 or less HPs but not below -10 you may immediately take a partial action. You may not use this against spells that immediately destroy or kill without dealing damage.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Iron Will"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "DESC",
+        "value": "When reduced to 0 or less HPs but not below -10 you may immediately take a partial action. You may not use this against spells that immediately destroy or kill without dealing damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsfeats.lst",
+    "sha256": "96d44553d2992ab642039ed42b212ad86efb4702c7db1e20a44e76b3270b21f4",
+    "line": 17,
+    "record_key": "Vengeful Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

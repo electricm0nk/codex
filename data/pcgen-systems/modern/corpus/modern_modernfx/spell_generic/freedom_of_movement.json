@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Freedom of Movement",
+    "name": "Freedom of Movement",
+    "description": "Subject moves normally despite impediments.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Freedom of Movement"
+      },
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M,DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves normally despite impediments."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 187,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Subject moves normally despite impediments.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 307,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell enables the caster or the creature touched to move and attack normally for the duration of the spell, even under the influence of magic that usually impedes movement. The spell also allows a character to move and attack normally while underwater, even with slashing and bludgeoning weapons, provided that the weapon is wielded in the hand rather than hurled. The freedom of movement spell does not, however, allow water breathing. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Freedom of Movement"
+      },
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M,DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves normally despite impediments."
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves normally despite impediments.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell enables the caster or the creature touched to move and attack normally for the duration of the spell, even under the influence of magic that usually impedes movement. The spell also allows a character to move and attack normally while underwater, even with slashing and bludgeoning weapons, provided that the weapon is wielded in the hand rather than hurled. The freedom of movement spell does not, however, allow water breathing. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 55,
+    "record_key": "Freedom of Movement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

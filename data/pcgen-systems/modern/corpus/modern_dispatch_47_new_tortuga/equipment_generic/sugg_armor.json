@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:26Z",
+  "data": {
+    "key": "Sugg Armor",
+    "name": "Sugg Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Armor.Powered"
+      },
+      {
+        "key": "COST",
+        "value": "45"
+      },
+      {
+        "key": "WT",
+        "value": "16"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|3|TYPE=Equipment.STATCK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|7|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)|TYPE=Equipment.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ill (+4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/047_new_tortuga/md_047_equip.lst",
+    "sha256": "f465a65e5ab85398c43d7cfff118cd75cf1f2731e4e51608937c99a7b49b2678",
+    "line": 5,
+    "record_key": "Sugg Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

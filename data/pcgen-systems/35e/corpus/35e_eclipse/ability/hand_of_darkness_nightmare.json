@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hand of Darkness ~ Nightmare",
+    "name": "Hand of Darkness / Nightmare",
+    "description": "(6 CP). You may expend a Channeling attempt to invoke a Phantasmal Killer, a horrific Major Image, to Suggest some dreadful or paranoid thought, or to simply inflict foul dreams and troubled nights on up to (Magnitude) targets within (Intensity) miles",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hand of Darkness ~ Nightmare"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_3d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HandOfDarkness"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Negative,Hand of Darkness ~ The Dark Veil"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to invoke a Phantasmal Killer, a horrific Major Image, to Suggest some dreadful or paranoid thought, or to simply inflict foul dreams and troubled nights on up to (Magnitude) targets within (Intensity) miles"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 114,
+    "record_key": "Hand of Darkness ~ Nightmare"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

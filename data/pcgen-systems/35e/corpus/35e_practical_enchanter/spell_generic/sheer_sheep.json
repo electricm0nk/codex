@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Sheer (Sheep)",
+    "name": "Sheer (Sheep)",
+    "description": "Sheer cuts hair (and, optionally, styles the remainder) with a casual pass of the user's hand and without hurting the creature being shorn. For classical sheep-shearing, this can reduce the time required to a minute or two, larger animals [and struggling children] will require more time. If the user wishes to produce fancy haircuts, beard styling, and similar results, he or she will need to make a skill check to do so.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*20) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None."
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Sheer cuts hair (and, optionally, styles the remainder) with a casual pass of the user's hand and without hurting the creature being shorn. For classical sheep-shearing, this can reduce the time required to a minute or two, larger animals [and struggling children] will require more time. If the user wishes to produce fancy haircuts, beard styling, and similar results, he or she will need to make a skill check to do so."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 652,
+    "record_key": "Sheer (Sheep)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

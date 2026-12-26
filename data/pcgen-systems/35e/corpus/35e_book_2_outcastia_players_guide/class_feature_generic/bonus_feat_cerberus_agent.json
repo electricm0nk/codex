@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Bonus Feat ~ Cerberus Agent",
+    "name": "Bonus Feat",
+    "description": "Agents are always training themselves physically and mentally for the task of working for Cerberus and may choose one of the following feats as a bonus feat, provided they have the necessary requirements: Combat Expertise, Dodge, Improved Critical, Improved Feint, Improved Initiative, Negotiator, Persuasive, Stealthy, Track.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bonus Feat ~ Cerberus Agent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Agents are always training themselves physically and mentally for the task of working for Cerberus and may choose one of the following feats as a bonus feat, provided they have the necessary requirements: Combat Expertise, Dodge, Improved Critical, Improved Feint, Improved Initiative, Negotiator, Persuasive, Stealthy, Track."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 62,
+    "record_key": "Bonus Feat ~ Cerberus Agent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Choker",
+    "name": "Choker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Bola"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Bludgeoning.Projectile"
+      },
+      {
+        "key": "COST",
+        "value": "2001"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKW.PLUS1W"
+      },
+      {
+        "key": "RANGE",
+        "value": "15"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrangleShotDC|2|PREABILITY:1,CATEGORY=FEAT,Strangle Shot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_equipment_weapons.lst",
+    "sha256": "3e210540f5a4b34c3f0d8040c286b9bcea78869ea532c4836e46961c1dc688a0",
+    "line": 8,
+    "record_key": "Choker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Bullet (6.5mm/50)",
+    "name": "Bullet (6.5mm/50)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "6.5mm Bullets, 50 pack"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Metal.Bullet"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.67"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_weap_ammo.lst",
+    "sha256": "b338e9cce2d689a692bd7788938c4ea56ec048d841a7f49a25d7e3f7695b9860",
+    "line": 9,
+    "record_key": "Bullet (6.5mm/50)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

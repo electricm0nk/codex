@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Disguise(+1 to skill)",
+    "name": "Disguise(+1 to skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Celebrity_Skills.Creative_Skills.Criminal_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,CharismaticSkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|1|TYPE=Competance"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Disguise"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_occupations.lst",
+    "sha256": "cdb59e072e6b59ebc80a967f97b0e1ea22dd5e3762fd554ae76e0036d6033d5e",
+    "line": 98,
+    "record_key": "Disguise(+1 to skill)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,460 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:01Z",
+  "data": {
+    "key": "Sea Druid",
+    "name": "Sea Druid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Aquan"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Druidic"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Drd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 70,
+        "head": "CLASS:Sea Druid",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN,NE,CN"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "CLASS:Sea Druid",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intuit Direction|Knowledge (Nature)|TYPE=Profession|Scry|Spellcraft|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "CLASS:Sea Druid",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Sea Druid|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Druid"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Druid Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalCompanionLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WildshapeLvl|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Companion|Nature Sense"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PredictWeather|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PredictWeather|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Predict the Weather ~ Sea Druid|Speed of the Fish ~ Sea Druid"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Salt Synthesis ~ Sea Druid"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Resist Nature's Lure"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Wildshape|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Wildshape|0"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Wildshape|1"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Wildshape|1"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildshapeLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Venom Immunity ~ Sea Druid"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Wildshape|1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildshapeLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildshapeLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|A Thousand Faces"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Wildshape|1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildshapeLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Timeless Body"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EWildshape|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EWildshape|0"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Wildshape|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EWildshape|2"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wildshape ~ Sea Druid"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodclasses.lst",
+    "sha256": "4d66213cfebb45372440417111677686499ed967d41c08b273a3f1a828a3e619",
+    "line": 68,
+    "record_key": "Sea Druid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

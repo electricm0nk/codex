@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Tinker",
+    "name": "Tinker",
+    "description": "You do not suffer a circumstance penalty to craft checks for using improvised tools.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You do not suffer a circumstance penalty to craft checks for using improvised tools."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeonsfeats.lst",
+    "sha256": "cf395399e9445909e3ab483f97b5a969fa76c0577e356d006dd07c38c8572724",
+    "line": 18,
+    "record_key": "Tinker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

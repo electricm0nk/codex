@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Halfling ~ Lightfoot",
+    "name": "Lightfoot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Lightfoot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalflingSubrace.HalflingBase"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Lightfoot Halfling"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Race Trait|AUTOMATIC|Halfling ~ Racial +2 Save Bonus|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DisableRacialTraits,TYPE.HalflingMoraleSaveBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Race Trait|AUTOMATIC|Halfling ~ Racial +1 Save Bonus|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DisableRacialTraits,TYPE.HalflingSaveBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Race Trait|AUTOMATIC|Halfling ~ Racial Attack Bonus|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DisableRacialTraits,TYPE.HalflingAttackBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Race Trait|AUTOMATIC|Halfling ~ Racial Skill Bonus|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DisableRacialTraits,TYPE.HalflingSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2|TYPE=Racial|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DisableRacialTraits"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|TYPE=Racial|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DisableRacialTraits"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 406,
+    "record_key": "Halfling ~ Lightfoot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

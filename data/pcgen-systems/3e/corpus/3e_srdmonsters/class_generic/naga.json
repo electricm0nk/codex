@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Naga",
+    "name": "Naga",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "27"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersnop"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 142,
+        "head": "CLASS:Naga",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Naga%"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Aberration"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "CLASS:Naga",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "2*INTSCORE"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "1|PRESIZELTEQ:M"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "2|PRESIZEEQ:L"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "4|PRESIZEEQ:H"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "16|PRESIZEEQ:G"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "32|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_classes_creature_specific.lst",
+    "sha256": "7471ffdaac4d1c72c0e0dd6c29c3c83fcf25a7b0b7679bd85523b5a1678053f9",
+    "line": 140,
+    "record_key": "Naga"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

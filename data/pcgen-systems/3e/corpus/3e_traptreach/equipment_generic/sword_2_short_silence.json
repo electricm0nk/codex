@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Sword +2 (Short/Silence)",
+    "name": "Sword +2 (Short/Silence)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sword (Short)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "10310"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "+5 to Move Silently Checks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_weap_melee.lst",
+    "sha256": "e358892090fe228361efc196de2efe4f46456189d2480be5f1cf6a6f5788848f",
+    "line": 4,
+    "record_key": "Sword +2 (Short/Silence)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

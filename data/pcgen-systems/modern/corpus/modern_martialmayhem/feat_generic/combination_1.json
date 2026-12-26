@@ -1,0 +1,400 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Combination 1",
+    "name": "Combination 1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Eiku, Jitte, Kama, Nunchaku, Nunte, Rochin, Sai, Tekko (or Brass Knuckles), Timbe, Tonfa, Yawara"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Eiku|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Eiku"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 46,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Jitte|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Jitte"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kama|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kama"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 48,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nunchaku|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nunchaku"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 49,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nunte|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nunte"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 50,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Rochin|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Rochin"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 51,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Sai|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Sai"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 52,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tekko|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tekko"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 53,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Brass Knuckles|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Brass Knuckles"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 54,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Timbe|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Timbe"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 55,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tonfa|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tonfa"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Yawara|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Yawara"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 57,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Eiku|DAMAGE|2|PREWEAPONPROF:1,Eiku|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Jitte|DAMAGE|2|PREWEAPONPROF:1,Jitte|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 59,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kama|DAMAGE|2|PREWEAPONPROF:1,Kama|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 60,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nunchaku|DAMAGE|2|PREWEAPONPROF:1,Nunchaku|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 61,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nunte|DAMAGE|2|PREWEAPONPROF:1,Nunte|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 62,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Rochin|DAMAGE|2|PREWEAPONPROF:1,Rochin|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 63,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Sai|DAMAGE|2|PREWEAPONPROF:1,Sai|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 64,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tekko|DAMAGE|2|PREWEAPONPROF:1,Tekko|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 65,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Brass Knuckles|DAMAGE|2|PREWEAPONPROF:1,Brass Knuckles|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 66,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Timbe|DAMAGE|2|PREWEAPONPROF:1,Timbe|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 67,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tonfa|DAMAGE|2|PREWEAPONPROF:1,Tonfa|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 68,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Yawara|DAMAGE|2|PREWEAPONPROF:1,Yawara|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Eiku, Jitte, Kama, Nunchaku, Nunte, Rochin, Sai, Tekko (or Brass Knuckles), Timbe, Tonfa, Yawara"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Eiku|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Eiku"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Jitte|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Jitte"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kama|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kama"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nunchaku|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nunchaku"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nunte|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nunte"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Rochin|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Rochin"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sai|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Sai"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tekko|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tekko"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Brass Knuckles|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Brass Knuckles"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Timbe|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Timbe"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tonfa|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tonfa"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Yawara|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Yawara"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Eiku|DAMAGE|2|PREWEAPONPROF:1,Eiku|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Jitte|DAMAGE|2|PREWEAPONPROF:1,Jitte|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kama|DAMAGE|2|PREWEAPONPROF:1,Kama|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nunchaku|DAMAGE|2|PREWEAPONPROF:1,Nunchaku|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nunte|DAMAGE|2|PREWEAPONPROF:1,Nunte|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Rochin|DAMAGE|2|PREWEAPONPROF:1,Rochin|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sai|DAMAGE|2|PREWEAPONPROF:1,Sai|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tekko|DAMAGE|2|PREWEAPONPROF:1,Tekko|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Brass Knuckles|DAMAGE|2|PREWEAPONPROF:1,Brass Knuckles|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Timbe|DAMAGE|2|PREWEAPONPROF:1,Timbe|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tonfa|DAMAGE|2|PREWEAPONPROF:1,Tonfa|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Yawara|DAMAGE|2|PREWEAPONPROF:1,Yawara|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+    "sha256": "ef0274d7403637a125b7e770865062b225b0b166e366505e161dce24acc850ad",
+    "line": 44,
+    "record_key": "Combination 1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

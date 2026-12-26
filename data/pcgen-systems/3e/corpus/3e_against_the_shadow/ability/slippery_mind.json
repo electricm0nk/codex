@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Slippery Mind",
+    "name": "Slippery Mind",
+    "description": "Class Special Ability",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.RogueAbilities"
+      },
+      {
+        "key": "SAB",
+        "value": "Slippery Mind (Ex)"
+      },
+      {
+        "key": "DESC",
+        "value": "Class Special Ability"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 365,
+    "record_key": "Slippery Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

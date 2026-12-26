@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:33Z",
+  "data": {
+    "key": "AMMO_COLD_LOAD",
+    "name": "Cold Loads",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AMMO_COLD_LOAD"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AMMO_HOT_LOAD"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Bullet"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cold loads suffer an additional -1 penalty for each range increment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Required by some weapons to be really quiet"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_equipmod.lst",
+    "sha256": "04659f55df0b679041fd849581e8ace5f037175092d3c7a9b842f8d59a300486",
+    "line": 8,
+    "record_key": "AMMO_COLD_LOAD"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

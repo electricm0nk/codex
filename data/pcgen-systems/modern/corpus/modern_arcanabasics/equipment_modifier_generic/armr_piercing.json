@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "ARMR_PIERCING",
+    "name": "Armor Piercing",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ARMR_PIERCING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "FLECHETTE_AMMO,FRANGIBLE_AMMO,HI_EXPLOSIVE,RUBBER_ROUND,SILVER_AMMO,SUBSONIC_AMMO,TRACER_AMMO,WHITE_PHOSPHOR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 attack bonus against armor wearing opponents, Res(+2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods.lst",
+    "sha256": "0615d4bec7e338084356fdfd06ebb81de974ed2f15e950697468ae513318fd64",
+    "line": 7,
+    "record_key": "ARMR_PIERCING"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

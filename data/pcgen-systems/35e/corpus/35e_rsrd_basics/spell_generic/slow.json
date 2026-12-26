@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Slow",
+    "name": "Slow",
+    "description": "(CASTERLEVEL) subjects take only one action/round, -1 to AC, -1 on attack rolls, -1 on Reflex saves.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "(CASTERLEVEL) subjects take only one action/round, -1 to AC, -1 on attack rolls, -1 on Reflex saves.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 736,
+        "raw_tokens": [
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|SAVE|Reflex|-1|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|COMBAT|AC|-1|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|COMBAT|TOHIT|-1|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|MOVEMULT|TYPE=Walk,TYPE=Swim,TYPE=Burrow,TYPE=Fly,TYPE=Climb|.5|TYPE=Temporary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1248,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "An affected creature moves and attacks at a drastically slowed rate. A slowed creature can take only a single move action or standard action each turn, but not both [nor may it take full-round actions]. Additionally, it takes a -1 penalty on attack rolls, AC, and Reflex saves. A slowed creature moves at half its normal speed [round down to the next 5-foot increment], which affects the creature's jumping distance as normal for decreased speed. Multiple slow effects don't stack. Slow counters and dispels haste. Material Component: A drop of molasses.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "(CASTERLEVEL) subjects take only one action/round, -1 to AC, -1 on attack rolls, -1 on Reflex saves.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|Reflex|-1|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|-1|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT|-1|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|MOVEMULT|TYPE=Walk,TYPE=Swim,TYPE=Burrow,TYPE=Fly,TYPE=Climb|.5|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "An affected creature moves and attacks at a drastically slowed rate. A slowed creature can take only a single move action or standard action each turn, but not both [nor may it take full-round actions]. Additionally, it takes a -1 penalty on attack rolls, AC, and Reflex saves. A slowed creature moves at half its normal speed [round down to the next 5-foot increment], which affects the creature's jumping distance as normal for decreased speed. Multiple slow effects don't stack. Slow counters and dispels haste. Material Component: A drop of molasses.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 505,
+    "record_key": "Slow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

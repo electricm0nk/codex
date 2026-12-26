@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Deep Lungs",
+    "name": "Deep Lungs",
+    "description": "Target creature avoids the effects of oxygen deprivation.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Druid,Ranger,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "DESC",
+        "value": "Target creature avoids the effects of oxygen deprivation."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_spells.lst",
+    "sha256": "a1e735239e527106beb018edc740839b8011b9fa10d96ba9795ec2f5a5f13526",
+    "line": 7,
+    "record_key": "Deep Lungs"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

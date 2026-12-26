@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L0 ~ Detect Magic_1_Day",
+    "name": "Innate Enchantment / Detect Magic 1/Day",
+    "description": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .2 usable once per day = 200 GP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Detect Magic_1_Day"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Detect Magic_B"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .2 usable once per day = 200 GP."
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+        "line": 206,
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=1|CASTERLEVEL=1|Detect Magic"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Detect Magic_1_Day"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Detect Magic_B"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .2 usable once per day = 200 GP."
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=1|Detect Magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 282,
+    "record_key": "Innate Enchantment ~ L0 ~ Detect Magic_1_Day"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

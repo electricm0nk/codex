@@ -1,0 +1,254 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Wolf Master",
+    "name": "The Wolf Master",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|TWM"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 110,
+        "head": "CLASS:The Wolf Master",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Alertness,Run,Track"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Listen=8,Spot=8,Survival=8"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "CLASS:The Wolf Master",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Handle Animal|Hide|Intimidate|Jump|Knowledge (geography)|Knowledge (Nature)|Listen|Move Silently|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FastMovementBonus|10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalAnimalCompanionLVL|CL"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fast Movement|Night Eyes|TWM ~ Animal Companion"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Scent"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spirit of the Wolf"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "TheWolfMasterNaturalAttack"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Summon the Pack"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FastMovementBonus|10"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf Form"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dire Companion|Predator's Aura"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Of Wolf and Man"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Unleash the Beast"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FastMovementBonus|10"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf Mastery"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf in Man's Clothing"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_classes_prestige.lst",
+    "sha256": "dbba42ff7f8ef7c4f5b04321b1a32d00c00e124ee895490e9d70b18da89c7ebe",
+    "line": 108,
+    "record_key": "The Wolf Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

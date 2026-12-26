@@ -1,0 +1,115 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicDruid"
+    ],
+    "key": "Improved Elemental Wild Shape",
+    "name": "Improved Elemental Wild Shape",
+    "description": "Your ability to wild shape into an elemental is expanded to include all elemental creatures",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wild.Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "EWildshape,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ability to wild shape into an elemental is expanded to include all elemental creatures"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 329,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 111,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wild.Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "EWildshape,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ability to wild shape into an elemental is expanded to include all elemental creatures"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDruid"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 205,
+    "record_key": "Improved Elemental Wild Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

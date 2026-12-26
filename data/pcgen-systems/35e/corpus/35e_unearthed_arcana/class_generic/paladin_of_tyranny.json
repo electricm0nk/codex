@@ -1,0 +1,374 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Tyranny",
+    "name": "Paladin of Tyranny",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Paladin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PoT"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 408,
+        "head": "CLASS:Paladin of Tyranny",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE"
+          },
+          {
+            "key": "!PRECLASS",
+            "value": "1,Paladin=1,Paladin of Freedom=1,Paladin of Slaughter=1"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "CLASS:Paladin of Tyranny",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Knowledge (Nobility and Royalty)|Knowledge (religion)|TYPE=Profession|Ride|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "CLASS:Paladin of Tyranny",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "ITEMCREATE",
+            "value": "0.5"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Paladin of Tyranny|CL/2|PRECLASS:1,Paladin of Tyranny=4"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Paladin of Tyranny"
+          }
+        ]
+      },
+      {
+        "line": 414,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 418,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AuraEvil,DetectGoodLVL,PaladinSmiteGoodLVL|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowHolyAvenger|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowUnholyAvenger|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin of Tyranny ~ Aura of Evil|Paladin of Tyranny ~ Detect Good|Paladin of Tyranny ~ Smite Good"
+          }
+        ]
+      },
+      {
+        "line": 419,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DeadlyTouchLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Grace|Paladin of Tyranny ~ Deadly Touch"
+          }
+        ]
+      },
+      {
+        "line": 420,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Health|Paladin of Tyranny ~ Aura of Despair"
+          }
+        ]
+      },
+      {
+        "line": 421,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PaladinTurnLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin of Tyranny ~ Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 422,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpecialMountLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Special Mount"
+          }
+        ]
+      },
+      {
+        "line": 423,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CauseDiseaseLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin of Tyranny ~ Cause Disease"
+          }
+        ]
+      },
+      {
+        "line": 424,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 425,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 426,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 427,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          }
+        ]
+      },
+      {
+        "line": 428,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 429,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 430,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 431,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 432,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 433,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 434,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 435,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 436,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 437,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 406,
+    "record_key": "Paladin of Tyranny"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

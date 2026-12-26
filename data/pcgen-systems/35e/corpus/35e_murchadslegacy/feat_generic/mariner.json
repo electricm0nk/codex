@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Mariner",
+    "name": "Mariner",
+    "description": "You have experience with open sea and/or major river shipping. You have fought, or at least fled from, large and chilling aquatic monsters on occasion",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Background"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "may not take Galkarnan or Shintai cultural feats."
+      },
+      {
+        "key": "SAB",
+        "value": "+4 save vs. fear caused by large creatures"
+      },
+      {
+        "key": "DESC",
+        "value": "You have experience with open sea and/or major river shipping. You have fought, or at least fled from, large and chilling aquatic monsters on occasion"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Heal,Hide,Survival|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 13,
+    "record_key": "Mariner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

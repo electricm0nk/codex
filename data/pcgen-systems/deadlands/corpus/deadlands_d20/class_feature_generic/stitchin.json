@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Stitchin'",
+    "name": "Stitchin'",
+    "description": "Harrowed power - Heal 1d6 points of damage as a standard action.  Useable a number of times equal to half your level per day.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Harrowed.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Harrowed power - Heal 1d6 points of damage as a standard action.  Useable a number of times equal to half your level per day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 167,
+    "record_key": "Stitchin'"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

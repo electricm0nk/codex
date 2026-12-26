@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ Absorbtion",
+    "name": "Innate Enchantment / Absorbtion",
+    "description": "a variant form, has no upper value limit - but the user must have the item to be absorbed. The item is effectively destroyed, although theoretically a sufficiently powerful spell or effect might reclaim it from the character's body or corpse. For an additional +6 CP you may change the bonuses, if any, granted by an absorbed item to another type. Perhaps fortunately, the choice of type is permanent even if you buy the Innate Enchantment/Absorption ability again.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ Absorbtion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "a variant form, has no upper value limit - but the user must have the item to be absorbed. The item is effectively destroyed, although theoretically a sufficiently powerful spell or effect might reclaim it from the character's body or corpse. For an additional +6 CP you may change the bonuses, if any, granted by an absorbed item to another type. Perhaps fortunately, the choice of type is permanent even if you buy the Innate Enchantment/Absorption ability again."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Absorbtion"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 333,
+    "record_key": "Innate Enchantment ~ Absorbtion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

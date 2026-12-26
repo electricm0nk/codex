@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Craft",
+    "name": "Craft",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Craft"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Craft"
+      },
+      {
+        "key": "DESC",
+        "value": " Craft ranks apply to (3 + Int Mod) areas. For example a Wizard with Int 16 could be skilled in Alchemy, Engraving, Glassblowing, Goldsmithing, Gemcutting, and Bladesmithing - everything he needs to make most magical devices. Anyone with at least (Level/2) ranks in Craft can live a reasonable lifestyle for their level by spending a few hours a day using their skills. Anyone with at least (Level) ranks in Craft can live an excellent lifestyle for their level in the same way."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Craft|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Craft),Full Skill Buy (Alt Rule Skill ~ Craft)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Craft"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Craft"
+      },
+      {
+        "key": "DESC",
+        "value": " Craft ranks apply to (3 + Int Mod) areas. For example a Wizard with Int 16 could be skilled in Alchemy, Engraving, Glassblowing, Goldsmithing, Gemcutting, and Bladesmithing - everything he needs to make most magical devices. Anyone with at least (Level/2) ranks in Craft can live a reasonable lifestyle for their level by spending a few hours a day using their skills. Anyone with at least (Level) ranks in Craft can live an excellent lifestyle for their level in the same way."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Craft|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Craft),Full Skill Buy (Alt Rule Skill ~ Craft)"
+      }
+    ],
+    "description": "Craft ranks apply to (3 + Int Mod) areas. For example a Wizard with Int 16 could be skilled in Alchemy, Engraving, Glassblowing, Goldsmithing, Gemcutting, and Bladesmithing - everything he needs to make most magical devices. Anyone with at least (Level/2) ranks in Craft can live a reasonable lifestyle for their level by spending a few hours a day using their skills. Anyone with at least (Level) ranks in Craft can live an excellent lifestyle for their level in the same way."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 10,
+    "record_key": "Alt Rule Skill ~ Craft"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,307 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicFighter",
+      "EpicRanger",
+      "EpicRogue",
+      "EpicArcaneArcher",
+      "EpicAssassin",
+      "EpicEldritchKnight",
+      "AgentRetriever",
+      "GuardianParamount",
+      "PerfectWight"
+    ],
+    "key": "Uncanny Accuracy",
+    "name": "Uncanny Accuracy",
+    "description": "Your ranged attacks ignore the miss chance granted to targets by total concealment.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:4,[PRETOTALAB:11],[PRESTAT:1,DEX=21],[PRESKILL:1,Spot=20],[PREABILITY:3,CATEGORY=FEAT,Point Blank Shot,Precise Shot,Improved Precise Shot]],[PRECLASS:1,Ranger=11]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ranged attacks ignore the miss chance granted to targets by total concealment."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 383,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 463,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 483,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 565,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneArcher"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 596,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 720,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 838,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 928,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 1001,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 165,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 245,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 265,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 347,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneArcher"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 378,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 502,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 620,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 710,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 783,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:4,[PRETOTALAB:11],[PRESTAT:1,DEX=21],[PRESKILL:1,Spot=20],[PREABILITY:3,CATEGORY=FEAT,Point Blank Shot,Precise Shot,Improved Precise Shot]],[PRECLASS:1,Ranger=11]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ranged attacks ignore the miss chance granted to targets by total concealment."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicFighter"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRanger"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRogue"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicArcaneArcher"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicAssassin"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicEldritchKnight"
+      },
+      {
+        "key": "TYPE",
+        "value": "AgentRetriever"
+      },
+      {
+        "key": "TYPE",
+        "value": "GuardianParamount"
+      },
+      {
+        "key": "TYPE",
+        "value": "PerfectWight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 163,
+    "record_key": "Uncanny Accuracy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

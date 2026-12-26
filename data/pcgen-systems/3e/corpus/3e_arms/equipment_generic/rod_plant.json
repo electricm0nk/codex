@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Rod (Plant)",
+    "name": "Rod (Plant)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Rod"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Club"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Simple.Melee.Ranged.Bludgeoning.Specific.Wooden"
+      },
+      {
+        "key": "COST",
+        "value": "144000"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3W.STEEL"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Plant Rod|TIMES=ATWILL|CASTERLEVEL=11|Speak with Plants"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DOMAIN.Plant|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheck|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder may store any Plant Domain spell in the rod."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_rodstaffwand.lst",
+    "sha256": "ab496a52da57457c2338d9a8484c5c35d9a704aeea3c55ed00947bb73f07252e",
+    "line": 30,
+    "record_key": "Rod (Plant)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

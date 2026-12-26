@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Traits Output ~ Augmented",
+    "name": "Augmented Traits",
+    "description": "A creature receives this subtype whenever something happens to change its original type. Some creatures (those with an inherited template) are born with this subtype; others acquire it when they take on an acquired template. The augmented subtype is always paired with the creature's original type. A creature with the augmented subtype usually has the traits of its current type, but the features of its original type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Traits Output ~ Augmented"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature receives this subtype whenever something happens to change its original type. Some creatures (those with an inherited template) are born with this subtype; others acquire it when they take on an acquired template. The augmented subtype is always paired with the creature's original type. A creature with the augmented subtype usually has the traits of its current type, but the features of its original type."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+    "sha256": "0fe14be815f26398d1dd5ba80473250feded3fb23d60e3d36166fba917a8b556",
+    "line": 152,
+    "record_key": "Traits Output ~ Augmented"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

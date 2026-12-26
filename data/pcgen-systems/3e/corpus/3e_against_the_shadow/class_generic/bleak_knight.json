@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Bleak Knight",
+    "name": "Bleak Knight",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BlKn"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 18,
+        "head": "CLASS:Bleak Knight",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Great Fortitude,Iron Will,Improved Critical"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Intimidate=5,Wilderness Lore=5"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "1 feat of DM's choice, Must have lost a loved one or home to the agents of [redacted PI] and have witnessed it occuring"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "CLASS:Bleak Knight",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Intimidate|Jump|Listen|TYPE=Profession|Ride|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Bleak Knight|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_legendary.lst",
+    "sha256": "cb3f3d88330bd3134a56f4e3aa8ca2d84e764049b0f85e7f0cda2f3fe49a2ecc",
+    "line": 16,
+    "record_key": "Bleak Knight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

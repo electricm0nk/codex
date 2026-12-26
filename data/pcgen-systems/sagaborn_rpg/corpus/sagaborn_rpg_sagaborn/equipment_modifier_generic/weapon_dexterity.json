@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Weapon Dexterity",
+    "name": "Weapon Dexterity",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Dexterity"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|WeaponDexterityToHit"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equipmods.lst",
+    "sha256": "ea97b3666a792179cd949c112f486ce3cbd50848032252b47a5b3002e505e57f",
+    "line": 14,
+    "record_key": "Weapon Dexterity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:34Z",
+  "data": {
+    "key": "Psicrystal Traits",
+    "name": "Psicrystal Traits",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Construct Traits"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Construct Traits|!PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to poison/ sleep effects/ paralysis/ stunning/ disease/ death effects/ and necromancy effects|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Cannot heal damage on own but can be repaired by exposure to certain kind of effect (see description for details) or through use of Craft Construct feat (does benefit from Fast Healing special ability)|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Not subject to critical hits/ nonlethal damage/ ability damage/ ability drain/ fatigue/ exhaustion/ or energy drain|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to effects requiring a Fortitude save (unless it affects objects or is harmless)|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Not at risk from death from massive damage (but destroyed when reduced to 0 hp)|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Cannot be raised/resurrected|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SAB",
+        "value": "Constructs do not eat/sleep/breathe|PRERULE:1,DISPLAYTYPETRAITS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "TypesSubtypesAbilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_feats_hidden_psicrystal.lst",
+    "sha256": "a851b69c86bfc4152d518b3c713777abb254aae65dbbe27ef6b3a2c87dadbb7a",
+    "line": 7,
+    "record_key": "Psicrystal Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

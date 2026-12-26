@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Knowledge of the Elders",
+    "name": "Knowledge of the Elders",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Spirit=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Nercomancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Personal"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.183"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+    "sha256": "c5ce6354bc6b1c4fc23bf0106828da32f17c566d4d93dd64e10e3fbf79e80564",
+    "line": 17,
+    "record_key": "Knowledge of the Elders"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

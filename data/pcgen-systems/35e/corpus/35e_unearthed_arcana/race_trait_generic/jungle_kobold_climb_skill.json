@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Kobold ~ Climb Skill",
+    "name": "+2 racial bonus on Climb checks",
+    "description": "+2 racial bonus on Climb checks: Jungle kobolds add their Dexterity modifier to Climb checks instead of their Strength modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Kobold ~ Climb Skill"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KoboldRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Climb checks: Jungle kobolds add their Dexterity modifier to Climb checks instead of their Strength modifier."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|2+(DEX-STR)|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 123,
+    "record_key": "Jungle Kobold ~ Climb Skill"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

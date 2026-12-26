@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Throwing Master",
+    "name": "Throwing Master",
+    "description": "(6 CP). With Throwing Master, the character may throw any object he or she can pick up with one hand, with a basic range of 10' (20' for light, aerodynamic items) for 1d4 (lethal) bludgeoning damage, or its usual base damage, whichever is higher. Again, the damage may be increased as per Martial Arts.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). With Throwing Master, the character may throw any object he or she can pick up with one hand, with a basic range of 10' (20' for light, aerodynamic items) for 1d4 (lethal) bludgeoning damage, or its usual base damage, whichever is higher. Again, the damage may be increased as per Martial Arts."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 264,
+    "record_key": "Throwing Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

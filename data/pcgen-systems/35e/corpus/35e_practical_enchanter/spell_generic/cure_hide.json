@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Cure Hide",
+    "name": "Cure Hide",
+    "description": "Cure Hide turns the hide of an already-deceased animal into leather or a cured pelt. Since this involves stripping away the underlayer of the skin, and thus breaking the connective tissues which hold the skin on, it also means that such a hide can be easily and quickly removed from the animal's body, with little risk of damage. While additional, skilled, work will be required to convert such a pelt into truly fine leather or fur, it will be quite usable for basic purposes - or salable - as-is. In fact, the lack of holes, even preservation, and reduced decay mean that hides or pelts prepared with the aid of this spell are worth an average of 25%% more than those prepared manually. Of course, if you're caught out in the cold and attacked by some wild animal, it can be very handy to be able to turn its hide into a warm and comfortable robe with a quick spell and a few minutes work.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One animal carcass"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Cure Hide turns the hide of an already-deceased animal into leather or a cured pelt. Since this involves stripping away the underlayer of the skin, and thus breaking the connective tissues which hold the skin on, it also means that such a hide can be easily and quickly removed from the animal's body, with little risk of damage. While additional, skilled, work will be required to convert such a pelt into truly fine leather or fur, it will be quite usable for basic purposes - or salable - as-is. In fact, the lack of holes, even preservation, and reduced decay mean that hides or pelts prepared with the aid of this spell are worth an average of 25%% more than those prepared manually. Of course, if you're caught out in the cold and attacked by some wild animal, it can be very handy to be able to turn its hide into a warm and comfortable robe with a quick spell and a few minutes work."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 636,
+    "record_key": "Cure Hide"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

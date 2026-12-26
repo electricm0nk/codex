@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Socialize",
+    "name": "Socialize",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Socialize"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Socialize"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Gather Information, Handle Animal, and Sense Motive - as well as serious partying. Each two full ranks in Socialize provides the user with a valuable contact - someone with special skills, unusual abilities, political influence, or similar - which he or she is willing to use to help the character out, at least within reason."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 27,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Socialize|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Socialize),Full Skill Buy (Alt Rule Skill ~ Socialize)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Socialize"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Socialize"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Gather Information, Handle Animal, and Sense Motive - as well as serious partying. Each two full ranks in Socialize provides the user with a valuable contact - someone with special skills, unusual abilities, political influence, or similar - which he or she is willing to use to help the character out, at least within reason."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Socialize|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Socialize),Full Skill Buy (Alt Rule Skill ~ Socialize)"
+      }
+    ],
+    "description": "Includes Gather Information, Handle Animal, and Sense Motive - as well as serious partying. Each two full ranks in Socialize provides the user with a valuable contact - someone with special skills, unusual abilities, political influence, or similar - which he or she is willing to use to help the character out, at least within reason."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 22,
+    "record_key": "Alt Rule Skill ~ Socialize"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

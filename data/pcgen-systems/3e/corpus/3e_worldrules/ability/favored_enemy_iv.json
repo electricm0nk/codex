@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Favored Enemy IV",
+    "name": "Favored Enemy IV",
+    "description": "+%1 vs. %2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.AttackOption.FavoredEnemy"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=Special Ability,Favored Enemy I,Favored Enemy II,Favored Enemy III"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemy4|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 vs. %2|FavoredEnemy4|%CHOICE"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Aberration|Animal|Beast|Construct|Dragon|Elemental|Fey|Giant|Humanoid (Aquatic)|Humanoid (Dwarf)|Humanoid (Elf)|Humanoid (Gnoll)|Humanoid (Gnome)|Humanoid (Goblinoid)|Humanoid (Halfling)|Humanoid (Human)|Humanoid (Orc)|Humanoid (Reptilian)|Magical Beast|Ooze|Outsider (Air)|Outsider (Chaotic)|Outsider (Earth)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Water)|Plant|Shapechanger|Undead|Vermin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemy4|FavoredEnemies-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemies|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 482,
+    "record_key": "Favored Enemy IV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

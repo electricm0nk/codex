@@ -1,0 +1,272 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Stoneheart Ascetic",
+    "name": "Stoneheart Ascetic",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|StoneA"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 103,
+        "head": "CLASS:Stoneheart Ascetic",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Endurance,Improved Unarmed Strike,Stunning Fist,Weapon Focus (Unarmed Strike)"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Fortitude=6"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Concentration=6,Sense Motive=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Base unarmed damage 1d8"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "CLASS:Stoneheart Ascetic",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Hide|Intuit Direction|Knowledge (Arcana)|Knowledge (Religion)|Listen|Move Silently|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Monk Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "UDAM|CLASS.Monk|CL"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkStunningLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Stunning Attack"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WholenessHpLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WholenessHpLVL|0"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkACLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Monk AC"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Stoneheart Ascetic Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Purity of Body|Still Mind"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stone Step|Wholeness of Body"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Tremorsense (5')"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Stoneheart Ascetic Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VISION|Tremorsense|(CL-1)*5"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stone Slumber"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stone Heart"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Stoneheart Ascetic Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stone Soul"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Timeless Body"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Stoneheart Ascetic Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stone Body"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_classes.lst",
+    "sha256": "3681ac4a99a1eec125d8060e0149afce21d4ccb7d62674cc8d14d4c24f02345c",
+    "line": 101,
+    "record_key": "Stoneheart Ascetic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

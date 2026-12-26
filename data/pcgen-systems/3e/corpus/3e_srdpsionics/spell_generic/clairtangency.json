@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Clairtangency",
+    "name": "Clairtangency",
+    "description": "Emulate a Far hand or Far punch effect at any distance simultaneously with Clairaudience/clairvoyance",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Up to (CASTERLEVEL) minutes - see text [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Emulate a Far hand or Far punch effect at any distance simultaneously with Clairaudience/clairvoyance|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 375,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can emulate a far hand or far punch effect at any distance, simultaneously emulating clairaudience/clairvoyance. The manifester can concentrate upon some locale and see almost as if he or she were there. Distance is not a factor, but the locale must be known-a place familiar to the manifester or an obvious one. Once the manifester is gazing upon a particular location, he or she may use an effect similar to either far hand or far punch (the manifester doesn't need to manifest either power). Clairtangency's duration is up to 1 minute/level when used with a far hand effect, but it expires as soon as a far punch effect is used.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Up to (CASTERLEVEL) minutes - see text [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Emulate a Far hand or Far punch effect at any distance simultaneously with Clairaudience/clairvoyance|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can emulate a far hand or far punch effect at any distance, simultaneously emulating clairaudience/clairvoyance. The manifester can concentrate upon some locale and see almost as if he or she were there. Distance is not a factor, but the locale must be known-a place familiar to the manifester or an obvious one. Once the manifester is gazing upon a particular location, he or she may use an effect similar to either far hand or far punch (the manifester doesn't need to manifest either power). Clairtangency's duration is up to 1 minute/level when used with a far hand effect, but it expires as soon as a far punch effect is used.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 58,
+    "record_key": "Clairtangency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

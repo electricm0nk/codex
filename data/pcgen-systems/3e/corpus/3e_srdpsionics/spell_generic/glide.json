@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Glide",
+    "name": "Glide",
+    "description": "Subject glides at speed of 20 ft",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject glides at speed of 20 ft|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 460,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The power's subject can glide through the air with a speed of 20 feet (10 feet if the creature wears medium or heavy armor). The subject can only fly upward at a speed of 5 feet but may descend at a speed of 50 feet. The gliding subject's maneuverability is poor. Using the glide power requires as much concentration as running, so the subject cannot attack or manifest powers normally. The subject of glide cannot carry aloft more weight than its medium load carrying capacity, plus any armor it wears. Should the duration expire while the subject is still aloft, the psionic effect fails slowly. The subject drops 50 feet per round for 1d6 rounds. If it reaches the ground in that time, it is safe. If not, it falls the rest of the distance (falling damage is 1d6 per 10 feet of fall). Since negating a power effectively ends it, the subject falls immediately if glide is negated.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject glides at speed of 20 ft|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The power's subject can glide through the air with a speed of 20 feet (10 feet if the creature wears medium or heavy armor). The subject can only fly upward at a speed of 5 feet but may descend at a speed of 50 feet. The gliding subject's maneuverability is poor. Using the glide power requires as much concentration as running, so the subject cannot attack or manifest powers normally. The subject of glide cannot carry aloft more weight than its medium load carrying capacity, plus any armor it wears. Should the duration expire while the subject is still aloft, the psionic effect fails slowly. The subject drops 50 feet per round for 1d6 rounds. If it reaches the ground in that time, it is safe. If not, it falls the rest of the distance (falling damage is 1d6 per 10 feet of fall). Since negating a power effectively ends it, the subject falls immediately if glide is negated.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 145,
+    "record_key": "Glide"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Poison Sense",
+    "name": "Poison Sense",
+    "description": "Sense poison in 30 ft radius",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "30-ft.-radius spread, centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Sense poison in 30 ft radius|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 535,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "While the duration lasts the manifester becomes aware of the presence of poison within 30 feet of him or her, and its general location. The character can determine the exact type of poison with a successful Wisdom check (DC 16). A character with the Alchemy skill may additionally try an Alchemy check (DC 16). Note: The power can penetrate barriers of up to 3 feet of stone, 3 inches of common metal, 1 inch of lead, or 6 feet of wood or dirt.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "30-ft.-radius spread, centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Sense poison in 30 ft radius|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "While the duration lasts the manifester becomes aware of the presence of poison within 30 feet of him or her, and its general location. The character can determine the exact type of poison with a successful Wisdom check (DC 16). A character with the Alchemy skill may additionally try an Alchemy check (DC 16). Note: The power can penetrate barriers of up to 3 feet of stone, 3 inches of common metal, 1 inch of lead, or 6 feet of wood or dirt.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 228,
+    "record_key": "Poison Sense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

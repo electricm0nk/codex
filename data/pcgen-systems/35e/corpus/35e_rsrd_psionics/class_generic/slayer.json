@@ -1,0 +1,264 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Slayer",
+    "name": "Slayer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Psionic"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Sla"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 280,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Dungeoneering)=4"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Psionic"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 282,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Knowledge (Dungeoneering)|Listen|Psicraft|Sense Motive|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 284,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=ArmorProfHeavy|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 286,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Slayer Favored Enemy|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SlayerFavoredEnemy|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sense Favored Enemy"
+          }
+        ]
+      },
+      {
+        "line": 287,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BrainNausea|15+CL"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Brain Nausea"
+          }
+        ]
+      },
+      {
+        "line": 288,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lucid Buffer"
+          }
+        ]
+      },
+      {
+        "line": 289,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SlayerFavoredEnemy|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 290,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 291,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cerebral Blind"
+          }
+        ]
+      },
+      {
+        "line": 292,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SlayerFavoredEnemy|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          }
+        ]
+      },
+      {
+        "line": 293,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breech Power Resistance"
+          }
+        ]
+      },
+      {
+        "line": 294,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cerebral Immunity"
+          }
+        ]
+      },
+      {
+        "line": 295,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SlayerFavoredEnemy|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Psionic"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blast Feedback"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 278,
+    "record_key": "Slayer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

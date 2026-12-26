@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Pseudonatural",
+    "name": "Pseudonatural",
+    "raw_tokens": [
+      {
+        "key": "DR",
+        "value": "5/Epic"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "16"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|35|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|15|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|ATTACKS|1+floor(TL/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Epic|5|PREHD:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Epic|5|PREHD:MIN=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|16|PREHD:MIN=1,MAX=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|13|PREHD:MIN=7,MAX=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|10|PREHD:MIN=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEMULT|TYPE.Walk,TYPE.Fly,TYPE.Burrow,TYPE.Climb,TYPE.Swim|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,DEX,WIS|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|max(3-INTSCORE,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SonicResistanceBonus|15+(5*floor(TL/4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|15+(5*floor(TL/4))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Alternate Form|Constant Insight|Improved Grab|Resistance To Acid|Resistance To Electricity|Rotting Constriction"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Blur,12+CHA|Dimension Door,14+CHA|Shield,11+CHA|Unhallow,15+CHA"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_templates_epic.lst",
+    "sha256": "1eb48feeba42c8c500972d474f775f4f2e85cbdfc0adf2b46e67b39ce0d4f59d",
+    "line": 8,
+    "record_key": "Pseudonatural"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

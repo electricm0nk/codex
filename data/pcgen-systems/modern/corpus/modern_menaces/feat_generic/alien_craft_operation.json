@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Alien Craft Operation",
+    "name": "Alien Craft Operation",
+    "description": "The creature is proficient at operating one type of spacecraft utilized by certain alien species.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Pilot=4"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature is proficient at operating one type of spacecraft utilized by certain alien species."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceServicesandFeats"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "The creature takes no penalty on Pilot checks or attack rolls made to operate a craft of the selected type."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_feats.lst",
+    "sha256": "756d1959e0089ea5f885e9f3d16d7c39264d8e35d7faea253eedce5a71ddc475",
+    "line": 8,
+    "record_key": "Alien Craft Operation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

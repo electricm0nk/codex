@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "Eyes of Expanded Vision",
+    "name": "Eyes of Expanded Vision",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Universal.Eyegear"
+      },
+      {
+        "key": "COST",
+        "value": "3000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|1|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Flanking opponents gain only +1 bonus instead of +2 and -2 penalty on save against gaze attacks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equip.lst",
+    "sha256": "ee850ecc645aa11c2141e634000009f03791ca2fddac722ceaf34c432e75b01f",
+    "line": 71,
+    "record_key": "Eyes of Expanded Vision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

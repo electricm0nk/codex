@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "AOO_PNT_DEF_SYS",
+    "name": "Point-defense system",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AOO_PNT_DEF_SYS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL6,PL7,PL8,PL9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attack of Opportunity (Point-defense system, 1d12x10)|PRETYPE:1,Ultralight"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attack of Opportunity (Point-defense system, 2d12x10)|PRETYPE:1,Light"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attack of Opportunity (Point-defense system, 3d12x10)|PRETYPE:1,Mediumweight"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attack of Opportunity (Point-defense system, 4d12x10)|PRETYPE:1,Heavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attack of Opportunity (Point-defense system, 5d12x10)|PRETYPE:1,Superheavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 103,
+    "record_key": "AOO_PNT_DEF_SYS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

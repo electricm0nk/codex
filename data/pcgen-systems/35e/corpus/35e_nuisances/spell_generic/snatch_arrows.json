@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Snatch Arrows",
+    "name": "Snatch Arrows",
+    "description": "This spell allows a caster to focus her feminine angst into powerful bolts of energy and fire them from her vaginal region.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to five creatures, no two of which can be more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell allows a caster to focus her feminine angst into powerful bolts of energy and fire them from her vaginal region."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_spells.lst",
+    "sha256": "51fcc1f3b0ffe9f3306ff26fa31b9e26cf0f7b64795993e3653da59ce516808e",
+    "line": 5,
+    "record_key": "Snatch Arrows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

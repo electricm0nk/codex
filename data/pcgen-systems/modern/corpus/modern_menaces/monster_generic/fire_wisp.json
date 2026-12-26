@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Fire Wisp",
+    "name": "Fire Wisp",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|D"
+      },
+      {
+        "key": "SIZE",
+        "value": "D"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,20"
+      },
+      {
+        "key": "FACE",
+        "value": "1,1"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.MELEE|DEX-STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.MELEE|DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiery Leap|Gaseous|Ignite|Immunity To Electricity|Immunity To Fire"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Fire touch,Weapon.Natural.Melee,*1,1d6"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|STR"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Elemental (Air/Fire):2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental (Air/Fire)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Elemental"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesA-I"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_races_a-i.lst",
+    "sha256": "c2cc0326a68d95e27f82809f0e962b54f2fd15dc07b3765ff95112ee19abbe4c",
+    "line": 61,
+    "record_key": "Fire Wisp"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

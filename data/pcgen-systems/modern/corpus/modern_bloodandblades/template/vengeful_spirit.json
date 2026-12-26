@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Vengeful Spirit",
+    "name": "Vengeful Spirit",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "4"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "SAB",
+        "value": "Manifested - Defense:% (+% deflection, +% DEX), touch %, flatfooted %;|10+max(1,CHA)+DEX|max(1,CHA)|DEX|10+DEX|10+max(1,CHA)"
+      },
+      {
+        "key": "SAB",
+        "value": "Malevolence(Su) Save DC %|15+CHA"
+      },
+      {
+        "key": "SAB",
+        "value": "Manifestation(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Rejuvenation(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Turn Resistance(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Mirror Dependent(Su)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Humanoid"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Listen,Search,Spot|8|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,30"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Incorporeal"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_templates.lst",
+    "sha256": "7d23b514f354272ded1837bbf5471f0fc92d1734899d0e5509cdd044d7e52521",
+    "line": 23,
+    "record_key": "Vengeful Spirit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

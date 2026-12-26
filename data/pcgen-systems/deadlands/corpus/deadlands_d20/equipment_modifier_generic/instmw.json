@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "INSTMW",
+    "name": "Masterwork",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INSTMW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Instruments"
+      },
+      {
+        "key": "COST",
+        "value": "95"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform|2|TYPE=ENHANCEMENT"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equipmods.lst",
+    "sha256": "91ed99236e4968ba771f3846cfae88596c1e990afb24d511551a751fe6f9eb33",
+    "line": 15,
+    "record_key": "INSTMW"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

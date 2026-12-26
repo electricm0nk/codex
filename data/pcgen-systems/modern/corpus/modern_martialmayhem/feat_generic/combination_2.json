@@ -1,0 +1,764 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Combination 2",
+    "name": "Combination 2",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons: Butterfly Sword, Cha, Chai-dao, Chain Whip, Chinese Axe, Chuu, Comet Star Hammer, Copper Hammer, Da Dao, Flying Claw, Gen, Greatclub, Hatchet, Kwan Dao, Lian, Mourn Staff, Nine-Ring Sword, Shao Dao, Shou Li Jen, Spear, Tai Dao, Tieh Zuu, Three-Section Staff, Wind And Fire Wheels, Wolf's Teeth Staff"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 70,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Butterfly Sword|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Butterfly Sword"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 71,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Cha|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Cha"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 72,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chai Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chai Dao"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 73,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chain Whip|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chain Whip"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chinese Axe|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chinese Axe"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 75,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chuu|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chuu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 76,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Comet Star Hammer|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Comet Star Hammer"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 77,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Copper Hammer|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Copper Hammer"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 78,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Da Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Da Dao"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 79,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Flying Claw|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Flying Claw"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 80,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Gen|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Gen"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 81,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Greatclub|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Greatclub"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 82,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hatchet|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hatchet"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 83,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kwan Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kwan Dao"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 84,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Lian|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Lian"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 85,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Mourn Staff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Mourn Staff"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 86,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nine-Ring Sword|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nine-Ring Sword"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 87,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shao Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shao Dao"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shou Li Jen|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shou Li Jen"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 89,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Spear|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Spear"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 90,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tai Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tai Dao"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 91,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tieh Zuu|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tieh Zuu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 92,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Three-Section Staff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Three-Section Staff"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 93,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Wind and Fire Wheels|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Wind and Fire Wheels"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 94,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Wolf's Teeth Staff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Wolf's Teeth Staff"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 95,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Butterfly Sword|DAMAGE|2|PREWEAPONPROF:1,Butterfly Sword|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 96,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Cha|DAMAGE|2|PREWEAPONPROF:1,Cha|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 97,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chai-Dao|DAMAGE|2|PREWEAPONPROF:1,Chai-Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 98,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chain Whip|DAMAGE|2|PREWEAPONPROF:1,Chain Whip|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 99,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chinese Axe|DAMAGE|2|PREWEAPONPROF:1,Chinese Axe|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chuu|DAMAGE|2|PREWEAPONPROF:1,Chuu|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 101,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Comet Star Hammer|DAMAGE|2|PREWEAPONPROF:1,Comet Star Hammer|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 102,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Copper Hammer|DAMAGE|2|PREWEAPONPROF:1,Copper Hammer|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Da Dao|DAMAGE|2|PREWEAPONPROF:1,Da Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Flying Claw|DAMAGE|2|PREWEAPONPROF:1,Flying Claw|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Gen|DAMAGE|2|PREWEAPONPROF:1,Gen|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 106,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Greatclub|DAMAGE|2|PREWEAPONPROF:1,Greatclub|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 107,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hatchet|DAMAGE|2|PREWEAPONPROF:1,Hatchet|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 108,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kwan Dao|DAMAGE|2|PREWEAPONPROF:1,Kwan Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 109,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Lian|DAMAGE|2|PREWEAPONPROF:1,Lian|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 110,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Mourn Staff|DAMAGE|2|PREWEAPONPROF:1,Mourn Staff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 111,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nine-Ring Sword|DAMAGE|2|PREWEAPONPROF:1,Nine-Ring Sword|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 112,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shao Dao|DAMAGE|2|PREWEAPONPROF:1,Shao Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 113,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shou Li Jen|DAMAGE|2|PREWEAPONPROF:1,Shou Li Jen|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 114,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Spear|DAMAGE|2|PREWEAPONPROF:1,Spear|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 115,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tai Dao|DAMAGE|2|PREWEAPONPROF:1,Tai Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 116,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tieh Zuu|DAMAGE|2|PREWEAPONPROF:1,Tieh Zuu|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 117,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Three-Section Staff|DAMAGE|2|PREWEAPONPROF:1,Three-Section Staff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 118,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Wind and Fire Wheels|DAMAGE|2|PREWEAPONPROF:1,Wind and Fire Wheels|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 119,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Wolf's Teeth Staff|DAMAGE|2|PREWEAPONPROF:1,Wolf's Teeth Staff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons: Butterfly Sword, Cha, Chai-dao, Chain Whip, Chinese Axe, Chuu, Comet Star Hammer, Copper Hammer, Da Dao, Flying Claw, Gen, Greatclub, Hatchet, Kwan Dao, Lian, Mourn Staff, Nine-Ring Sword, Shao Dao, Shou Li Jen, Spear, Tai Dao, Tieh Zuu, Three-Section Staff, Wind And Fire Wheels, Wolf's Teeth Staff"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Butterfly Sword|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Butterfly Sword"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Cha|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Cha"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chai Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chai Dao"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chain Whip|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chain Whip"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chinese Axe|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chinese Axe"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chuu|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chuu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Comet Star Hammer|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Comet Star Hammer"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Copper Hammer|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Copper Hammer"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Da Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Da Dao"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Flying Claw|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Flying Claw"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Gen|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Gen"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Greatclub|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Greatclub"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hatchet|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hatchet"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kwan Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kwan Dao"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Lian|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Lian"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Mourn Staff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Mourn Staff"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nine-Ring Sword|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nine-Ring Sword"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shao Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shao Dao"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shou Li Jen|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shou Li Jen"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Spear|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Spear"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tai Dao|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tai Dao"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tieh Zuu|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tieh Zuu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Three-Section Staff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Three-Section Staff"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Wind and Fire Wheels|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Wind and Fire Wheels"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Wolf's Teeth Staff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Wolf's Teeth Staff"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Butterfly Sword|DAMAGE|2|PREWEAPONPROF:1,Butterfly Sword|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Cha|DAMAGE|2|PREWEAPONPROF:1,Cha|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chai-Dao|DAMAGE|2|PREWEAPONPROF:1,Chai-Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chain Whip|DAMAGE|2|PREWEAPONPROF:1,Chain Whip|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chinese Axe|DAMAGE|2|PREWEAPONPROF:1,Chinese Axe|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chuu|DAMAGE|2|PREWEAPONPROF:1,Chuu|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Comet Star Hammer|DAMAGE|2|PREWEAPONPROF:1,Comet Star Hammer|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Copper Hammer|DAMAGE|2|PREWEAPONPROF:1,Copper Hammer|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Da Dao|DAMAGE|2|PREWEAPONPROF:1,Da Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Flying Claw|DAMAGE|2|PREWEAPONPROF:1,Flying Claw|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Gen|DAMAGE|2|PREWEAPONPROF:1,Gen|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Greatclub|DAMAGE|2|PREWEAPONPROF:1,Greatclub|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hatchet|DAMAGE|2|PREWEAPONPROF:1,Hatchet|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kwan Dao|DAMAGE|2|PREWEAPONPROF:1,Kwan Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Lian|DAMAGE|2|PREWEAPONPROF:1,Lian|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Mourn Staff|DAMAGE|2|PREWEAPONPROF:1,Mourn Staff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nine-Ring Sword|DAMAGE|2|PREWEAPONPROF:1,Nine-Ring Sword|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shao Dao|DAMAGE|2|PREWEAPONPROF:1,Shao Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shou Li Jen|DAMAGE|2|PREWEAPONPROF:1,Shou Li Jen|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Spear|DAMAGE|2|PREWEAPONPROF:1,Spear|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tai Dao|DAMAGE|2|PREWEAPONPROF:1,Tai Dao|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tieh Zuu|DAMAGE|2|PREWEAPONPROF:1,Tieh Zuu|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Three-Section Staff|DAMAGE|2|PREWEAPONPROF:1,Three-Section Staff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Wind and Fire Wheels|DAMAGE|2|PREWEAPONPROF:1,Wind and Fire Wheels|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Wolf's Teeth Staff|DAMAGE|2|PREWEAPONPROF:1,Wolf's Teeth Staff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+    "sha256": "ef0274d7403637a125b7e770865062b225b0b166e366505e161dce24acc850ad",
+    "line": 69,
+    "record_key": "Combination 2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

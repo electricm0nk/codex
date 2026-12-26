@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Immortal Vigor I",
+    "name": "Innate Enchantment / Immortal Vigor I",
+    "description": "[At Will] As grants [2d6] 12 + CON*2 HP. Total = %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Immortal Vigor I"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Immortal Vigor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "[At Will] As grants [2d6] 12 + CON*2 HP. Total = %1|12+(CON*2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|12+(CON*2)"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 106,
+    "record_key": "Innate Enchantment ~ L1 ~ Immortal Vigor I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,574 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Soulknife",
+    "name": "Soulknife",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Psionic.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicclasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 227,
+        "head": "CLASS:Soulknife",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Move Silently=3,Knowledge (Psionics)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BasePowerPoints,9"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "CLASS:Soulknife",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Hide|Knowledge (Psionics)|Move Silently|Sense Motive|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "CLASS:Soulknife",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Soulknife|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "SUBCLASS:Soulknife(Wis)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Clairsentience"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Seer],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 233,
+        "head": "SUBCLASS:Soulknife(Int)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Metacreativity"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Shaper],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 234,
+        "head": "SUBCLASS:Soulknife(Con)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychokinesis"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CON"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Savant],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 235,
+        "head": "SUBCLASS:Soulknife(Str)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychometabolism"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "STR"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Egoist],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "SUBCLASS:Soulknife(Dex)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychoportation"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "DEX"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Nomad],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 237,
+        "head": "SUBCLASS:Soulknife(Cha)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Telepathy"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Telepath],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 241,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SoulknifeML|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SoulknifeML|var(\"BL=Soulknife\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SoulknifeML|0"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:SoulknifeML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:SoulknifeML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:SoulknifeML,4"
+          }
+        ]
+      },
+      {
+        "line": 243,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:SoulknifeML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:SoulknifeML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:SoulknifeML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:SoulknifeML,8"
+          }
+        ]
+      },
+      {
+        "line": 244,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:SoulknifeML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:SoulknifeML,10"
+          }
+        ]
+      },
+      {
+        "line": 245,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-1)/4))*2+1|PREVARGTEQ:SoulknifeML,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-2)/4))*2+3|PREVARGTEQ:SoulknifeML,3"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-3)/4))*2+5|PREVARGTEQ:SoulknifeML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-4)/4))*2+7|PREVARGTEQ:SoulknifeML,7"
+          }
+        ]
+      },
+      {
+        "line": 247,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-5)/4))*2+9|PREVARGTEQ:SoulknifeML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-6)/4))*2+11|PREVARGTEQ:SoulknifeML,11"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-7)/4))*2+13|PREVARGTEQ:SoulknifeML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-8)/4))*2+15|PREVARGTEQ:SoulknifeML,15"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-9)/4))*2+17|PREVARGTEQ:SoulknifeML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-10)/4))*2+19|PREVARGTEQ:SoulknifeML,19"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MindBladeSneakAttack|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MindBladeEnchantment|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mind-Blade|Mind-Blade Sneak Attack"
+          },
+          {
+            "key": "AUTO",
+            "value": "EQUIP|Mind Blade"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MindBladeRange|30"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Throw Mind-Blade"
+          }
+        ]
+      },
+      {
+        "line": 254,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|2"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Imbed Power"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 259,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Imbed Psionic Attack"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 261,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Free Draw|Sever Life"
+          }
+        ]
+      },
+      {
+        "line": 262,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 263,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MindBladeDamageSizeAdj|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MindBladeDamageSizeAdj|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Upgrade"
+          }
+        ]
+      },
+      {
+        "line": 264,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Knife to the Soul"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_classes_psionic.lst",
+    "sha256": "ebb1823e3d44c2385abc734612c6c3c62bbfb3135eb9c1991ef9187bb3931e48",
+    "line": 225,
+    "record_key": "Soulknife"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

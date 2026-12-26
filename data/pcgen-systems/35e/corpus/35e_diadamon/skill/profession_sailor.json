@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Profession (Sailor)",
+    "name": "Profession (Sailor)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Profession"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_skill.lst",
+    "sha256": "7333787d42d5e6197d71c4b185cf2e0e2461171102248148ebe6c5d81c0be439",
+    "line": 5,
+    "record_key": "Profession (Sailor)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

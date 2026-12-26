@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Well Connected",
+    "name": "Well Connected",
+    "description": "Your allegiances think very highly of you and are willing to help you much more often.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Well-Connected"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "At least two allies of any type,"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Your allegiances think very highly of you and are willing to help you much more often."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats_mods.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Merchant"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Well-Connected"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "At least two allies of any type,"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Your allegiances think very highly of you and are willing to help you much more often."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "TYPE",
+        "value": "Merchant"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats.lst",
+    "sha256": "9da8bd2954bf54c8177407b5d17006859f62eeb202b510ea1018f2ac5640ccf1",
+    "line": 19,
+    "record_key": "Well Connected"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Power Throw",
+    "name": "Power Throw",
+    "description": "If you are grappling, you may make a grapple check to pick up your opponent and throw him, if you have the Strength to lift the opponent above your head.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=15"
+      },
+      {
+        "key": "DESC",
+        "value": "If you are grappling, you may make a grapple check to pick up your opponent and throw him, if you have the Strength to lift the opponent above your head."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/warfeats.lst",
+    "sha256": "880a4e210ff1bdd6bfa027f09a41614dcbaf9174046bf01eadf4fa13f39eadb5",
+    "line": 17,
+    "record_key": "Power Throw"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

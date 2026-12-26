@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:40Z",
+  "data": {
+    "key": "Thieves' Tools",
+    "name": "Thieves' Tools",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Resizable.Thief.ThiefTools"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "IRON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|0|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|2|TYPE=Circumstance|PRETYPE:1,Masterwork"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst",
+    "sha256": "1336091cecdfc0ffa20f1a70f6a36dc67adc4bd5f0c0c69ff8494347fae3f430",
+    "line": 354,
+    "record_key": "Thieves' Tools"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

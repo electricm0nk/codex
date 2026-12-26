@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Armor Proficiency (Heavy)",
+    "name": "Armor Proficiency (Heavy)",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Armor Proficiency (Heavy)",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Soldier"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_mod.lst",
+    "sha256": "d8bd14bee239e696603a6add4ea172fa62733db291a3177c6f955200e5457241",
+    "line": 16,
+    "record_key": "CATEGORY=FEAT|Armor Proficiency (Heavy).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Xo",
+    "name": "Xo",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge,Law,Trickery|PREALIGN:LG,LN,LE"
+      },
+      {
+        "key": "DESC",
+        "value": "Demigod"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Three-sided talisman."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Cunning One, Lady of Perception, Omen of Threes, Rune Hand, Silent Eye, Sly Watcher."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Investigators, explorers, researchers, stage magicians, historians, map makers, scouts, and spies."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Sword (Short)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.98"
+      }
+    ],
+    "description": "Demigod"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 61,
+    "record_key": "Xo"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Rod (Destruction)",
+    "name": "Rod (Destruction)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Rod"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Mace (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Simple.Melee.Bludgeoning.Specific.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "108345"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3W.STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Destruction Rod|TIMES=1|CASTERLEVEL=14|Disintegrate"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DOMAIN.Destruction|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheck|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder may store any Destruction Domain spell in the rod."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_rodstaffwand.lst",
+    "sha256": "ab496a52da57457c2338d9a8484c5c35d9a704aeea3c55ed00947bb73f07252e",
+    "line": 20,
+    "record_key": "Rod (Destruction)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

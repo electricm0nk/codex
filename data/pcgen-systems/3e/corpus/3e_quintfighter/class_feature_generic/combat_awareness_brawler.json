@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Combat Awareness ~ Brawler",
+    "name": "Combat Awareness",
+    "description": "can't be flanked",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Awareness ~ Brawler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "can't be flanked"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilities_class.lst",
+    "sha256": "dd7719b0fa3cb6a3c5cad53355387475256440e87557501d1f76acaf943223b2",
+    "line": 13,
+    "record_key": "Combat Awareness ~ Brawler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

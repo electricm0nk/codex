@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Dawn Archer",
+    "name": "Dawn Archer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DaA"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 16,
+        "head": "CLASS:Dawn Archer",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "3,[PREABILITY:3,CATEGORY=FEAT,Improved Precise Shot,Far Shot,Rapid Shot],[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Shortbow),Weapon Focus (Longbow)],[PREABILITY:1,CATEGORY=FEAT,Path of the Swift 5th Circle]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Listen=5,Move Silently=5,Hide=8,Spot=8"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "CLASS:Dawn Archer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Hide|Jump|Listen|Move Silently|TYPE=Profession|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dawn Archer Level 1 Choice|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          },
+          {
+            "key": "AUTO",
+            "value": "SHIELDPROF|SHIELDTYPE=Buckler"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Shortbow|Longbow"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dawn Archer Level 2 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dawn Archer Level 3 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dawn Archer Level 4 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dawn Archer Level 5 Choice|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes_legendary.lst",
+    "sha256": "9d163d4b2e3ec6de32871d94ac34315599a093aad8d79d9ae1119e1847e4384f",
+    "line": 14,
+    "record_key": "Dawn Archer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

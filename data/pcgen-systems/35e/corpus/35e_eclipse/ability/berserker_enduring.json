@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Berserker ~ Enduring",
+    "name": "Berserker / Enduring",
+    "description": "(+3 CP) removes the fatigue after the berserker session. This is often combined with Corrupted Bonus Uses (only to extend the duration). &nl;Removes the fatigue after the berserker session.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Berserker ~ Enduring"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Berserker_1e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Berserker / Enduring"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Berserker"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) removes the fatigue after the berserker session. This is often combined with Corrupted Bonus Uses (only to extend the duration)."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Removes the fatigue after the berserker session."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 123,
+    "record_key": "Berserker ~ Enduring"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

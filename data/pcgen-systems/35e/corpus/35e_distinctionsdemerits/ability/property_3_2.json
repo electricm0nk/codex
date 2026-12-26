@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Property_3",
+    "name": "Property / 3",
+    "description": "ranges from the simple - owning a fine sword, a home, or some ordinary slaves (A depressingly common &amp; accepted practice in almost every culture's history to date) - on up through the complexities of a business, estate, or trading vessel (around which a lot of your adventuring is likely to revolve), and on to the weird stuff - being the heir to a haunted castle, owning an artifact (not necessarily a good thing AT ALL), having access to a reliable supply of poison, medicines, holy water, or whatever, or simply having some extra starting gear. Items like an indestructible costume, having really large Debts to pay off, or having gear which looks impractically odd but works perfectly well, also fall into this category. \"Bonded\" items - magical devices which are somehow linked to their user or which have actually become a part of him or her, and so can be upgraded by investing experience, attribute, or skill points in them, are a common variant. Property is usually a distinction, but a cursed item, inconvenient inheritance, huge debt, sought-after map, or any item which brings unwelcome attention or responsibilities, can be a demerit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Property_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "ranges from the simple - owning a fine sword, a home, or some ordinary slaves (A depressingly common &amp; accepted practice in almost every culture's history to date) - on up through the complexities of a business, estate, or trading vessel (around which a lot of your adventuring is likely to revolve), and on to the weird stuff - being the heir to a haunted castle, owning an artifact (not necessarily a good thing AT ALL), having access to a reliable supply of poison, medicines, holy water, or whatever, or simply having some extra starting gear. Items like an indestructible costume, having really large Debts to pay off, or having gear which looks impractically odd but works perfectly well, also fall into this category. \"Bonded\" items - magical devices which are somehow linked to their user or which have actually become a part of him or her, and so can be upgraded by investing experience, attribute, or skill points in them, are a common variant. Property is usually a distinction, but a cursed item, inconvenient inheritance, huge debt, sought-after map, or any item which brings unwelcome attention or responsibilities, can be a demerit."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 137,
+    "record_key": "Dist_Property_3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

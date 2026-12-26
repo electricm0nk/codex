@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Abomination (Chichimec)",
+    "name": "Abomination (Chichimec)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5,Fly,200"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|22|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|24"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|500|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Diplomacy|Hide|Intimidate|Jump|Knowledge (Religion)|Knowledge (The Planes)|Listen|Move Silently|Search|Sense Motive|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charisma Drain|Fast Healing|Flight Maneuverability|Immunities|Immunity To Electricity|Resistance To Cold|Resistance To Fire|Summon Air Elemental|Summon Creature|Telepathy"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Primary Wing Buffet,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,2d6|Secondary Wing Buffet,Weapon.Natural.Melee.Finesseable.Bludgeoning,*6,1d6|Tail Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,1d6"
+      },
+      {
+        "key": "SR",
+        "value": "33"
+      },
+      {
+        "key": "DR",
+        "value": "10/Good and Epic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:27"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Air|Evil|Extraplanar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Evil"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Extraplanar"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Air"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Innate Divine Rank|Divine Rank (0)|Quasideity"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "38,50"
+      },
+      {
+        "key": "CR",
+        "value": "21"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(A-E)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Darkness,12+CHA|Telekinesis,15+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=20|Call Lightning,13+CHA|Chain Lightning,16+CHA|Control Weather,17+CHA|Invisibility (Greater),14+CHA|Light,10+CHA|Wail of the Banshee,19+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 11,
+    "record_key": "Abomination (Chichimec)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

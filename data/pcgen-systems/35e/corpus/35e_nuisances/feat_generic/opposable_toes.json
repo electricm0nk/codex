@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Opposable Toes",
+    "name": "Opposable Toes",
+    "description": "A character with this Feat can use its feet as adeptly as other characters can use their hands.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "At least one foot with toes."
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this Feat can use its feet as adeptly as other characters can use their hands."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 44,
+    "record_key": "Opposable Toes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:52Z",
+  "data": {
+    "key": "Vampiric Bloom",
+    "name": "Vampiric Bloom",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (20')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Camouflage ~ Vampiric Bloom"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "HANDS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Swarm,Weapon.Natural.Melee.Slashing,*1,1d6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Barbs,Weapon.Natural.Ranged.Piercing,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Blindsight (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Trip (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Lacerate (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Low Reach (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison (Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Plant (Mindless):3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Plant"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Plant|Mindless"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "7"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/goodman_games/dungeon_crawl_classics/025_the_dread_crypt_of_srihoz/dcc25_races.lst",
+    "sha256": "396b18c5d4091175ab6b0a45b893f34045fc9744ae5f5203445be6c8f47f942a",
+    "line": 7,
+    "record_key": "Vampiric Bloom"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Improved Damage Threshold",
+    "name": "Improved Damage Threshold",
+    "description": "The character increases his or her massive damage threshold by %1 points",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Daredevil"
+      },
+      {
+        "key": "DESC",
+        "value": "The character increases his or her massive damage threshold by %1 points|DamageThreshold"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DamageThreshold|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 92,
+    "record_key": "Improved Damage Threshold"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

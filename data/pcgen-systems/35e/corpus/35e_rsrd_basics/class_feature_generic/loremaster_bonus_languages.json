@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Loremaster ~ Bonus Languages",
+    "name": "Bonus Languages",
+    "description": "A loremaster can choose any new language at 4th and 8th level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Loremaster ~ Bonus Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.LoremasterClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusLanguageCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A loremaster can choose any new language at 4th and 8th level."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Add Spoken Language|BonusLanguageCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusLanguageCount|LoremasterLVL/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 809,
+    "record_key": "Loremaster ~ Bonus Languages"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

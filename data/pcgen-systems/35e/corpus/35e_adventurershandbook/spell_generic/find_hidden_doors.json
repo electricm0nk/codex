@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Find Hidden Doors",
+    "name": "Find Hidden Doors",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Druid,Outcast,Ranger,Shaman=1"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter circle emanating from the caster to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "104"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Shaman=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Druid,Outcast,Ranger,Shaman=1"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter circle emanating from the caster to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "104"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Shaman=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+    "sha256": "c8e31134d3ab060ea75eb15d2155ad29068c8368daeec28ac48059740812ae41",
+    "line": 24,
+    "record_key": "Find Hidden Doors"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

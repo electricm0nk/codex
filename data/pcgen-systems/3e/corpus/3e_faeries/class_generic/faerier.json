@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Faerier",
+    "name": "Faerier",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Frr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 53,
+        "head": "CLASS:Faerier",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Alertness"
+          },
+          {
+            "key": "PRELANG",
+            "value": "1,Fae"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESKILL:1,Knowledge (Fey)=8,Knowledge (Nature)=8],[PREVARGTEQ:BardicKnowledge,6]"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESKILL:1,Use Magic Device=1],[PRESPELLTYPE:1,Arcane=1,Divine=1]"
+          },
+          {
+            "key": "PRESIZELTEQ",
+            "value": "M"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Diplomacy=8,TYPE.Perform=8,Sense Motive=8"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "CLASS:Faerier",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Diplomacy|Disguise|Gather Information|Hide|Innuendo|Knowledge (Fey)|Knowledge (Nature)|Listen|Move Silently|Sense Motive|Spellcraft|Spot"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fey Arts|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fey Sense"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fey Friend"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fey Arts|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Detect Doorways"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Create Doorways and Backroad"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fey Arts|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fey Form"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fey Arts|1"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Timeless Body"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fey Arts|1"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|True Fey Form"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fey Arts|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Create Doorway and Sideroad"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_classes.lst",
+    "sha256": "3a65507b013dc4f9cd3bb8afd6ebab551c6da9ae86ea85343a71bea872fe1463",
+    "line": 51,
+    "record_key": "Faerier"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

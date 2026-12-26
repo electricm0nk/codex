@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Druid",
+    "name": "Druid",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Druid",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_mods.lst",
+    "sha256": "1bcf38d09ca1cb0318e71a4f96bd58d1b865e395132c46706f8849864c6dbffb",
+    "line": 35,
+    "record_key": "CLASS:Druid.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

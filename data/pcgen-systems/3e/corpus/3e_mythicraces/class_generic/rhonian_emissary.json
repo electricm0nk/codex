@@ -1,0 +1,218 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Rhonian Emissary",
+    "name": "Rhonian Emissary",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/3|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+5)/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 294,
+        "head": "CLASS:Rhonian Emissary",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Diplomacy)"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Rhonian"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Diplomacy=8,Knowledge (Nobility and Royalty)=4,Sense Motive=4"
+          }
+        ]
+      },
+      {
+        "line": 296,
+        "head": "CLASS:Rhonian Emissary",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|TYPE=Craft|Diplomacy|Disguise|Gather Information|Innuendo|Intimidate|Listen|Perform|Search|Sense Motive|Speak Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 297,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Herald's Intuition +%|HeraldIntuit"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Herald's Intuition|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HeraldIntuit|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HeraldIntuit|0"
+          }
+        ]
+      },
+      {
+        "line": 298,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Preemptive Strike +%|PreempStrike"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PreempStrike|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PreempStrike|0"
+          }
+        ]
+      },
+      {
+        "line": 299,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Stirring Oration %/day|Oration"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Oration|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Oration|0"
+          }
+        ]
+      },
+      {
+        "line": 300,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Herald's Intuition|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HeraldIntuit|2"
+          }
+        ]
+      },
+      {
+        "line": 301,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Oration|1"
+          }
+        ]
+      },
+      {
+        "line": 302,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Herald's Intuition|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Oration|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HeraldIntuit|2"
+          }
+        ]
+      },
+      {
+        "line": 303,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Oration|1"
+          }
+        ]
+      },
+      {
+        "line": 304,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Herald's Intuition|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HeraldIntuit|2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 292,
+    "record_key": "Rhonian Emissary"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

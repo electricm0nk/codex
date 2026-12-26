@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Imbuement ~ Focused",
+    "name": "Imbuement / Focused",
+    "description": "(+6 CP) allow the user to change \"plusses\" into specific magic weapon powers. Once spent on a specific power (such as Holy or Shocking Burst), the user may not reclaim the \"plusses.\" You may also count your weapon as any given special material for a plus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Focused"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Imbuement_1e_Focused"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allow the user to change \"plusses\" into specific magic weapon powers. Once spent on a specific power (such as Holy or Shocking Burst), the user may not reclaim the \"plusses.\" You may also count your weapon as any given special material for a plus."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 130,
+    "record_key": "Imbuement ~ Focused"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

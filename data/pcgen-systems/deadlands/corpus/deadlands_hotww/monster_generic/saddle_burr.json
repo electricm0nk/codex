@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Saddle Burr",
+    "name": "Saddle Burr",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "F"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Sting,Weapon.Natural.Melee.Piercing,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Proliferation(Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Beast:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "2,3"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracess.lst",
+    "sha256": "663559a46467399a3fb7189508cc48db0703dee2138268e3110b230efa79b3c5",
+    "line": 4,
+    "record_key": "Saddle Burr"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

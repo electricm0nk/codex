@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dragon Disciple",
+    "name": "Dragon Disciple",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Dragon Disciple",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 30,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|EpicDDNA|TYPE=NaturalArmor.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EpicDDNA|floor((CL-10)/3)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EpicDDNA|0"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDice|EpicDDBW"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EpicDDBW|2*floor((CL-9)/4)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EpicDDBW|0"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "14:REPEATLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Dragon Disciple Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_prestige_epic.lst",
+    "sha256": "1ba3142d951814f5513c58423669ddf253e6da0b454762dd8d652cb4522c6ce5",
+    "line": 29,
+    "record_key": "CLASS:Dragon Disciple.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

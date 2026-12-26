@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Cantonese",
+    "name": "Cantonese",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken.Chinese"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdskillsii"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_languages.lst",
+    "sha256": "97632c6a4f52cbc35f8943a12b7989b2b001b8a38a074abf46762d1209766dec",
+    "line": 42,
+    "record_key": "Cantonese"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

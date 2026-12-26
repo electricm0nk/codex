@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Auto-Ordnance Thompson 1911 (.45ACP Autoloader)",
+    "name": "Auto-Ordnance Thompson 1911 (.45ACP Autoloader)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Colt M1911A1 Custom Models"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Handgun.Ranged.Firearm.Pistol.Container.Ballistic.Personal.Semiauto"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=7"
+      },
+      {
+        "key": "COST",
+        "value": "16"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "30"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 7,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_pistols.lst",
+    "sha256": "125abe38d45d77251d148ba9df3f6748bcf3a5599001e6e86e07f26f3ccb45b8",
+    "line": 74,
+    "record_key": "Auto-Ordnance Thompson 1911 (.45ACP Autoloader)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

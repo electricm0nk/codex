@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Pinning Charge DC",
+    "name": "Pinning Charge DC",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HiddenCriticalDC"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Pinning Charge"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PinningChargeDC|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_abilities.lst",
+    "sha256": "b0e9d2d8ec8c3f785473e9e42aa6578be540240fcc55d897351e9c1b3fca8faf",
+    "line": 22,
+    "record_key": "Pinning Charge DC"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

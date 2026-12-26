@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Expanded Optic Orbit",
+    "name": "Expanded Optic Orbit",
+    "description": "Your eyes retract into your skull when threatened with blindness.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Your eyes retract into your skull when threatened with blindness."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.80"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 398,
+    "record_key": "Expanded Optic Orbit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

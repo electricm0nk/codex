@@ -1,0 +1,515 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Defender",
+    "name": "Defender",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+        "line": 208,
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "Maximum Spell Level"
+          },
+          {
+            "key": "FACT",
+            "value": "SpellType|Arcane"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+        "line": 210,
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Defender|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ],
+        "class_lines": [
+          {
+            "line": 211,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "line": 212,
+            "head": "2",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1"
+              }
+            ]
+          },
+          {
+            "line": 213,
+            "head": "3",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1"
+              }
+            ]
+          },
+          {
+            "line": 214,
+            "head": "4",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 215,
+            "head": "5",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 216,
+            "head": "6",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 217,
+            "head": "7",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 218,
+            "head": "8",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 219,
+            "head": "9",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 220,
+            "head": "10",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 221,
+            "head": "11",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 222,
+            "head": "12",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 223,
+            "head": "13",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 224,
+            "head": "14",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 225,
+            "head": "15",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 226,
+            "head": "16",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 227,
+            "head": "17",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 228,
+            "head": "18",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 229,
+            "head": "19",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          },
+          {
+            "line": 230,
+            "head": "20",
+            "raw_tokens": [
+              {
+                "key": "CAST",
+                "value": "1,1,1,1,1,1,1,1,1,1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      },
+      {
+        "key": "SPELLSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "BONUSSPELLSTAT",
+        "value": "NONE"
+      },
+      {
+        "key": "SPELLBOOK",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Defender|TL"
+      },
+      {
+        "key": "SPELLLIST",
+        "value": "1|Channeler"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 42,
+        "head": "CLASS:Defender",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Escape Artist|Hide|Jump|Listen|Move Silently|TYPE=Profession|Sense Motive|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Unarmed Strike"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Club|Dagger|Hammer (Light)|Pick|Quarterstaff|Sickle|Axe (Throwing)|Sling"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|(CL+1)/2|TYPE=Defender|PREVAREQ:COUNT[EQTYPE.ARMOR.EQUIPPED],0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|StunningAttack|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stunning Attack"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MOVEADD|TYPE=Walk|floor((CL+2)/6)*10|PREVARLTEQ:ENCUMBERANCE,1,COUNT[EQTYPE.ARMOR.EQUIPPED],0|TYPE=FastMovement.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Precise Strike (+%)|PreciseStrike"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PreciseStrike|CL/6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PreciseStrike|0"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Masterful Strike +%d6|MasterfulStrike"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterfulStrike|(CL-1)/6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MasterfulStrike|0"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 40,
+    "record_key": "Defender"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Animal Trick ~ Fetch",
+    "name": "Fetch",
+    "description": "The animal goes and gets something. If you do not point out a specific item, the animal fetches a random object.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Trick ~ Fetch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalTrick.AnimalTrickFetch"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Animal Trick ~ Fetch],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.AnimalTrickFetch]"
+      },
+      {
+        "key": "DESC",
+        "value": "The animal goes and gets something. If you do not point out a specific item, the animal fetches a random object."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+    "sha256": "2eb2274b5118721c17faa8d0d8a15eeb6bd20935369aa54bd57bbb149ad74c1f",
+    "line": 36,
+    "record_key": "Animal Trick ~ Fetch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

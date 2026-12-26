@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Dragon Egg",
+    "name": "Dragon Egg",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "39"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOrganizations"
+      },
+      {
+        "key": "SPROP",
+        "value": "Franz Draco's great egg is enchanted so that it can cast detect thoughts spell centered on any of the other dragon eggs, no matter where in the world they are"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_organizations.lst",
+    "sha256": "d87308f7351cc476b1d9461b4e2f58e6bca80cb36c24392071de2c4ba89d93c1",
+    "line": 9,
+    "record_key": "Dragon Egg"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

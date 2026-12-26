@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Dark Woodsman ~ Damage Reduction",
+    "name": "Damage Reduction",
+    "description": "5/+1 (slashing and piercing weapons only)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dark Woodsman ~ Damage Reduction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "5/+1 (slashing and piercing weapons only)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_abilities.lst",
+    "sha256": "08038daaf1ed9b542fbe1a7d78a13957040290efbe7fde28313793d99037d274",
+    "line": 12,
+    "record_key": "Dark Woodsman ~ Damage Reduction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

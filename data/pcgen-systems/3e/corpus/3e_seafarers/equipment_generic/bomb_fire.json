@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Bomb (Fire)",
+    "name": "Bomb (Fire)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Siege Engines.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "300"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "-"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "5d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.105"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip.lst",
+    "sha256": "f106b39f11e104a62e732480af16884d921a4e5035b6d7b1b6a76136f7210551",
+    "line": 29,
+    "record_key": "Bomb (Fire)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

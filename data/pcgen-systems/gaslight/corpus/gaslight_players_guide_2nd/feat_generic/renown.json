@@ -1,0 +1,154 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "member_types": [
+      "Everyman",
+      "Bureaucrat",
+      "Fortuneteller",
+      "Politician"
+    ],
+    "key": "Renown",
+    "name": "Renown",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 168,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.184"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 245,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Everyman"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 284,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bureaucrat"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 306,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Fortuneteller"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 319,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Politician"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 329,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "World_Traveler"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.184"
+      },
+      {
+        "key": "TYPE",
+        "value": "Everyman"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bureaucrat"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fortuneteller"
+      },
+      {
+        "key": "TYPE",
+        "value": "Politician"
+      },
+      {
+        "key": "TYPE",
+        "value": "World_Traveler"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 206,
+    "record_key": "Renown"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

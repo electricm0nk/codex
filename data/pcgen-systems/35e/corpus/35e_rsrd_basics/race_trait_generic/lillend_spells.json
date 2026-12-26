@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Lillend ~ Spells",
+    "name": "Spells",
+    "description": "A lillend casts arcane spells as a 6th-level bard. &nl; Typical Bard Spells Known (3/4/3; save DC 14 + spell level): 0- dancing lights, daze, detect magic, lullaby, mage hand, read magic; 1st- charm person, cure light wounds, identify, sleep; 2nd-hold person, invisibility, sound burst.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lillend ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LillendRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A lillend casts arcane spells as a 6th-level bard."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Bard Spells Known (3/4/3; save DC 14 + spell level): 0- dancing lights, daze, detect magic, lullaby, mage hand, read magic; 1st- charm person, cure light wounds, identify, sleep; 2nd-hold person, invisibility, sound burst."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2021,
+    "record_key": "Lillend ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

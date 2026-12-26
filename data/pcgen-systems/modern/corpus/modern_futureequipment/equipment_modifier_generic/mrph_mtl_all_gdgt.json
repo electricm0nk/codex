@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "MRPH_MTL_ALL_GDGT",
+    "name": "Morphic Metal Alloy Gadget",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MRPH_MTL_ALL_GDGT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL8,PL9"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|MAXDEX|1|TYPE=Equipment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 120,
+    "record_key": "MRPH_MTL_ALL_GDGT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "M16A2 (5.56mm assault rifle)",
+    "name": "M16A2 (5.56mm assault rifle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|M16A2"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Longarm.Ballistic.Personal.Semiauto.Automatic.Container.Projectile"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=30"
+      },
+      {
+        "key": "COST",
+        "value": "16"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 30,Res(+2)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S,A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst",
+    "sha256": "605c6e00554e95e5661e8a894055afab15fb9297aabebf6e0a859a191a36f82d",
+    "line": 37,
+    "record_key": "M16A2 (5.56mm assault rifle)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

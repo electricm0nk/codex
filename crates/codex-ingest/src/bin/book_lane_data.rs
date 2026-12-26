@@ -2,8 +2,12 @@
 //! the one-book steps of `enrich_member_typing` and `gen_settled_corpus`, on one book folder.
 //!
 //! ```text
-//! book_lane_data --repo <root> --book <id> --pcgen-path <path> --out <repo>/data/corpus/<id>
+//! book_lane_data --repo <root> --book <id> --pcgen-path <path> --out <repo>/data/corpus/<id> [--game-mode <folder>]
 //! ```
+//!
+//! `--game-mode` names the folder under `system/gameModes/` whose ability categories the member typing reads
+//! (default `Pathfinder`; system lane 35e passes `35e`). With a game mode other than `Pathfinder` the member typing
+//! scope holds only the records of the same system folder (the first segment of `--pcgen-path`).
 //!
 //! Every path is an argument: nothing is read through the compile-time repo root, so one prebuilt copy serves
 //! every lane tree. Writes only under `--out`: `data.member_types` on its ability records, and its
@@ -38,6 +42,10 @@ fn arg(args: &[String], name: &str) -> String {
     })
 }
 
+fn opt_arg(args: &[String], name: &str) -> Option<String> {
+    args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned()
+}
+
 fn env_dir(name: &str) -> PathBuf {
     let dir = PathBuf::from(std::env::var(name).unwrap_or_else(|_| {
         eprintln!("{name} unset: eval \"$(bash scripts/fetch-pcgen-oracle.sh --quiet)\"");
@@ -58,6 +66,38 @@ fn source_root(doc: &Value) -> Option<String> {
     (!dir.is_empty()).then(|| dir[..dir.len().min(4)].join("/"))
 }
 
+/// The PCGen data folders of the system lanes (`scripts/system_lane.py` `SYSTEMS`): a Pathfinder or Starfinder run
+/// (the default `Pathfinder` game mode) never reads their records into its scope.
+/// Small systems lane S2: the eight small systems are named at once (one build), each a system lane folder.
+const SYSTEM_LANE_FOLDERS: &[&str] = &[
+    "35e", "3e", "modern", "deadlands", "darwins_world_2", "sidewinder", "spycraft", "gaslight", "sagaborn_rpg",
+    "5e", "fantasy_craft",
+];
+
+/// Whether the root of another held book's record is in the member-typing scope of a run: with the default
+/// `Pathfinder` game mode every root but a system lane's; with a system lane's game mode none (the book's own record
+/// roots are always in scope: a system book's records must not depend on which other books are on the branch).
+fn in_scope(mode: &str, _system: &str, root: &str) -> bool {
+    let top = root.split('/').next().unwrap_or_default();
+    mode == "Pathfinder" && !SYSTEM_LANE_FOLDERS.contains(&top)
+}
+
+/// The member tags written for a book of `system` (the first segment of its PCGen path). A Pathfinder or Starfinder
+/// book: every tag screened by the fixed Pathfinder term list (`screen_member_tags`). A system lane book (fix lane 5
+/// F4, operator ruling R1: only PCGen's own flags hide a name): the tags as PCGen ships them, deduplicated in order.
+fn member_tags_for(system: &str, tags: Vec<String>) -> Vec<String> {
+    if !SYSTEM_LANE_FOLDERS.contains(&system) {
+        return screen_member_tags(tags);
+    }
+    let mut out: Vec<String> = Vec::new();
+    for tag in tags {
+        if !out.iter().any(|have| have.eq_ignore_ascii_case(&tag)) {
+            out.push(tag);
+        }
+    }
+    out
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let repo = PathBuf::from(arg(&args, "--repo"));
@@ -69,7 +109,14 @@ fn main() {
         std::process::exit(2);
     }
     let oracle_data = env_dir("PCGEN_CORPUS_ROOT");
-    let game_mode = env_dir("PCGEN_REPO_DIR").join("system/gameModes/Pathfinder");
+    let mode = opt_arg(&args, "--game-mode").unwrap_or_else(|| "Pathfinder".to_string());
+    let game_mode = env_dir("PCGEN_REPO_DIR").join("system/gameModes").join(&mode);
+    if !game_mode.is_dir() {
+        eprintln!("--game-mode {mode}: {} is not a directory", game_mode.display());
+        std::process::exit(2);
+    }
+    let system = pcgen_path.split('/').next().unwrap_or_default().to_string();
+    let in_scope = |root: &str| in_scope(&mode, &system, root);
 
     // Member typing: the scope is every held book plus this one (read only); the writes are this book's records.
     let mut roots = BTreeSet::new();
@@ -78,7 +125,9 @@ fn main() {
     json_files(&repo.join("data/corpus"), &mut others);
     for path in &others {
         if let Some(r) = fs::read_to_string(path).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).as_ref().and_then(source_root) {
-            roots.insert(r);
+            if in_scope(&r) {
+                roots.insert(r);
+            }
         }
     }
     let mut mine = Vec::new();
@@ -102,7 +151,7 @@ fn main() {
     let mut typed = 0usize;
     for (path, kind, text, doc) in &records {
         let Some((category, key, carried)) = record_identity(doc, kind) else { continue };
-        let tags = screen_member_tags(typing.missing(&category, &key, &carried));
+        let tags = member_tags_for(&system, typing.missing(&category, &key, &carried));
         let Some(new) = with_member_types(text, &tags) else {
             eprintln!("{}: no two-space `data` object to write into", path.display());
             std::process::exit(1);
@@ -125,4 +174,44 @@ fn main() {
         bundles += 1;
     }
     println!("book_lane_data {book}: {} ability record(s), {typed} member-typed now; {bundles} settled bundle(s)", records.len());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{in_scope, member_tags_for};
+
+    /// Fix lane 5 F4 (operator ruling R1): the fixed Pathfinder term list does not act on a system book's member tags
+    /// (a tag is kept as PCGen ships it, deduplicated); a Pathfinder or Starfinder book keeps the screen.
+    #[test]
+    fn a_system_book_keeps_its_member_tags_and_pathfinder_keeps_the_screen() {
+        let tags = || vec!["LamashtuTeratomaType".to_string(), "Stare".to_string(), "Stare".to_string()];
+        assert_eq!(member_tags_for("35e", tags()), vec!["LamashtuTeratomaType".to_string(), "Stare".to_string()]);
+        assert_eq!(member_tags_for("modern", tags()), vec!["LamashtuTeratomaType".to_string(), "Stare".to_string()]);
+        for system in ["pathfinder", "starfinder"] {
+            let screened = member_tags_for(system, tags());
+            assert_eq!(screened.len(), 2, "{system}: {screened:?}");
+            assert!(screened[0].starts_with("codex_named_unit_term_"), "{system}: {screened:?}");
+        }
+    }
+
+    /// F8 (system lane 35e): a Pathfinder or Starfinder run never takes a 35e record of another book into its
+    /// member-typing scope; a system run takes no other book's records at all (a book's records must not depend on
+    /// which other books are on the branch: book 1 was typed by book 2's `.MOD` rows).
+    #[test]
+    fn a_pathfinder_scope_leaves_out_system_lane_folders() {
+        assert!(in_scope("Pathfinder", "pathfinder", "pathfinder/paizo/roleplaying_game/core_rulebook"));
+        assert!(in_scope("Pathfinder", "starfinder", "starfinder/paizo/core_rulebook"));
+        assert!(!in_scope("Pathfinder", "pathfinder", "35e/wizards_of_the_coast/rsrd/basics"));
+        assert!(!in_scope("35e", "35e", "35e/paradigm_concepts/arcanis/players_guide_to_arcanis"));
+        assert!(!in_scope("35e", "35e", "pathfinder/paizo/roleplaying_game/core_rulebook"));
+        // system lane modern B1: the 3e and modern folders are system lane folders too
+        assert!(!in_scope("Pathfinder", "pathfinder", "3e/wizards_of_the_coast/srd/basics"));
+        assert!(!in_scope("Pathfinder", "pathfinder", "modern/wizards_of_the_coast/msrd/basics"));
+        assert!(!in_scope("Modern", "modern", "modern/rpg_objects/modern_dispatch/001_alternate_armors"));
+        // small systems lane S2: every small system folder is a system lane folder
+        for top in ["deadlands", "darwins_world_2", "sidewinder", "spycraft", "gaslight", "sagaborn_rpg", "5e",
+                    "fantasy_craft"] {
+            assert!(!in_scope("Pathfinder", "pathfinder", &format!("{top}/publisher/book")), "{top}");
+        }
+    }
 }

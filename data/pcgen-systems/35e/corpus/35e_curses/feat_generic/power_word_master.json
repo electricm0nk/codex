@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Power Word Master",
+    "name": "Power Word Master",
+    "description": "Any power word spell(s) (see the PHB) you cast affect a greater range of foes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESPELL",
+        "value": "1,Power Word Blind,Power Word Kill,Power Word Stun"
+      },
+      {
+        "key": "DESC",
+        "value": "Any power word spell(s) (see the PHB) you cast affect a greater range of foes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_feats.lst",
+    "sha256": "e5269ac77a6f412cf85cdf557fe1f61e46106041e19298300741434d8cc58273",
+    "line": 14,
+    "record_key": "Power Word Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "League of Bounty Hunters - Rank 5 - Master Hunter",
+    "name": "League of Bounty Hunters - Rank 5 - Master Hunter",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.161"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Spot=5,Intimidate=7,Gather Information=9"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,League of Bounty Hunters - Rank 4 - Eminent Hunter"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_templates.lst",
+    "sha256": "be93a0083ae6040b61390afced1f1cdd8543252c60cf4f2fd974a08d51734350",
+    "line": 122,
+    "record_key": "League of Bounty Hunters - Rank 5 - Master Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

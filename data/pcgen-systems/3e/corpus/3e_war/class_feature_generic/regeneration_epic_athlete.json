@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Regeneration ~ Epic Athlete",
+    "name": "Regeneration",
+    "description": "%1 HP/ Hour",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Regeneration ~ Epic Athlete"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Regen|0"
+      },
+      {
+        "key": "DESC",
+        "value": " %1 HP/ Hour|Regen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/war_abilities_class.lst",
+    "sha256": "e108b093512492da0ead7f01f95ad569c13dffa2daf38ea71f0409b84d1a9805",
+    "line": 35,
+    "record_key": "Regeneration ~ Epic Athlete"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

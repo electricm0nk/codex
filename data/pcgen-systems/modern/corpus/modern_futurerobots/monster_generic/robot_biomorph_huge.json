@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot (Biomorph/Huge)",
+    "name": "Robot (Biomorph/Huge)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|H"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0,Fly,0,Swim,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|2*(var(\"CL=Robot\")-8)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|32"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Robot:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct.Robot"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Robot|Huge Robot|Mindless Robot"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_races.lst",
+    "sha256": "0d95b5687e308c408d2c53d8743ab29671c27311fedebc86f889e5899268e55f",
+    "line": 28,
+    "record_key": "Robot (Biomorph/Huge)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

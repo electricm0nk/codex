@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Irresistible Dance",
+    "name": "Irresistible Dance",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Irresistible Dance",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Fey=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_spells.lst",
+    "sha256": "c2dac5acbd464e7f5cc6b2b931d9466065e370bd23cf2a4594a203dd39cc3c4a",
+    "line": 19,
+    "record_key": "Irresistible Dance.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

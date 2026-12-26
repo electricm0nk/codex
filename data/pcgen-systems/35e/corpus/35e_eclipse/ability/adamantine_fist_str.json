@@ -1,0 +1,218 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Adamantine Fist (Str)",
+    "name": "Adamantine Fist (Str)",
+    "description": "This brutal unarmed path does one thing only; hit hard. It's not very subtle, but masters can shatter city gates into splinters. Attacks against flesh are equally vicious. If they're available, bonus techniques are based on Strength. While mildly fantastic, it works well in most settings. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Strike, Power 4 (1d12 unarmed damage), and Toughness 1 &nl; [Advanced Techniques] Breaking, Mighty Blow, and Master Technique Sunder &nl; [Occult Techniques] Inner Strength, Ki Focus (Str), Focused Blow, and Overburden",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This brutal unarmed path does one thing only; hit hard. It's not very subtle, but masters can shatter city gates into splinters. Attacks against flesh are equally vicious. If they're available, bonus techniques are based on Strength. While mildly fantastic, it works well in most settings. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Strike, Power 4 (1d12 unarmed damage), and Toughness 1 &nl; [Advanced Techniques] Breaking, Mighty Blow, and Master Technique Sunder &nl; [Occult Techniques] Inner Strength, Ki Focus (Str), Focused Blow, and Overburden"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Toughness 1)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 27,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC (Breaking)"
+          },
+          {
+            "key": "DESC",
+            "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC (Mighty Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Sunder|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC (Sunder)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Inner Strength)"
+          },
+          {
+            "key": "DESC",
+            "value": "Ki Focus (Str)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Ki Focus (Str))"
+          },
+          {
+            "key": "DESC",
+            "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Focused Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Overburden|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Overburden)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This brutal unarmed path does one thing only; hit hard. It's not very subtle, but masters can shatter city gates into splinters. Attacks against flesh are equally vicious. If they're available, bonus techniques are based on Strength. While mildly fantastic, it works well in most settings. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Strike, Power 4 (1d12 unarmed damage), and Toughness 1 &nl; [Advanced Techniques] Breaking, Mighty Blow, and Master Technique Sunder &nl; [Occult Techniques] Inner Strength, Ki Focus (Str), Focused Blow, and Overburden"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Power 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ BC (Toughness 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC (Breaking)"
+      },
+      {
+        "key": "DESC",
+        "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC (Mighty Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "Sunder|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC (Sunder)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Inner Strength)"
+      },
+      {
+        "key": "DESC",
+        "value": "Ki Focus (Str)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Ki Focus (Str))"
+      },
+      {
+        "key": "DESC",
+        "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Focused Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "Overburden|PREABILITY:1,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ OC (Overburden)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 23,
+    "record_key": "Adamantine Fist (Str)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

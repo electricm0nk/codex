@@ -1,0 +1,290 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Dark Temptress",
+    "name": "Dark Temptress",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/5+1+((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DkT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 47,
+        "head": "CLASS:Dark Temptress",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Bluff=5,Diplomacy=5,Gather Information=5,Sense Motive=5"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Vampiric Touch"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "3,Necromancy=1"
+          },
+          {
+            "key": "PRESPELLSCHOOLSUB",
+            "value": "3,Compulsion=1"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=16"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "CLASS:Dark Temptress",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Diplomacy|Intimidate|TYPE=Knowledge|TYPE=Profession|Sense Motive|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pleasing Shape ~ Dark Temptress|Sense Souls ~ Dark Temptress"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerOfTheNight|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PowerOfTheNight|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Power of the Night ~ Dark Temptress"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|First Pact (Passion) ~ Dark Temptress"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=3|CASTERLEVEL=CL|Charm Person,11+CHA|Clairaudience/Clairvoyance,11+CHA|Suggestion,13+CHA"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Touch Souls ~ Dark Temptress"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerOfTheNight|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Second Pact (Power) ~ Dark Temptress"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=3|CASTERLEVEL=CL|Charm Monster,14+CHA|Darkness,12+CHA|Doom,11+CHA|Ethereal Jaunt,17+CHA"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bind Souls ~ Dark Temptress"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerOfTheNight|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Third Pact (Pride) ~ Dark Temptress"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=ATWILL|CASTERLEVEL=CL|Tongues,13+CHA"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=3|CASTERLEVEL=CL|Desecrate,12+CHA|Detect Good,11+CHA|Detect Thoughts,12+CHA|Teleport (Greater),17+CHA"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "MOVE",
+            "value": "Fly,50"
+          },
+          {
+            "key": "SR",
+            "value": "12"
+          },
+          {
+            "key": "DR",
+            "value": "20/+2"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Listen,Spot|8"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Alternate Form ~ Dark Temptress|Energy Drain ~ Dark Temptress|Summon Tanar'ri ~ Dark Temptress|Tanar'ri Qualities ~ Dark Temptress|The Epiphany of Extacy ~ Dark Temptress"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL|Unholy Blight,14+CHA"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Dark Temptress Level 10"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_35e/enchantment_classes_35e.lst",
+    "sha256": "d6cc0a16f7ac0f448d7cbfe2e37c2ce46648ff26e42afce725caa411203908c8",
+    "line": 45,
+    "record_key": "Dark Temptress"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Die You Misbegotten Putrid Cult Worshiping Pagan Orc Filth!",
+    "name": "Die You Misbegotten Putrid Cult Worshiping Pagan Orc Filth!",
+    "description": "This spell calls upon the entire forces of creation to end the existence of one orc, half-orc, or creature with orcish blood.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Launhym"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "100ft + 10 ft./level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 orc"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instant"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will, half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell calls upon the entire forces of creation to end the existence of one orc, half-orc, or creature with orcish blood."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_spells.lst",
+    "sha256": "c570cbf3e69e9840bc54df60500530058e1dc0c68ae361cf676766900dba6565",
+    "line": 13,
+    "record_key": "Die You Misbegotten Putrid Cult Worshiping Pagan Orc Filth!"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

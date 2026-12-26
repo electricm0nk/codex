@@ -1,0 +1,80 @@
+{
+  "campaign": "Modern Dispatch - #1 - Alternate Armors",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_armorshields.lst"
+    ],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [
+      "@/modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_armorshields.lst|(INCLUDE:Padded Armor|Studded Leather Armor|Hide Armor|Scale Mail|Breastplate|Splint Mail|Banded Mail|Half Plate)"
+    ],
+    "own": [
+      "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equip_armor.lst",
+      "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equip_weap_ranged_firearms.lst",
+      "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equipmods.lst",
+      "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_feats.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_moderndispatch001",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "feat": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 83,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001.pcc",
+  "rows": {
+    "mod_rows_as_records": 56,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 83
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_moderndispatch001 -path '*_mod/*.json' | wc -l",
+      "what": "56 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "moderndispatch001_equip_armor.lst"
+    }
+  ]
+}

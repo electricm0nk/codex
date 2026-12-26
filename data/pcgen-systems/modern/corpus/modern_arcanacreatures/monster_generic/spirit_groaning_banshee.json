@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Spirit (Groaning ~ Banshee)",
+    "name": "Spirit (Groaning ~ Banshee)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Groaning Spirit (Banshee)"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Fly,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Listen,Spot,Search|8|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT,WIS,CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Corrupting Touch|TOHIT|DEX"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Diplomacy|Hide|Intimidate|Listen|Search|Sense Motive|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Frightful Moan"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Corrupting Touch,Weapon.Natural.Melee,*1,1d6"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead (Basic):3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "8,12"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+    "sha256": "41a5fed10e6ad7e0e0a709cc6cf42a747368a8a244b1da638e068ce0e60d0eae",
+    "line": 55,
+    "record_key": "Spirit (Groaning ~ Banshee)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

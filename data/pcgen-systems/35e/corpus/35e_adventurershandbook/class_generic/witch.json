@@ -1,0 +1,374 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Witch",
+    "name": "Witch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 132,
+        "head": "CLASS:Witch",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN,CN,NE"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "CLASS:Witch",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Craft (Alchemy)|Craft (Apothecary)|Diplomacy|Heal|Intimidate|Knowledge (Cultures)|Listen|Search|Seduction|Spellcraft|Spot|Star Reading|Survival|Witchcraft"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "CLASS:Witch",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Witch|CL"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Witch Favored Race|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EmpoweredCharmBonus|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EmpoweredCharmBonus|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Empowered Charm|Wizard ~ Familiar"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Scribe Scroll"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Brew Potion"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Witch Favored Race|CL/5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EmpoweredCharmBonus|CL/5"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Brewing"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,4,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,4,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,4,3,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,3,3,3,2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_base.lst",
+    "sha256": "3fd7a645dad29c1957e2ccc4b66b54467745d98281516e3fb29ffbe3bf57f938",
+    "line": 130,
+    "record_key": "Witch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

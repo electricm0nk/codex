@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:49Z",
+  "data": {
+    "key": "Venomous Bite (4 points)",
+    "name": "Venomous Bite (4 points)",
+    "description": "DC %1 for 1d4 Con damage",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Venomous Bite"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MajorMutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Mutation,Acidic Saliva (1 point)"
+      },
+      {
+        "key": "PREWEAPONPROF",
+        "value": "1,Bite"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 for 1d4 Con damage|10+CON+(TL/2)"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_feats.lst",
+    "sha256": "da5ab48e408d9ad4467ccab8caea8a2c92b3aaaefb7572c0213ba9663b7e8e81",
+    "line": 61,
+    "record_key": "Venomous Bite (4 points)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

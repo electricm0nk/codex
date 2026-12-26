@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Aura of Courage ~ AEG",
+    "name": "Aura of Courage ~ AEG",
+    "description": "You are shrouded in an aura of strength, giving your allies the will to fight on.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Aura of Courage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,WIS=15,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are shrouded in an aura of strength, giving your allies the will to fight on."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_magic.lst",
+    "sha256": "16305631731e6617148f3f29ee5512d3290f2e96f5fec6e935beb854035645c5",
+    "line": 31,
+    "record_key": "Aura of Courage ~ AEG"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Rebuke Ooze",
+    "name": "Rebuke Ooze",
+    "description": "Rebuke Ooze (Su) %1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Turning.TurnOoze"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckOoze|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Rebuke Ooze (Su) %1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesOoze|TurnLevelOoze|TurnDiceOoze|TurnDieSizeOoze|TurnDamagePlusOoze"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesOoze|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelOoze|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceOoze|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusOoze|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckOoze|TurnCheckBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeOoze|TurnDieSizeBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_abilities.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Ooze"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesOoze"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelOoze"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceOoze|TurnDieSizeOoze|TurnDamagePlusOoze"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckOoze"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Ooze creatures with total hit dice up to %1.|TurnLevelOoze/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Turning.TurnOoze"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusOoze|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckOoze|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Rebuke Ooze (Su) %1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesOoze|TurnLevelOoze|TurnDiceOoze|TurnDieSizeOoze|TurnDamagePlusOoze"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesOoze|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelOoze|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceOoze|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusOoze|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckOoze|TurnCheckBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeOoze|TurnDieSizeBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Ooze"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesOoze"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelOoze"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceOoze|TurnDieSizeOoze|TurnDamagePlusOoze"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckOoze"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Ooze creatures with total hit dice up to %1.|TurnLevelOoze/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_abilities.lst",
+    "sha256": "1ea34ff87b8efad7a4632bd892c81ccc8913d56b3d713474be719bae66ff1b0f",
+    "line": 9,
+    "record_key": "Rebuke Ooze"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ghost Template ~ Manifestation",
+    "name": "Manifestation",
+    "description": "Every ghost has this ability. A ghost dwells on the Ethereal Plane and, as an ethereal creature, it cannot affect or be affected by anything in the material world. When a ghost manifests, it partly enters the Material Plane and becomes visible but incorporeal on the Material Plane. A manifested ghost can be harmed only by other incorporeal creatures, magic weapons, or spells, with a 50%% chance to ignore any damage from a corporeal source. A manifested ghost can pass through solid objects at will, and its own attacks pass through armor. A manifested ghost always moves silently. A manifested ghost can strike with its touch attack or with a ghost touch weapon (see Ghostly Equipment, below). A manifested ghost remains partially on the Ethereal Plane, where is it not incorporeal. A manifested ghost can be attacked by opponents on either the Material Plane or the Ethereal Plane. The ghost's incorporeality helps protect it from foes on the Material Plane, but not from foes on the Ethereal Plane. When a spellcasting ghost is not manifested and is on the Ethereal Plane, its spells cannot affect targets on the Material Plane, but they work normally against ethereal targets. When a spellcasting ghost manifests, its spells continue to affect ethereal targets and can affect targets on the Material Plane normally unless the spells rely on touch. A manifested ghost's touch spells don't work on nonethereal targets. A ghost has two home planes, the Material Plane and the Ethereal Plane. It is not considered extraplanar when on either of these planes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghost Template ~ Manifestation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost TemplateRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Every ghost has this ability. A ghost dwells on the Ethereal Plane and, as an ethereal creature, it cannot affect or be affected by anything in the material world. When a ghost manifests, it partly enters the Material Plane and becomes visible but incorporeal on the Material Plane. A manifested ghost can be harmed only by other incorporeal creatures, magic weapons, or spells, with a 50%% chance to ignore any damage from a corporeal source. A manifested ghost can pass through solid objects at will, and its own attacks pass through armor. A manifested ghost always moves silently. A manifested ghost can strike with its touch attack or with a ghost touch weapon (see Ghostly Equipment, below). A manifested ghost remains partially on the Ethereal Plane, where is it not incorporeal. A manifested ghost can be attacked by opponents on either the Material Plane or the Ethereal Plane. The ghost's incorporeality helps protect it from foes on the Material Plane, but not from foes on the Ethereal Plane. When a spellcasting ghost is not manifested and is on the Ethereal Plane, its spells cannot affect targets on the Material Plane, but they work normally against ethereal targets. When a spellcasting ghost manifests, its spells continue to affect ethereal targets and can affect targets on the Material Plane normally unless the spells rely on touch. A manifested ghost's touch spells don't work on nonethereal targets. A ghost has two home planes, the Material Plane and the Ethereal Plane. It is not considered extraplanar when on either of these planes."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1774,
+    "record_key": "Ghost Template ~ Manifestation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

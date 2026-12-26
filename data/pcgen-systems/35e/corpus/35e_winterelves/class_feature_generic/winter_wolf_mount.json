@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "Winter Wolf Mount",
+    "name": "Winter Wolf Mount",
+    "description": "Winter Wolf Mount (Ex)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassAbility.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FrostfangKnight|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Winter Wolf Mount (Ex)"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Special Mount|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Mount|Winter Wolf"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_abilities_class.lst",
+    "sha256": "8f9ad074231e7512610c282630c535d1e918bdfb5628a42f3510b30cc8759de7",
+    "line": 32,
+    "record_key": "Winter Wolf Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

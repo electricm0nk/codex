@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Advanced Firearms Proficiency",
+    "name": "Advanced Firearms Proficiency",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Advanced Firearms Proficiency",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Mercenary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats_mods.lst",
+    "sha256": "2943d9024f11fa45d6c35aa10b62e6d3b787c390eda57262938c986e59f7bfe2",
+    "line": 7,
+    "record_key": "CATEGORY=FEAT|Advanced Firearms Proficiency.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

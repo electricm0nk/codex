@@ -1,0 +1,254 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Rebuke Undead",
+    "name": "Rebuke Undead",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnUndead"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,LE,TN,NE,CN,CE"
+      },
+      {
+        "key": "PREVARNEQ",
+        "value": "RebukeProhibitedByDeity,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckUndead|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesUndead|TurnLevelUndead|TurnDiceUndead|TurnDieSizeUndead|TurnDamagePlusUndead"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesUndead|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelUndead|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceUndead|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeUndead|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusUndead|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckUndead|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesi"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 406,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Undead"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesUndead"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelUndead"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceUndead|TurnDieSizeUndead|TurnDamagePlusUndead"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckUndead"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Undead creatures with total hit dice up to %1.|TurnLevelUndead/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnUndead"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,LE,TN,NE,CN,CE"
+      },
+      {
+        "key": "PREVARNEQ",
+        "value": "RebukeProhibitedByDeity,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusUndead|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckUndead|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesUndead|TurnLevelUndead|TurnDiceUndead|TurnDieSizeUndead|TurnDamagePlusUndead"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesUndead|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelUndead|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceUndead|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeUndead|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusUndead|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckUndead|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesi"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Undead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceUndead|TurnDieSizeUndead|TurnDamagePlusUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckUndead"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Undead creatures with total hit dice up to %1.|TurnLevelUndead/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 391,
+    "record_key": "Rebuke Undead"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Zombie (Undead Bat)",
+    "name": "Zombie (Undead Bat)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "D"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5,Fly,40"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (120')|Normal (10')"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Blindsight(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Undead(Su)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwzombieanimals.lst",
+    "sha256": "7498f68ef11ce9d3cf296bb503a32cc269ab8fb587943c1f2cda5d7d0ae9e615",
+    "line": 8,
+    "record_key": "Zombie (Undead Bat)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

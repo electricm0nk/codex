@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:09Z",
+  "data": {
+    "key": "Mountain Man Favored Prey",
+    "name": "Mountain Man Favored Prey",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility"
+      },
+      {
+        "key": "SAB",
+        "value": "Favored Prey (%CHOICE)"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Beavers|Buffaloes|Coyotes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats_hidden.lst",
+    "sha256": "983877cefd38a7cbecfb7b897e2454dbec660eae205e26af47e9d514a8d19e7e",
+    "line": 24,
+    "record_key": "Mountain Man Favored Prey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

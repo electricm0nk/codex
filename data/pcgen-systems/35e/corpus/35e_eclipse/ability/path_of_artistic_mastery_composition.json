@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Artistic Mastery ~ Composition",
+    "name": "Path of Artistic Mastery / Composition",
+    "description": "(+6 CP, requires skill rank 10 in your mystic artist skill). Your art may affect groups which do not directly experience it. Reproductions and images of your art carry half the power of the original. Unfortunately, lesser performance artists must spend a skill point to commit your composition to memory if they wish to take advantage of it. The power of a composition does fade eventually; once it becomes a commonly-known part of the culture (or everyone in the party is throughly familiar with it) it will lose its special power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Artistic Mastery ~ Composition"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_5a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfArtisticMastery"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Perform=10"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires skill rank 10 in your mystic artist skill). Your art may affect groups which do not directly experience it. Reproductions and images of your art carry half the power of the original. Unfortunately, lesser performance artists must spend a skill point to commit your composition to memory if they wish to take advantage of it. The power of a composition does fade eventually; once it becomes a commonly-known part of the culture (or everyone in the party is throughly familiar with it) it will lose its special power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 384,
+    "record_key": "Path of Artistic Mastery ~ Composition"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

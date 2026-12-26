@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Covenant Item (The Sword of Torbault)",
+    "name": "Covenant Item (The Sword of Torbault)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Sword of Torbault"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Melee.Specific.Slashing.Sword.Enhancement.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|min(2,(TL/6))|TYPE=Enhancement|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can be made to glow 1/day for % minutes|TL*10"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder gains a +2 resistance bonus vs fear|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can be made Flaming 1/day for 1 minute, when so lit it deals triple damage to Orcs|PREPCLEVEL:MIN=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "0e96480720e1e61d2c6a6838c24c5c464cba83ff9fe76628b78ba423ce305e58",
+    "line": 49,
+    "record_key": "Covenant Item (The Sword of Torbault)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

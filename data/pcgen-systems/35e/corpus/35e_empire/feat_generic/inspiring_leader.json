@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Inspiring Leader",
+    "name": "Inspiring Leader",
+    "description": "When determining your leadership score to see the level of your cohort and number of followers, add a +2 bonus.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Leadership"
+      },
+      {
+        "key": "DESC",
+        "value": "When determining your leadership score to see the level of your cohort and number of followers, add a +2 bonus."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_feats.lst",
+    "sha256": "355a2d15ef63e056cc0a4c425ced8e48f35a6d69f31d5defffe3083e599905a8",
+    "line": 11,
+    "record_key": "Inspiring Leader"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

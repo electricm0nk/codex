@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Slayer",
+    "name": "Slayer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 145,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Honour 10+"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "CLASS:Slayer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Diplomacy|Gather Information|Handle Animal|Heal|Intimidate|Intuit Direction|Jump|Move Silently|Ride|Sense Motive|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Timeless Honour ~ Slayer"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|See the Void ~ Slayer"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Challenge of Destiny ~ Slayer"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Honourable Paralysis ~ Slayer"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Execution of Fate ~ Slayer"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_classes.lst",
+    "sha256": "ec4b1db0a6e12042c75321917543584d524636343d451f0e1eaf181f94ca0ea4",
+    "line": 143,
+    "record_key": "Slayer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

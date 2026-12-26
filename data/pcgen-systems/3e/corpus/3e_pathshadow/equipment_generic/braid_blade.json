@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Braid Blade",
+    "name": "Braid Blade",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Braid Blade"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Small.Finesseable.Standard.Metal.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.4, The Rogue's Tools"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Weapon Finesse(Braid Blade)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE|-STR"
+      },
+      {
+        "key": "SPROP",
+        "value": "target is flat-footed first strike of a combat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_equip_weap_melee.lst",
+    "sha256": "2bfd7dd6c18681789360dd61482838fb08477342a13818245a335d82823eca10",
+    "line": 6,
+    "record_key": "Braid Blade"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

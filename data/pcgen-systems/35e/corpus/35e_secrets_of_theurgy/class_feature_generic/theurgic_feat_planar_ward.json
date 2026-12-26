@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Theurgic Feat (Planar Ward)",
+    "name": "Theurgic Feat (Planar Ward)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TheurgicFeats"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (The Planes)=10"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Planar Ward"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_abilities_class.lst",
+    "sha256": "26fde4dfbb8151387f5a8c00a5a6457353729adcd31872d6e3405e25b65e315b",
+    "line": 51,
+    "record_key": "Theurgic Feat (Planar Ward)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

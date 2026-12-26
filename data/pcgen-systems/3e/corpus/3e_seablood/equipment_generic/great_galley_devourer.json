@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:01Z",
+  "data": {
+    "key": "Great Galley (Devourer)",
+    "name": "Great Galley (Devourer)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Ships"
+      },
+      {
+        "key": "COST",
+        "value": "125000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequip.lst",
+    "sha256": "f26171ec08b08df95512f6558124cc98ee633b26a4ce4114cb5bccd15fc56133",
+    "line": 27,
+    "record_key": "Great Galley (Devourer)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

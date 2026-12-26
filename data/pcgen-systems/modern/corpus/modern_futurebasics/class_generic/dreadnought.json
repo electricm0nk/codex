@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Dreadnought",
+    "name": "Dreadnought",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureAdvancedClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 39,
+        "head": "CLASS:Dreadnought",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "2,[PREABILITY:1,CATEGORY=FEAT,Improved Damage Threshold],[PREABILITY:2,CATEGORY=Talent,TYPE=DamageReduction,TYPE=EnergyResistance,TYPE=Unbreakable]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidate=6"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "CLASS:Dreadnought",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|Intimidate|Jump|Profession|Survival|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MISC|ACHECK|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fearless|Stability|Unhindered"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AbilitySurgeTimes|(CL+1)/3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AbilitySurgeRounds|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dreadnought Ability Surge|Steamroller"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dreadnought Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterDefender|((CL-1)/3)*2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MasterDefender|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Defender"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Knockdown"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dreadnought Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=ALL|PCSIZE|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Heavy Artillery"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dreadnought Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_classes_advanced.lst",
+    "sha256": "fb0d18b947ad8e847a5882b54da7c551b54c1cee95b8db6b4e0b81da0b5b06d5",
+    "line": 37,
+    "record_key": "Dreadnought"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

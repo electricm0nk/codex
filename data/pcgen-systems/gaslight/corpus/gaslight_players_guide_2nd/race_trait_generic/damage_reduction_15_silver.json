@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Damage Reduction 15/Silver",
+    "name": "Damage Reduction 15/Silver",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Talent.Pixie Damage Reduction Talent Tree.Talent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,TYPE.Greater Lycanthrope Talent Tree"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,Damage Reduction 10/Silver"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,TYPE.GreaterLycanthropeTalent"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PizieDR|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 170,
+    "record_key": "Damage Reduction 15/Silver"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

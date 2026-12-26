@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Tiger's Fearful Symmetry",
+    "name": "Tiger's Fearful Symmetry",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class.Hidden"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Tiger's Fearful Symmetry (Sp)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=3|Phantasmal Killer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_class.lst",
+    "sha256": "9f73acfc63d11a7b05453028d98f444032111968fda59acb7bf11a0044251f90",
+    "line": 172,
+    "record_key": "Tiger's Fearful Symmetry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

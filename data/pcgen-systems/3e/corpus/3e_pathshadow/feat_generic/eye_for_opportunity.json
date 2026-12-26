@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Eye for Opportunity",
+    "name": "Eye for Opportunity",
+    "description": "You have a natural gift for noticing details and interpreting them to your advantage.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a natural gift for noticing details and interpreting them to your advantage."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise,Read Lips|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats.lst",
+    "sha256": "7e71e81d19dca4072bcd0c90ab7a0b2da071e011622e07007770ace316c02ba3",
+    "line": 9,
+    "record_key": "Eye for Opportunity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

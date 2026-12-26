@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Enhanced Charisma I",
+    "name": "Enhanced Charisma I",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedCHA"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.LegendaryEnhancedCHA"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Charisma I"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.103"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_abilities_class_legendary.lst",
+    "sha256": "780050f209b70be45d870adb1dea72c057a16f5730ef392b5f490b6595da4a78",
+    "line": 40,
+    "record_key": "Enhanced Charisma I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

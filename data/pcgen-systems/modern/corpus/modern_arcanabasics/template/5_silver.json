@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "5/silver",
+    "name": "5/silver",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DR",
+        "value": "5/Silver"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,10/Silver"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,15/Silver"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_templates_hidden.lst",
+    "sha256": "8dc4068dc5419704f948e112591187e1176a3da989a5f2fc1945d3fead031889",
+    "line": 35,
+    "record_key": "5/silver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

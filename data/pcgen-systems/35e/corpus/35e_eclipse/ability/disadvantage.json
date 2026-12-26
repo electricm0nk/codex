@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Disadvantage ~ Placeholder",
+    "name": "Disadvantage",
+    "description": "Select up to three disadvantages.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disadvantage ~ Placeholder"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Disadvantage.DisadvantageCounter"
+      },
+      {
+        "key": "DESC",
+        "value": "Select up to three disadvantages."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Selection"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_disadvantages.lst",
+    "sha256": "254b7bd386d34668500e4f8849b107df142bc20b838f9b2924357c66ed0d281b",
+    "line": 46,
+    "record_key": "Disadvantage ~ Placeholder"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

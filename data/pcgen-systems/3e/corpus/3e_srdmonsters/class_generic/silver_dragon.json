@@ -1,0 +1,816 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Silver Dragon",
+    "name": "Silver Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersdragons"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonAge|1"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SlDr"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 465,
+        "head": "CLASS:Silver Dragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Dragon (Silver%"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Dragon"
+          }
+        ]
+      },
+      {
+        "line": 467,
+        "head": "CLASS:Silver Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Listen|Spot|Search|Bluff|Concentration|Diplomacy|Escape Artist|Scry|TYPE=Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 469,
+        "head": "CLASS:Silver Dragon",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "5|Cleric|Sorcerer|DOMAIN.Air|DOMAIN.Law|DOMAIN.Sun"
+          }
+        ]
+      },
+      {
+        "line": 471,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDamageDie|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|15"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Cone of Cold"
+          }
+        ]
+      },
+      {
+        "line": 472,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Cone of Paralyzing Gas"
+          }
+        ]
+      },
+      {
+        "line": 474,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Jump|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Racial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cloudwalking|Polymorph Self"
+          }
+        ]
+      },
+      {
+        "line": 475,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 476,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 477,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Spellcraft|classlevel(\"APPLIEDAS=NONEPIC\")|PRESTAT:1,INT=12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 478,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=2|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Feather Fall,11+CHA"
+          }
+        ]
+      },
+      {
+        "line": 479,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "20"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Frightful Presence"
+          }
+        ]
+      },
+      {
+        "line": 480,
+        "head": "22",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "22"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Fog Cloud,12+CHA"
+          }
+        ]
+      },
+      {
+        "line": 481,
+        "head": "25",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "24"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 482,
+        "head": "28",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "26"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Control Winds,15+CHA"
+          }
+        ]
+      },
+      {
+        "line": 483,
+        "head": "31",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "27"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 484,
+        "head": "34",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "29"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=1|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Control Weather,16+CHA"
+          }
+        ]
+      },
+      {
+        "line": 485,
+        "head": "37",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "30"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 486,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "SR",
+            "value": "32"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BreathWeaponDC|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=1|CASTERLEVEL=max(DragonAge,var(\"BL=Sorcerer\")+var(\"classlevel(\"APPLIEDAS=NONEPIC\")=Sorcerer\"))|Reverse Gravity,17+CHA"
+          }
+        ]
+      },
+      {
+        "line": 488,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Silver Dragon|((DragonAge-2)*2)-1"
+          }
+        ]
+      },
+      {
+        "line": 489,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 490,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 491,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 492,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 493,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 494,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,1"
+          }
+        ]
+      },
+      {
+        "line": 495,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,2"
+          }
+        ]
+      },
+      {
+        "line": 496,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,2"
+          }
+        ]
+      },
+      {
+        "line": 497,
+        "head": "21",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 498,
+        "head": "22",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 499,
+        "head": "23",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 500,
+        "head": "24",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 501,
+        "head": "25",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 502,
+        "head": "26",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 503,
+        "head": "27",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 504,
+        "head": "28",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 505,
+        "head": "29",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 506,
+        "head": "30",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 507,
+        "head": "31",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 508,
+        "head": "32",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 509,
+        "head": "33",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 510,
+        "head": "34",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 511,
+        "head": "35",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 512,
+        "head": "36",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 513,
+        "head": "37",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 514,
+        "head": "38",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 515,
+        "head": "39",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 516,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 517,
+        "head": "41",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 518,
+        "head": "42",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,6"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_classes_dragon.lst",
+    "sha256": "1e69d19e17ff835d82a0c23dc759fa3e21043b622871658e2c526ad73d25a9d3",
+    "line": 463,
+    "record_key": "Silver Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

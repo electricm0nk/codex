@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Ethereal Sight",
+    "name": "Ethereal Sight",
+    "description": "See Etheral creatures %1 rounds (%2 / day)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Sense"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EtheralSightDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EtherealSightTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "See Etheral creatures %1 rounds (%2 / day)|EtheralSightDuration|EtherealSightTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EtherealSightTimes|max(CHA,1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class_prestige.lst",
+    "sha256": "ae49c1b6c7e953ecd7764a14202e08eabb1d684d79b75449f011bc92e17ecbb0",
+    "line": 25,
+    "record_key": "Ethereal Sight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

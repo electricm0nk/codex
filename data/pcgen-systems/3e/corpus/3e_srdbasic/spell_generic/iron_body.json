@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Iron Body",
+    "name": "Iron Body",
+    "description": "The caster's body becomes living iron.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=8"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Earth=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Earth"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "The character"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster's body becomes living iron."
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants damage reduction, STR bonus, DEX and movement penalty, and increased spell failure and armor check penalty."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|SPELLFAILURE|50-SPELLFAILURE|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|ACCHECK|8-ACCHECK|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEMULT|TYPE.%|.5"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|6|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX|-1*(min(6,DEXSCORE-1))|TYPE=Temporary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_spells.lst",
+    "sha256": "8deae2d3e2123f9967c1390465643b9ac6b42d688ab4922588111a3c38732f20",
+    "line": 298,
+    "record_key": "Iron Body"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

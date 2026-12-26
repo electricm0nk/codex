@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Arcanum Minimus ~ Powers of Darkness",
+    "name": "Arcanum Minimus / Powers of Darkness",
+    "description": "The forces of corruption are always ready to supply quick and easy power - for a price. Black magic slowly twists and warps thosewho use it, leaving a taint that's difficult to purge away. This is represented by an accumulating Corruption score. Calling on black magic normally results in 1d4 points of corruption. When your corruption score exceeds your current Will save (plus constant bonuses) plus your stage of descent you must make a Will save (DC 13 if you've been using your magic for good purposes, 16 if you've been using it for a general tool, 21 if you've been using it for selfish or evil purposes) or descend a step into the power of evil. On a success, the mage has resisted the temptations of the powers of darkness. In either case, the corruption score resets to zero. Barring such a dramatic resolution, a character's corruption score falls by one point a week automatically, by one point a day via penance, rituals, or meditation in a holy place, and by 1d4 points whenever the character makes a great commitment to good or a major sacrifice in its pursuit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanum Minimus ~ Powers of Darkness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ArcanumMinimusFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "The forces of corruption are always ready to supply quick and easy power - for a price. Black magic slowly twists and warps thosewho use it, leaving a taint that's difficult to purge away. This is represented by an accumulating Corruption score. Calling on black magic normally results in 1d4 points of corruption. When your corruption score exceeds your current Will save (plus constant bonuses) plus your stage of descent you must make a Will save (DC 13 if you've been using your magic for good purposes, 16 if you've been using it for a general tool, 21 if you've been using it for selfish or evil purposes) or descend a step into the power of evil. On a success, the mage has resisted the temptations of the powers of darkness. In either case, the corruption score resets to zero. Barring such a dramatic resolution, a character's corruption score falls by one point a week automatically, by one point a day via penance, rituals, or meditation in a holy place, and by 1d4 points whenever the character makes a great commitment to good or a major sacrifice in its pursuit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 160,
+    "record_key": "Arcanum Minimus ~ Powers of Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

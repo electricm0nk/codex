@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "GDGT_MINI",
+    "name": "Miniaturize Invention Feat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GDGT_MINI"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weird"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "InventionLevel,BaseInventionLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InventionLevel|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Miniaturized"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equipmods.lst",
+    "sha256": "920767d7fe35073e5281c79e1cd3c1e9f054f2025dfe25960818b51960ea6dc4",
+    "line": 39,
+    "record_key": "GDGT_MINI"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

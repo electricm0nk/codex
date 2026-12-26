@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "True Creation",
+    "name": "True Creation",
+    "description": "As psionic major creation, except items created are enduring and cannot be negated by dispelling magic or negating powers. For all intents and purposes, these items are completely real. XP Cost: 1/5 of the item's gold piece value, or a minimum of 1 XP.",
+    "mod_of": {
+      "kind": "spell",
+      "key": "True Creation",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DESC",
+        "value": "As psionic major creation, except items created are enduring and cannot be negated by dispelling magic or negating powers. For all intents and purposes, these items are completely real. XP Cost: 1/5 of the item's gold piece value, or a minimum of 1 XP.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 613,
+    "record_key": "True Creation.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

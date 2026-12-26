@@ -1,0 +1,70 @@
+{
+  "campaign": "Bloodstone Press - 22 Talent Trees",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/bloodstone_press/22_talent_trees/22talenttrees_feats.lst",
+      "modern/bloodstone_press/22_talent_trees/22talenttrees_abilities_talents.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_22talenttrees",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 83,
+      "pcgen": 83
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 87,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/bloodstone_press/22_talent_trees/22talenttrees.pcc",
+  "rows": {
+    "mod_rows_as_records": 3,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 87
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/bloodstone_press/22_talent_trees/22talenttrees.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/bloodstone_press/22_talent_trees/22talenttrees.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_22talenttrees -path '*_mod/*.json' | wc -l",
+      "what": "3 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "22talenttrees_abilities_talents.lst"
+    }
+  ]
+}

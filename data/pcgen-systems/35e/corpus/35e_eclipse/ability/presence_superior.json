@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Presence ~ Superior",
+    "name": "Presence / Superior",
+    "description": "(+6 CP) requires Improved and forces all would-be attackers to make Will saves (DC 13 + character's Cha Mod) or be unable to attack, either out of fear, awe, loathing, love, insanity, or because they're rolling on the ground laughing. The save must be repeated each round, although victims get a +5 bonus if the user is currently attacking them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Presence ~ Superior"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Presence_1c"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Presence / Superior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Presence,Presence ~ Improved"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires Improved and forces all would-be attackers to make Will saves (DC 13 + character's Cha Mod) or be unable to attack, either out of fear, awe, loathing, love, insanity, or because they're rolling on the ground laughing. The save must be repeated each round, although victims get a +5 bonus if the user is currently attacking them."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 641,
+    "record_key": "Presence ~ Superior"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

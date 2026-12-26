@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:54Z",
+  "data": {
+    "key": "Card Shark",
+    "name": "Card Shark",
+    "description": "You make your living in the world of professional gambling (both legal and illegal).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.AdvancedOccupation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Occupation (Criminal),Criminal Record"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Gamble=4"
+      },
+      {
+        "key": "DESC",
+        "value": "You make your living in the world of professional gambling (both legal and illegal)."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Gamble|Sleight of Hand"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Gamble,Sleight of Hand|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_system/gangland/gangland_feats.lst",
+    "sha256": "0119f97889af6c63b49364bbfc6514e923fc277937d1febd59439b47b62cecf4",
+    "line": 14,
+    "record_key": "Card Shark"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

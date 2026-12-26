@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Argenta",
+    "name": "Argenta",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Knowledge,Water|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Unblinking eye or water lily leaf."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Agent of Good Fortune, Golden Temptress, Mistress of the Silver Touch, She of a Thousand Eyes."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Wealthy, patricians, usurers, merchants, moneychangers, goldsmiths, silversmiths, minters, townspeople, and bounty hunters."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Club"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 16,
+    "record_key": "Argenta"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

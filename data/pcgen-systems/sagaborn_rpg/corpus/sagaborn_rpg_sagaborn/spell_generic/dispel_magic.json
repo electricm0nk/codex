@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Dispel Magic",
+    "name": "Dispel Magic",
+    "description": "You can use Dispel Magic to end ongoing spells that have been cast on a creature or object, to temporarily suppress the magical abilities of a magic item, to end ongoing spells (or at least their effects) within an area, or to counter another spellcaster's spell. A dispelled spell ends as if its duration had expired. Some spells, as detailed in their descriptions, can't be defeated by Dispel Magic. Dispel Magic can dispel (but not counter) spell-like effects just as it does spells. Note:The effect of a spell with an instantaneous duration can't be dispelled, because the magical effect is already over before the Dispel Magic can take effect. You choose to use Dispel Magic in one of three ways:a targeted dispel, an area dispel, or a counterspell:Targeted Dispel One object, creature, or spell is the target of the Dispel Magic spell. You make a dispel check (1d20 + your caster level, maximum +10) against the spell or against each ongoing spell currently in effect on the object or creature. The DC for this dispel check is 11 + the spell's caster level. If you succeed on a particular check, that spell is dispelled; if you fail, that spell remains in effect. If you target an object or creature that is the effect of an ongoing spell (such as a monster summoned by monster summoning), you make a dispel check to end the spell that conjured the object or creature. If the object that you target is a magic item, you make a dispel check against the item's caster level. If you succeed, all the item's magical properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes non-magical for the duration of the effect. An interdimensional interface (such as a bag of holding) is temporarily closed. A magic item's physical properties are unchanged:A suppressed magic sword is still a sword (a masterwork sword, in fact). Artifacts and deities are unaffected by mortal magic such as this. You automatically succeed on your dispel check against any spell that you cast yourself. Area Dispel When Dispel Magic is used in this way, the spell affects everything within a 20' radius. For each creature within the area that is the subject of one or more spells, you make a dispel check against the spell with the highest caster level. If that check fails, you make dispel checks against progressively weaker spells until you dispel one spell (which discharges the Dispel Magic spell so far as that target is concerned) or until you fail all your checks. The creature's magic items are not affected. For each object within the area that is the target of one or more spells, you make dispel checks as with creatures. Magic items are not affected by an area dispel. For each ongoing area of effect spell whose point of origin is within the area of the Dispel Magic spell, you can make a dispel check to dispel the spell. For each ongoing spell whose area overlaps that of the Dispel Magic spell, you can make a dispel check to end the effect, but only within the overlapping area. If an object or creature that is the effect of an ongoing spell (such as a monster summoned by monster summoning) is in the area, you can make a dispel check to end the spell that conjured that object or creature (returning it whence it came) in addition to attempting to dispel spells targeting the creature or object. You may choose to automatically succeed on dispel checks against any spell that you have cast.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 20' radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use Dispel Magic to end ongoing spells that have been cast on a creature or object, to temporarily suppress the magical abilities of a magic item, to end ongoing spells (or at least their effects) within an area, or to counter another spellcaster's spell. A dispelled spell ends as if its duration had expired. Some spells, as detailed in their descriptions, can't be defeated by Dispel Magic. Dispel Magic can dispel (but not counter) spell-like effects just as it does spells. Note:The effect of a spell with an instantaneous duration can't be dispelled, because the magical effect is already over before the Dispel Magic can take effect. You choose to use Dispel Magic in one of three ways:a targeted dispel, an area dispel, or a counterspell:Targeted Dispel One object, creature, or spell is the target of the Dispel Magic spell. You make a dispel check (1d20 + your caster level, maximum +10) against the spell or against each ongoing spell currently in effect on the object or creature. The DC for this dispel check is 11 + the spell's caster level. If you succeed on a particular check, that spell is dispelled; if you fail, that spell remains in effect. If you target an object or creature that is the effect of an ongoing spell (such as a monster summoned by monster summoning), you make a dispel check to end the spell that conjured the object or creature. If the object that you target is a magic item, you make a dispel check against the item's caster level. If you succeed, all the item's magical properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes non-magical for the duration of the effect. An interdimensional interface (such as a bag of holding) is temporarily closed. A magic item's physical properties are unchanged:A suppressed magic sword is still a sword (a masterwork sword, in fact). Artifacts and deities are unaffected by mortal magic such as this. You automatically succeed on your dispel check against any spell that you cast yourself. Area Dispel When Dispel Magic is used in this way, the spell affects everything within a 20' radius. For each creature within the area that is the subject of one or more spells, you make a dispel check against the spell with the highest caster level. If that check fails, you make dispel checks against progressively weaker spells until you dispel one spell (which discharges the Dispel Magic spell so far as that target is concerned) or until you fail all your checks. The creature's magic items are not affected. For each object within the area that is the target of one or more spells, you make dispel checks as with creatures. Magic items are not affected by an area dispel. For each ongoing area of effect spell whose point of origin is within the area of the Dispel Magic spell, you can make a dispel check to dispel the spell. For each ongoing spell whose area overlaps that of the Dispel Magic spell, you can make a dispel check to end the effect, but only within the overlapping area. If an object or creature that is the effect of an ongoing spell (such as a monster summoned by monster summoning) is in the area, you can make a dispel check to end the spell that conjured that object or creature (returning it whence it came) in addition to attempting to dispel spells targeting the creature or object. You may choose to automatically succeed on dispel checks against any spell that you have cast."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 52,
+    "record_key": "Dispel Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

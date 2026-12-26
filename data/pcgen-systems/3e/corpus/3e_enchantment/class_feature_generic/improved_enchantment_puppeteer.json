@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Improved Enchantment ~ Puppeteer",
+    "name": "Improved Enchantment",
+    "description": "(+%1 DC)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Enchantment ~ Puppeteer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedEnchantment|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (+%1 DC)|ImprovedEnchantment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilities_class.lst",
+    "sha256": "dbc54b21de8015bfddb5846d570f435789b2f07b2183ec21de2bfa044a7d69f9",
+    "line": 18,
+    "record_key": "Improved Enchantment ~ Puppeteer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

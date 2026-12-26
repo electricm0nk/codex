@@ -1,0 +1,536 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Savage Bard",
+    "name": "Savage Bard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Savage_BardLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Savage_BardLVL|CL"
+      },
+      {
+        "key": "ROLE",
+        "value": "Bard"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SvgBrd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 145,
+        "head": "CLASS:Savage Bard",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          },
+          {
+            "key": "!PRECLASS",
+            "value": "1,Bard=1,Bardic Sage=1,Divine Bard=1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "CLASS:Savage Bard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Concentration|TYPE=Craft|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Jump|TYPE=Knowledge|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Sense Motive|Sleight of Hand|Spellcraft|Swim|Tumble|Use Magic Device|Survival"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "CLASS:Savage Bard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Savage Bard|Savage_BardLVL"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|IllteracyLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "IllteracyLVL|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Barbarian ~ Illiteracy|PREVAREQ:TL,IlliteracyLVL"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.BardProficiencies"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Knowledge|!PREABILITY:1,CATEGORY=ACF,TYPE.BardBardicKnowledge"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Music|!PREABILITY:1,CATEGORY=ACF,TYPE.BardBardicMusic"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=0|Dancing Lights,Daze,Detect Magic,Flare,Ghost Sound,Know Direction,Light,Lullaby,Mage Hand,Mending,Message,Open/Close,Resistance,Summon Instrument"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=1|Alarm,Animate Rope,Calm Emotions,Cause Fear,Charm Person,Confusion (Lesser),Cure Light Wounds,Detect Snares and Pits,Disguise Self,Endure Elements,Expeditious Retreat,Feather Fall,Grease,Hideous Laughter,Hypnotism,Identify,Magic Aura,Magic Mouth,Obscure Object,Remove Fear,Silent Image,Sleep,Summon Nature's Ally I,Undetectable Alignment,Unseen Servant,Ventriloquism"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=2|Alter Self,Animal Messenger,Animal Trance,Blindness/Deafness,Blur,Bull's Strength,Cat's Grace,Cure Moderate Wounds,Darkness,Daze Monster,Delay Poison,Detect Thoughts,Eagle's Splendor,Enthrall,Fox's Cunning,Glitterdust,Heroism,Hold Person,Hypnotic Pattern,Invisibility,Locate Object,Minor Image,Mirror Image,Misdirection,Pass Without Trace,Pyrotechnics,Rage,Scare,Shatter,Silence,Sound Burst,Suggestion,Summon Nature's Ally II,Summon Swarm,Tongues,Whispering Wind"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=3|Blink,Charm Monster,Clairaudience/Clairvoyance,Confusion,Crushing Despair,Cure Serious Wounds,Daylight,Deep Slumber,Dispel Magic,Displacement,Fear,Gaseous Form,Geas (Lesser),Glibness,Good Hope,Haste,Illusory Script,Invisibility Sphere,Major Image,Phantom Steed,Remove Curse,Scrying,Sculpt Sound,Secret Page,See Invisibility,Slow,Snare,Speak with Animals,Summon Nature's Ally III,Tiny Hut"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=4|Break Enchantment,Cure Critical Wounds,Detect Scrying,Dimension Door,Dominate Person,Freedom of Movement,Hallucinatory Terrain,Hold Monster,Insect Plague,Invisibility (Greater),Legend Lore,Locate Creature,Modify Memory,Neutralize Poison,Rainbow Pattern,Repel Vermin,Secure Shelter,Shadow Conjuration,Shout,Speak with Plants,Summon Nature's Ally IV,Zone of Silence"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=5|Commune with Nature,Cure Light Wounds (Mass),Dispel Magic (Greater),Dream,False Vision,Heroism (Greater),Mind Fog,Mirage Arcana,Mislead,Nightmare,Persistent Image,Seeming,Shadow Evocation,Shadow Walk,Song of Discord,Suggestion (Mass),Summon Nature's Ally V"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Savage Bard=6|Analyze Dweomer,Animate Objects,Cat's Grace (Mass),Charm Monster (Mass),Creeping Doom,Eagle's Splendor (Mass),Eyebite,Find the Path,Fox's Cunning (Mass),Geas/Quest,Heroes' Feast,Irresistible Dance,Permanent Image,Programmed Image,Project Image,Reincarnate,Scrying (Greater),Summon Nature's Ally VI,Sympathetic Vibration,Veil"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,2"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,3"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,3"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,4,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 186,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 187,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 188,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,5,4,4"
+          }
+        ]
+      },
+      {
+        "line": 189,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,5,5,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 143,
+    "record_key": "Savage Bard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

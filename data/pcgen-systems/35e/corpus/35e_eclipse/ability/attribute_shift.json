@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Attribute Shift",
+    "name": "Attribute Shift",
+    "description": "(6 CP). You may apply a +2 bonus to one attribute at the cost of applying a -2 modifier to another. No single attribute may be changed by more than 6 in this way.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Attribute Shift"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.TemplatesRacial.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may apply a +2 bonus to one attribute at the cost of applying a -2 modifier to another. No single attribute may be changed by more than 6 in this way."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 860,
+    "record_key": "Attribute Shift"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

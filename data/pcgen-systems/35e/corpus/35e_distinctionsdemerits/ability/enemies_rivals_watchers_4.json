@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Enemies_4",
+    "name": "Enemies, Rivals, & Watchers / 4",
+    "description": "are, of course, just the opposite - people who are out to get you. Their value is a rough combination of their sheer power, dedication, motives, and reach. Most adventurer's make at least a few enemies along the way, but having people spying on you, haunting you - or being romantic competition - counts too, albeit for fewer points. Simply being extremely valuable - whether by reward or nature - also appears here; if your head or other body parts are worth a fortune, you'll have \"enemies\" whether you offend anyone or not.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Enemies_4"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "are, of course, just the opposite - people who are out to get you. Their value is a rough combination of their sheer power, dedication, motives, and reach. Most adventurer's make at least a few enemies along the way, but having people spying on you, haunting you - or being romantic competition - counts too, albeit for fewer points. Simply being extremely valuable - whether by reward or nature - also appears here; if your head or other body parts are worth a fortune, you'll have \"enemies\" whether you offend anyone or not."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 247,
+    "record_key": "Demerit_Enemies_4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

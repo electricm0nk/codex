@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:00Z",
+  "data": {
+    "key": "Change Instruction",
+    "name": "Change Instruction",
+    "description": "You can change and modify the instructions of a demon in your service after the summoning ritual.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change and modify the instructions of a demon in your service after the summoning ritual."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_feats.lst",
+    "sha256": "b270eddeb8507a4d40375bc0188934652b1bd1a7ddaf27d3c96451bc71cee0a7",
+    "line": 6,
+    "record_key": "Change Instruction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Generator (Portable)",
+    "name": "Generator (Portable)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "125"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "2 gallons of gas power a house for 8 hours"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip.lst",
+    "sha256": "7e909c409f4fabe7f6ee6497c9a1c2369d76c25a847d77a2294a56b5160be706",
+    "line": 36,
+    "record_key": "Generator (Portable)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

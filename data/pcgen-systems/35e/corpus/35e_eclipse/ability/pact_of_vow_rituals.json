@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Vow ~ Rituals",
+    "name": "Pact of Vow / Rituals",
+    "description": "require the character to regularly perform a major ritual. It is an ongoing nuisance which takes up the character's time and energy. Common rituals include three-day celebrations at the passing of each season, invoking the gods before each and every meal, or long morning meditations.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Vow ~ Rituals"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_2j"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "require the character to regularly perform a major ritual. It is an ongoing nuisance which takes up the character's time and energy. Common rituals include three-day celebrations at the passing of each season, invoking the gods before each and every meal, or long morning meditations."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 616,
+    "record_key": "Pact ~ Vow ~ Rituals"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

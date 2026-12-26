@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Harvest of Artifice ~ Philosopher's Stone",
+    "name": "Harvest of Artifice / Philosopher's Stone",
+    "description": "This application requires both Alchemic Mastery and Transmutation. It allows both effects to be stored in an alchemical talisman, to be used at the option of the possessor. In the case of Transmutation, the holder of the item can use it to transmute materials even without possessing this feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harvest of Artifice ~ Philosopher's Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HarvestOfArtificeFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "This application requires both Alchemic Mastery and Transmutation. It allows both effects to be stored in an alchemical talisman, to be used at the option of the possessor. In the case of Transmutation, the holder of the item can use it to transmute materials even without possessing this feat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 180,
+    "record_key": "Harvest of Artifice ~ Philosopher's Stone"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Psychic (Sense Minds)",
+    "name": "Sense Minds",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Psychic (Sense Minds)"
+      },
+      {
+        "key": "KEY",
+        "value": "Psychic (Sense Minds)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Telepathy.Psychic.PsychicWildTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:TelepathyBypass,1],[PREABILITY:1,CATEGORY=FEAT,Telepathy,Wild Talent Psychic (Psychic (Sense Minds))]"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Psychic (Sense Minds)\"),Skill_Rank_Cap_Psychic (Sense Minds)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.351"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Psychic (Sense Minds)|var(\"SKILL.Psychic (Sense Minds).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Psychic (Sense Minds)|skillinfo(\"TOTALRANK\", \"Psychic (Sense Minds)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 110,
+    "record_key": "Psychic (Sense Minds)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

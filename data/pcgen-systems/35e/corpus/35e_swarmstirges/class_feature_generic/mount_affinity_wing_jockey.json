@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Mount Affinity ~ Wing Jockey",
+    "name": "Mount Affinity",
+    "description": "A Wing Jockey chooses to develop a special affinity for one type of flying creature. She gains a +2 bonus on all Handle Animal checks and Ride checks related to her chosen creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mount Affinity ~ Wing Jockey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Wing Jockey chooses to develop a special affinity for one type of flying creature. She gains a +2 bonus on all Handle Animal checks and Ride checks related to her chosen creature."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Handle Animal,Ride|2|TYPE=MountAffinity"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_abilities_class.lst",
+    "sha256": "cdb39bf3545c4aafdf88a00deaa910bfdeb58f6c00d3cb086f9c4a631b8adbd4",
+    "line": 6,
+    "record_key": "Mount Affinity ~ Wing Jockey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

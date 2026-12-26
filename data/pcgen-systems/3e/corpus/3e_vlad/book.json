@@ -1,0 +1,211 @@
+{
+  "campaign": "Avalanche - Vlad the Impaler",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "vlad_ability_category.lst",
+      "vlad_kits.lst",
+      "vlad_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/avalanche_press/vlad_the_impaler/vlad_ability_category.lst": {
+        "rows": 5,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/avalanche_press/vlad_the_impaler/vlad_kits.lst": {
+        "rows": 20,
+        "tag": "KIT"
+      },
+      "3e/avalanche_press/vlad_the_impaler/vlad_weaponprofs.lst": {
+        "rows": 2,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/avalanche_press/vlad_the_impaler/vlad_abilities_class.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_ability_category.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_classes.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_feats.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_weapons.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_weaponprofs.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_kits.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_races.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_templates.lst",
+      "3e/avalanche_press/vlad_the_impaler/vlad_skills.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_vlad",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "monster": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 26,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/avalanche_press/vlad_the_impaler/vlad.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "vlad_classes.lst:100",
+        "vlad_classes.lst:101",
+        "vlad_classes.lst:102",
+        "vlad_classes.lst:103",
+        "vlad_classes.lst:105",
+        "vlad_classes.lst:106",
+        "vlad_classes.lst:107",
+        "vlad_classes.lst:108",
+        "vlad_classes.lst:109",
+        "vlad_classes.lst:110",
+        "vlad_classes.lst:111",
+        "vlad_classes.lst:112",
+        "vlad_classes.lst:113",
+        "vlad_classes.lst:114",
+        "vlad_classes.lst:115",
+        "vlad_classes.lst:116",
+        "vlad_classes.lst:117",
+        "vlad_classes.lst:20",
+        "vlad_classes.lst:21",
+        "vlad_classes.lst:22",
+        "vlad_classes.lst:24",
+        "vlad_classes.lst:25",
+        "vlad_classes.lst:26",
+        "vlad_classes.lst:27",
+        "vlad_classes.lst:28",
+        "vlad_classes.lst:29",
+        "vlad_classes.lst:30",
+        "vlad_classes.lst:31",
+        "vlad_classes.lst:32",
+        "vlad_classes.lst:33",
+        "vlad_classes.lst:34",
+        "vlad_classes.lst:35",
+        "vlad_classes.lst:43",
+        "vlad_classes.lst:44",
+        "vlad_classes.lst:45",
+        "vlad_classes.lst:47",
+        "vlad_classes.lst:48",
+        "vlad_classes.lst:49",
+        "vlad_classes.lst:50",
+        "vlad_classes.lst:51",
+        "vlad_classes.lst:52",
+        "vlad_classes.lst:53",
+        "vlad_classes.lst:54",
+        "vlad_classes.lst:55",
+        "vlad_classes.lst:56",
+        "vlad_classes.lst:57",
+        "vlad_classes.lst:65",
+        "vlad_classes.lst:66",
+        "vlad_classes.lst:67",
+        "vlad_classes.lst:69",
+        "vlad_classes.lst:70",
+        "vlad_classes.lst:71",
+        "vlad_classes.lst:72",
+        "vlad_classes.lst:73",
+        "vlad_classes.lst:74",
+        "vlad_classes.lst:75",
+        "vlad_classes.lst:76",
+        "vlad_classes.lst:83",
+        "vlad_classes.lst:84",
+        "vlad_classes.lst:85",
+        "vlad_classes.lst:86",
+        "vlad_classes.lst:87",
+        "vlad_classes.lst:88",
+        "vlad_classes.lst:89",
+        "vlad_classes.lst:90",
+        "vlad_classes.lst:91",
+        "vlad_classes.lst:92",
+        "vlad_classes.lst:93",
+        "vlad_classes.lst:94"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "vlad_classes.lst:17",
+        "vlad_classes.lst:19",
+        "vlad_classes.lst:40",
+        "vlad_classes.lst:42",
+        "vlad_classes.lst:62",
+        "vlad_classes.lst:64",
+        "vlad_classes.lst:82",
+        "vlad_classes.lst:99"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 103
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/avalanche_press/vlad_the_impaler/vlad.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/avalanche_press/vlad_the_impaler/vlad.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/avalanche_press/vlad_the_impaler/vlad_ability_category.lst\"",
+      "what": "5 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/avalanche_press/vlad_the_impaler/vlad_ability_category.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/avalanche_press/vlad_the_impaler/vlad_kits.lst\"",
+      "what": "20 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/avalanche_press/vlad_the_impaler/vlad_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/avalanche_press/vlad_the_impaler/vlad_weaponprofs.lst\"",
+      "what": "2 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/avalanche_press/vlad_the_impaler/vlad_weaponprofs.lst"
+    }
+  ]
+}

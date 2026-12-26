@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:33Z",
+  "data": {
+    "key": "Valkarian Arrow",
+    "name": "Valkarian Arrow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ammunition.Specific.Arrow"
+      },
+      {
+        "key": "COST",
+        "value": "757"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardianequipammo.lst",
+    "sha256": "643f6eca0b148a9f12c06ae7b490b3efd7b9d5d22ca638b627c842cbceaa790e",
+    "line": 5,
+    "record_key": "Valkarian Arrow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

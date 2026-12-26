@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Plant Growth",
+    "name": "Plant Growth",
+    "description": "Plant Growth has different effects depending on the version chosen. Overgrowth This effect causes normal vegetation (grasses, briars, bushes, creepers, thistles, trees, vines) within long range (400') + 40' per caster level to become thick and overgrown. The plants entwine to form a thicket or jungle that creatures must hack or force a way through. Speed drops to 5', or 10' for Large or larger creatures. The area must have brush and trees in it for this spell to take effect. At your option, the area can be a 100' radius circle, a 150' radius semicircle, or a 200' radius quarter circle. You may designate places within the area that are not affected. Enrichment This effect targets plants within a range of one-half mile, raising their potential productivity over the course of the next year to one-third above normal. Plant Growth counters Diminish Plants. This spell has no effect on plant creatures.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "Plant Growth has different effects depending on the version chosen. Overgrowth This effect causes normal vegetation (grasses, briars, bushes, creepers, thistles, trees, vines) within long range (400') + 40' per caster level to become thick and overgrown. The plants entwine to form a thicket or jungle that creatures must hack or force a way through. Speed drops to 5', or 10' for Large or larger creatures. The area must have brush and trees in it for this spell to take effect. At your option, the area can be a 100' radius circle, a 150' radius semicircle, or a 200' radius quarter circle. You may designate places within the area that are not affected. Enrichment This effect targets plants within a range of one-half mile, raising their potential productivity over the course of the next year to one-third above normal. Plant Growth counters Diminish Plants. This spell has no effect on plant creatures."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 142,
+    "record_key": "Plant Growth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

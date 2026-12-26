@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Strongman Package ~ Standard Cost",
+    "name": "Strongman Package ~ Standard Cost",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Talent Virtual Gold|AUTOMATIC|Attribute Enhancement ~ Cha Two|Attribute Enhancement ~ Con Four|Attribute Enhancement ~ Str Eight|Barkskin ~ Four|Damage Reduction ~ Four All|Immortal Vigor II ~ At Will|Mage Armor ~ At Will"
+      },
+      {
+        "key": "COST",
+        "value": "105000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.178"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 51,
+    "record_key": "Strongman Package ~ Standard Cost"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Skysplitter",
+    "name": "Skysplitter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greataxe"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Slashing.Standard.Metal.Axe"
+      },
+      {
+        "key": "COST",
+        "value": "178020"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Greataxe"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d12"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAJAGGED.PLUS5W.SHK_BR_M"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Electricity"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElectricityResistanceBonus|10"
+      },
+      {
+        "key": "SPROP",
+        "value": "3/day, on a successful hit, the wielder can choose to unleash a 10d10 bolt of lightning into the target (Fort DC18 Half)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+    "sha256": "1a6885817dc2ab9326bc09b574fd427899c01c9c00df5cbee436c69fb3c02b79",
+    "line": 132,
+    "record_key": "Skysplitter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

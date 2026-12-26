@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Maximize Spell Like Ability",
+    "name": "Maximize Spell-Like Ability",
+    "description": "The dragon can apply the Maximize Spell feat to one of its spell-like abilities that it can use at least three times per day. If the dragon has limited use of the spell-like ability, the maximized ability uses up three uses of the ability. If the dragon can use the ability at will, there is no cost for maximizing the ability. The dragon does not need to specify a spell-like ability when it chooses this feat; it can apply the feat to any spell-like ability it possesses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Maximize Spell Like Ability"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "EpicDragon,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The dragon can apply the Maximize Spell feat to one of its spell-like abilities that it can use at least three times per day. If the dragon has limited use of the spell-like ability, the maximized ability uses up three uses of the ability. If the dragon can use the ability at will, there is no cost for maximizing the ability. The dragon does not need to specify a spell-like ability when it chooses this feat; it can apply the feat to any spell-like ability it possesses."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMonsters(A-E)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_monster_epic.lst",
+    "sha256": "7567c72df3bb584063e08f2a22364190fea669757da3b2848c47a74393b43712",
+    "line": 7,
+    "record_key": "Maximize Spell Like Ability"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

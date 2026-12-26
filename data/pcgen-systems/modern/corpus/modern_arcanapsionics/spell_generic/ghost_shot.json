@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Ghost Shot",
+    "name": "Ghost Shot",
+    "description": "Create intangible bullets",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Psionic Agent=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Dexterity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Visual"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One fireamr"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaPsionics"
+      },
+      {
+        "key": "DESC",
+        "value": "Create intangible bullets"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_powers.lst",
+    "sha256": "40f689850091b47e1f58d0bb37bac3cbae4030e8d85700c23590bfd1ca123e23",
+    "line": 22,
+    "record_key": "Ghost Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

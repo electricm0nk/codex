@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Generator",
+    "name": "Generator",
+    "description": "Generator can instantaneously recharge a set of powerful chemical batteries, storage systems, or fuel cells [car batteries, capacitance systems, and so on] or effectively replace a small generator for up to one hour per level of the caster. While this is generally still too limited a source to power effective energy weapons other than tasers and sensory-assault systems, most personal machines will operate quite well on such a power supply.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "2,01 - Allow Hedge Magic Spells for non-feat users,01 - Allow Techno Hedge Magic Spells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Generator can instantaneously recharge a set of powerful chemical batteries, storage systems, or fuel cells [car batteries, capacitance systems, and so on] or effectively replace a small generator for up to one hour per level of the caster. While this is generally still too limited a source to power effective energy weapons other than tasers and sensory-assault systems, most personal machines will operate quite well on such a power supply."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 691,
+    "record_key": "Generator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

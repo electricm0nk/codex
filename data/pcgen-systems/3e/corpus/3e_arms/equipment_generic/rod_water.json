@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Rod (Water)",
+    "name": "Rod (Water)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Rod"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Morningstar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Simple.Melee.Bludgeoning.Specific.Piercing.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "62012"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "ICE_BR_M.PLUS3W.STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DOMAIN.Water|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheck|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder may store any Water Domain spell in the rod."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_rodstaffwand.lst",
+    "sha256": "ab496a52da57457c2338d9a8484c5c35d9a704aeea3c55ed00947bb73f07252e",
+    "line": 37,
+    "record_key": "Rod (Water)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

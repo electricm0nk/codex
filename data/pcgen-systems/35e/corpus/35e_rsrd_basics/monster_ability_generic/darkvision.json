@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Darkvision",
+    "name": "Darkvision",
+    "description": "Darkvision is the extraordinary ability to see with no light source at all, out to a range specified for the creature. Darkvision is black and white only (colors cannot be discerned). It does not allow characters to see anything that they could not see otherwise-invisible objects are still invisible, and illusions are still visible as what they seem to be. Likewise, darkvision subjects a creature to gaze attacks normally. The presence of light does not spoil darkvision.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkvision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Vision"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkvisionRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Range %1;|DarkvisionRange|PREVARGTEQ:DarkvisionRange,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Darkvision is the extraordinary ability to see with no light source at all, out to a range specified for the creature. Darkvision is black and white only (colors cannot be discerned). It does not allow characters to see anything that they could not see otherwise-invisible objects are still invisible, and illusions are still visible as what they seem to be. Likewise, darkvision subjects a creature to gaze attacks normally. The presence of light does not spoil darkvision.|DarkvisionRange"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (DarkvisionRange)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Vision|Darkvision %1'|DarkvisionRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 8,
+    "record_key": "Darkvision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mystic Teacher",
+    "name": "Mystic Teacher",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.125"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysticTeacherLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticTeacherLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 520,
+        "head": "CLASS:Mystic Teacher",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=Special Ability,TYPE.NavitusFlemenMending,TYPE.NavitusFlemenSensing,TYPE.NavitusFlemenControlling"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:1,Knowledge (Dragons)=4,Knowledge (Weaponology)=4,Knowledge (Arcana)=4,Knowledge (Architecture and Engineering)=4,Knowledge (Dungeoneering)=4,Knowledge (Geography)=4,Knowledge (History)=4,Knowledge (Local)=4,Knowledge (Nobility and Royalty)=4,Knowledge (The Planes)=4],[PRESKILL:2,Knowledge (nature)=4,Knowledge (religion)=4]"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Knowledge (Any)=4 plus Knowledge (Nature) and Knowledge (Religion)"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "line": 522,
+        "head": "CLASS:Mystic Teacher",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Gather Information|Heal|TYPE=Knowledge|Spellcraft|Tactics"
+          }
+        ]
+      },
+      {
+        "line": 525,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 527,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Gained Knowledge ~ Mystic Teacher|Guide Other ~ Mystic Teacher|Insight ~ Mystic Teacher|Navitus Flemen"
+          }
+        ]
+      },
+      {
+        "line": 528,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tactical Insight ~ Mystic Teacher|Zenith Fighting Style"
+          }
+        ]
+      },
+      {
+        "line": 530,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mystic Teacher Gained Knowledge|CL"
+          }
+        ]
+      },
+      {
+        "line": 531,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Navitus Flemen|(CL+1)/2"
+          }
+        ]
+      },
+      {
+        "line": 532,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Zenith Fighting Style|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_prestige.lst",
+    "sha256": "f801d7a59fddf30598a19b4aa7d19fc478b2380b9a59c34366547d30b9fa5d8b",
+    "line": 518,
+    "record_key": "Mystic Teacher"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

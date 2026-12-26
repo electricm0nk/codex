@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ Witchfire",
+    "name": "Witchcraft / Witchfire",
+    "description": "Molecular-level telekinesis. At its simplest this can create and manipulate heat or cold (1d8/3d6 damage for 1/2 power, +1 if affecting a modest area, -1 if using pre-existing flame), create effects on the \"prestidigitation\" level (1 Power per turn), extract essences from herbs, and infuse drugs and toxins into objects. Talented Witches sometimes use this for creating mysterious sounds and voices.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ Witchfire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1m"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "Molecular-level telekinesis. At its simplest this can create and manipulate heat or cold (1d8/3d6 damage for 1/2 power, +1 if affecting a modest area, -1 if using pre-existing flame), create effects on the \"prestidigitation\" level (1 Power per turn), extract essences from herbs, and infuse drugs and toxins into objects. Talented Witches sometimes use this for creating mysterious sounds and voices."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 593,
+    "record_key": "Witchcraft ~ Witchfire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

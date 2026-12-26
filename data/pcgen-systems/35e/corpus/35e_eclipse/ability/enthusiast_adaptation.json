@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Enthusiast ~ Adaptation",
+    "name": "Enthusiast / Adaptation",
+    "description": "(+3 CP) allows the user to redirect a CP in a mere 1d4+1 hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enthusiast ~ Adaptation"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Enthusiast_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Enthusiast"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) allows the user to redirect a CP in a mere 1d4+1 hours."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 257,
+    "record_key": "Enthusiast ~ Adaptation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

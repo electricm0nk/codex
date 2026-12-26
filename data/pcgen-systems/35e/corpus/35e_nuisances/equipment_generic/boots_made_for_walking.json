@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Boots Made for Walking",
+    "name": "Boots Made for Walking",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Boot"
+      },
+      {
+        "key": "COST",
+        "value": "5000"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEMULT|TYPE.Walk|.5|PRESKILL:1,Perform (Dance)=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Charisma|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform (Dance)|2|PRESKILL:1,Perform (Dance)=2"
+      },
+      {
+        "key": "SPROP",
+        "value": "kick attack 1d6 damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_equipment.lst",
+    "sha256": "5d89cfde0ee1bdcaee05903423a661cd57701a504879ff4278ddca72d05d7178",
+    "line": 19,
+    "record_key": "Boots Made for Walking"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

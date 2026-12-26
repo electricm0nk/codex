@@ -1,0 +1,672 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Armor"
+      },
+      {
+        "key": "AUTO",
+        "value": "SHIELDPROF|SHIELDTYPE=Shield"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Automatic Weapon Proficiency"
+      }
+    ],
+    "mods": [
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 8,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Level Dependent|Movement"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 13,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "Pool_Talent|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "Pool_Skill|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Skill|skillinfo(\"TOTALRANK\", \"+1 Skill Pool\")"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "Pool_Legacy_Item|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 16,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "Pool_Ability_Point|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 17,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "AC_Deflection|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 18,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "AC_Natural_Armor|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 19,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "AC_Dodge|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 20,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "CasterLVL|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 21,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "LowlightVisionRange|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "Pool_SpellcastingAbility|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mana Pool|PREVARGTEQ:ManaPool,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_SpellcastingAbility|1|PREVARGTEQ:ManaPool,1"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 23,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "ManaPool|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ManaPoolBonus|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Athletics|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Awareness|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Endurance|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 27,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Knowledge|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Persuasion|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Acrobatics|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Spellcraft|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 31,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Survival|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 32,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_Thievery|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 33,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SkillRank_MaxAllowed|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 34,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "RaceBaseSpeed_Walk|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Speed_Walk|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Speed_Walk|RaceBaseSpeed_Walk"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "MeleeWeaponAttacks|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "RangedWeaponAttacks|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WeaponDexterityToHit|0"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Athletics|SkillRank_Athletics"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 44,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Awareness|SkillRank_Awareness"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Endurance|SkillRank_Endurance"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 46,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Knowledge|SkillRank_Knowledge"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Persuasion|SkillRank_Persuasion"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 48,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Acrobatics|SkillRank_Acrobatics"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 49,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Spellcraft|SkillRank_Spellcraft"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 50,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Survival|SkillRank_Survival"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 51,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Thievery|SkillRank_Thievery"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 52,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SkillRank_MaxAllowed|min(5,TL+1)"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 54,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|AC_Natural_Armor|TYPE=NaturalArmor"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 55,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|AC_Deflection|TYPE=Deflection"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|AC_Dodge|TYPE=Dodge"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Low-Light Vision|PREVARGTEQ:LowlightVisionRange,1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Armor"
+      },
+      {
+        "key": "AUTO",
+        "value": "SHIELDPROF|SHIELDTYPE=Shield"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Automatic Weapon Proficiency"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Level Dependent|Movement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_Talent|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_Skill|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_Skill|skillinfo(\"TOTALRANK\", \"+1 Skill Pool\")"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_Legacy_Item|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_Ability_Point|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AC_Deflection|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AC_Natural_Armor|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AC_Dodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CasterLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LowlightVisionRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_SpellcastingAbility|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Mana Pool|PREVARGTEQ:ManaPool,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_SpellcastingAbility|1|PREVARGTEQ:ManaPool,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ManaPool|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ManaPoolBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Athletics|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Awareness|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Endurance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Knowledge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Persuasion|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Acrobatics|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Spellcraft|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Survival|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_Thievery|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkillRank_MaxAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceBaseSpeed_Walk|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Speed_Walk|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Speed_Walk|RaceBaseSpeed_Walk"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MeleeWeaponAttacks|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangedWeaponAttacks|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WeaponDexterityToHit|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Athletics|SkillRank_Athletics"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Awareness|SkillRank_Awareness"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Endurance|SkillRank_Endurance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Knowledge|SkillRank_Knowledge"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Persuasion|SkillRank_Persuasion"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Acrobatics|SkillRank_Acrobatics"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Spellcraft|SkillRank_Spellcraft"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Survival|SkillRank_Survival"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Thievery|SkillRank_Thievery"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillRank_MaxAllowed|min(5,TL+1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|AC_Natural_Armor|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|AC_Deflection|TYPE=Deflection"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|AC_Dodge|TYPE=Dodge"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Low-Light Vision|PREVARGTEQ:LowlightVisionRange,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 5,
+    "record_key": "Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

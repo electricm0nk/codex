@@ -1,0 +1,262 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Dwarf (DF)",
+    "name": "Dwarf (DF)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dwarf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Fighter"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "UNENCUMBEREDMOVE",
+        "value": "HeavyLoad|HeavyArmor"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Anderlar,Clan Speech,Giant,Goblin,Orc,Stone-speak,Terran"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Murblade,Urgrosh (Dwarven),Waraxe (Dwarven)=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dwarf Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dwarf Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Axe,DAMAGE.Hammer|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Axe,TOHIT.Hammer|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Architecture and Engineering)|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Dwarven"
+      },
+      {
+        "key": "SAB",
+        "value": "Stability"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 Dodge bonus to Armor Class against monsters of the giant type"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 bonus on Craft checks related to machines"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+        "line": 33,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "DR|-|-1"
+          },
+          {
+            "key": "SAB",
+            "value": "+% on all attack rolls against giants|DwarfGiantFighter"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DwarfGiantFighter|0"
+          },
+          {
+            "key": "DR",
+            "value": "1/-"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dwarf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Fighter"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "UNENCUMBEREDMOVE",
+        "value": "HeavyLoad|HeavyArmor"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Anderlar,Clan Speech,Giant,Goblin,Orc,Stone-speak,Terran"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Murblade,Urgrosh (Dwarven),Waraxe (Dwarven)=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dwarf Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dwarf Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Axe,DAMAGE.Hammer|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Axe,TOHIT.Hammer|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Architecture and Engineering)|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Dwarven"
+      },
+      {
+        "key": "SAB",
+        "value": "Stability"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 Dodge bonus to Armor Class against monsters of the giant type"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 bonus on Craft checks related to machines"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|-1"
+      },
+      {
+        "key": "SAB",
+        "value": "+% on all attack rolls against giants|DwarfGiantFighter"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfGiantFighter|0"
+      },
+      {
+        "key": "DR",
+        "value": "1/-"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+    "sha256": "5a9346200c53304c2c9e63bbdc931ce9d464d6ce9aa13703fec1e2c010be4074",
+    "line": 8,
+    "record_key": "Dwarf (DF)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

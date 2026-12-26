@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:01Z",
+  "data": {
+    "key": "Mech Chassis (Colossal)",
+    "name": "Mech Chassis (Colossal)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "TYPE",
+        "value": "MechChassis"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "2,CATEGORY=Special Ability,TYPE=MechChassis"
+      },
+      {
+        "key": "PREEQUIP",
+        "value": "1,Robot Chassis (Colossal)"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Robot%,Soulmech"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-9|TYPE=NaturalArmor.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE=Walk|-20"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SIZEMOD|NUMBER|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p116"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats_hidden.lst",
+    "sha256": "3a5b2c507deecd5df97c06b49d0e4ae72e2ed88c9f2370de31c20462fec56deb",
+    "line": 14,
+    "record_key": "Mech Chassis (Colossal)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

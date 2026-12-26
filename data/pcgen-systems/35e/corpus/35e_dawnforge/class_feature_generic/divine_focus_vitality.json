@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Divine Focus Vitality",
+    "name": "Divine Focus Vitality",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShaperDivineFocus"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Vitality (Domains:Death, Life, Knowledge)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"CL=Shaper (DF)\")+var(\"BL=Shaper (DF)\")|Divine Power,14+CHA|PRECLASS:1,Shaper (DF)=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Endurance|Toughness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class.lst",
+    "sha256": "7c71c9efc90ac47e42bab4533675947efbe7f8114caa0d8e58efb8f94c142dcf",
+    "line": 55,
+    "record_key": "Divine Focus Vitality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

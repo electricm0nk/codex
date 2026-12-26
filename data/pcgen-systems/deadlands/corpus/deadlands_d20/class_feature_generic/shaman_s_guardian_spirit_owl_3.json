@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Shaman's Guardian Spirit (Owl 3)",
+    "name": "Shaman's Guardian Spirit (Owl 3)",
+    "description": "Once per week, you can increase the threat range of all attacks - friend and foe - by two for attacks originating within a radius of 50 feet. This effect moves with you, and lasts for 10 rounds.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guardian3"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaman's Guardian Spirit (Owl 2)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shaman (DL)=15"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per week, you can increase the threat range of all attacks - friend and foe - by two for attacks originating within a radius of 50 feet. This effect moves with you, and lasts for 10 rounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 198,
+    "record_key": "Shaman's Guardian Spirit (Owl 3)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Weapon Prof ~ Auto",
+    "name": "Weapon Prof ~ Auto",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "WeaponProfAuto.WeaponProfSimple.WeaponProfMartial.WeaponProfExotic"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Unarmed Strike|Gauntlet|Grapple"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_class.lst",
+    "sha256": "48b7fbfacca5f82f866b6900dc0b1b485da9d95ac373bb8562abaafd3e4d59f2",
+    "line": 58,
+    "record_key": "Weapon Prof ~ Auto"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

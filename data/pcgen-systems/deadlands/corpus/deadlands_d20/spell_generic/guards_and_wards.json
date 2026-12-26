@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Guards and Wards",
+    "name": "Guards and Wards",
+    "description": "Array of magic effects protect area.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "30 minutes [D]"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL*200) sq. ft. [S]"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*2) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Special"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsg"
+      },
+      {
+        "key": "DESC",
+        "value": "Array of magic effects protect area."
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 810,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Black Magician,Huckster=6"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "30 minutes [D]"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL*200) sq. ft. [S]"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*2) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Special"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsg"
+      },
+      {
+        "key": "DESC",
+        "value": "Array of magic effects protect area."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Black Magician,Huckster=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 257,
+    "record_key": "Guards and Wards"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

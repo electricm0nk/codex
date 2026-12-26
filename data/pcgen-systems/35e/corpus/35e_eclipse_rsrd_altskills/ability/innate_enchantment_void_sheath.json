@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L0 ~ Void Sheath",
+    "name": "Innate Enchantment / Void Sheath",
+    "description": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .7 for inability to store more than three items at a time = 700 GP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Void Sheath"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Void Sheath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Level One-Half x Caster Level One x 2000 GP for Unlimited-Use Use-Activated x .7 for inability to store more than three items at a time = 700 GP."
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 322,
+    "record_key": "Innate Enchantment ~ L0 ~ Void Sheath"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

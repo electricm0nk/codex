@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Learned",
+    "name": "Learned",
+    "description": "You have grown up as a priest-in-training or an exceptionally schooled noble's son.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "character level 1 only"
+      },
+      {
+        "key": "DESC",
+        "value": "You have grown up as a priest-in-training or an exceptionally schooled noble's son."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats.lst",
+    "sha256": "2759d0eba0f0dee2b0af890c5b771d2ba66becc1b112f1e6ae3c139fcee23880",
+    "line": 25,
+    "record_key": "Learned"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

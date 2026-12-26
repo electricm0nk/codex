@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Augmented Bonus ~ CON adds to DEX based Skills",
+    "name": "Augment Bonus ~ Long Practice",
+    "description": "may add (Con Mod) to his or her effective (Dex Mod) when using Dex-based skills",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augmented Bonus ~ CON adds to DEX based Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AugmentedBonus.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "may add (Con Mod) to his or her effective (Dex Mod) when using Dex-based skills"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Dexterity|CON"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "web"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 261,
+    "record_key": "Augmented Bonus ~ CON adds to DEX based Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

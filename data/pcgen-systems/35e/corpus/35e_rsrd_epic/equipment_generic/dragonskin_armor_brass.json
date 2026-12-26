@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Dragonskin Armor (Brass)",
+    "name": "Dragonskin Armor (Brass)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Full Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Magic.Enhancement.Armor.Medium.Suit.Specific.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "DRACO.MAGIC_COST|311250.PLUS5A"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems1"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "35"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Immunity To Fire (Sp)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|8|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows flight (90 feet, clumsy) for a total of 4 hrs/day"
+      },
+      {
+        "key": "SPROP",
+        "value": "Provides immunity to Fire damage"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wearer takes a -4 circumstance penalty on Diplomacy and a +4 circumstance bonus on Intimidate checks against dragons"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equip_epic.lst",
+    "sha256": "7b36c06eb75b479f04caa9c505f8b48aab54e091845c033090f03df88d8260e4",
+    "line": 16,
+    "record_key": "Dragonskin Armor (Brass)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

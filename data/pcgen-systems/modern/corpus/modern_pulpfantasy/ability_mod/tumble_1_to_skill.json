@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Tumble(+1 to skill)",
+    "name": "Tumble(+1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Tumble(+1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Circus_Performer_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities_occupations.lst",
+    "sha256": "4ad08f45459cf76d71ccd7ea61e7901b452768fb8186e92b847927b8a9bba51a",
+    "line": 255,
+    "record_key": "CATEGORY=Starting Occupation|Tumble(+1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

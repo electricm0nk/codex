@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Arrogant",
+    "name": "Arrogant",
+    "description": "You firmly believe that you are better than everyone else. Your ideas are the best, your clothes are the most stylish, and you're not afraid of telling anyone who will listen just how insignificant they really are.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Flaws"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE=Flaws"
+      },
+      {
+        "key": "DESC",
+        "value": "You firmly believe that you are better than everyone else. Your ideas are the best, your clothes are the most stylish, and you're not afraid of telling anyone who will listen just how insignificant they really are."
+      },
+      {
+        "key": "COST",
+        "value": "-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_flaws.lst",
+    "sha256": "50d1823de1732373641d950180a74a63a8df5738cbf9ca22e159e35ff2bcab54",
+    "line": 8,
+    "record_key": "Arrogant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

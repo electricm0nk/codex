@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Protector",
+    "name": "Protector",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 117,
+        "head": "CLASS:Protector",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Handle Animal=5,Ride=5"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "CLASS:Protector",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Diplomacy|Gather Information|Handle Animal|Heal|Intimidate|Intuit Direction|Jump|Move Silently|Ride|Sense Motive|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Detect Interloper ~ Protector"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Track ~ Protector"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Intercept ~ Protector"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Brush Shot ~ Protector"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class Ability|AUTOMATIC|Ki Arrows ~ Protector"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_classes.lst",
+    "sha256": "ec4b1db0a6e12042c75321917543584d524636343d451f0e1eaf181f94ca0ea4",
+    "line": 115,
+    "record_key": "Protector"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

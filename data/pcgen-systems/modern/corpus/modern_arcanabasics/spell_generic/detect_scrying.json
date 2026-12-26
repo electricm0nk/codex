@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Detect Scrying",
+    "name": "Detect Scrying",
+    "description": "You are aware of any attempt to scry on you and can sense the presence of scrying devices.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "120 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "120-ft.-radius emanation centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "24 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 92,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You are aware of any attempt to scry on you and can sense the presence of scrying devices.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 154,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You immediately become aware of any attempt to observe you by means of scrying (including the scrying spell). The spell's effect radiates from you moves as you move. The spell also reveals the use of crystal balls or other magic scrying devices. You know the location of every magical sensor within the spell's area. If the scrying attempt originates within the area, you also know its location. If the attempt originates outside this range, you and the scrier immediately make opposed caster level checks. If you match or beat the scrier's result, you get a visual image of the scrier and a sense of the scrier's direction and distance from you (accurate to within one-tenth the distance). Material Components: A small shard of mirror and a miniature trumpet.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "120 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "120-ft.-radius emanation centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "24 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "You are aware of any attempt to scry on you and can sense the presence of scrying devices.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You immediately become aware of any attempt to observe you by means of scrying (including the scrying spell). The spell's effect radiates from you moves as you move. The spell also reveals the use of crystal balls or other magic scrying devices. You know the location of every magical sensor within the spell's area. If the scrying attempt originates within the area, you also know its location. If the attempt originates outside this range, you and the scrier immediately make opposed caster level checks. If you match or beat the scrier's result, you get a visual image of the scrier and a sense of the scrier's direction and distance from you (accurate to within one-tenth the distance). Material Components: A small shard of mirror and a miniature trumpet.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 15,
+    "record_key": "Detect Scrying"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

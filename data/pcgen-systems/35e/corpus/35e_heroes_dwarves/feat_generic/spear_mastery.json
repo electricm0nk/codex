@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Spear Mastery",
+    "name": "Spear Mastery",
+    "description": "Your continued studies in the mastery of your chosen weapon extends to the use of other, similar weapons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Specialization (LongSpear),Weapon Specialization (HalfSpear),Weapon Specialization (ShortSpear)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your continued studies in the mastery of your chosen weapon extends to the use of other, similar weapons."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%Spear|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Halfspear|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Longspear|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shortspear|TOHIT|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "19b47ea401777e0e25d875bd9369aa063e37f0dbb7e7a2759eedfdbff4f6c94c",
+    "line": 23,
+    "record_key": "Spear Mastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

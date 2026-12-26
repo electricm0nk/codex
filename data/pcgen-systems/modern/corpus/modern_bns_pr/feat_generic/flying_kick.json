@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Flying Kick",
+    "name": "Flying Kick",
+    "description": "You can make one of the most spectacular, and lethal, martial arts attacks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.MartialArtsManeuver"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Hopboxing"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make one of the most spectacular, and lethal, martial arts attacks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 11,
+    "record_key": "Flying Kick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

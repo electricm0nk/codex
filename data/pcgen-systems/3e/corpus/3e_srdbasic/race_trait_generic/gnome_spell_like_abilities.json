@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Gnome Spell-Like Abilities",
+    "name": "Gnomes with Intelligence scores of 10 or higher may cast the 0-level spells (cantrips) dancing lights, ghost sound, and prestidigitation, each once per day. These are arcane spells. Treat the gnome as a 1st-level caster for all spell effects dependent on level (range for all three spells and duration for ghost sound).",
+    "description": "Gnomes with Intelligence scores of 10 or higher may cast the 0-level spells (cantrips) dancing lights, ghost sound, and prestidigitation, each once per day. These are arcane spells. Treat the gnome as a 1st-level caster for all spell effects dependent on level (range for all three spells and duration for ghost sound).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GnomeRacialTrait.RacialTrait"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=1|Dancing Lights,10+INT|Ghost Sound,10+INT|Prestidigitation,10+INT|PRESTAT:1,INT=10"
+      },
+      {
+        "key": "DESC",
+        "value": "Gnomes with Intelligence scores of 10 or higher may cast the 0-level spells (cantrips) dancing lights, ghost sound, and prestidigitation, each once per day. These are arcane spells. Treat the gnome as a 1st-level caster for all spell effects dependent on level (range for all three spells and duration for ghost sound)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 192,
+    "record_key": "Gnome Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

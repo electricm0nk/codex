@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Incorporeal Traits",
+    "name": "Incorporeal Traits",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SubTraitAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CanNotGrapple|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|max(1,CHA)|TYPE=Deflection"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.MELEE|DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CanNotGrapple|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+    "sha256": "0fe14be815f26398d1dd5ba80473250feded3fb23d60e3d36166fba917a8b556",
+    "line": 184,
+    "record_key": "Incorporeal Traits"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

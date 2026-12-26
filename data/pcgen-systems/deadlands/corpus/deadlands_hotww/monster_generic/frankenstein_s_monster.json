@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Frankenstein's Monster",
+    "name": "Frankenstein's Monster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Rowdy"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Swim|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Spot,Wilderness Lore|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|17"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English|French|German|Latin"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Cleave|Endurance|Power Attack|Track"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Punch,Weapon.Natural.Melee.Bludgeoning,2,1d3+8"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Berserk(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Bond(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Rowdy(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Pyrophobia(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Undead(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:11"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesf.lst",
+    "sha256": "6facface4b515c98a27c6b32ddd163d529622595f1a2970373fd317af41b7b31",
+    "line": 5,
+    "record_key": "Frankenstein's Monster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

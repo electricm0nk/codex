@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Animated Caravan ~ Rock Hurling",
+    "name": "Hurl Rock",
+    "description": "May hurl one rock as per a Light Catapult or fire up to two heavy crossbow shots per round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animated Caravan ~ Rock Hurling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "May hurl one rock as per a Light Catapult or fire up to two heavy crossbow shots per round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 241,
+    "record_key": "Animated Caravan ~ Rock Hurling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

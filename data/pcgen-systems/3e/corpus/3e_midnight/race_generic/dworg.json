@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Dworg",
+    "name": "Dworg",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Barbarian"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Old Dwarven,Orcish,Trader's Tongue,TYPE=ClanDialect"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "TYPE.DwarvenExotic=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Kaladrun Mountains)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Old Dwarven Pidgin|Orcish Pidgin"
+      },
+      {
+        "key": "SAB",
+        "value": "Dwarf Blood"
+      },
+      {
+        "key": "SAB",
+        "value": "Orc Blood"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on Wilderness Lore checks when in the mountains"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on attack rolls against orcs and their kind"
+      },
+      {
+        "key": "SAB",
+        "value": "Minor light sensitivity"
+      },
+      {
+        "key": "SAB",
+        "value": "Stonecunning"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Clan Thedron|Clan Fodrin|Clan Durgis|Clan Gorand|Clan Black Blood"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "f5ecb654442dbcdc91267cb20275e3fae23a3bb2df2d9360b65c10b361f535ed",
+    "line": 20,
+    "record_key": "Dworg"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

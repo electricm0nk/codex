@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Halfling ~ Racial Attack Bonus",
+    "name": "+1 racial bonus on attack rolls with thrown weapons and slings.",
+    "description": "+1 racial bonus on attack rolls with a thrown weapon and slings: Throwing and slinging stones is a universal sport among halflings, and they develop especially good aim.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Racial Attack Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalflingRaceTrait.RaceTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on attack rolls with a thrown weapon and slings: Throwing and slinging stones is a universal sport among halflings, and they develop especially good aim."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Thrown,TOHIT.Sling|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 549,
+    "record_key": "Halfling ~ Racial Attack Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

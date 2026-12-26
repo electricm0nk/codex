@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Holster (Hip)",
+    "name": "Holster (Hip)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Holster (Hip)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PistolHolster"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip.lst",
+    "sha256": "a4201b1959c83634fcaae86c1c7e2eb738cf7d55025c69ca56f0e36be7477902",
+    "line": 196,
+    "record_key": "Holster (Hip).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

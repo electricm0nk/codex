@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Organisation ~ Instructor of the Institute for Continuous Education",
+    "name": "Instructor of the Institute for Continuous Education",
+    "description": "Requisitioning checks with the Institute for Continuous Education receive a +2 bonus if they are valid requests or a -5 penalty if they are frivolous",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Organisation ~ Instructor of the Institute for Continuous Education"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SAB",
+        "value": "Instructor of the Institute for Continuous Education"
+      },
+      {
+        "key": "SAB",
+        "value": "Requisitioning checks with the Institute for Continuous Education receive a +2 bonus if they are valid requests or a -5 penalty if they are frivolous"
+      },
+      {
+        "key": "DESC",
+        "value": "Requisitioning checks with the Institute for Continuous Education receive a +2 bonus if they are valid requests or a -5 penalty if they are frivolous"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 168,
+    "record_key": "Organisation ~ Instructor of the Institute for Continuous Education"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

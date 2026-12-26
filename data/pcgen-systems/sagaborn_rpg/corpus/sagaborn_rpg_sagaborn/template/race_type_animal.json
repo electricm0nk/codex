@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Race Type ~ Animal",
+    "name": "Race Type ~ Animal",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_templates.lst",
+    "sha256": "2ad05e48d1fecca21ea20b3f49c59ed292531013a0d0ba78c5aa1c7e9386fa4e",
+    "line": 5,
+    "record_key": "Race Type ~ Animal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

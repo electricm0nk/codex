@@ -1,0 +1,126 @@
+{
+  "campaign": "Behemoth3 - Masters and Minions - Horde Book 1: A Swarm of Stirges",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "swarmstirges_kits_races.lst",
+      "swarmstirges_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_kits_races.lst": {
+        "rows": 19,
+        "tag": "KIT"
+      },
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_weaponprofs.lst": {
+        "rows": 2,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_abilities_class.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_spells.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_races.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_templates.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_classes.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_kits_races.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_equip.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_equip_weap_melee.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_equip_weap_ranged.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_equip_weap_ammo.lst",
+      "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_swarmstirges",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "monster": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 40,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "swarmstirges_classes.lst:11",
+        "swarmstirges_classes.lst:13",
+        "swarmstirges_classes.lst:14",
+        "swarmstirges_classes.lst:15",
+        "swarmstirges_classes.lst:16",
+        "swarmstirges_classes.lst:17"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "swarmstirges_classes.lst:10",
+        "swarmstirges_classes.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 48
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_kits_races.lst\"",
+      "what": "19 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_kits_races.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_weaponprofs.lst\"",
+      "what": "2 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_weaponprofs.lst"
+    }
+  ]
+}

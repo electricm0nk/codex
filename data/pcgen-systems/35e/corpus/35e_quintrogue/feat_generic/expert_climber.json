@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Expert Climber",
+    "name": "Expert Climber",
+    "description": "You are an accomplished climber and athlete.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You are an accomplished climber and athlete."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintroguefeats.lst",
+    "sha256": "ec38ed172732a8572d3e25eaff4a2f4814c47fbf0b3a8fe2548f87916d3d0c9b",
+    "line": 17,
+    "record_key": "Expert Climber"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

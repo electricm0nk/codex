@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Arctic Elf ~ Craft Bonus",
+    "name": "Craft Bonus",
+    "description": "&nl;+2 racial bonus on any one Craft skill (chosen by the character at the time of creation).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arctic Elf ~ Craft Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRaceTrait.SpecialQuality.Arctic Elf Craft Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on any one Craft skill (chosen by the character at the time of creation)."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Craft"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 84,
+    "record_key": "Arctic Elf ~ Craft Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

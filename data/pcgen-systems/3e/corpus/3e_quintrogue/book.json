@@ -1,0 +1,200 @@
+{
+  "campaign": "Mongoose - Collectors Series - Quintessential Rogue",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "quintrogue_profs_armor.lst",
+      "quintrogueweapprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueweapprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueclasses.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequip.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequiparmorshields.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequippotionspoisons.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapammo.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapammospecific.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapmelee.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapmeleespecific.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapranged.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipwondrousitems.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipmods.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintroguefeats.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_abilities.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueskills.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueweapprofs.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_profs_armor.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_abilities_class.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_quintrogue",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 43,
+      "pcgen": 43
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 71,
+      "pcgen": 71
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "held": 28,
+      "pcgen": 28
+    },
+    "skill": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 164,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "quintrogueclasses.lst:100",
+        "quintrogueclasses.lst:101",
+        "quintrogueclasses.lst:102",
+        "quintrogueclasses.lst:103",
+        "quintrogueclasses.lst:114",
+        "quintrogueclasses.lst:115",
+        "quintrogueclasses.lst:117",
+        "quintrogueclasses.lst:118",
+        "quintrogueclasses.lst:119",
+        "quintrogueclasses.lst:120",
+        "quintrogueclasses.lst:121",
+        "quintrogueclasses.lst:14",
+        "quintrogueclasses.lst:15",
+        "quintrogueclasses.lst:17",
+        "quintrogueclasses.lst:18",
+        "quintrogueclasses.lst:19",
+        "quintrogueclasses.lst:20",
+        "quintrogueclasses.lst:21",
+        "quintrogueclasses.lst:30",
+        "quintrogueclasses.lst:31",
+        "quintrogueclasses.lst:32",
+        "quintrogueclasses.lst:34",
+        "quintrogueclasses.lst:35",
+        "quintrogueclasses.lst:36",
+        "quintrogueclasses.lst:37",
+        "quintrogueclasses.lst:45",
+        "quintrogueclasses.lst:47",
+        "quintrogueclasses.lst:48",
+        "quintrogueclasses.lst:49",
+        "quintrogueclasses.lst:50",
+        "quintrogueclasses.lst:51",
+        "quintrogueclasses.lst:62",
+        "quintrogueclasses.lst:63",
+        "quintrogueclasses.lst:65",
+        "quintrogueclasses.lst:66",
+        "quintrogueclasses.lst:67",
+        "quintrogueclasses.lst:68",
+        "quintrogueclasses.lst:69",
+        "quintrogueclasses.lst:78",
+        "quintrogueclasses.lst:79",
+        "quintrogueclasses.lst:80",
+        "quintrogueclasses.lst:82",
+        "quintrogueclasses.lst:83",
+        "quintrogueclasses.lst:84",
+        "quintrogueclasses.lst:94",
+        "quintrogueclasses.lst:95",
+        "quintrogueclasses.lst:97",
+        "quintrogueclasses.lst:98",
+        "quintrogueclasses.lst:99"
+      ],
+      "exact twin of an earlier row": [
+        "quintrogue_abilities_class.lst:59",
+        "quintrogue_abilities_class.lst:63"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "quintrogueclasses.lst:11",
+        "quintrogueclasses.lst:110",
+        "quintrogueclasses.lst:112",
+        "quintrogueclasses.lst:13",
+        "quintrogueclasses.lst:26",
+        "quintrogueclasses.lst:28",
+        "quintrogueclasses.lst:42",
+        "quintrogueclasses.lst:44",
+        "quintrogueclasses.lst:58",
+        "quintrogueclasses.lst:60",
+        "quintrogueclasses.lst:74",
+        "quintrogueclasses.lst:76",
+        "quintrogueclasses.lst:90",
+        "quintrogueclasses.lst:92"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 229
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueweapprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueweapprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_quintrogue -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "quintrogue_abilities.lst"
+    }
+  ]
+}

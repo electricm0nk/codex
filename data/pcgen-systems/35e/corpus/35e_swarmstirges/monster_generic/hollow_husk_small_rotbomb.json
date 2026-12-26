@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Hollow Husk (Small/Rotbomb)",
+    "name": "Hollow Husk (Small/Rotbomb)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rotbomb"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Swim,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Finesse"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing.Cold,*2,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "When filled with air, +8 to Tumble and +10 to Jump checks, but treated as Fine creatures for the sake of resisting wind effects.|!PRETEMPLATE:1,Hollow Husk (Air Filled)"
+      },
+      {
+        "key": "SAB",
+        "value": "When filled with water, receive a +5 racial bonus to Move Silently and Hide checks as long as they are submerged in water.|!PRETEMPLATE:1,Hollow Husk (Water Filled)"
+      },
+      {
+        "key": "SAB",
+        "value": "Hollow (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Water Walk (Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Rotbomb ~ Creatures in or adjacent to the rotbomb's square may be affected by bacteria which deals 1d6 points of Constitution damage to those who fail a Fort save (DC 15) upon the Hollow Husks destruction."
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=5|Water Walk,13+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_races.lst",
+    "sha256": "663b262dc4830a58c271c2554b7c4950bbaa2dfe97e67f7e57343ce11b948825",
+    "line": 21,
+    "record_key": "Hollow Husk (Small/Rotbomb)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Combat Martial Arts",
+    "name": "Combat Martial Arts",
+    "description": "With an unarmed strike, the character deals lethal or nonlethal damage (the character's choice) equal to 1d%1 + the character's Strength modifier. The character's unarmed attacks count as armed, which means that opponents do not get attacks of opportunity when the character attacks them unarmed. The character may make attacks of opportunity against opponents who provoke such attacks. [1d%1+%2]",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Battlemind.General.Law_Enforcement.Military.Strong"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "1"
+      },
+      {
+        "key": "DESC",
+        "value": "With an unarmed strike, the character deals lethal or nonlethal damage (the character's choice) equal to 1d%1 + the character's Strength modifier. The character's unarmed attacks count as armed, which means that opponents do not get attacks of opportunity when the character attacks them unarmed. The character may make attacks of opportunity against opponents who provoke such attacks. [1d%1+%2]|MAX(4,var(\"LivingWeaponDie\"))|STR"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unarmed Damage"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmedDamageProgression|2|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 62,
+    "record_key": "Combat Martial Arts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

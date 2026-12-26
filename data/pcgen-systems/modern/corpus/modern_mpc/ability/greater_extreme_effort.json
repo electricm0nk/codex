@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Greater Extreme Effort",
+    "name": "Greater Extreme Effort",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.StrongTalent.ExtremeEffort"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=Talent,Extreme Effort,Improved Extreme Effort,Advanced Extreme Effort"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "StrongTalentPool,StrongTalentUsed"
+      },
+      {
+        "key": "SAB",
+        "value": "Greater Extreme Effort"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrongTalentUsed|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities.lst",
+    "sha256": "b4bbf088c912bbbad9c08c311018f7fd1af4b34a3c87313f853d7ac850aa27eb",
+    "line": 7,
+    "record_key": "Greater Extreme Effort"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

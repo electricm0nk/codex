@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:03Z",
+  "data": {
+    "key": "Speak with Dead ~ Spectral Loremaster",
+    "name": "Speak with Dead",
+    "description": "%1/Day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Speak with Dead ~ Spectral Loremaster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpeakDead|0"
+      },
+      {
+        "key": "DESC",
+        "value": " %1/Day|SpeakDead"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpeakDead|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_abilities_class.lst",
+    "sha256": "6ebd1d658f2dc4fb0be281bf7cce8beaaf378a5b4ebf4172de0dc2ffdbacc133",
+    "line": 9,
+    "record_key": "Speak with Dead ~ Spectral Loremaster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

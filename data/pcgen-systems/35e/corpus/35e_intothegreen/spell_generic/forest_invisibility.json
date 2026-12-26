@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:07Z",
+  "data": {
+    "key": "Forest Invisibility",
+    "name": "Forest Invisibility",
+    "description": "Subject is invisible for (CASTERLEVEL) minutes or until it attacks.",
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Invisibility",
+      "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+      "line": 308
+    },
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Adept,Bard,Sorcerer,Wizard=2"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Trickery=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or a creature or object weighing no more than (CASTERLEVEL*100) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless) or Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless) or Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject is invisible for (CASTERLEVEL) minutes or until it attacks.|!PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_green/35e/intothegreen_35e_spells.lst",
+    "sha256": "bf725a05cc3cb79a0b37e5884abaf2d027c7fd036d499ad62bf70b9cf100fbc7",
+    "line": 31,
+    "record_key": "Forest Invisibility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hatred's Weal ~ Shadow Casting",
+    "name": "Hatred's Weal / Shadow Casting",
+    "description": "(6 CP). You may give up 1 HP (which cannot be regained until the shadow is destroyed) and 100 or more XP to create a shadowy copy of yourself. Such copies have an effective XP total of 10x the amount given up to create them (not to exceed the creator's remaining total). They can become incorporeal as a Free Action and can possess helpless characters and creatures who are already under their creator's control and are a lower effective level than themselves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hatred's Weal ~ Shadow Casting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_2b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HatredsWeal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Negative,Hatred's Weal ~ Dark Awakening"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may give up 1 HP (which cannot be regained until the shadow is destroyed) and 100 or more XP to create a shadowy copy of yourself. Such copies have an effective XP total of 10x the amount given up to create them (not to exceed the creator's remaining total). They can become incorporeal as a Free Action and can possess helpless characters and creatures who are already under their creator's control and are a lower effective level than themselves."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 104,
+    "record_key": "Hatred's Weal ~ Shadow Casting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

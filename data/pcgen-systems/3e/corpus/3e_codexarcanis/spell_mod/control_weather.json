@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Control Weather",
+    "name": "Control Weather",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Control Weather",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Ehtzara=6"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Sea,Storm=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+    "sha256": "c5ce6354bc6b1c4fc23bf0106828da32f17c566d4d93dd64e10e3fbf79e80564",
+    "line": 82,
+    "record_key": "Control Weather.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,212 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Iron Body",
+    "name": "Iron Body",
+    "description": "Your body becomes living iron.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=8"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Earth=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body becomes living iron.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants effects of becoming living iron, except for DR 15/adamantine"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 690,
+        "raw_tokens": [
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|MISC|SPELLFAILURE|50|TYPE=IronBody.REPLACE"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|MISC|ACCHECK|8|TYPE=IronBody.REPLACE"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|MOVEMULT|TYPE.Walk,TYPE.Fly,TYPE.Climb,TYPE.Burrow|.5"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|MOVEMULT|TYPE.Swim|0"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|STAT|STR|6|TYPE=Enhancement"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|STAT|DEX|-1*(min(6,DEXSCORE-1))|TYPE=Temporary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1055,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell transforms your body into living iron, which grants you several powerful resistances and abilities. You gain damage reduction 15/adamantine. You are immune to blindness, critical hits, ability score damage, deafness, disease, drowning, electricity, poison, stunning, and all spells or attacks that affect your physiology or respiration, because you have no physiology or respiration while this spell is in effect. You take only half damage from acid and fire of all kinds. However, you also become vulnerable to all special attacks that affect iron golems. You gain a +6 enhancement bonus to your Strength score, but you take a -6 penalty to Dexterity as well [to a minimum Dexterity score of 1], and your speed is reduced to half normal. You have an arcane spell failure chance of 50%% and a -8 armor check penalty, just as if you were clad in full plate armor. You cannot drink [and thus can't use potions] or play wind instruments. Your unarmed attacks deal damage equal to a club sized for you [1d4 for Small characters or 1d6 for Medium characters], and you are considered armed when making unarmed attacks. Your weight increases by a factor of ten, causing you to sink in water like a stone. However, you could survive the crushing pressure and lack of air at the bottom of the ocean-at least until the spell duration expires. Arcane Material Component: A small piece of iron that was once part of either an iron golem, a hero's armor, or a war machine.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=8"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Earth=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body becomes living iron.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants effects of becoming living iron, except for DR 15/adamantine"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|SPELLFAILURE|50|TYPE=IronBody.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|ACCHECK|8|TYPE=IronBody.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEMULT|TYPE.Walk,TYPE.Fly,TYPE.Climb,TYPE.Burrow|.5"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEMULT|TYPE.Swim|0"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|6|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX|-1*(min(6,DEXSCORE-1))|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell transforms your body into living iron, which grants you several powerful resistances and abilities. You gain damage reduction 15/adamantine. You are immune to blindness, critical hits, ability score damage, deafness, disease, drowning, electricity, poison, stunning, and all spells or attacks that affect your physiology or respiration, because you have no physiology or respiration while this spell is in effect. You take only half damage from acid and fire of all kinds. However, you also become vulnerable to all special attacks that affect iron golems. You gain a +6 enhancement bonus to your Strength score, but you take a -6 penalty to Dexterity as well [to a minimum Dexterity score of 1], and your speed is reduced to half normal. You have an arcane spell failure chance of 50%% and a -8 armor check penalty, just as if you were clad in full plate armor. You cannot drink [and thus can't use potions] or play wind instruments. Your unarmed attacks deal damage equal to a club sized for you [1d4 for Small characters or 1d6 for Medium characters], and you are considered armed when making unarmed attacks. Your weight increases by a factor of ten, causing you to sink in water like a stone. However, you could survive the crushing pressure and lack of air at the bottom of the ocean-at least until the spell duration expires. Arcane Material Component: A small piece of iron that was once part of either an iron golem, a hero's armor, or a war machine.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 309,
+    "record_key": "Iron Body"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

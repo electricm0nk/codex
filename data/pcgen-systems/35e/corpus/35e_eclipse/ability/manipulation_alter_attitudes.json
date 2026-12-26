@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Manipulation ~ Alter Attitudes",
+    "name": "Manipulation / Alter Attitudes",
+    "description": "Targets exposed to this art who fail their Will save adjust one attitude, belief, or opinion to match or fit with the mystic artist's desires. The effect lasts for one week. This does not change alignments.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manipulation ~ Alter Attitudes"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_2h"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Manipulation Skill 48 ~ Alter Attitudes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Manipulation"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ManipulationSkillLvl,6"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,48"
+      },
+      {
+        "key": "DESC",
+        "value": "Targets exposed to this art who fail their Will save adjust one attitude, belief, or opinion to match or fit with the mystic artist's desires. The effect lasts for one week. This does not change alignments."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManipulationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 355,
+    "record_key": "Manipulation ~ Alter Attitudes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

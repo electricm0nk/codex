@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Fire ~ Grounding",
+    "name": "Path of Fire / Grounding",
+    "description": "Grounding allows the user to dissipate energy into the environment. Used passively, this grants a +2 bonus on any saving throw against an energy effect for 1 Power per use. Used actively, the Witch may be able to drain machinery, extinguish fires, or neutralize radiation. The exact cost of active use varies, but normally 1-2 points for minor effects, 3-4 for major ones, or 5-6 for great effects. Usually cutting off a normal fire costs 1, draining an electrical device 3, and canceling a Fire Wall spell 5.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Fire ~ Grounding"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Grounding allows the user to dissipate energy into the environment. Used passively, this grants a +2 bonus on any saving throw against an energy effect for 1 Power per use. Used actively, the Witch may be able to drain machinery, extinguish fires, or neutralize radiation. The exact cost of active use varies, but normally 1-2 points for minor effects, 3-4 for major ones, or 5-6 for great effects. Usually cutting off a normal fire costs 1, draining an electrical device 3, and canceling a Fire Wall spell 5."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 708,
+    "record_key": "The Path of Fire ~ Grounding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

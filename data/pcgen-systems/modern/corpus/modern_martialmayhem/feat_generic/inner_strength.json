@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Inner Strength",
+    "name": "Inner Strength",
+    "description": "Psionic Feat",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Battlemind.Telepath"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Wild Talent"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ISCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Psionic Feat"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusPowerPoints|(ISCount+1)*ISCount/2|TYPE=NonStackingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ISCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_psionic.lst",
+    "sha256": "40aca76db0d98c6fe4204e2d49e409cd55a872fec82a1c591d239e430dcb130b",
+    "line": 9,
+    "record_key": "Inner Strength"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

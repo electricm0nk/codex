@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Elf (Sea)",
+    "name": "Elf (Sea)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Elf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Channeler"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Erenlander,Halfling,Trader's Tongue"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Fighting Knife,Sepi=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Search,Spot,Craft (Shipmaking),Profession (Boater),Profession (Fisher),Profession (Sailor)|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-2|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)|Knowledge (Miraleen)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|High Elven|Jungle Mouth"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Longspear|Javelin"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial saving throw bonus against Enchantment spells or Effects"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 bonus on Climb checks when climbing trees"
+      },
+      {
+        "key": "SAB",
+        "value": "Can hold breath for % rounds|6*(CONSCORE)"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "f5ecb654442dbcdc91267cb20275e3fae23a3bb2df2d9360b65c10b361f535ed",
+    "line": 10,
+    "record_key": "Elf (Sea)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

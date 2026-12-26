@@ -1,0 +1,1056 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:29:44Z",
+  "data": {
+    "key": "Divine Speed",
+    "name": "Divine Speed",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ModifyMovement"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 27,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 31,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 32,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fine Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:F"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 34,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 35,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 39,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 40,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 41,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Diminutive Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:D"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 44,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 46,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 48,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 49,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 50,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Tiny Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:T"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 52,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 53,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 54,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 55,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 57,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 59,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Small Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:S"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 61,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 62,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 63,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 64,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 65,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 66,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 67,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 68,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Medium Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:M"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 70,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 71,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 72,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 73,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 75,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 76,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 77,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Large Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:L"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 79,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 80,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 81,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 82,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 83,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 84,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 85,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 86,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Huge Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:H"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 89,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 90,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 91,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 92,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 93,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 94,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 95,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gargantuan Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:G"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 97,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 98,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 99,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 101,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 102,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Colossal Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:C"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ModifyMovement"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fine Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Diminutive Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tiny Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Small Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Large Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Huge Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gargantuan Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (Biped - Walk)|PRELEGSLTEQ:3|PREMOVE:1,Walk=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (Biped - Climb)|PRELEGSLTEQ:3|PREMOVE:1,Climb=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (Biped - Fly)|PRELEGSLTEQ:3|PREMOVE:1,Fly=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (All - Burrow)|PREMOVE:1,Burrow=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (All - Swim)|PREMOVE:1,Swim=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (Quad - Walk)|PRELEGSGTEQ:4|PREMOVE:1,Walk=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (Quad - Climb)|PRELEGSGTEQ:4|PREMOVE:1,Climb=1|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Colossal Speed (Quad - Fly)|PRELEGSGTEQ:4|PREMOVE:1,Fly=1|PRESIZEEQ:C"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_abilities.lst",
+    "sha256": "1f84536ee8c251b18f76e22f347bd34e1e1637f080def267deecb7725621471f",
+    "line": 22,
+    "record_key": "Divine Speed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

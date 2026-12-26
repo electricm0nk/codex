@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bardic Music ~ Distract",
+    "name": "Distract",
+    "description": "A bard can use his performance to counter magic effects that depend on sight. Each round of the distraction, he makes a Persuasion (CHA) skill check. Any creature within 30' of the bard (including the bard himself) that is affected by an illusion (pattern) or illusion (figment) magical attack may use the bard's Persuasion check result in place of its own saving throw if, after the saving throw is rolled, the Persuasion skill check proves to be higher. If a creature within range of the distraction is already under the effect of a non-instantaneous illusion (pattern) or illusion (figment) magical attack, it gains another saving throw against the effect each round it sees the distraction, but it must use the bard's Perform skill check result for the save. Distraction does not work on effects that don't allow saves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bardic Music ~ Distract"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard can use his performance to counter magic effects that depend on sight. Each round of the distraction, he makes a Persuasion (CHA) skill check. Any creature within 30' of the bard (including the bard himself) that is affected by an illusion (pattern) or illusion (figment) magical attack may use the bard's Persuasion check result in place of its own saving throw if, after the saving throw is rolled, the Persuasion skill check proves to be higher. If a creature within range of the distraction is already under the effect of a non-instantaneous illusion (pattern) or illusion (figment) magical attack, it gains another saving throw against the effect each round it sees the distraction, but it must use the bard's Perform skill check result for the save. Distraction does not work on effects that don't allow saves."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 199,
+    "record_key": "Bardic Music ~ Distract"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

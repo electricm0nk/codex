@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rider ~ Battle Dance",
+    "name": "Rider / Battle Dance",
+    "description": "(+3 CP) allows a character to add his or her (Wis Mod) to the Mount's AC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rider ~ Battle Dance"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1l"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rider / Battle Dance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rider"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RiderBattleDanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) allows a character to add his or her (Wis Mod) to the Mount's AC."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RiderBattleDanceBonus|WIS"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 680,
+    "record_key": "Rider ~ Battle Dance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

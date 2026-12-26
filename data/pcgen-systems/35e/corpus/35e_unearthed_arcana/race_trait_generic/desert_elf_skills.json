@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Desert Elf ~ Skills",
+    "name": "Skills",
+    "description": "+2 racial bonus on Handle Animal and Ride checks: Desert elves spend most of their lives riding and working with animals.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Desert Elf ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Handle Animal and Ride checks: Desert elves spend most of their lives riding and working with animals."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Ride|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 95,
+    "record_key": "Desert Elf ~ Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:15Z",
+  "data": {
+    "key": "Chariot (Light)",
+    "name": "Chariot (Light)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Vehicle.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "800|Any"
+      },
+      {
+        "key": "COST",
+        "value": "300"
+      },
+      {
+        "key": "WT",
+        "value": "300"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorequip.lst",
+    "sha256": "949b16886c9da16e5206a8aa8b705468391ae7b4c216e6c9f4bbd71215406efa",
+    "line": 5,
+    "record_key": "Chariot (Light)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

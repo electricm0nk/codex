@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Duelist ~ Improved Reaction",
+    "name": "Improved Reaction",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duelist ~ Improved Reaction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.DuelistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedReactionBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|ImprovedReactionBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|ImprovedReactionBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedReactionBonus|floor((DuelistLVL+4)/6)*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1|ImprovedReactionBonus"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "At 2nd level, a duelist gains a +2 bonus on initiative checks. At 8th level, the bonus increases to +4. This bonus stacks with the benefit provided by the Improved Initiative feat."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 723,
+    "record_key": "Duelist ~ Improved Reaction"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

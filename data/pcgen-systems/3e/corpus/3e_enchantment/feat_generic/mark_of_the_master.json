@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Mark of the Master",
+    "name": "Mark of the Master",
+    "description": "You have developed your abilities with the school of enchantment to the point where certain magical effects have become part of you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enchantment.Wizard"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment)"
+      },
+      {
+        "key": "DESC",
+        "value": "You have developed your abilities with the school of enchantment to the point where certain magical effects have become part of you."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Allure|Eyes of Submission|Fatal Attraction|Fleeting Memory|Forgetful Presence|Stronger Spells|True Beauty"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+    "sha256": "425d88c6879632521c1fe9b413cba034406586ba24b5c4e024f1350f9b649fec",
+    "line": 12,
+    "record_key": "Mark of the Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

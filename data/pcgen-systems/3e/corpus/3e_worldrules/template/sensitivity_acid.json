@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Sensitivity (Acid)",
+    "name": "Sensitivity (Acid)",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      },
+      {
+        "key": "SAB",
+        "value": "Take double damage from Acid"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,2nd Generation Mutant,3rd Generation Mutant"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Inherent Immunity (Acid)"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DPoints,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPoints|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPointsSpent|3"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulestemplatesdefects.lst",
+    "sha256": "a1b3dc774a279462ee8d77e844efc9598bf9270d9a52ac028641b5c16e36fead",
+    "line": 43,
+    "record_key": "Sensitivity (Acid)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

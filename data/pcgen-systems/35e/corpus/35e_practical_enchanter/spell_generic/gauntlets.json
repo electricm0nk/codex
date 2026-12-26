@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Gauntlets",
+    "name": "Gauntlets",
+    "description": "The Gauntlets spell creates a protective aura around the user's hands, providing protection equivalent to heavy, tough, work gloves or oven mitts [DR 3/- for the user's hands only; the user does not make actual contact with anything he or she touches] with no loss of sensitivity, control, or fine manipulation. This makes it easy to handle hot objects, renders the user immune to contact poisons [and many \"poison needle traps\" and such], allows him or her to safely handle small vipers, protects against chemical spills, keeps the user's hands comfortably warm in cold weather, and otherwise renders safe and easy many otherwise hazardous tasks. Where this is helpful, the user may reduce the time required for such activities by 25%%.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "The Gauntlets spell creates a protective aura around the user's hands, providing protection equivalent to heavy, tough, work gloves or oven mitts [DR 3/- for the user's hands only; the user does not make actual contact with anything he or she touches] with no loss of sensitivity, control, or fine manipulation. This makes it easy to handle hot objects, renders the user immune to contact poisons [and many \"poison needle traps\" and such], allows him or her to safely handle small vipers, protects against chemical spills, keeps the user's hands comfortably warm in cold weather, and otherwise renders safe and easy many otherwise hazardous tasks. Where this is helpful, the user may reduce the time required for such activities by 25%%."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 628,
+    "record_key": "Gauntlets"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

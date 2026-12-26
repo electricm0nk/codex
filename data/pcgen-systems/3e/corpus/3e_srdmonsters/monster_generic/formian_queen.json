@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Formian (Queen)",
+    "name": "Formian (Queen)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Formian [NAME]"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "None,0"
+      },
+      {
+        "key": "FACE",
+        "value": "5,10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|14|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus,SonicResistanceBonus,ElectricityResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealingBonus|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Appraise|Bluff|Concentration|Diplomacy|Hide|Listen|Move Silently|Search|Sense Motive|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing|Hive Mind|Immunity To Cold|Immunity To Petrification|Immunity To Poison|Resistance To Electricity|Resistance To Fire|Resistance To Sonic|Telepathy ~Su"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|STR"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|DEX"
+      },
+      {
+        "key": "SR",
+        "value": "30"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Formian Queen:20"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "20,30,40"
+      },
+      {
+        "key": "CR",
+        "value": "18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersfg"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=17|Calm Emotions,17|Charm Monster,19|Clairaudience/Clairvoyance,18|Detect Chaos,16|Detect Thoughts,17|Dictum,22|Divination,19|Hold Monster,20|Magic Circle against Chaos,18|Order's Wrath,19|Shield of Law,23|True Seeing,21"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_ef.lst",
+    "sha256": "5dd66c8c370f2d5c199ac007b2d46e7274283d6f5ecc4f728273c18389e0dd62",
+    "line": 47,
+    "record_key": "Formian (Queen)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

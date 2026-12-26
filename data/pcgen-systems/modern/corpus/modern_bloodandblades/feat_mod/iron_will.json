@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Iron Will",
+    "name": "Iron Will",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Iron Will",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "ProfilerBNB"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_mods.lst",
+    "sha256": "a4c790ed9ccd8e3dc7ce54c8d8d7745d0373aa502bbfb31469eb5545e7c97ee7",
+    "line": 36,
+    "record_key": "CATEGORY=FEAT|Iron Will.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,274 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Psionic Assassin",
+    "name": "Psionic Assassin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*7"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PsAss"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 325,
+        "head": "CLASS:Psionic Assassin",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Autohypnosis=14,Concentration=14"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Psionic=3"
+          }
+        ]
+      },
+      {
+        "line": 327,
+        "head": "CLASS:Psionic Assassin",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Balance|Climb|Concentration|Drive|Hide|Intimidate|Jump|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Listen|Move Silently|Profession|READ/WRITE LANGUAGE|SPEAK LANGUAGE|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 329,
+        "head": "CLASS:Psionic Assassin",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Psionic Assassin|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "2|Battle Mind|Psionic Agent"
+          }
+        ]
+      },
+      {
+        "line": 330,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 331,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsionicAssassinML|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsionicAssassinML|var(\"BL=Psionic Assassin\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PsionicAssassinML|0"
+          }
+        ]
+      },
+      {
+        "line": 332,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|6|PREVARGTEQ:PsionicAssassinML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PsionicAssassinML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:PsionicAssassinML,4"
+          }
+        ]
+      },
+      {
+        "line": 333,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PsionicAssassinML,5"
+          }
+        ]
+      },
+      {
+        "line": 335,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1,1,1,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Draw Power (%)|Drw_Pwr|!PRECLASS:1,Mentalist=1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Drw_Pwr|var(\"CL=Psionic Agent\")+var(\"CL=Psionic Assassin\")|!PRECLASS:1,Mentalist=1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Drw_Pwr|0"
+          }
+        ]
+      },
+      {
+        "line": 336,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1,1,1,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Psi Blade|!PRECLASS:1,Battle Mind=3"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=PsionicAssassin"
+          }
+        ]
+      },
+      {
+        "line": 337,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1,1,1,2,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Cold Stare"
+          }
+        ]
+      },
+      {
+        "line": 338,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,3,2"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=PsionicAssassin"
+          }
+        ]
+      },
+      {
+        "line": 339,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,3,3"
+          },
+          {
+            "key": "SAB",
+            "value": "Keen Thoughts"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 323,
+    "record_key": "Psionic Assassin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

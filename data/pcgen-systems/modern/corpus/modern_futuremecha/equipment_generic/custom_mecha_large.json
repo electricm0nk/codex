@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Custom Mecha (Large)",
+    "name": "Custom Mecha (Large)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Mecha.Superstructure.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "50"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "LRG_MCH"
+      },
+      {
+        "key": "MODS",
+        "value": "REQUIRED"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|ShieldBonus|TYPE=Equipment.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_mecha.lst",
+    "sha256": "b719acbd3db955adcf88e0ee2b1a178a8846d75c7f7ac3aee3cd036e9980449c",
+    "line": 18,
+    "record_key": "Custom Mecha (Large)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

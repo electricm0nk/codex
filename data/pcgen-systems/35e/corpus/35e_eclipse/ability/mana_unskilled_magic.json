@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mana ~ Unskilled Magic",
+    "name": "Mana / Unskilled Magic",
+    "description": "You may simply announce the spell effect you're trying to produce and dump Mana into it. Whatever-it-is you're trying to do will cost 2 Mana per level of the effect - half of which is wasted and a quarter of which goes into random side effects. The Casting Level equals the user's level or (Int/3 + the effect level), whichever is less. The maximum level of effect which can be produced equals the user's base Will save bonus or (Wis/3), whichever is less. Keeping the side effects down to displays and inconvenient effects (rather than dangerous ones) requires a Cha check at a DC of ([2x the Mana used] + 6). The side effects are always up to the Game Master. Effects with an extended duration usually require that the caster invest Mana in them; some or all of the Mana used to cast them cannot be recovered while they persist. This does make it easier to cast long-term spells. Unlike most spellcasting, unskilled magic works better under stress. Characters who are furiously angry, utterly outraged, or otherwise on an emotional peak, gain one free point of Mana, which may be spent in excess of the above limits or be used to reduce the cost. Characters who have just seen their lover or child die, are facing certain death, or who are otherwise in the throes of some great passion, get two. Characters who are dying, or who are willing to die in the casting, get four. Even a relatively unskilled dabbler may be able to manage a decent dying curse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mana ~ Unskilled Magic"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mana_2d"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Unskilled Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NaturalMagicChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "You may simply announce the spell effect you're trying to produce and dump Mana into it. Whatever-it-is you're trying to do will cost 2 Mana per level of the effect - half of which is wasted and a quarter of which goes into random side effects. The Casting Level equals the user's level or (Int/3 + the effect level), whichever is less. The maximum level of effect which can be produced equals the user's base Will save bonus or (Wis/3), whichever is less. Keeping the side effects down to displays and inconvenient effects (rather than dangerous ones) requires a Cha check at a DC of ([2x the Mana used] + 6). The side effects are always up to the Game Master. Effects with an extended duration usually require that the caster invest Mana in them; some or all of the Mana used to cast them cannot be recovered while they persist. This does make it easier to cast long-term spells. Unlike most spellcasting, unskilled magic works better under stress. Characters who are furiously angry, utterly outraged, or otherwise on an emotional peak, gain one free point of Mana, which may be spent in excess of the above limits or be used to reduce the cost. Characters who have just seen their lover or child die, are facing certain death, or who are otherwise in the throes of some great passion, get two. Characters who are dying, or who are willing to die in the casting, get four. Even a relatively unskilled dabbler may be able to manage a decent dying curse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 570,
+    "record_key": "Mana ~ Unskilled Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

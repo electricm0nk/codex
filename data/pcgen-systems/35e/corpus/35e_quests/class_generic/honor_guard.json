@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:05Z",
+  "data": {
+    "key": "Honor Guard",
+    "name": "Honor Guard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Honor Guard",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Alertness"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=2,Knowledge (Nobility and Royalty)=2"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Honor Guard, Honor score of 25+"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Honor Guard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Gather Information|Listen|Knowledge (local)|Knowledge (Nobility and Royalty)|Profession (Soldier)|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Harm's Way ~ Honor Guard|Honor Guard ~ Honor Guard"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=ATWILL|CASTERLEVEL=CL|Detect Evil,11+WIS"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CombatSense|(CL+4)/6"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Combat Sense ~ Honor Guard"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lawful Strike ~ Honor Guard"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sudden Action ~ Honor Guard"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elite Honor Guard ~ Honor Guard"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Diehard"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Defensive Strike ~ Honor Guard"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blanket Protection ~ Honor Guard"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/game_enhancement/quests/quests_class_prestige.lst",
+    "sha256": "dd672efc0d34c5c1c936249c762bb682013cdb9148cdfc487914528fcb98bbaf",
+    "line": 5,
+    "record_key": "Honor Guard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,65 @@
+{
+  "campaign": "50 New Ways to Blow Things Up: Starlanko the Magnificent's Big Book of Evocations",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup_spells.lst",
+      "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup_feats.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_50newwaystoblowthingsup",
+  "kinds": {
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 50,
+      "pcgen": 50
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 51,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      1,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 51
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [1, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup.pcc"
+    }
+  ]
+}

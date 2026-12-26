@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Read/Write Language",
+    "name": "Read/Write Language",
+    "raw_tokens": [
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "None.Language"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdskillsii"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "LANG|TYPE=Written"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|%LIST"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_skills.lst",
+    "sha256": "ccd690660dda464a3f4042a8938f9215962d72897e4d3112af63c2325e47007e",
+    "line": 74,
+    "record_key": "Read/Write Language"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

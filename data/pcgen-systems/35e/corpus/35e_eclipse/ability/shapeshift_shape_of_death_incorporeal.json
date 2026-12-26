@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift ~ Shape of Death ~ Incorporeal",
+    "name": "Shapeshift / Shape of Death / Incorporeal",
+    "description": "The ability to take incorporeal forms costs another +6 CP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapeshift ~ Shape of Death ~ Incorporeal"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Shapeshift_1i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shapeshift ~ Shape of Death"
+      },
+      {
+        "key": "DESC",
+        "value": "The ability to take incorporeal forms costs another +6 CP."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 716,
+    "record_key": "Shapeshift ~ Shape of Death ~ Incorporeal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

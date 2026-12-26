@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Luck ~ Fortune",
+    "name": "Luck / Fortune",
+    "description": "(6 CP). If you simply want a character to be generally lucky in life - always finding a parking space just where and when they want one, having the correct change, and otherwise having things go smoothly, buy Fortune. While this makes life easier in many small ways for the character, in mechanical terms the user may shave 20%% off of any in-game time requirements.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Luck ~ Fortune"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Luck_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). If you simply want a character to be generally lucky in life - always finding a parking space just where and when they want one, having the correct change, and otherwise having things go smoothly, buy Fortune. While this makes life easier in many small ways for the character, in mechanical terms the user may shave 20%% off of any in-game time requirements."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 556,
+    "record_key": "Luck ~ Fortune"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

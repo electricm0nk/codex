@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:05Z",
+  "data": {
+    "key": "INSERT_LT_CERAMIC",
+    "name": "Light Ceramic Insert",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INSERT_LT_CERAMIC"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Concealable,Tactical"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|MAXDEX|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Light Ceramic Insert: add DR:+1 vs. Ballistic, Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equipmods.lst",
+    "sha256": "9a818dafb730801836645caae8d0f3109abce8f7e34ceade2841f47dbf831a8c",
+    "line": 38,
+    "record_key": "INSERT_LT_CERAMIC"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

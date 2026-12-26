@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Ghost (Banshee)",
+    "name": "Ghost (Banshee)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Deflection.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|3"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Shriek(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Death attack(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Incorporeality(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Sunlight vulnerability(Su)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|STR"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:5"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "6,15"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesg.lst",
+    "sha256": "e30de8470074a939c7387e9f2bf7182b018dbe478a8c41eca987240df1feb864",
+    "line": 9,
+    "record_key": "Ghost (Banshee)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

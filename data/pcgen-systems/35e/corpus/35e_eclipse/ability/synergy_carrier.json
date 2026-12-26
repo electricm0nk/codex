@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Synergy ~ Carrier",
+    "name": "Synergy / Carrier",
+    "description": "Carrier expands single-target artist, magical, or psychic effects, including personal ones, into a 30' radius effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Synergy ~ Carrier"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_3h"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Synergy Skill 48 ~ Carrier"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Synergy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SynergySkillLvl,6"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,48"
+      },
+      {
+        "key": "DESC",
+        "value": "Carrier expands single-target artist, magical, or psychic effects, including personal ones, into a 30' radius effect."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SynergySkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 367,
+    "record_key": "Synergy ~ Carrier"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

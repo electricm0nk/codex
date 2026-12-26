@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Alchemical Hedge Magician Base",
+    "name": "Alchemical Hedge Magician",
+    "description": "Alchemical Hedge Magician Level %1, Casterlevel is %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alchemical Hedge Magician Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellCasterOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AlchemicalHedgeMagicianMagicLvls|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyAlchemicalHedgeMagicianLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyAlchemicalHedgeMagicianCasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Alchemical Hedge Magician Level %1, Casterlevel is %2|AlchemicalHedgeMagicianMagicLvls|PointBuyAlchemicalHedgeMagicianCasterLvl+CasterLevelAll"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 1023,
+    "record_key": "Alchemical Hedge Magician Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Bulletproof Shirt",
+    "name": "Bulletproof Shirt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Armor.Light.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "14"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Leather Jacket"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1A"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "SPROP",
+        "value": "DR 5/+1 vs. arrows, bullets and crossbow bolts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 6,
+    "record_key": "Bulletproof Shirt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

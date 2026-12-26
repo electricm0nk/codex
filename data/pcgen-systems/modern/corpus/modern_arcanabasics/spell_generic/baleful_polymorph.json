@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Baleful Polymorph",
+    "name": "Baleful Polymorph",
+    "description": "Changes the subject into a small or smaller animal of no more than 1 HD",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Incantation"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, F, SC"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "70 minutes (minimum)"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Helpless creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates and see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaIncantations"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes the subject into a small or smaller animal of no more than 1 HD"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells_incantations.lst",
+    "sha256": "906bb46579430926b416fc299a9c42fb8e2f420578951d91caa98af2c921882f",
+    "line": 5,
+    "record_key": "Baleful Polymorph"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Celebrated Way ~ Touch of the Fey",
+    "name": "Celebrated Way / Touch of the Fey",
+    "description": "(+6 CP, Requires Bardic Immunity). Major mystical beings will commission the character's services for bizarre rewards. This feat is limited only by the strange artifacts, weird powers and problems, or extra-dimensional materials the GM wishes to saddle the character with. Hint: Don't take this feat unless you are very certain of your character's Path. You do not want to have your latest symphony flop at a dinner party hosted by the Lords of Chaos.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celebrated Way ~ Touch of the Fey"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.CelebratedWay"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Celebrated Way ~ Bardic Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Bardic Immunity). Major mystical beings will commission the character's services for bizarre rewards. This feat is limited only by the strange artifacts, weird powers and problems, or extra-dimensional materials the GM wishes to saddle the character with. Hint: Don't take this feat unless you are very certain of your character's Path. You do not want to have your latest symphony flop at a dinner party hosted by the Lords of Chaos."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 410,
+    "record_key": "Celebrated Way ~ Touch of the Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

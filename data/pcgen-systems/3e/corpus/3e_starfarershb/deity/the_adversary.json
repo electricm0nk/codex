@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "The Adversary",
+    "name": "The Adversary",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Air,Animal,Chaos,Death,Destruction,Earth,Evil,Fire,Healing,Knowledge,Luck,Magic,Plant,Protection,Strength,Sun,Travel,Trickery,War,Water|PREALIGN:TN,NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "The Adversary"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Dragonstar"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Flail"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ],
+    "description": "The Adversary"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_deities.lst",
+    "sha256": "3c2e93e6fb9488eadffbd3cf31a09737616477bf338a8850751f69ad8bc2fb26",
+    "line": 22,
+    "record_key": "The Adversary"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

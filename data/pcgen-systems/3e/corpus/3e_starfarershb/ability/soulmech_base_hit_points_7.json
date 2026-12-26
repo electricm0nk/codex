@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:01Z",
+  "data": {
+    "key": "Soulmech Base Hit Points(+ 7)",
+    "name": "Soulmech Base Hit Points(+ 7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "TYPE",
+        "value": "MechHP"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|(7)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats_hidden.lst",
+    "sha256": "3a5b2c507deecd5df97c06b49d0e4ae72e2ed88c9f2370de31c20462fec56deb",
+    "line": 34,
+    "record_key": "Soulmech Base Hit Points(+ 7)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

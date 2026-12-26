@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Financial Wizard",
+    "name": "Financial Wizard",
+    "description": "Your experience with the Royal Currency Exchange gives you considerable ability in using money to make money.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Diplomacy=6,Sense Motive=2"
+      },
+      {
+        "key": "DESC",
+        "value": "Your experience with the Royal Currency Exchange gives you considerable ability in using money to make money."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.159"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats.lst",
+    "sha256": "77d8f758d09848c497dbd50f909f28e651aed1e3dc3d4988d44cbab643a65cff",
+    "line": 25,
+    "record_key": "Financial Wizard"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Connections_1",
+    "name": "Connections / 1",
+    "description": "are with helpful organizations and groups - the underworld, the priests of a particular god, the imperial legions, a guild or association, etc. Connections generally do not help out for \"free\" - you'll owe a modest favor at the least - but your character knows where he can get things.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Connections_1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "are with helpful organizations and groups - the underworld, the priests of a particular god, the imperial legions, a guild or association, etc. Connections generally do not help out for \"free\" - you'll owe a modest favor at the least - but your character knows where he can get things."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 57,
+    "record_key": "Dist_Connections_1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

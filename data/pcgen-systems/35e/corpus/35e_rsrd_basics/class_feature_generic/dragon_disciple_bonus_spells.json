@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Dragon Disciple ~ Bonus Spells",
+    "name": "Bonus Spells",
+    "description": "Dragon disciples gain bonus spells as they gain levels in this prestige class, as if from having a high ability score, as given on Table: The Dragon Disciple. A bonus spell can be added to any level of spells the disciple already has the ability to cast. If a character has more than one spellcasting class, he must decide to which class he adds each bonus spell as it is gained. Once a bonus spell has been applied, it cannot be shifted.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Disciple ~ Bonus Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Dragon DiscipleClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonDiscipleBonusSpellCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Dragon disciples gain bonus spells as they gain levels in this prestige class, as if from having a high ability score, as given on Table: The Dragon Disciple. A bonus spell can be added to any level of spells the disciple already has the ability to cast. If a character has more than one spellcasting class, he must decide to which class he adds each bonus spell as it is gained. Once a bonus spell has been applied, it cannot be shifted."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Disciple Bonus Spell|DragonDiscipleBonusSpellCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1|PREVARGTEQ:DragonDiscipleLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleBonusSpellCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 702,
+    "record_key": "Dragon Disciple ~ Bonus Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

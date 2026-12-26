@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Telepathy",
+    "name": "Telepathy",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_languages.lst",
+    "sha256": "a344b46538daf289177151c52f34f56ccb95eb37b40995307bf09fcadf88cc0b",
+    "line": 8,
+    "record_key": "Telepathy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dodge",
+    "name": "Dodge",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Dodge",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Mystic.SpeedDemon.Swashbuckler.Wildlord"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+    "sha256": "8f8cbaac5118e7a85c51d0c131bfbe94f28d744d4724dba84344972904d848b3",
+    "line": 31,
+    "record_key": "CATEGORY=FEAT|Dodge.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

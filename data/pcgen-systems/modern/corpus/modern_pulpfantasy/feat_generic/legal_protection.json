@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Legal Protection",
+    "name": "Legal Protection",
+    "description": "Somehow, your police file has a little red line across it that makes beat cops think twice before they haul you in on minor crimes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "Somehow, your police file has a little red line across it that makes beat cops think twice before they haul you in on minor crimes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats.lst",
+    "sha256": "1b32cb0f9c50653c3ad96e273c8e1589198ea4b0ddbdaadbe2c16a38c75c5485",
+    "line": 66,
+    "record_key": "Legal Protection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Shadowdancer",
+    "name": "Shadowdancer",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Shadowdancer",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Demolitions|Freefall"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 147,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Technical Deficiency|!PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|HighTechSimple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (HighTechLight)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_mods.lst",
+    "sha256": "1bcf38d09ca1cb0318e71a4f96bd58d1b865e395132c46706f8849864c6dbffb",
+    "line": 146,
+    "record_key": "CLASS:Shadowdancer.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

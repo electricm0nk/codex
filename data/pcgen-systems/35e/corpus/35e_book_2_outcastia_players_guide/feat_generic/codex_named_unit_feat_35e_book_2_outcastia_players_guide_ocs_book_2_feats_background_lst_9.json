@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_background_lst_9)",
+    "name": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_background_lst_9)",
+    "description": "You are a member of one of Alagar's noble families and enjoy all the privileges that come with it.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a member of one of Alagar's noble families and enjoy all the privileges that come with it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_background.lst",
+    "sha256": "564155b4d98b8e20c8bf535aa71842531886177fc51cd093eaa1ada637f31175",
+    "line": 9,
+    "record_key": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_background_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_book_2_outcastia_players_guide:ocs_book_2_feats_background.lst:9"
+  }
+}

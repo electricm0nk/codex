@@ -1,0 +1,232 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:31Z",
+  "data": {
+    "key": "Bad Cop",
+    "name": "Bad Cop",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Bad Cop",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Personal Firearms Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Intimidate=6,Knowledge (Streetwise)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Bad Cop",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Drive|Intimidate|Investigate|Jump|Knowledge (Civics)|Knowledge (Streetwise)|Knowledge (Tactics)|Repair|Sense Motive|Swim"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bad Cop (Unfriendly Persuasion) +%|Reputation"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Street Cred"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BadCop"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bad Cop (Beat Down %/day +%d%)|BeatDownTimes|BeatDownDieNum|BeatDownDieSize"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BeatDownTimes|CL/4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BeatDownDieNum|CL/4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BeatDownDieSize|6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BeatDownTimes|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BeatDownDieNum|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BeatDownDieSize|0"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Brute Smash"
+          },
+          {
+            "key": "SAB",
+            "value": "Stoolie %/day|StoolieTimes"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|DAMAGE.Melee|BruteSmash"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BruteSmash|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|StoolieTimes|CL/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BruteSmash|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "StoolieTimes|0"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BadCop"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BruteSmash|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BadCop"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BruteSmash|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067_classes.lst",
+    "sha256": "4be2b56a9a81540b79a98b66be21906dd08b923b1c5686edf87122422398957b",
+    "line": 5,
+    "record_key": "Bad Cop"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

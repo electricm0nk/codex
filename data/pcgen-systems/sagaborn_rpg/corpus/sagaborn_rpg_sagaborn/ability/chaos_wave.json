@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wylder ~ Chaos Wave",
+    "name": "Chaos Wave",
+    "description": "A wave of chaotic energy bursts from the wylder in all directions, doing 1d6+1 damage to all in a 10' radius. A wylder may do this 2 times per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wylder ~ Chaos Wave"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Wylder Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A wave of chaotic energy bursts from the wylder in all directions, doing 1d6+1 damage to all in a 10' radius. A wylder may do this 2 times per day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 173,
+    "record_key": "Wylder ~ Chaos Wave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Terrain Mastery ~ Marsh",
+    "name": "Marsh Terrain",
+    "description": "+%1 insight bonus on attack and damage rolls against marsh creatures",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Terrain Mastery ~ Marsh"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Marsh Terrain Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Horizon WalkerClassFeatures.Terrain.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MarshTerrainMasteryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on attack and damage rolls against marsh creatures|MarshTerrainMasteryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|4|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MarshTerrainMasteryBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You have a +4 competence bonus on Move Silently checks. You gain a +1 insight bonus on attack and damage rolls against marsh creatures."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 785,
+    "record_key": "Terrain Mastery ~ Marsh"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

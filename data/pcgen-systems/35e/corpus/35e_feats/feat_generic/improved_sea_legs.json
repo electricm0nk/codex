@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Improved Sea Legs",
+    "name": "Improved Sea Legs",
+    "description": "Having spent time at sea,you know your way around a ship, knowing how to tie off a mast and other important sailor duties.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Sea Legs"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "must havespent at least 3 months at sea."
+      },
+      {
+        "key": "DESC",
+        "value": "Having spent time at sea,you know your way around a ship, knowing how to tie off a mast and other important sailor duties."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Concentration,Jump,Use Rope|3|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 293,
+    "record_key": "Improved Sea Legs"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

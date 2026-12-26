@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Darkness",
+    "name": "Darkness",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Blind-Fight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.277"
+      },
+      {
+        "key": "DESC",
+        "value": "Free Blind-Fight feat."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Darkness=1|Obscuring Mist|Darkness=2|Darkness|Darkness=3|Darkvision|Darkness=4|Fear|Darkness=5|Summon Vivilor V"
+      }
+    ],
+    "description": "Free Blind-Fight feat."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_domains.lst",
+    "sha256": "bcd86ee44274503fbb6290e09d9bbd1828251d0bb55a338a7858c664c1b771e6",
+    "line": 9,
+    "record_key": "Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

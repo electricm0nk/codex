@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Rugged Metabolism",
+    "name": "Innate Enchantment / Rugged Metabolism",
+    "description": "Fast Healing I for 18 Rounds 2/Day, Relieve Illness 1/Day, Relieve Poison 1/Day, and Lesser Restoration 1/Day. &nl;Fast Healing I for 18 Rounds 2/Day, Relieve Illness 1/Day, Relieve Poison 1/Day, and Lesser Restoration 1/Day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Rugged Metabolism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Rugged Metabolism"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Fast Healing I for 18 Rounds 2/Day, Relieve Illness 1/Day, Relieve Poison 1/Day, and Lesser Restoration 1/Day."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Fast Healing I for 18 Rounds 2/Day, Relieve Illness 1/Day, Relieve Poison 1/Day, and Lesser Restoration 1/Day."
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 406,
+    "record_key": "Innate Enchantment ~ L1 ~ Rugged Metabolism"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

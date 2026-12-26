@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "SAS_ELEM_RES_FIRE_10",
+    "name": "Elemental Resistance (Fire 10)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SAS_ELEM_RES_FIRE_10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Steamcraft"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "SPROP",
+        "value": "absorbs 10 points of Fire damage per round"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equipmods_armor.lst",
+    "sha256": "4d45355d24571564f9e9b890af04835458f12aa40cb600253f1d67c923f990bc",
+    "line": 15,
+    "record_key": "SAS_ELEM_RES_FIRE_10"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

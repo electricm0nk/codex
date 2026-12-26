@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Control Body",
+    "name": "Control Body",
+    "description": "Control the actions of any humanoid that is Medium size or smaller",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Control the actions of any humanoid that is Medium size or smaller|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 387,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester controls the actions of any humanoid that is Medium-size or smaller. Control body doesn't require mental contact with the subject. The manifester can force the subject to perform, although the manifester has only rudimentary control over the subject's limbs. The manifester can make the subject stand up, sit down, walk, turn around, and so on, but operating the vocal cords is too difficult, and power manifestation is not possible. The manifester can force the subject to engage in combat, but its attack roll and AC are not its own. The controlled subject's attack bonus is equal to the manifester's base attack bonus + the subject's Strength modifier (or Dexterity modifier if a ranged attack) with a -4 circumstance penalty applied. The controlled subject cannot make attacks of opportunity against creatures the subject threatens. The controlled subject's AC gains no benefit from his or her Dexterity score, but he or she does gain a positive benefit, if any, equal to half the manifester's Dexterity modifier. Subjects resist this control, and those forced to take actions against their natures receive one new saving throw with a morale bonus of +2. The manifester needs to see the subject to control it. While the subject's body is under control, the subject's mind is not. Creatures that can trigger abilities by an act of will alone can continue to do so.  Attempting to manifest powers in this fashion requires a Concentration check for each power manifested against a DC of 10 + the level of the power the subject attempts to manifest.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Control the actions of any humanoid that is Medium size or smaller|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester controls the actions of any humanoid that is Medium-size or smaller. Control body doesn't require mental contact with the subject. The manifester can force the subject to perform, although the manifester has only rudimentary control over the subject's limbs. The manifester can make the subject stand up, sit down, walk, turn around, and so on, but operating the vocal cords is too difficult, and power manifestation is not possible. The manifester can force the subject to engage in combat, but its attack roll and AC are not its own. The controlled subject's attack bonus is equal to the manifester's base attack bonus + the subject's Strength modifier (or Dexterity modifier if a ranged attack) with a -4 circumstance penalty applied. The controlled subject cannot make attacks of opportunity against creatures the subject threatens. The controlled subject's AC gains no benefit from his or her Dexterity score, but he or she does gain a positive benefit, if any, equal to half the manifester's Dexterity modifier. Subjects resist this control, and those forced to take actions against their natures receive one new saving throw with a morale bonus of +2. The manifester needs to see the subject to control it. While the subject's body is under control, the subject's mind is not. Creatures that can trigger abilities by an act of will alone can continue to do so.  Attempting to manifest powers in this fashion requires a Concentration check for each power manifested against a DC of 10 + the level of the power the subject attempts to manifest.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 70,
+    "record_key": "Control Body"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

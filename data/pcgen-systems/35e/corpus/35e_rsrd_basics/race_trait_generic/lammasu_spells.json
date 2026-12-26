@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Lammasu ~ Spells",
+    "name": "Spells",
+    "description": "A lammasu casts spells as a 7th-level cleric, and can choose spells from the cleric spell list, plus any two of the following domains: Good, Healing, Knowledge, or Law. &nl; Typical Cleric Spells Prepared (6/6/5/4/2; save DC 13 + spell level): 0-detect magic, guidance (2), light, read magic, resistance; 1st-bless (2), detect evil, divine favor, entropic shield, protection from evil*; 2nd- aid*, bear's endurance, bull's strength, lesser restoration, resist energy; 3rd-daylight, dispel magic, magic circle against evil*, remove curse; 4th-holy smite*, neutralize poison. *Domain spell. Domains: Good and Healing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lammasu ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LammasuRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A lammasu casts spells as a 7th-level cleric, and can choose spells from the cleric spell list, plus any two of the following domains: Good, Healing, Knowledge, or Law."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Cleric Spells Prepared (6/6/5/4/2; save DC 13 + spell level): 0-detect magic, guidance (2), light, read magic, resistance; 1st-bless (2), detect evil, divine favor, entropic shield, protection from evil*; 2nd- aid*, bear's endurance, bull's strength, lesser restoration, resist energy; 3rd-daylight, dispel magic, magic circle against evil*, remove curse; 4th-holy smite*, neutralize poison. *Domain spell. Domains: Good and Healing."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Lammasu Domain|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1985,
+    "record_key": "Lammasu ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

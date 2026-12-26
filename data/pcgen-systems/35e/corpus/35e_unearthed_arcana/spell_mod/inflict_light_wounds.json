@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Inflict Light Wounds",
+    "name": "Inflict Light Wounds",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Inflict Light Wounds",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Paladin of Slaughter=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_spells.lst",
+    "sha256": "8d188da85ae7f031aed50f57117fe9d48eea9494d029a02eeafabf3729b38055",
+    "line": 22,
+    "record_key": "Inflict Light Wounds.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

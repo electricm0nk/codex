@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Local Knowledge",
+    "name": "Local Knowledge",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Local Knowledge"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Local Knowledge"
+      },
+      {
+        "key": "DESC",
+        "value": " is a downright supernatural knack; it covers knowing about trails, bars, customs, stories, major individuals, businesses, traditions, creatures in the area, and so on EVERYWHERE YOU GO. If you only want to know about a PARTICULAR area, spend 1 SP to get a +15 on that specific location. It's a LOT easier to know all about Allentown PA than it is to know that much about every location on Earth."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 20,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Local Knowledge|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Local Knowledge),Full Skill Buy (Alt Rule Skill ~ Local Knowledge)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Local Knowledge"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Local Knowledge"
+      },
+      {
+        "key": "DESC",
+        "value": " is a downright supernatural knack; it covers knowing about trails, bars, customs, stories, major individuals, businesses, traditions, creatures in the area, and so on EVERYWHERE YOU GO. If you only want to know about a PARTICULAR area, spend 1 SP to get a +15 on that specific location. It's a LOT easier to know all about Allentown PA than it is to know that much about every location on Earth."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Local Knowledge|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Local Knowledge),Full Skill Buy (Alt Rule Skill ~ Local Knowledge)"
+      }
+    ],
+    "description": "is a downright supernatural knack; it covers knowing about trails, bars, customs, stories, major individuals, businesses, traditions, creatures in the area, and so on EVERYWHERE YOU GO. If you only want to know about a PARTICULAR area, spend 1 SP to get a +15 on that specific location. It's a LOT easier to know all about Allentown PA than it is to know that much about every location on Earth."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 15,
+    "record_key": "Alt Rule Skill ~ Local Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

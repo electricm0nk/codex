@@ -1,0 +1,570 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Metamind",
+    "name": "Metamind",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Psionic.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicclasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=Special Ability,Psicrystal"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 113,
+        "head": "CLASS:Metamind",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Inner Strength"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Psicraft=6,Knowledge (Psionics)=6"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Psionic=2"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "2,Psionic=0"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "CLASS:Metamind",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Knowledge (Psionics)|Psicraft|Remote View"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "CLASS:Metamind",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "OTHER"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Metamind|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "SUBCLASS:Metamind(Wis)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Clairsentience"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Seer],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "SUBCLASS:Metamind(Int)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Metacreativity"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Shaper],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "SUBCLASS:Metamind(Con)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychokinesis"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CON"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Savant],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "SUBCLASS:Metamind(Str)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychometabolism"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "STR"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Egoist],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "SUBCLASS:Metamind(Dex)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychoportation"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "DEX"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Nomad],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "SUBCLASS:Metamind(Cha)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Telepathy"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Telepath],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MetamindML|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MetamindML|var(\"BL=Metamind\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MetamindML|0"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:MetamindML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:MetamindML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:MetamindML,4"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:MetamindML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:MetamindML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:MetamindML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:MetamindML,8"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:MetamindML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:MetamindML,10"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-1)/4))*2+1|PREVARGTEQ:MetamindML,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-2)/4))*2+3|PREVARGTEQ:MetamindML,3"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-3)/4))*2+5|PREVARGTEQ:MetamindML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-4)/4))*2+7|PREVARGTEQ:MetamindML,7"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-5)/4))*2+9|PREVARGTEQ:MetamindML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-6)/4))*2+11|PREVARGTEQ:MetamindML,11"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-7)/4))*2+13|PREVARGTEQ:MetamindML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-8)/4))*2+15|PREVARGTEQ:MetamindML,15"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-9)/4))*2+17|PREVARGTEQ:MetamindML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-10)/4))*2+19|PREVARGTEQ:MetamindML,19"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Power Psicrystal|Psicrystal"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Inner Strength|1"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Inner Strength|1"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Trigger Power|1"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Inner Strength|1"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Trigger Power|1"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Inner Strength|1"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Trigger Power|1"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psychic Vampire"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Trigger Power|1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Apotheosis"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_classes_psionic.lst",
+    "sha256": "ebb1823e3d44c2385abc734612c6c3c62bbfb3135eb9c1991ef9187bb3931e48",
+    "line": 111,
+    "record_key": "Metamind"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

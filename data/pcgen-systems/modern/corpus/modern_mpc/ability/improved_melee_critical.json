@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Improved Melee Critical",
+    "name": "Improved Melee Critical",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.StrongTalent.MeleeSmash"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=Talent,Extreme Effort,Melee Smash,Improved Melee Smash,Advanced Melee Smash"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "StrongTalentPool,StrongTalentUsed"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Melee Critical"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|WEAPONPROFICIENCY|EQUIPMENT[TYPE=Melee]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrongTalentUsed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|CRITRANGEADD|1|TYPE=NonStackingCrit"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities.lst",
+    "sha256": "b4bbf088c912bbbad9c08c311018f7fd1af4b34a3c87313f853d7ac850aa27eb",
+    "line": 8,
+    "record_key": "Improved Melee Critical"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Swift-Footed",
+    "name": "Swift-Footed",
+    "description": "Without the restrictions of armor and being heavily encumbered, you are quick and deadly.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sneak Attack"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Hide=1,Move Silently=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Without the restrictions of armor and being heavily encumbered, you are quick and deadly."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_feats.lst",
+    "sha256": "8927132dfe51f251963f5ab73784508f68b9a4c899668a9e9b4dac0022ce0d83",
+    "line": 21,
+    "record_key": "Swift-Footed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

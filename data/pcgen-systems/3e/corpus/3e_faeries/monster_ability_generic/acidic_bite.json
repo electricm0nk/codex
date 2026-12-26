@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Acidic Bite",
+    "name": "Acidic Bite",
+    "description": "%1d%2 acid damage Fortitude DC %3",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AcidicBiteDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AcidicBiteSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AcidicBiteDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d%2 acid damage Fortitude DC %3|AcidicBiteDamage|AcidicBiteSize|AcidicBiteDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidicBiteSize|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidicBiteDamage|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidicBiteDC|10+(HD/2)+CON"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 118,
+    "record_key": "Acidic Bite"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

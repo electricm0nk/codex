@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Mentalist",
+    "name": "Mentalist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 172,
+        "head": "CLASS:Mentalist",
+        "raw_tokens": [
+          {
+            "key": "!PREALIGN",
+            "value": "CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "CLASS:Mentalist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Balance|Climb|Concentration|TYPE=Craft|Jump|Spot|Swim|Tumble|Use Psionic Device"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency Output|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MentalistAltLvl|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MentalistPowerPoints|CL*var(\"MentalistPowerPointsVariable\")|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MentalistPowersKnown|CL+1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mentalist Power Points|Mentalist Powers Known"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mentalist Feat|(CL/3)+1"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mentalist Exotic Weapon|1"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mentalist Exotic Weapon|1"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WeapSpecQualify|1|TYPE=Base"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WeapSpecQualify|0"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_base.lst",
+    "sha256": "3fd7a645dad29c1957e2ccc4b66b54467745d98281516e3fb29ffbe3bf57f938",
+    "line": 170,
+    "record_key": "Mentalist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

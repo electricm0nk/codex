@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Half-Fiend",
+    "name": "Half-Fiend",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.215"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to poison, Acid Resistance 20, Cold Resistance 20, Electrical Resistance 20, Fire Resistance 20, Darkness 3/day"
+      },
+      {
+        "key": "LEVEL",
+        "value": "11:SAB:Blasphemy"
+      },
+      {
+        "key": "LEVEL",
+        "value": "13:SAB:Unholy Aura 3/day, Unhallow"
+      },
+      {
+        "key": "LEVEL",
+        "value": "15:SAB:Horrid wilting"
+      },
+      {
+        "key": "LEVEL",
+        "value": "17:SAB:Summon monster IX (fiends only)"
+      },
+      {
+        "key": "LEVEL",
+        "value": "19:SAB:Destruction"
+      },
+      {
+        "key": "LEVEL",
+        "value": "3:SAB:Desecrate"
+      },
+      {
+        "key": "LEVEL",
+        "value": "5:SAB:Unholy blight"
+      },
+      {
+        "key": "LEVEL",
+        "value": "7:SAB:Poison 3/day"
+      },
+      {
+        "key": "LEVEL",
+        "value": "9:SAB:Contagion"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_templates.lst",
+    "sha256": "2e29ab08cb2b0034e2f0ea870d0d41869757380a4439401a785d8f22f7b5b7fb",
+    "line": 23,
+    "record_key": "Half-Fiend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

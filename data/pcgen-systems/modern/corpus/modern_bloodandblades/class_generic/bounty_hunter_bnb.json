@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Bounty Hunter (BNB)",
+    "name": "Bounty Hunter (BNB)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bounty Hunter"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|CL/2+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 11,
+        "head": "CLASS:Bounty Hunter (BNB)",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "3,Investigate=6,Listen=6,Sense Motive=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "CLASS:Bounty Hunter (BNB)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Computer Use|Disable Device|Drive|Forgery|Gather Information|Intimidate|Investigate|Knowledge (Behavioral Sciences)|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Streetwise)|Listen|Profession|READ/WRITE LANGUAGE|Research|Sense Motive|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Track"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Low-level Contact(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BountyHunterBNB"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Nonlethal Force(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Mid-level Contact(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BountyHunterBNB"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Discern Lie(Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Swift Tracker(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "High-level Contact(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BountyHunterBNB"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sixth Sense(Su)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_classes_advanced.lst",
+    "sha256": "65389425e0ae1da3d5bf188961fbe04118c6177b8f2e0d04cddb4e507e66b462",
+    "line": 9,
+    "record_key": "Bounty Hunter (BNB)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Living Weapon",
+    "name": "Living Weapon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SAB",
+        "value": "Living Weapon 1d%|LivingWeaponDie"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LivingWeaponDie|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unarmed Damage"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmedDamageProgression|3+(MartialArtistLVL>3)+(MartialArtistLVL>7)|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_class.lst",
+    "sha256": "8fccc88bf634909748a334e5207ca8ea89669e5cfaef2a3f213d3e8954de883d",
+    "line": 67,
+    "record_key": "Living Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

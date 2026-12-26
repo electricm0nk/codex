@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "PEARL_HANDLED",
+    "name": "Pearl-handled",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PEARL_HANDLED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Firearm"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_equipmods.lst",
+    "sha256": "91ed99236e4968ba771f3846cfae88596c1e990afb24d511551a751fe6f9eb33",
+    "line": 32,
+    "record_key": "PEARL_HANDLED"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Sneak Attack",
+    "name": "Sneak Attack",
+    "description": "%1d%2 damage any time your target would be denied a Dexterity bonus to AC or when you flank your target",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttackDie|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d%2 damage any time your target would be denied a Dexterity bonus to AC or when you flank your target|SneakAttack|SneakAttackDie"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDie|6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesii"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1d%2|SneakAttack|SneakAttackDie"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_abilities.lst",
+    "sha256": "0b987767c222f125d2439d0443a4976488f33b4c7999c574229266b376e32d89",
+    "line": 4,
+    "record_key": "Sneak Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

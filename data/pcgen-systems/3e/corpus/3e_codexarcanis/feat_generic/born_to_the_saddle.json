@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Born to the Saddle",
+    "name": "Born to the Saddle",
+    "description": "Natural Aptitude with Horses",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Ride=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Hinterlands,Milandir"
+      },
+      {
+        "key": "DESC",
+        "value": "Natural Aptitude with Horses"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|2|TYPE=NaturalAptitude"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.163"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 9,
+    "record_key": "Born to the Saddle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

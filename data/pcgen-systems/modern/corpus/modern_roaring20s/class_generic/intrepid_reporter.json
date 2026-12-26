@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "Intrepid Reporter",
+    "name": "Intrepid Reporter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 33,
+        "head": "CLASS:Intrepid Reporter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Trustworthy"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Gather Information=6,Knowledge (Current Events)=6"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "CLASS:Intrepid Reporter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Craft (Visual Art)|Diplomacy|Drive|Forgery|Gather Information|Investigate|Knowledge (Current Events)|Knowledge (Popular Culture)|Listen|Research|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ReliableSources|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Reliable Sources"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HumanPolygraph|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Human Polygraph"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "3:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=IntrepidReporter"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Newshound"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hunch"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Extra!"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_class.lst",
+    "sha256": "0587948d326840c255794d0f584f8a1cdb92726e952e85f762e224266b5c66c8",
+    "line": 31,
+    "record_key": "Intrepid Reporter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

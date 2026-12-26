@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Fission",
+    "name": "Fission",
+    "description": "Create duplicate of yourself up to 5 ft away",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Create duplicate of yourself up to 5 ft away|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 452,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can divide him or herself, creating a duplicate up to 5 feet away. The duplicate thinks and acts exactly as the character does and follows the character's orders, although it will not do anything the character wouldn't do him or herself. The duplicate has all the character's abilities but none of the equipment. The duplicate has all the character's hit points, half his or her power points (figured after deducting the cost of this power), and other physical traits the character had at the time he or she manifested the power. Powers, spells, or other effects affecting the character do not affect the duplicate. When the duration expires or when the character dismisses the power, the character and his or her duplicate rejoin, no matter how far from each other they are. The character takes half of the damage the duplicate has suffered at the time of rejoining. This can't bring the character to -10 hit points or less. Also, the character loses half of the power points the duplicate used up. If either the character or the duplicate dies before the duration expires, there is no rejoining; however, the survivor (either the original or the duplicate) gains one negative level.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Create duplicate of yourself up to 5 ft away|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can divide him or herself, creating a duplicate up to 5 feet away. The duplicate thinks and acts exactly as the character does and follows the character's orders, although it will not do anything the character wouldn't do him or herself. The duplicate has all the character's abilities but none of the equipment. The duplicate has all the character's hit points, half his or her power points (figured after deducting the cost of this power), and other physical traits the character had at the time he or she manifested the power. Powers, spells, or other effects affecting the character do not affect the duplicate. When the duration expires or when the character dismisses the power, the character and his or her duplicate rejoin, no matter how far from each other they are. The character takes half of the damage the duplicate has suffered at the time of rejoining. This can't bring the character to -10 hit points or less. Also, the character loses half of the power points the duplicate used up. If either the character or the duplicate dies before the duration expires, there is no rejoining; however, the survivor (either the original or the duplicate) gains one negative level.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 137,
+    "record_key": "Fission"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

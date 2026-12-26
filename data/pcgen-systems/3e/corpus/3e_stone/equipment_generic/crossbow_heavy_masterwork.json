@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Crossbow (Heavy/Masterwork)",
+    "name": "Crossbow (Heavy/Masterwork)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Crossbow (Heavy)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Ranged.Piercing.Masterwork"
+      },
+      {
+        "key": "COST",
+        "value": "340"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "120"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignweapmasterwork.lst",
+    "sha256": "b81bca96f4d7d9ddacd6aa2be6bd2cc2dd6905fce9ea4991125480142b3b26c8",
+    "line": 40,
+    "record_key": "Crossbow (Heavy/Masterwork)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

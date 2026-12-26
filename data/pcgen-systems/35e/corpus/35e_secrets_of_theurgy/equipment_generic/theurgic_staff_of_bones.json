@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Theurgic Staff of Bones",
+    "name": "Theurgic Staff of Bones",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Staff"
+      },
+      {
+        "key": "COST",
+        "value": "99925"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "14"
+      },
+      {
+        "key": "SPROP",
+        "value": "Create Undead (2 charges) ~ Animate Dead (1 charge) ~ Command Undead (1 charge) ~ Slay Living (1 charge)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_equipment_staves.lst",
+    "sha256": "1d3d1cc04d876edd7a5812bad94b2df47174a8fd551dbbbbf243e43495d8588a",
+    "line": 6,
+    "record_key": "Theurgic Staff of Bones"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

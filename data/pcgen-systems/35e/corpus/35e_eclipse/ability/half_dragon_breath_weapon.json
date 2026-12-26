@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Half-Dragon ~ Breath Weapon",
+    "name": "Half-Dragon ~ Breath Weapon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfDragonBWChoice|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Black)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Black)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Blue)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Blue)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Green)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Green)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Red)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Red)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (White)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (White)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Brass)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Brass)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Bronze)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Bronze)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Copper)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Copper)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Gold)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Gold)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Breath Weapon (Silver)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Silver)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Breath Weapon Damage Progression|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|HalfDragonBWChoice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDC|13+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 907,
+    "record_key": "Half-Dragon ~ Breath Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

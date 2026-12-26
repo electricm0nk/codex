@@ -1,0 +1,480 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Wizard (DF)",
+    "name": "Wizard (DF)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Draconic"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wiz"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 204,
+        "head": "CLASS:Wizard (DF)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Decipher Script|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "CLASS:Wizard (DF)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wizard (DF)|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 208,
+        "head": "SUBCLASS:Wizard (Life)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 209,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Schools (Abjuration, Conjuration, Divination, Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 210,
+        "head": "SUBCLASS:Wizard (Entropy)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Schools (Evocation, Necromancy, Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 212,
+        "head": "SUBCLASS:Wizard (Dreams)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Schools (Abjuration, Enchantment, Illusion, Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 214,
+        "head": "SUBCLASS:Wizard (Dominion)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Schools (Conjuration, Divination, Enchantment, Necromancy)"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spell Mastery feat can only be applied to spells available in his bonded aspect."
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "+2 bonus on Spellcraft checks to learn new spells within his bonded aspect"
+          },
+          {
+            "key": "SAB",
+            "value": "Silent Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The experience cost for creating magic items from available schools is reduced by 10pct and increased 20pct from others."
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Familiar"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Scribe Scroll"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Club|Dagger|Crossbow (Heavy)|Crossbow (Light)|Quarterstaff"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Still Spell (1/day)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Empower Spell (1/day)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 233,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 234,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Widen Spell (1/day)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 235,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 237,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4,4,4,4"
+          },
+          {
+            "key": "SAB",
+            "value": "Quicken Spell (1/day)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wizard Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes.lst",
+    "sha256": "bbc1ac6d610147856767b1d5acd6234d08440dbedd1ec80e1df4d0a025d47b32",
+    "line": 202,
+    "record_key": "Wizard (DF)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

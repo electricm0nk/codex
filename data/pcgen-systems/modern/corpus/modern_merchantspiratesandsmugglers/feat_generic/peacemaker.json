@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Peacemaker",
+    "name": "Peacemaker",
+    "description": "You have a reputation for bringing opposing factions together.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Ambassador"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a reputation for bringing opposing factions together."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|Reputation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats_mods.lst",
+        "line": 31,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Merchant"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Ambassador"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a reputation for bringing opposing factions together."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|Reputation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "TYPE",
+        "value": "Merchant"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats.lst",
+    "sha256": "9da8bd2954bf54c8177407b5d17006859f62eeb202b510ea1018f2ac5640ccf1",
+    "line": 15,
+    "record_key": "Peacemaker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

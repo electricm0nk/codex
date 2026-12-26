@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Gungnir's Flight Kung Fu (Con)",
+    "name": "Gungnir's Flight Kung Fu (Con)",
+    "description": "This straightforward art revolves around charging into battle and spearing things. Barbarians (and other people without patience) favor it. &nl; [Requires] Weapon Focus (Spear) or equivalent point buy &nl; [Basic Techniques] Attack 4, Toughness 4, Synergy: Survival &nl; [Advanced Techniques] Battlecry, Mighty Blow, Master Technique; Mobility, and Master Technique; Rapid Shot &nl; [Occult Techniques] Ki Focus and Resist Pain",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This straightforward art revolves around charging into battle and spearing things. Barbarians (and other people without patience) favor it. &nl; [Requires] Weapon Focus (Spear) or equivalent point buy &nl; [Basic Techniques] Attack 4, Toughness 4, Synergy: Survival &nl; [Advanced Techniques] Battlecry, Mighty Blow, Master Technique; Mobility, and Master Technique; Rapid Shot &nl; [Occult Techniques] Ki Focus and Resist Pain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Survival)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Synergy (Survival))"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 90,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Battlecry|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Battlecry)"
+          },
+          {
+            "key": "DESC",
+            "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Mighty Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Mobility|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Mobility)"
+          },
+          {
+            "key": "DESC",
+            "value": "Rapid Shot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Rapid Shot)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 92,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Ki Focus|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ OCKi Focus)"
+          },
+          {
+            "key": "DESC",
+            "value": "Resist Pain|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ OCResist Pain)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This straightforward art revolves around charging into battle and spearing things. Barbarians (and other people without patience) favor it. &nl; [Requires] Weapon Focus (Spear) or equivalent point buy &nl; [Basic Techniques] Attack 4, Toughness 4, Synergy: Survival &nl; [Advanced Techniques] Battlecry, Mighty Blow, Master Technique; Mobility, and Master Technique; Rapid Shot &nl; [Occult Techniques] Ki Focus and Resist Pain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Attack 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Toughness 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Synergy (Survival)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ BC (Synergy (Survival))"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Battlecry|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Battlecry)"
+      },
+      {
+        "key": "DESC",
+        "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Mighty Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "Mobility|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Mobility)"
+      },
+      {
+        "key": "DESC",
+        "value": "Rapid Shot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ AC (Rapid Shot)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Ki Focus|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ OCKi Focus)"
+      },
+      {
+        "key": "DESC",
+        "value": "Resist Pain|PREABILITY:1,CATEGORY=Special Ability,MA ~ Gungnir's Flight Kung Fu ~ OCResist Pain)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 86,
+    "record_key": "Gungnir's Flight Kung Fu (Con)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

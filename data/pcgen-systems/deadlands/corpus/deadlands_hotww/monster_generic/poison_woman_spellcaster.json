@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Poison Woman (Spellcaster)",
+    "name": "Poison Woman (Spellcaster)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,15"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Kick,Weapon.Natural.Melee.Bludgeoning,1,1d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Spells(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Vulnerability(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:6"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesp.lst",
+    "sha256": "5818413e4151591678776146109e13e1c50524fdffccf0854a4dcd3433940d20",
+    "line": 16,
+    "record_key": "Poison Woman (Spellcaster)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

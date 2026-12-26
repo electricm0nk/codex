@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "LSR_SIGHT",
+    "name": "LSR_SIGHT",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "LSR_SIGHT",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "500"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equipmods.lst",
+    "sha256": "0edb9b7ccab89a76749fe4645fbaf7e9ea6954813f824dd7380d11f4bc4644c4",
+    "line": 38,
+    "record_key": "LSR_SIGHT.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

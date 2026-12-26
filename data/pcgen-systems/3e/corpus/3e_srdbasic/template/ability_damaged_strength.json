@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Ability Damaged (Strength)",
+    "name": "Ability Damaged (Strength)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdconditionsummary"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "You have temporarily lost 1 or more Strength ability score points"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|STAT|STR|-1*(%CHOICE)"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=20|TITLE=Stength Damage"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_templates_types.lst",
+    "sha256": "3c0cf2432bc4a1fb48c65ddd7e361e19f9df6373418988a875d46a1b3e066a21",
+    "line": 55,
+    "record_key": "Ability Damaged (Strength)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

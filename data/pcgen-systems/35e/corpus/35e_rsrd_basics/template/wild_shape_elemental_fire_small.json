@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Wild Shape (Elemental (Fire Small))",
+    "name": "Wild Shape (Elemental (Fire Small))",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wild Shape (Small Fire Elemental)"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildshapeConsititution|0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,6,DruidWildShapeLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|50-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|10-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|13-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|WildShapeConstitution"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildshapeConstitution|10-CONSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Burn|Immunity To Fire|Vulnerability To Cold"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Dodge|Improved Initiative"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Finesse"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning.Fire,*1,1d4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 522,
+    "record_key": "Wild Shape (Elemental (Fire Small))"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

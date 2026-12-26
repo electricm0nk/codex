@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Deceptive",
+    "name": "Deceptive",
+    "description": "Provides a bonus to Bluff and Disguise checks.",
+    "mod_of": {
+      "kind": "feat",
+      "key": "Deceptive",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dedicated.Charismatic.BountyHunter.Maverick.Rustler.Rustler.Showman"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides a bonus to Bluff and Disguise checks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats.lst",
+    "sha256": "4061faefcf1b83e6c7b0e4c1321d8b6d74153251ad1c674ddccfb681ae6f910c",
+    "line": 72,
+    "record_key": "CATEGORY=FEAT|Deceptive.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

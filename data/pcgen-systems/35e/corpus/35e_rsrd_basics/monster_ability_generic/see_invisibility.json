@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "See Invisibility",
+    "name": "See Invisibility",
+    "description": "Range %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "See Invisibility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Vision"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeeInvisibilityRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Range %1|SeeInvisibilityRange"
+      },
+      {
+        "key": "VISION",
+        "value": "See Invisibility (SeeInvisibilityRange)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Vision|See Invisibility %1'|SeeInvisibilityRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 14,
+    "record_key": "See Invisibility"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

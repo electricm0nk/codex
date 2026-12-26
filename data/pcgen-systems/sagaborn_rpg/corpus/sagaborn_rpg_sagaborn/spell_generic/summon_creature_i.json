@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Summon Creature I",
+    "name": "Summon Creature I",
+    "description": "This spell summons the consciousness of a creature in the Navirim and places it in a body formed of the caster's mana. It appears where you designate and acts immediately, on your turn. It attacks your opponents to the best of its ability.  If the spellcaster spends more mana, they may summon more powerful creatures. Examples of Summoned Creatures:Summoned creatures are not actually living creatures, but instead manifestations of the mage's power. They have the same powers, but may manifest in different forms to match the casters personality or desires. If the caster wishes, it can also take the form of an elemental-type creature. Imp (Demon), Wolf, Fox, Large Cat HP AC Initiative Attacks HD Mana cost 6 15 2 (2) +1 1d4 2 1 12 16 3 (2) +2 1d4+2 3 3 16 17 4 (2) +3 1d6+1, (1) 1d4 +1 4 5 22 18 5 (2) +4 1d8 +3, (1) 1d6 +1 5 7",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close (30')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Empty space"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell summons the consciousness of a creature in the Navirim and places it in a body formed of the caster's mana. It appears where you designate and acts immediately, on your turn. It attacks your opponents to the best of its ability.  If the spellcaster spends more mana, they may summon more powerful creatures. Examples of Summoned Creatures:Summoned creatures are not actually living creatures, but instead manifestations of the mage's power. They have the same powers, but may manifest in different forms to match the casters personality or desires. If the caster wishes, it can also take the form of an elemental-type creature. Imp (Demon), Wolf, Fox, Large Cat HP AC Initiative Attacks HD Mana cost 6 15 2 (2) +1 1d4 2 1 12 16 3 (2) +2 1d4+2 3 3 16 17 4 (2) +3 1d6+1, (1) 1d4 +1 4 5 22 18 5 (2) +4 1d8 +3, (1) 1d6 +1 5 7"
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1, see text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 201,
+    "record_key": "Summon Creature I"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Navigate(class skill)",
+    "name": "Navigate(class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Navigate(class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Asteroid_Prospector_Skills.Hauler_Skills.Pirate_Skills.Psychic_PR_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_abilities_occupation.lst",
+    "sha256": "9f090af501c02111efcab644044711ce9297bd66c056549b4af15572b7d08f1c",
+    "line": 76,
+    "record_key": "CATEGORY=Starting Occupation|Navigate(class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

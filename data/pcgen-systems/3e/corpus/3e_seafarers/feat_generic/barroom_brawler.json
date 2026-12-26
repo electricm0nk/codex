@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Barroom Brawler",
+    "name": "Barroom Brawler",
+    "description": "You can dish it out and take it in a tavern",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Toughness"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "SAB",
+        "value": "Extra Subdual Hit Points"
+      },
+      {
+        "key": "DESC",
+        "value": "You can dish it out and take it in a tavern"
+      },
+      {
+        "key": "UDAM",
+        "value": "1,1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,1d12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_feats.lst",
+    "sha256": "d6fcd41bef82c1cb686935c57ccb7d5245b52d35bc7ad36251f03d6d6df474e6",
+    "line": 9,
+    "record_key": "Barroom Brawler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

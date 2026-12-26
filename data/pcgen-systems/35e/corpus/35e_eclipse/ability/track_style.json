@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Track ~ Style",
+    "name": "Track / Style",
+    "description": "(+6 CP) grants another method of tracking. A tracker might purchase Style: Scent, for example, and trace the enemy by smell. Another character might purchase Magical Traces, and could attempt to track by observing residual spell energies. Either way, this counters -10 points' worth of penalties on the DC for the tracking check. It grants no inherent ability to use the selected sense, only the ability to track with it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Track ~ Style"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Track_1d / Style"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Track ~ Eclipse"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) grants another method of tracking. A tracker might purchase Style: Scent, for example, and trace the enemy by smell. Another character might purchase Magical Traces, and could attempt to track by observing residual spell energies. Either way, this counters -10 points' worth of penalties on the DC for the tracking check. It grants no inherent ability to use the selected sense, only the ability to track with it."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Style Tracking"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 835,
+    "record_key": "Track ~ Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

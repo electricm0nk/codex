@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "BLINDING",
+    "name": "Blinding",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BLINDING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Shield"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Flashes upon command with a brilliant light Up to two times per day. All within 20 ft. except the wielder must succeed at a Reflex save (DC 14) or be blinded for 1d4 rounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 10,
+    "record_key": "BLINDING"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

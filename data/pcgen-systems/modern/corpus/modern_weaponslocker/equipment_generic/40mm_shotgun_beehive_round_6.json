@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "40mm shotgun/\"Beehive\" round (6)",
+    "name": "40mm shotgun/\"Beehive\" round (6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Ranged.Standard.Metal.Shell.Ballistic"
+      },
+      {
+        "key": "COST",
+        "value": "14"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "4d10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.176"
+      },
+      {
+        "key": "SPROP",
+        "value": "Burst Range 0 ft.,Mil(+3), see text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_ammo.lst",
+    "sha256": "926f5f0e368946ae8f205b461c3983c644a0dbff65c94b5b16419a82f6bd401b",
+    "line": 1523,
+    "record_key": "40mm shotgun/\"Beehive\" round (6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

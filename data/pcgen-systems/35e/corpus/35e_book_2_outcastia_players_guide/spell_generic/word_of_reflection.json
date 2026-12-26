@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Word of Reflection",
+    "name": "Word of Reflection",
+    "description": "Except as noted above and below, this spell is exactly like dispel magic. The caster makes dispel checks at 1d20 + his caster level (maximum +25)",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=6|Elocutionist,Utter Master=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 20-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.225"
+      },
+      {
+        "key": "DESC",
+        "value": "Except as noted above and below, this spell is exactly like dispel magic. The caster makes dispel checks at 1d20 + his caster level (maximum +25)"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 308,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=9"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 603,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Murmur=6"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 981,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Utter Master=9"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=6|Elocutionist,Utter Master=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 20-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.225"
+      },
+      {
+        "key": "DESC",
+        "value": "Except as noted above and below, this spell is exactly like dispel magic. The caster makes dispel checks at 1d20 + his caster level (maximum +25)"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=9"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=6"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Utter Master=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 133,
+    "record_key": "Word of Reflection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

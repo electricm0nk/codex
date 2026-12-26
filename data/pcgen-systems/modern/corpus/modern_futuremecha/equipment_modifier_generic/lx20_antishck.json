@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "LX20_ANTISHCK",
+    "name": "LX-20 Antishock Array (PL7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LX20_ANTISHCK"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- LX-20 Antishock Array - the mecha gains electricity resistance 20 and protects the crew from the collateral dazing effect of an electromagnetic pulse, SLOTS (1), ACTIVATION: None, RANGE: Personal, TARGET: You, DURATION: Persistent, SAVING THROW: None"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 161,
+    "record_key": "LX20_ANTISHCK"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

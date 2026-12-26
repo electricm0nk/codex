@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:04Z",
+  "data": {
+    "key": "GDGT_INV_LVL",
+    "name": "Base Invention Level",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GDGT_INV_LVL"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gadget"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Weird"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BaseInventionLevel|%CHOICE"
+      },
+      {
+        "key": "SPROP",
+        "value": "Invention Level % higher than allowed!|min(0,InventionLevel-BaseInventionLevel)"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=22|TITLE=Intended Gadget Level"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equipmods.lst",
+    "sha256": "b14e3fffffd420c5942cb991d0546aff278225464608b8b850bda9ab5bba30ed",
+    "line": 18,
+    "record_key": "GDGT_INV_LVL"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar Master ~ Invest Skill Ranks",
+    "name": "Invest Skill Ranks",
+    "description": "You have invested %1 skill ranks into your Item Familiar, which grants you +%2 Total Bonus back to assign to your skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar Master ~ Invest Skill Ranks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemFamiliar"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Item Familiar"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IFSkillPointsInvested|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IFSkillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have invested %1 skill ranks into your Item Familiar, which grants you +%2 Total Bonus back to assign to your skills.|IFSkillPointsInvested|IFSkillBonus"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|USERINPUT|TITLE=Skill Ranks Total Invested - NUMBER ONLY"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Item Familiar Bonus to Skill|IFSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IFSkillPointsInvested|%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IFSkillBonus|IFSkillPointsInvested/3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 342,
+    "record_key": "Item Familiar Master ~ Invest Skill Ranks"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

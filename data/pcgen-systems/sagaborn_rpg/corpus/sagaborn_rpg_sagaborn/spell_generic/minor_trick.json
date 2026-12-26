@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Minor Trick",
+    "name": "Minor Trick",
+    "description": "A minor trick that novice spellcasters use for practice. Once cast, a Minor Trick spell enables you to perform simple magical effects for 1 hour. The effects are minor and have severe limitations. A Minor Trick can slowly lift one pound of material. It can color, clean, or soil items in a 1' cube each round. It can chill, warm, or flavor one pound of non-living material. It cannot deal damage or affect the concentration of spellcasters. Minor Trick can create small objects, but they look crude and artificial. The materials created by a Minor Trick spell are extremely fragile, and they cannot be used as tools, weapons, or spell components. Finally, a Minor Trick lacks the power to duplicate any other spell effects. Any actual change to an object (beyond just moving, cleaning, or soiling it) persists only 1 hour.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=0"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "10'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "DESC",
+        "value": "A minor trick that novice spellcasters use for practice. Once cast, a Minor Trick spell enables you to perform simple magical effects for 1 hour. The effects are minor and have severe limitations. A Minor Trick can slowly lift one pound of material. It can color, clean, or soil items in a 1' cube each round. It can chill, warm, or flavor one pound of non-living material. It cannot deal damage or affect the concentration of spellcasters. Minor Trick can create small objects, but they look crude and artificial. The materials created by a Minor Trick spell are extremely fragile, and they cannot be used as tools, weapons, or spell components. Finally, a Minor Trick lacks the power to duplicate any other spell effects. Any actual change to an object (beyond just moving, cleaning, or soiling it) persists only 1 hour."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 130,
+    "record_key": "Minor Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

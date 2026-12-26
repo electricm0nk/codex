@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Javelin (Masterwork)",
+    "name": "Javelin (Masterwork)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Javelin"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Ranged.Piercing.Thrown.Masterwork"
+      },
+      {
+        "key": "COST",
+        "value": "301"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "30"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignweapmasterwork.lst",
+    "sha256": "b81bca96f4d7d9ddacd6aa2be6bd2cc2dd6905fce9ea4991125480142b3b26c8",
+    "line": 90,
+    "record_key": "Javelin (Masterwork)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

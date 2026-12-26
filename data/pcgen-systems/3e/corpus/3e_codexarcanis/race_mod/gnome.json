@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Gnome",
+    "name": "Gnome",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Gnome",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|.CLEAR"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Low Coryani|Gnome"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_races.lst",
+    "sha256": "597e816e56a447788e4ba549b85333287e419c6a70580cda75ec0a6e6616d48a",
+    "line": 15,
+    "record_key": "Gnome.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Dragonblooded)",
+    "name": "Heroic Path (Dragonblooded)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dragonblooded Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SAB",
+        "value": "Bonus Spell (%)|DragonbloodedSpells|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "SAB",
+        "value": "Bolster Spell (% spells)|BolsterSpellNumber|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Quickened Counterspelling (Ex)|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell Penetration (+%)|SpellPenetrationBonus|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SAB",
+        "value": "Frightful Presence (Ex) DC%|10+(TL/2)+CHA|PREPCLEVEL:MIN=19"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbloodedSpells|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BolsterSpellNumber|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellPenetrationBonus|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbloodedSpells|min(4,(TL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BolsterSpellNumber|min(4,1+((TL-2)/6))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|1+(TL>=7)+(TL>=11)+(TL>=16)|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellPenetrationBonus|1+(TL>=13)+(TL>=17)"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 14,
+    "record_key": "Heroic Path (Dragonblooded)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

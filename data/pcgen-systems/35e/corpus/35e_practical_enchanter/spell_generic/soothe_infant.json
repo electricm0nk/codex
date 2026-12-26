@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Soothe Infant",
+    "name": "Soothe Infant",
+    "description": "Soothe Infant keeps babies dry, clean, and happy for the duration, and will even let them put off eating until after the charm wears off with no harm. Admittedly, this isn't usually something that spellcasters usually worry much about - but when you're on a stealthy rescue mission, covering the retreat of the noncombatants, or need to hide from pursuers, there are few things more conspicuous than the cries [and smell] of an unhappy infant. In such cases, Soothe Infant may be far more useful than another Fireball.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "up to six babies within range"
+      },
+      {
+        "key": "DURATION",
+        "value": "12 hours/the number of babies affected."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Soothe Infant keeps babies dry, clean, and happy for the duration, and will even let them put off eating until after the charm wears off with no harm. Admittedly, this isn't usually something that spellcasters usually worry much about - but when you're on a stealthy rescue mission, covering the retreat of the noncombatants, or need to hide from pursuers, there are few things more conspicuous than the cries [and smell] of an unhappy infant. In such cases, Soothe Infant may be far more useful than another Fireball."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 627,
+    "record_key": "Soothe Infant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

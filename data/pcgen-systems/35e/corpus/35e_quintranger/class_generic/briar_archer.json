@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Briar Archer",
+    "name": "Briar Archer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BA"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 172,
+        "head": "CLASS:Briar Archer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Point Blank Shot,Precise Shot,Rapid Shot,Weapon Focus"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "TN"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Human,Elf%,Half-Elf,RACETYPE=Fey,Centaur"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Craft (Fletcher)=10,Knowledge (Nature)=10"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must be able to cast speak with plants; Weapon Focus (any bow)"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "CLASS:Briar Archer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Craft (Bowyer)|Craft (Fletcher)|Hide|Knowledge (geography)|Knowledge (local)|Knowledge (Nature)|Listen|Move Silently|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BriarArrowsPlus|CL+1/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpeakWithPlantsTimes|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Briar Arrows|Speak with Plants"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SpecialArrowLVL|CL/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Special Arrow"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_classes_prestige.lst",
+    "sha256": "24162f533d5a0a688d544ab1cc5d636ab771c76f473340ec79bb1a3abd040ef4",
+    "line": 170,
+    "record_key": "Briar Archer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

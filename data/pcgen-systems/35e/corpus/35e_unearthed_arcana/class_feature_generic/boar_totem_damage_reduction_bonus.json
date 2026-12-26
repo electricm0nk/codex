@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Boar Totem ~ Damage Reduction Bonus",
+    "name": "Damage Reduction Bonus",
+    "description": "Beginning at 7th level, a boar-totem barbarian's damage reduction is 1 point higher than the normal value. Thus, at 7th level, a boar-totem barbarian's damage reduction is 2/-, and it rises by 1 point every three levels thereafter.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boar Totem ~ Damage Reduction Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.BarbarianClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "Beginning at 7th level, a boar-totem barbarian's damage reduction is 1 point higher than the normal value. Thus, at 7th level, a boar-totem barbarian's damage reduction is 2/-, and it rises by 1 point every three levels thereafter."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BarbarianDR|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 28,
+    "record_key": "Boar Totem ~ Damage Reduction Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

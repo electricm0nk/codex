@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Ride-By Attack",
+    "name": "Ride-By Attack",
+    "description": "When the character is mounted and uses the charge action, the character may move and attack as with a standard charge and then move again (continuing the straight line of the charge).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mounted Combat"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Ride=1"
+      },
+      {
+        "key": "DESC",
+        "value": "When the character is mounted and uses the charge action, the character may move and attack as with a standard charge and then move again (continuing the straight line of the charge)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats.lst",
+    "sha256": "236fed6fb90a6176d850bbb0463a0915ef6fa1ff77b9afe28a25d6647990cb49",
+    "line": 56,
+    "record_key": "Ride-By Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

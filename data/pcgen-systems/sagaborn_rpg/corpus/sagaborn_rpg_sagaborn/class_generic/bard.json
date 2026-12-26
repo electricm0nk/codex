@@ -1,0 +1,310 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bard",
+    "name": "Bard",
+    "description": "For some individuals with the talent, music and song become powerful and innately magical. These spellsingers can affect minds, summon \"spirits,\" and in special places, even pierce the veil between Atheles and the Navirim. Their songs can put both the performer and an audience into a magical state of mind. Spellsinging bards do not have to carry around spellbooks or memorize spells like luminar mages do. In Atheles, it is said that the world was sung into existence. Music is creation, and creation is music. A bard just taps into this process of creation on a smaller scale. Spellsinging bards are particularly potent at hypnotic sorts of magic - the sorts of things that work on the perceptions of others. Skilled bards spend a lifetime studying the audience and intuitively learning the various psychologies of people. Most spellsingers begin as minstrels, finding it easiest to tap into their magic while playing an instrument and singing, but as their power grows, some have been known to cast magic over a crowd with just a story, a whistled tune, a dance, or even by performing a role. It is said that in times of old, with much experience and as their art became second nature, some great bards could even put themselves into a magical, creative, state of mind without actually performing out loud.",
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CasterLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseAlternateBABProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CasterLVL|classlevel()"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Fortitude|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Reflex|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Will|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Caster_Level_Highest__Arcane|BardLVL|TYPE=Base"
+      },
+      {
+        "key": "DESC",
+        "value": "For some individuals with the talent, music and song become powerful and innately magical. These spellsingers can affect minds, summon \"spirits,\" and in special places, even pierce the veil between Atheles and the Navirim. Their songs can put both the performer and an audience into a magical state of mind. Spellsinging bards do not have to carry around spellbooks or memorize spells like luminar mages do. In Atheles, it is said that the world was sung into existence. Music is creation, and creation is music. A bard just taps into this process of creation on a smaller scale. Spellsinging bards are particularly potent at hypnotic sorts of magic - the sorts of things that work on the perceptions of others. Skilled bards spend a lifetime studying the audience and intuitively learning the various psychologies of people. Most spellsingers begin as minstrels, finding it easiest to tap into their magic while playing an instrument and singing, but as their power grows, some have been known to cast magic over a crowd with just a story, a whistled tune, a dance, or even by performing a role. It is said that in times of old, with much experience and as their art became second nature, some great bards could even put themselves into a magical, creative, state of mind without actually performing out loud."
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Brd"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Mage"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 108,
+        "head": "CLASS:Bard",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MAX=8"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "CLASS:Bard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Class"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "CLASS:Bard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Bard|BardLVL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Mana"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Knowledge|Bard ~ Perform Talent|Bard ~ Bardic Music"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Spell Sight"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Soothing Song"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Suggestion"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Hymn of Horror|Bard ~ Inspire Greatness"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,0,1,0,1,0,1"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,4"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,6"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,8"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,10"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,12"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,13"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,16"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,17"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_classes.lst",
+    "sha256": "b7962d51cdf8a45317650dd8f8cba55b847a35cbc87a489373f01ea6627413a0",
+    "line": 106,
+    "record_key": "Bard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

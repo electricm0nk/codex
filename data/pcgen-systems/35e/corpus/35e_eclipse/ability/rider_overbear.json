@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rider ~ Overbear",
+    "name": "Rider / Overbear",
+    "description": "(+3 CP) allows the mount to use the equivalent of a Trip attack without incurring an Attack of Opportunity by ramming into people. The mount receives a free attack if this succeeds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rider ~ Overbear"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1m"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rider / Overbear"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rider"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) allows the mount to use the equivalent of a Trip attack without incurring an Attack of Opportunity by ramming into people. The mount receives a free attack if this succeeds."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 681,
+    "record_key": "Rider ~ Overbear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

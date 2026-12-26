@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_codexarcanis_codexarcanis_deities_lst_8)",
+    "name": "Codex-Named Unit (deity_3e_codexarcanis_codexarcanis_deities_lst_8)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Artifact,Divination,Holy,Knowledge|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE,NONE"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Holy Book on a Chain"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Warhammer|Flintlock (Pistol)|Flintlock (Rifle)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ],
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_deities.lst",
+    "sha256": "2e67ac38b7a8a0311c7f9b91465be603f6434ecd92461f9307a4f5be44889aea",
+    "line": 8,
+    "record_key": "Codex-Named Unit (deity_3e_codexarcanis_codexarcanis_deities_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,description",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_codexarcanis:codexarcanis_deities.lst:8"
+  }
+}

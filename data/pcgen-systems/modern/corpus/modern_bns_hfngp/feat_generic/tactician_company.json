@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Tactician (Company)",
+    "name": "Tactician (Company)",
+    "description": "The character has the logistical knowledge and command experience to effectively command extremely large groups into battle.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.StarshipMarine"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Tactician (Platoon)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Tactics)=10"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has the logistical knowledge and command experience to effectively command extremely large groups into battle."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+    "sha256": "e7c1cc0ed690dd2f1185cb24dd4f053ba1ebac2d69b8e2c5c02074dc45e02e66",
+    "line": 21,
+    "record_key": "Tactician (Company)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

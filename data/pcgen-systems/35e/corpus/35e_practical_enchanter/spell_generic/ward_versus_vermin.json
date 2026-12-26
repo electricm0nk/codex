@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Ward versus Vermin",
+    "name": "Ward versus Vermin",
+    "description": "Ward versus Vermin repels normal rats, mice, insects, and similar creatures, preventing them from entering the protected area unless they are intentionally brought in by a larger creature. While it will not drive out any such creatures which are already within the affected area, if they do venture out of it, they will not be able to return. Wards versus Vermin are very useful in keeping such pests out of food stores, and in maintaining the health of a population, but adventurer's are more often interested in keeping off disease carrying pests and swarm attacks. Unfortunately, Ward versus Vermin is incapable of keeping out monstrous vermin, such as giant centipedes and such - although it might make them hesitate briefly.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "30 foot radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "1d4+1 weeks"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Ward versus Vermin repels normal rats, mice, insects, and similar creatures, preventing them from entering the protected area unless they are intentionally brought in by a larger creature. While it will not drive out any such creatures which are already within the affected area, if they do venture out of it, they will not be able to return. Wards versus Vermin are very useful in keeping such pests out of food stores, and in maintaining the health of a population, but adventurer's are more often interested in keeping off disease carrying pests and swarm attacks. Unfortunately, Ward versus Vermin is incapable of keeping out monstrous vermin, such as giant centipedes and such - although it might make them hesitate briefly."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 668,
+    "record_key": "Ward versus Vermin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

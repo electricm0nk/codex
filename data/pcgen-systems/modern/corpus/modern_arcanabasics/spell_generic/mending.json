@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Mending",
+    "name": "Mending",
+    "description": "Repairs small breaks or tears in objects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mage,Mystic,Techno Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object of up to (CASTERLEVEL) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 107,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Repairs small breaks or tears in objects.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 169,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Mending repairs small breaks or tears in objects (not warps). In metallic objects, it will weld a broken chain link, a necklace, or a knife, providing but one break exists. Ceramic or wooden objects with multiple breaks can be rejoined to be as strong as new. A hole in a backpack or garment is completely healed over by mending. The spell can repair a magic item, but the item's magical abilities are not restored. The spell has no effect on creatures (even constructs).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mage,Mystic,Techno Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object of up to (CASTERLEVEL) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Repairs small breaks or tears in objects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Mending repairs small breaks or tears in objects (not warps). In metallic objects, it will weld a broken chain link, a necklace, or a knife, providing but one break exists. Ceramic or wooden objects with multiple breaks can be rejoined to be as strong as new. A hole in a backpack or garment is completely healed over by mending. The spell can repair a magic item, but the item's magical abilities are not restored. The spell has no effect on creatures (even constructs).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 30,
+    "record_key": "Mending"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

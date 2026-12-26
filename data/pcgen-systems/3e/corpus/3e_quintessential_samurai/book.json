@@ -1,0 +1,203 @@
+{
+  "campaign": "Quintessential Samurai",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "mpgqs_abilitycategories.lst",
+      "mpgqs_profs_armor.lst",
+      "mpgqs_profs_weapon.lst"
+    ],
+    "not_ingested": {
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_abilitycategories.lst": {
+        "rows": 7,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_weapon.lst": {
+        "rows": 4,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_abilities.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_abilitycategories.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_classes.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_equip.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_equipmods.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_weapon.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_armor.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_quintessential_samurai",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 77,
+      "pcgen": 77
+    },
+    "class": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 44,
+      "pcgen": 44
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 185,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/quintessential_samurai.pcc",
+  "rows": {
+    "mod_rows_as_records": 22,
+    "mod_rows_merged": 4,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "mpgqs_classes.lst:106",
+        "mpgqs_classes.lst:107",
+        "mpgqs_classes.lst:108",
+        "mpgqs_classes.lst:109",
+        "mpgqs_classes.lst:110",
+        "mpgqs_classes.lst:120",
+        "mpgqs_classes.lst:121",
+        "mpgqs_classes.lst:122",
+        "mpgqs_classes.lst:123",
+        "mpgqs_classes.lst:124",
+        "mpgqs_classes.lst:134",
+        "mpgqs_classes.lst:135",
+        "mpgqs_classes.lst:136",
+        "mpgqs_classes.lst:137",
+        "mpgqs_classes.lst:138",
+        "mpgqs_classes.lst:148",
+        "mpgqs_classes.lst:149",
+        "mpgqs_classes.lst:15",
+        "mpgqs_classes.lst:150",
+        "mpgqs_classes.lst:151",
+        "mpgqs_classes.lst:152",
+        "mpgqs_classes.lst:16",
+        "mpgqs_classes.lst:17",
+        "mpgqs_classes.lst:18",
+        "mpgqs_classes.lst:19",
+        "mpgqs_classes.lst:20",
+        "mpgqs_classes.lst:21",
+        "mpgqs_classes.lst:22",
+        "mpgqs_classes.lst:23",
+        "mpgqs_classes.lst:24",
+        "mpgqs_classes.lst:26",
+        "mpgqs_classes.lst:27",
+        "mpgqs_classes.lst:28",
+        "mpgqs_classes.lst:29",
+        "mpgqs_classes.lst:31",
+        "mpgqs_classes.lst:32",
+        "mpgqs_classes.lst:46",
+        "mpgqs_classes.lst:47",
+        "mpgqs_classes.lst:48",
+        "mpgqs_classes.lst:49",
+        "mpgqs_classes.lst:50",
+        "mpgqs_classes.lst:60",
+        "mpgqs_classes.lst:61",
+        "mpgqs_classes.lst:62",
+        "mpgqs_classes.lst:63",
+        "mpgqs_classes.lst:64",
+        "mpgqs_classes.lst:74",
+        "mpgqs_classes.lst:75",
+        "mpgqs_classes.lst:76",
+        "mpgqs_classes.lst:77",
+        "mpgqs_classes.lst:78",
+        "mpgqs_classes.lst:89",
+        "mpgqs_classes.lst:90",
+        "mpgqs_classes.lst:92",
+        "mpgqs_classes.lst:93",
+        "mpgqs_classes.lst:94",
+        "mpgqs_classes.lst:95",
+        "mpgqs_classes.lst:96"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "mpgqs_classes.lst:103",
+        "mpgqs_classes.lst:105",
+        "mpgqs_classes.lst:117",
+        "mpgqs_classes.lst:119",
+        "mpgqs_classes.lst:12",
+        "mpgqs_classes.lst:131",
+        "mpgqs_classes.lst:133",
+        "mpgqs_classes.lst:14",
+        "mpgqs_classes.lst:145",
+        "mpgqs_classes.lst:147",
+        "mpgqs_classes.lst:43",
+        "mpgqs_classes.lst:45",
+        "mpgqs_classes.lst:57",
+        "mpgqs_classes.lst:59",
+        "mpgqs_classes.lst:71",
+        "mpgqs_classes.lst:73",
+        "mpgqs_classes.lst:85",
+        "mpgqs_classes.lst:87"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 265
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_samurai/quintessential_samurai.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_samurai/quintessential_samurai.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_abilitycategories.lst\"",
+      "what": "7 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_weapon.lst\"",
+      "what": "4 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_profs_weapon.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_quintessential_samurai -path '*_mod/*.json' | wc -l",
+      "what": "22 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "mpgqs_feats.lst"
+    }
+  ]
+}

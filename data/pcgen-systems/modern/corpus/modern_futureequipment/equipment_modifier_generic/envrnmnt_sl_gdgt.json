@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "ENVRNMNT_SL_GDGT",
+    "name": "Environment Seal Gadget",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ENVRNMNT_SL_GDGT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Environmental"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Medium,Heavy,Powered"
+      },
+      {
+        "key": "SPROP",
+        "value": "provides the wearer protection from harsh conditions"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 61,
+    "record_key": "ENVRNMNT_SL_GDGT"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

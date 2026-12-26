@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Knowledge (Architecture and Engineering)",
+    "name": "Knowledge (Architecture and Engineering)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge.Standard.Base.Knowledge (Architecture and Engineering)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 153,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SITUATION|Search=Secret doors and hidden compartments|SynergyBonus|TYPE=Synergy.STACK|PRESKILL:1,Knowledge (Architecture and Engineering)=5"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Knowledge.Standard.Base.Knowledge (Architecture and Engineering)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Search=Secret doors and hidden compartments|SynergyBonus|TYPE=Synergy.STACK|PRESKILL:1,Knowledge (Architecture and Engineering)=5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+    "sha256": "f3240ee4aaa13d9fb040303c8306db2e3d58513f4ad1a00356383db11355e316",
+    "line": 41,
+    "record_key": "Knowledge (Architecture and Engineering)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

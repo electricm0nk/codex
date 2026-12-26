@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Snake Handler",
+    "name": "Snake Handler",
+    "description": "You have extensive experience around serpents of all kinds, and you are keenly aware of how they react to situations.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Regional"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Serpent's Hold native."
+      },
+      {
+        "key": "DESC",
+        "value": "You have extensive experience around serpents of all kinds, and you are keenly aware of how they react to situations."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.163"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_regional.lst",
+    "sha256": "72fc947dce3e44e12cc9d0137037118c3299112e4905fd74868395605fa7373f",
+    "line": 48,
+    "record_key": "Snake Handler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Half-Dragon Breath Weapon ~ Cone of Acid",
+    "name": "Half-Dragon Breath Weapon ~ Cone of Acid",
+    "description": "30' Cone of Acid %1/day 6d8 (DC %2)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Breath Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfDragonBreathTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfDragonBreathDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "30' Cone of Acid %1/day 6d8 (DC %2)|HalfDragonBreathTimes|HalfDragonBreathDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfDragonBreathTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfDragonBreathDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Breath Weapon)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3012,
+    "record_key": "Half-Dragon Breath Weapon ~ Cone of Acid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

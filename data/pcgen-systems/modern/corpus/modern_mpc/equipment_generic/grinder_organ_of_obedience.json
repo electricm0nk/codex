@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:33Z",
+  "data": {
+    "key": "Grinder Organ of Obedience",
+    "name": "Grinder Organ of Obedience",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Wondrous.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "36"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "SPROP",
+        "value": "Playing grants a +5 competence bonus on all Handle Animal checks (double for a monkey, ape or other nonhuman primate)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_equip_FX.lst",
+    "sha256": "928163785a2553408e11e49a84aa65620922167b5a1152d74e44c2a5a161e1f5",
+    "line": 9,
+    "record_key": "Grinder Organ of Obedience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

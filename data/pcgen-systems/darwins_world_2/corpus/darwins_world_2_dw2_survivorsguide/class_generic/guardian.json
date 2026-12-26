@@ -1,0 +1,220 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Guardian",
+    "name": "Guardian",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Reputation|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Wealth|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ActionLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6+(CL/2)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Gua"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 108,
+        "head": "CLASS:Guardian",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Archaic Weapons Proficiency,Personal Firearms Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Tactics)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "CLASS:Guardian",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Demolitions|Drive|Intimidate|Jump|Knowledge (Tactics)|Knowledge (Current Events)|Knowledge (Mutant Lore)|Listen|Ride|Sense Motive|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Guardian Feat|(CL/3)"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Greater Weapon Specialization|1"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Guardian Class Feature|AUTOMATIC|Guardian ~ Defender"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Guardian Class Feature|AUTOMATIC|Guardian ~ Tactical Aid"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Guardian Class Feature|AUTOMATIC|Guardian ~ Raider Bane"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|defendLvl|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "defendLvl|0"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|tactAid|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "tactAid|0"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 106,
+    "record_key": "Guardian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Poison Save ~ Homefront Guardian",
+    "name": "Posion Bonus",
+    "description": "+%1 Save vs. Poison",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison Save ~ Homefront Guardian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HomefrontPoisonSave|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 Save vs. Poison|HomefrontPoisonSave"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 16,
+    "record_key": "Poison Save ~ Homefront Guardian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

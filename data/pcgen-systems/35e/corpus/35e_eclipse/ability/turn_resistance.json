@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Turn Resistance ~ Base",
+    "name": "Turn Resistance",
+    "description": "(2 CP). This grants a bonus of +1 effective Hit Die for the purpose of resisting Channeling, spells, and other Hit-Die based effects only per 2 CP invested. It's most commonly found in the undead, but can be useful to any character at times.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Turn Resistance ~ Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(2 CP). This grants a bonus of +1 effective Hit Die for the purpose of resisting Channeling, spells, and other Hit-Die based effects only per 2 CP invested. It's most commonly found in the undead, but can be useful to any character at times."
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 847,
+    "record_key": "Turn Resistance ~ Base"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "ALUMINIUM",
+    "name": "Aluminium",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ALUMINIUM"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.Mundane.Ammunition.Armor.Shield.Weapon.Instruments.Tools.Goods"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcombat"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETYPE:1,ALUMINIUM],[!PRETYPE:1,EQMODTYPE=Mundane]"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Wooden"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_equipmods.lst",
+    "sha256": "1f301dedfb3517d9eade360eb53f086f57266807d3ee50133ec4dd28b52c41c6",
+    "line": 34,
+    "record_key": "ALUMINIUM"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

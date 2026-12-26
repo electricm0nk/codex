@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Cirque Vedette",
+    "name": "Cirque Vedette",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Acrobatic,Cirque Acrobate,Cirque Controleur"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Balance=6,Tumble=9,Disguise=12"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=18"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Member of Cirque des Moitie"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Escape Artist,Move Silently,Sleight of Hand,Tumble|4|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOrganizations"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 13,
+    "record_key": "Cirque Vedette"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

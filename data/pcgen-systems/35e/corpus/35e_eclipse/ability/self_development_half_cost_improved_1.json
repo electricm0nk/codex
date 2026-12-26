@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Self Development ~ Half Cost Improved Stat+1",
+    "name": "Self Development / Half Cost Improved +1",
+    "description": "Improved (+3 CP) improves the attribute permanently for all purposes, instead of only for a specific purpose. You may take this ability multiple times to boost your attribute(s) to any desired level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Self Development ~ Half Cost Improved Stat+1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "Improved (+3 CP) improves the attribute permanently for all purposes, instead of only for a specific purpose. You may take this ability multiple times to boost your attribute(s) to any desired level."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "PCSTAT|ALL"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "PCSTAT|ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|%LIST|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|%LIST|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 702,
+    "record_key": "Self Development ~ Half Cost Improved Stat+1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

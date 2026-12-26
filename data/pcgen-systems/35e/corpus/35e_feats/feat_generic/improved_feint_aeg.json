@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Improved Feint ~ AEG",
+    "name": "Improved Feint",
+    "description": "You are skilled in misdirecting your opponents with feints and other deceptive combat moves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Feint ~ AEG"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Combat Reflexes,Dodge"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Bluff=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=13,INT=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Feat|Improved Feint"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled in misdirecting your opponents with feints and other deceptive combat moves."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 280,
+    "record_key": "Improved Feint ~ AEG"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

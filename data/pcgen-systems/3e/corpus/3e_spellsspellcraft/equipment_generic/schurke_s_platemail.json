@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Schurke's Platemail",
+    "name": "Schurke's Platemail",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Full Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Heavy.Standard.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "15350"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-7"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.167"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "40"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "If wearer is submerged in saltwater he becomes a shark."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_armorshields.lst",
+    "sha256": "1c883421d2a652398ef4efbf10bb4be670d9f9eea88d9d769c82cc0ef14a81db",
+    "line": 5,
+    "record_key": "Schurke's Platemail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

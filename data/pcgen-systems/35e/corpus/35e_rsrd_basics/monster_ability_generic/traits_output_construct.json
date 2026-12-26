@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Traits Output ~ Construct",
+    "name": "Construct Traits",
+    "description": "Constructs do not eat/sleep/breathe. Constructs are Immune to poison/ sleep effects/ paralysis/ stunning/ disease/ death effects/ and necromancy effects. Constructs cannot heal damage on own but can be repaired by exposure to certain kind of effect (see description for details) or through use of Craft Construct feat (does benefit from Fast Healing special ability). Not subject to critical hits/ nonlethal damage/ ability damage/ ability drain/ fatigue/ exhaustion/ or energy drain. Immune to effects requiring a Fortitude save (unless it affects objects or is harmless). Not at risk from death from massive damage (but destroyed when reduced to 0 hp). Constructs cannot be raised/resurrected.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Traits Output ~ Construct"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Constructs do not eat/sleep/breathe. Constructs are Immune to poison/ sleep effects/ paralysis/ stunning/ disease/ death effects/ and necromancy effects. Constructs cannot heal damage on own but can be repaired by exposure to certain kind of effect (see description for details) or through use of Craft Construct feat (does benefit from Fast Healing special ability). Not subject to critical hits/ nonlethal damage/ ability damage/ ability drain/ fatigue/ exhaustion/ or energy drain. Immune to effects requiring a Fortitude save (unless it affects objects or is harmless). Not at risk from death from massive damage (but destroyed when reduced to 0 hp). Constructs cannot be raised/resurrected."
+      },
+      {
+        "key": "DESC",
+        "value": "Mindless - Immune to all mind-affecting effects (charms/ compulsions/ phantasms/ patterns/ and morale effects)|PRETEMPLATE:1,Mindless"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "TypesSubtypesAbilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 316,
+    "record_key": "Traits Output ~ Construct"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

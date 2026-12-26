@@ -1,0 +1,122 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Elf Racial Trait Default",
+    "name": "Elf Racial Trait Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 94,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Elf Racial Trait|AUTOMATIC|Elf Immunity|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfImmunity"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 95,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Elf Racial Trait|AUTOMATIC|Elf Resistance|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfResistance"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 96,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Elf Racial Trait|AUTOMATIC|Elf Perception|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfPerception"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 97,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Elf Racial Trait|AUTOMATIC|Elf Low-Light Vision|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfRacialVision"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 98,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Elf Racial Trait|AUTOMATIC|Elf Weapon Proficiency|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfWeaponProficiency"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Elf Racial Trait|AUTOMATIC|Racial Traits ~ Elf"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Racial Trait|AUTOMATIC|Elf Immunity|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfImmunity"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Racial Trait|AUTOMATIC|Elf Resistance|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfResistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Racial Trait|AUTOMATIC|Elf Perception|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfPerception"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Racial Trait|AUTOMATIC|Elf Low-Light Vision|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfRacialVision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Racial Trait|AUTOMATIC|Elf Weapon Proficiency|!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfWeaponProficiency"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Elf Racial Trait|AUTOMATIC|Racial Traits ~ Elf"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 49,
+    "record_key": "Elf Racial Trait Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,196 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Iron Body (Psionics)",
+    "name": "Iron Body",
+    "description": "Your body becomes living iron",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Body (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body becomes living iron|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 180,
+        "raw_tokens": [
+          {
+            "key": "TEMPDESC",
+            "value": "Grants STR bonus, and DEX and movement penalty."
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|MOVEMULT|TYPE.%|.5|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|STAT|STR|6|TYPE=Enhancement"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|STAT|DEX|-1*(min(6,DEXSCORE-1))|TYPE=Temporary"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 491,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power transforms the manifester's body into living iron. The manifester gains damage reduction 50/+3. He or she is immune to blindness, critical hits, damage to ability scores (except if that damage comes as a result of psionic combat), deafness, disease, drowning, poison, stunning, and all powers, spells, or attacks that affect his or her physiology or respiration, because you have no physiology or respiration while this power is in effect. The manifester only suffers half damage from acid and fire of all kinds. However, he or she also becomes vulnerable to all special attacks that affect iron golems. The manifester gains a +6 enhancement bonus to his or her Strength score, but suffers a -6 enhancement penalty to Dexterity as well (to a minimum Dexterity score of 1), and his or her speed is reduced to half normal. The manifester cannot drink (and thus can't use potions), nor play wind instruments. The manifester's unarmed attacks deal 1d6 points of normal damage, and the character is considered \"armed\" when making unarmed attacks (a Small manifester instead deals 1d4 points of damage). The character's weight increases by a factor of 10, causing him or her to sink in water. However, the charater could survive the crushing pressure and lack of air at the bottom of the ocean, while the power lasts.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Body (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body becomes living iron|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants STR bonus, and DEX and movement penalty."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEMULT|TYPE.%|.5|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|6|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX|-1*(min(6,DEXSCORE-1))|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "This power transforms the manifester's body into living iron. The manifester gains damage reduction 50/+3. He or she is immune to blindness, critical hits, damage to ability scores (except if that damage comes as a result of psionic combat), deafness, disease, drowning, poison, stunning, and all powers, spells, or attacks that affect his or her physiology or respiration, because you have no physiology or respiration while this power is in effect. The manifester only suffers half damage from acid and fire of all kinds. However, he or she also becomes vulnerable to all special attacks that affect iron golems. The manifester gains a +6 enhancement bonus to his or her Strength score, but suffers a -6 enhancement penalty to Dexterity as well (to a minimum Dexterity score of 1), and his or her speed is reduced to half normal. The manifester cannot drink (and thus can't use potions), nor play wind instruments. The manifester's unarmed attacks deal 1d6 points of normal damage, and the character is considered \"armed\" when making unarmed attacks (a Small manifester instead deals 1d4 points of damage). The character's weight increases by a factor of 10, causing him or her to sink in water. However, the charater could survive the crushing pressure and lack of air at the bottom of the ocean, while the power lasts.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 178,
+    "record_key": "Iron Body (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Solar ~ Spells",
+    "name": "Spells",
+    "description": "Solars can cast divine spells as 20th-level clerics. A solar has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based. Typical Cleric Spells Prepared (6/8/8/8/7/7/6/6/5/5; save DC 17 + spell level): 0-create water, detect magic, guidance (2), resistance  (2); 1st-bless (2), cause fear, divine favor (2), entropic shield, obscuring mist*, shield of faith; 2nd-align weapon, bear's endurance (2), bull's strength (2), consecrate, eagle's splendor, spiritual weapon*; 3rd-daylight, invisibility purge, magic circle against evil, magic vestment*, prayer (2), protection from energy, wind wall; 4th-death ward (2), dismissal (2), divine power*, neutralize poison (2); 5th-break enchantment, control winds*, dispel evil, plane shift, righteous might (2), symbol of pain; 6th-banishment, chain lightning*, heroes' feast, mass cure moderate wounds, undeath to death, word of recall; 7th-control weather*, destruction, dictum, ethereal jaunt, holy word, regenerate; 8th-fire storm, holy aura, mass cure critical wounds (2), whirlwind*; 9th- etherealness, elemental swarm (air)*, mass heal, miracle, storm of vengeance. *Domain spell. Domains: Air and War.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SolarRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Solars can cast divine spells as 20th-level clerics. A solar has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based. Typical Cleric Spells Prepared (6/8/8/8/7/7/6/6/5/5; save DC 17 + spell level): 0-create water, detect magic, guidance (2), resistance  (2); 1st-bless (2), cause fear, divine favor (2), entropic shield, obscuring mist*, shield of faith; 2nd-align weapon, bear's endurance (2), bull's strength (2), consecrate, eagle's splendor, spiritual weapon*; 3rd-daylight, invisibility purge, magic circle against evil, magic vestment*, prayer (2), protection from energy, wind wall; 4th-death ward (2), dismissal (2), divine power*, neutralize poison (2); 5th-break enchantment, control winds*, dispel evil, plane shift, righteous might (2), symbol of pain; 6th-banishment, chain lightning*, heroes' feast, mass cure moderate wounds, undeath to death, word of recall; 7th-control weather*, destruction, dictum, ethereal jaunt, holy word, regenerate; 8th-fire storm, holy aura, mass cure critical wounds (2), whirlwind*; 9th- etherealness, elemental swarm (air)*, mass heal, miracle, storm of vengeance. *Domain spell. Domains: Air and War."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|All Monster Domains|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1139,
+    "record_key": "Solar ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

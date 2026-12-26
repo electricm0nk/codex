@@ -1,0 +1,125 @@
+{
+  "campaign": "MSRD - Menaces",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "menaces_ability_categories.lst",
+      "menaces_kits_defaultmonsters_a-i.lst",
+      "menaces_kits_defaultmonsters_j-z.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_ability_categories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_a-i.lst": {
+        "rows": 448,
+        "tag": "KIT"
+      },
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_j-z.lst": {
+        "rows": 504,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_abilities_monster.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_ability_categories.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_equipment.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_feats.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_a-i.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_j-z.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_languages.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_races_a-i.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_races_j-z.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_templates.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_templates_hidden.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_menaces",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "feat": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "language": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "monster": {
+      "excluded": {},
+      "held": 103,
+      "pcgen": 103
+    },
+    "spell": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "held": 49,
+      "pcgen": 49
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 179,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "MSRD - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/basics/msrd_basics.pcc",
+      "status": "campaign:modern_msrd_basics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/menaces/menaces.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 179
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/menaces/menaces_ability_categories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/menaces/menaces_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_a-i.lst\"",
+      "what": "952 row(s) of 2 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_a-i.lst"
+    }
+  ]
+}

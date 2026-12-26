@@ -1,0 +1,117 @@
+{
+  "campaign": "RPGObjects - Blood and Space - High Flyers and Ground Pounders",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_classes_advanced.lst",
+      "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+      "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_advanced_training.lst",
+      "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_mod.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_bns_hfngp",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 53,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp.pcc",
+  "rows": {
+    "mod_rows_as_records": 23,
+    "mod_rows_merged": 1,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "bns_hfngp_classes_advanced.lst:10",
+        "bns_hfngp_classes_advanced.lst:11",
+        "bns_hfngp_classes_advanced.lst:12",
+        "bns_hfngp_classes_advanced.lst:13",
+        "bns_hfngp_classes_advanced.lst:14",
+        "bns_hfngp_classes_advanced.lst:15",
+        "bns_hfngp_classes_advanced.lst:23",
+        "bns_hfngp_classes_advanced.lst:24",
+        "bns_hfngp_classes_advanced.lst:25",
+        "bns_hfngp_classes_advanced.lst:26",
+        "bns_hfngp_classes_advanced.lst:27",
+        "bns_hfngp_classes_advanced.lst:28",
+        "bns_hfngp_classes_advanced.lst:29",
+        "bns_hfngp_classes_advanced.lst:30",
+        "bns_hfngp_classes_advanced.lst:31",
+        "bns_hfngp_classes_advanced.lst:32",
+        "bns_hfngp_classes_advanced.lst:40",
+        "bns_hfngp_classes_advanced.lst:41",
+        "bns_hfngp_classes_advanced.lst:42",
+        "bns_hfngp_classes_advanced.lst:43",
+        "bns_hfngp_classes_advanced.lst:44",
+        "bns_hfngp_classes_advanced.lst:45",
+        "bns_hfngp_classes_advanced.lst:46",
+        "bns_hfngp_classes_advanced.lst:47",
+        "bns_hfngp_classes_advanced.lst:48",
+        "bns_hfngp_classes_advanced.lst:49",
+        "bns_hfngp_classes_advanced.lst:57",
+        "bns_hfngp_classes_advanced.lst:58",
+        "bns_hfngp_classes_advanced.lst:59",
+        "bns_hfngp_classes_advanced.lst:60",
+        "bns_hfngp_classes_advanced.lst:61",
+        "bns_hfngp_classes_advanced.lst:62",
+        "bns_hfngp_classes_advanced.lst:63"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "bns_hfngp_classes_advanced.lst:20",
+        "bns_hfngp_classes_advanced.lst:22",
+        "bns_hfngp_classes_advanced.lst:37",
+        "bns_hfngp_classes_advanced.lst:39",
+        "bns_hfngp_classes_advanced.lst:54",
+        "bns_hfngp_classes_advanced.lst:56",
+        "bns_hfngp_classes_advanced.lst:7",
+        "bns_hfngp_classes_advanced.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 95
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_bns_hfngp -path '*_mod/*.json' | wc -l",
+      "what": "23 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "bns_hfngp_feats_mod.lst"
+    }
+  ]
+}

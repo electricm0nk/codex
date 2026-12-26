@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:29:44Z",
+  "data": {
+    "key": "Divine Spellcasting (Ranger)",
+    "name": "Divine Spellcasting (Ranger)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DSSlotsRanger|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=5|DSSlotsRanger|PRESTAT:1,WIS=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=6|DSSlotsRanger|PRESTAT:1,WIS=22"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=7|DSSlotsRanger|PRESTAT:1,WIS=24"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=8|DSSlotsRanger|PRESTAT:1,WIS=26"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=9|DSSlotsRanger|PRESTAT:1,WIS=28"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=10|DSSlotsRanger|PRESTAT:1,WIS=30"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=11|DSSlotsRanger|PRESTAT:1,WIS=32"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=12|DSSlotsRanger|PRESTAT:1,WIS=34"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=13|DSSlotsRanger|PRESTAT:1,WIS=36"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=14|DSSlotsRanger|PRESTAT:1,WIS=38"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=15|DSSlotsRanger|PRESTAT:1,WIS=40"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=16|DSSlotsRanger|PRESTAT:1,WIS=42"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=17|DSSlotsRanger|PRESTAT:1,WIS=44"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=18|DSSlotsRanger|PRESTAT:1,WIS=46"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=19|DSSlotsRanger|PRESTAT:1,WIS=48"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=20|DSSlotsRanger|PRESTAT:1,WIS=50"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=21|DSSlotsRanger|PRESTAT:1,WIS=52"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=22|DSSlotsRanger|PRESTAT:1,WIS=54"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=23|DSSlotsRanger|PRESTAT:1,WIS=56"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=24|DSSlotsRanger|PRESTAT:1,WIS=58"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Ranger;LEVEL=25|DSSlotsRanger|PRESTAT:1,WIS=60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DSSlotsRanger|1|PREVARGTEQ:EffectiveLevelRanger,20"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_templates.lst",
+    "sha256": "e073fecc33b3b8b556aca976bec4b1ad3d1018e9490ae0fd00918ccdab2e516f",
+    "line": 70,
+    "record_key": "Divine Spellcasting (Ranger)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

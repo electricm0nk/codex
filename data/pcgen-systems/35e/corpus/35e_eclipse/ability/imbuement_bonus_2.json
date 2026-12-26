@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Unarmed Imbuement ~ DISPLAY",
+    "name": "Imbuement Bonus",
+    "description": "+%1 Attack and Damage Bonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unarmed Imbuement ~ DISPLAY"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 168,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+%1 Attack and Damage Bonus|BaseImbuementUnarmedBonus"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 169,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Fire Damage|PREVAREQ:UnarmedFireDamage,1"
+          },
+          {
+            "key": "DESC",
+            "value": "+1d6 Fire Damage, xd10|PREVARGTEQ:UnarmedFireDamage,2"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 170,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Electricity Damage|PREVAREQ:UnarmedElectrictyDamage,1"
+          },
+          {
+            "key": "DESC",
+            "value": "+1d6 Electricity Damage, xd10|PREVARGTEQ:UnarmedElectrictyDamage,2"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 171,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Cold Damage|PREVAREQ:UnarmedColdDamage,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 172,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Sonic Damage|PREVAREQ:UnarmedSonicDamage,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 173,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Acid Damage|PREVAREQ:UnarmedAcidDamage,1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unarmed Imbuement ~ DISPLAY"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 Attack and Damage Bonus|BaseImbuementUnarmedBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Fire Damage|PREVAREQ:UnarmedFireDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Fire Damage, xd10|PREVARGTEQ:UnarmedFireDamage,2"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Electricity Damage|PREVAREQ:UnarmedElectrictyDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Electricity Damage, xd10|PREVARGTEQ:UnarmedElectrictyDamage,2"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Cold Damage|PREVAREQ:UnarmedColdDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Sonic Damage|PREVAREQ:UnarmedSonicDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Acid Damage|PREVAREQ:UnarmedAcidDamage,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 167,
+    "record_key": "Unarmed Imbuement ~ DISPLAY"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

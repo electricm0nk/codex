@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Returning ~ Rewrite ~ Designate Type",
+    "name": "Returning / Rewrite / Designate Type",
+    "description": "The GM normally gets to decide what type of being the new character will be. For 6 CP, the character may designate a type, such as undead or good outsider. For 12 CP, he or she may designate a specific form (such as lich or archon), although his or her personal abilities may still vary considerably from the norm for that creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Returning ~ Rewrite ~ Designate Type"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Returning_1g"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Returning / Rewrite, Designate Type"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Returning"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Returning ~ Rewrite ~ Specific Form"
+      },
+      {
+        "key": "DESC",
+        "value": "The GM normally gets to decide what type of being the new character will be. For 6 CP, the character may designate a type, such as undead or good outsider. For 12 CP, he or she may designate a specific form (such as lich or archon), although his or her personal abilities may still vary considerably from the norm for that creature."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 666,
+    "record_key": "Returning ~ Rewrite ~ Designate Type"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

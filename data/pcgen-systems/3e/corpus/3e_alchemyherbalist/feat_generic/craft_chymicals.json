@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:01Z",
+  "data": {
+    "key": "Craft Chymicals",
+    "name": "Craft Chymicals",
+    "description": "Craft any chymicals, acids and other miscellaneous compounds",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Skill Focus (Alchemy)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Alchemy=5"
+      },
+      {
+        "key": "DESC",
+        "value": "Craft any chymicals, acids and other miscellaneous compounds"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistfeats.lst",
+    "sha256": "4aa56addefaeec661096fc22c04d34c837771de626d2b459efea2fcf2d9b7d16",
+    "line": 13,
+    "record_key": "Craft Chymicals"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

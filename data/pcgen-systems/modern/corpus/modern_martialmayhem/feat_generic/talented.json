@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Talented",
+    "name": "Talented",
+    "description": "Psionic Feat",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Battlemind.Telepath"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Wild Talent,Inner Strength"
+      },
+      {
+        "key": "DESC",
+        "value": "Psionic Feat"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|TYPE=Psionic;LEVEL=0|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_psionic.lst",
+    "sha256": "40aca76db0d98c6fe4204e2d49e409cd55a872fec82a1c591d239e430dcb130b",
+    "line": 15,
+    "record_key": "Talented"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

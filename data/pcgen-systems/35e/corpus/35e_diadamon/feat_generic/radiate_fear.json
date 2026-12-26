@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Radiate Fear",
+    "name": "Radiate Fear",
+    "description": "You can radiate an almost palpable aura of fear that will frighten anybody you approach.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Dyarx"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Intimidate=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can radiate an almost palpable aura of fear that will frighten anybody you approach."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "35458d4e99676dc398b07f87e9c0c8a534977a26de1670d389bd8916e4d93b46",
+    "line": 22,
+    "record_key": "Radiate Fear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

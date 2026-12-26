@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Body Awareness",
+    "name": "Body Awareness",
+    "description": "Your training and knowledge provides you with the ability to discern how herbal, alchemical, and magical substances interact with the bodies of animals and sentients.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRESKILL:1,Alchemy=5,Craft (Alchemy)=5],[PRESKILL:1,Profession (Herbalist)=5]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your training and knowledge provides you with the ability to discern how herbal, alchemical, and magical substances interact with the bodies of animals and sentients."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Heal,Profession (Apothecary)|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 77,
+    "record_key": "Body Awareness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

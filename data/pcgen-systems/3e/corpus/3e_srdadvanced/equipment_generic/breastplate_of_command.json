@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Breastplate of Command",
+    "name": "Breastplate of Command",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Breastplate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enhancement.Armor.Medium.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "17450"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKA.PLUS2A.STEEL"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsarmor"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "25"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Charisma|2|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckBase|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "When worn, this +2 breastplate bestows a +2 circumstance bonus on Charisma checks, checks using skills for which Charisma is the key ability, and turning checks to its wearer. Friendly troops within 360 feet of the user become braver than normal. The wearer cannot hide or conceal herself in any way and still have the effect function. Caster Level: 15th|PRERULE:1,DisplayFullEquip"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_armorshields_specific.lst",
+    "sha256": "7e4a3a92115169954c1bd32baaf4f41f19b62aa1bac216bcd8fef153368a7c40",
+    "line": 9,
+    "record_key": "Breastplate of Command"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

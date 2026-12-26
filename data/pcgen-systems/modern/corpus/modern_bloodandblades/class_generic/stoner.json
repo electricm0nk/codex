@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Stoner",
+    "name": "Stoner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Victim"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|CL/3+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/4+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|floor(TL*TL/4)|TYPE=NonStackingAP"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 81,
+        "head": "CLASS:Stoner",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PREPCLEVEL:MAX=1],[PRECLASS:1,Stoner=1]"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "CLASS:Stoner",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Craft (Chemical)|Gather Information|Knowledge (Popular Culture)|Knowledge (Streetwise)|Sleight of Hand"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "You MUST continue to advance in the Stoner class until you have reached 5th level|PREVARLT:CL,5"
+          },
+          {
+            "key": "SAB",
+            "value": "Dude"
+          },
+          {
+            "key": "SAB",
+            "value": "Stoned"
+          },
+          {
+            "key": "SAB",
+            "value": "Happy Thoughts(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|4"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Deceptive,Improved Initiative"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Starting Sanity"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Rapid Recovery(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dude?(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft (Chemical)|2*WIS-INT"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "I Think I Can(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dude!(Ex)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_classes_victims.lst",
+    "sha256": "90dcdfd7feec8b0fcebb677f828a8c1331eb1deb533bf2ae4e1bba05899903b9",
+    "line": 79,
+    "record_key": "Stoner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

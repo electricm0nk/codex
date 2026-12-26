@@ -1,0 +1,162 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Agent Retriever",
+    "name": "Agent Retriever",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Agr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Agent Retriever",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (The Planes)=15,Gather Information=24"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Agent Retriever",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Decipher Script|Diplomacy|Forgery|Gather Information|Knowledge (Arcana)|Knowledge (Geography)|Knowledge (History)|Knowledge (Local)|Knowledge (The Planes)|Listen|Search|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "5:REPEATLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Agent Retriever Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ARTracking|10*ceil(CL/5)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ARTracking|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent Retriever ~ Agent Retriever Tracking Bonus|Agent Retriever ~ Uncanny Location"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=((var(\"CL=Agent Retriever\")+3)/5)|CASTERLEVEL=14|Plane Shift,17+CHA"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ForceSphereTimes|(CL+2)/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent Retriever ~ Force Sphere"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=((var(\"CL=Agent Retriever\")+1)/5)|CASTERLEVEL=14|Ethereal Jaunt,17+CHA"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 6,
+    "record_key": "Agent Retriever"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

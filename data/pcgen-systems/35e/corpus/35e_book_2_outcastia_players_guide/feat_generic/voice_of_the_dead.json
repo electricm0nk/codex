@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Voice of the Dead",
+    "name": "Voice of the Dead",
+    "description": "You have a particularly strong command over legions of undead.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Divine"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead,Rebuke Undead"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=20"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a particularly strong command over legions of undead."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.166"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_epic.lst",
+    "sha256": "d3935ef7809d5bed5ee0314fde1292a7e8e4414e6cafb446e20287799a9d3e9a",
+    "line": 20,
+    "record_key": "Voice of the Dead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

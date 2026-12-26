@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Wylding Plant",
+    "name": "Wylding Plant",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Plant"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_templates.lst",
+    "sha256": "b0f1fadcf6c0faf198453e6e5121eff5984e0bfca8e3c4fabb512b6c874ccb22",
+    "line": 5,
+    "record_key": "Wylding Plant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

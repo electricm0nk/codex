@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Tap All-Magic",
+    "name": "Tap All-Magic",
+    "description": "The theurge's exploration of divine and arcane magic allows him to activate",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Theurgic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Theurgy"
+      },
+      {
+        "key": "DESC",
+        "value": "The theurge's exploration of divine and arcane magic allows him to activate"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Use Magic Device|2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Use Magic Device"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_feats.lst",
+    "sha256": "e3066cc7a26e4db1e1a68571f6b60cf73d84812937b6d037b5d11842e3aab4b5",
+    "line": 12,
+    "record_key": "Tap All-Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

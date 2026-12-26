@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Elven Blood Moon Elf",
+    "name": "Elven Blood Moon Elf",
+    "description": "Your elven blood carries an ancient legacy that can be traced back to the dawn of time",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Elven Blood, Moon Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Elven Blood Moon Elf"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf%"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your elven blood carries an ancient legacy that can be traced back to the dawn of time"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLLEVEL|SpellType=Arcane|2|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_background.lst",
+    "sha256": "dd1b3746aef9c1671cf10180be93f20c1f02214059f473691f3d6a37084973c9",
+    "line": 56,
+    "record_key": "Elven Blood Moon Elf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

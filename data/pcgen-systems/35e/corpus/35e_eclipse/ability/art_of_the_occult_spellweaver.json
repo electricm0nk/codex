@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Art of the Occult ~ Spellweaver",
+    "name": "Art of the Occult / Spellweaver",
+    "description": "(+6 CP, requires The Hidden Way). Every minute you spend using your art in a normal fashion (without invoking any magical effects other then the use of mystic artist to activate this ability) allows you to add +1 spell level's worth of metamagic to a spell you cast immediately after you stop using this ability. You cannot add more spell levels in this manner than you have points of Charisma Bonus, but you need not actually know the metamagic to be added.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Art of the Occult ~ Spellweaver"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_9b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ArtoftheOccult"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Art of the Occult ~ The Hidden Way"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires The Hidden Way). Every minute you spend using your art in a normal fashion (without invoking any magical effects other then the use of mystic artist to activate this ability) allows you to add +1 spell level's worth of metamagic to a spell you cast immediately after you stop using this ability. You cannot add more spell levels in this manner than you have points of Charisma Bonus, but you need not actually know the metamagic to be added."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 423,
+    "record_key": "Art of the Occult ~ Spellweaver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

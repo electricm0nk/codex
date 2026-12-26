@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Artificer ~ Dragonsmith",
+    "name": "Way of the Artificer / Dragonsmith",
+    "description": "(+6 CP, requires Spellforging). This actually represents any one Create Item ability; a character is automatically considered to have this if he or she already possesses an item creation ability. It's listed here because an item creation feat is required to achieve the next ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Artificer ~ Dragonsmith"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayoftheArtificer"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Artificer ~ Spellforging"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Spellforging). This actually represents any one Create Item ability; a character is automatically considered to have this if he or she already possesses an item creation ability. It's listed here because an item creation feat is required to achieve the next ability."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 438,
+    "record_key": "Way of the Artificer ~ Dragonsmith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

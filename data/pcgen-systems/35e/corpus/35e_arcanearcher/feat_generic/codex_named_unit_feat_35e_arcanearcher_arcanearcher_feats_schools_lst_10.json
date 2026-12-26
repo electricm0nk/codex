@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_35e_arcanearcher_arcanearcher_feats_schools_lst_10)",
+    "name": "Codex-Named Unit (feat_35e_arcanearcher_arcanearcher_feats_schools_lst_10)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.ArcherySchool.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Dodge"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf%,Half-Elf"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_feats_schools.lst",
+    "sha256": "2260f0cd3d68a735901c55f3b35643985b0202fae0b0da7ce0420dd9b1a67483",
+    "line": 10,
+    "record_key": "Codex-Named Unit (feat_35e_arcanearcher_arcanearcher_feats_schools_lst_10)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_arcanearcher:arcanearcher_feats_schools.lst:10"
+  }
+}

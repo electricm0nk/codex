@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Negate Psionics",
+    "name": "Negate Psionics",
+    "description": "Cancels psionic power and effects",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One psionic character or creature, or one object; or 30-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Cancels psionic power and effects|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 527,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A manifester can use negate psionics to end ongoing powers that are manifested on a creature or object, to temporarily suppress the psionic abilities of a psionic item, or to end ongoing power (or at least their effects) within an area. A negated power ends as if its duration had expired. Negate psionics can negate (but not counter) the ongoing effects of supernatural abilities as well as psionic powers. Negate psionics affects spell-like abilities just as it affects powers (and spells). Negate psionics cannot undo the effects of any power with instantaneous duration. The manifester chooses to use negate psionics in one of two ways: a targeted negation or an area negation: Targeted Negation: One object, creature, or power is the target of the power. The manifester makes a negation check against the power or against each ongoing power currently in effect on the object or creature. A negation check is 1d20 + 1 per manifester level (maximum +10) against a DC of 11 + the power-to-be-negated's manifester level. If the object targeted is a psionic item, make a negation check against the item's manifester level. If successful, all the item's psionic properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes nonpsionic for the duration of the effect. A character automatically succeedes in the negation check against any power that character manifest him or herself. Area Negation: The power affects everything within a 30-foot radius. For each creature that is the target of one or more powers, make a negation check against the power with the highest manifester level. If that fails, make negation checks against progressively weaker powers until one power is negated (which discharges the negate psionics so far as that target is concerned) or all checks fail. The creature's psionic items are not affected. For each object that is the target of one or more powers, make negation checks as with creatures. Psionic items are not affected by area negations. For each ongoing power with an area centered within the negate psionics target area, make a negation check to negate the power. For each ongoing power whose area overlaps with that of the negation, make a negation check to end the effect, but only within the area of the negate psionics.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One psionic character or creature, or one object; or 30-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Cancels psionic power and effects|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A manifester can use negate psionics to end ongoing powers that are manifested on a creature or object, to temporarily suppress the psionic abilities of a psionic item, or to end ongoing power (or at least their effects) within an area. A negated power ends as if its duration had expired. Negate psionics can negate (but not counter) the ongoing effects of supernatural abilities as well as psionic powers. Negate psionics affects spell-like abilities just as it affects powers (and spells). Negate psionics cannot undo the effects of any power with instantaneous duration. The manifester chooses to use negate psionics in one of two ways: a targeted negation or an area negation: Targeted Negation: One object, creature, or power is the target of the power. The manifester makes a negation check against the power or against each ongoing power currently in effect on the object or creature. A negation check is 1d20 + 1 per manifester level (maximum +10) against a DC of 11 + the power-to-be-negated's manifester level. If the object targeted is a psionic item, make a negation check against the item's manifester level. If successful, all the item's psionic properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes nonpsionic for the duration of the effect. A character automatically succeedes in the negation check against any power that character manifest him or herself. Area Negation: The power affects everything within a 30-foot radius. For each creature that is the target of one or more powers, make a negation check against the power with the highest manifester level. If that fails, make negation checks against progressively weaker powers until one power is negated (which discharges the negate psionics so far as that target is concerned) or all checks fail. The creature's psionic items are not affected. For each object that is the target of one or more powers, make negation checks as with creatures. Psionic items are not affected by area negations. For each ongoing power with an area centered within the negate psionics target area, make a negation check to negate the power. For each ongoing power whose area overlaps with that of the negation, make a negation check to end the effect, but only within the area of the negate psionics.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 218,
+    "record_key": "Negate Psionics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

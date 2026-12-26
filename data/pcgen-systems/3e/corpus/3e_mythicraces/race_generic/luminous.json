@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Luminous",
+    "name": "Luminous",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Paladin"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Celestial,Elven"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase|2|PREABILITY:1,CATEGORY=Special Ability,Turn Undead"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Lumin"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to all natural poisons"
+      },
+      {
+        "key": "SAB",
+        "value": "Can glow to create light"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 versus all necromancy magic"
+      },
+      {
+        "key": "SAB",
+        "value": "turns at 2 levels higher if capable of turning"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.67"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesraces.lst",
+    "sha256": "343f92cbee9756f3db5f87585a041c533aff4b454c79ea240af83ed6538d4344",
+    "line": 19,
+    "record_key": "Luminous"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

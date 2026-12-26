@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Rapid Shot",
+    "name": "Rapid Shot",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Rapid Shot",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "LongbowFeat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_feat_mods.lst",
+    "sha256": "2e8f5c4d07cd985df5cf7f92c0618efaacf2d0d74d2203c94b83c1f38bc96f58",
+    "line": 13,
+    "record_key": "CATEGORY=FEAT|Rapid Shot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

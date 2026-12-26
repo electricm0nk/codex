@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "Psicrown (Traveler)",
+    "name": "Psicrown (Traveler)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Psicrown of the [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic.Psicrown"
+      },
+      {
+        "key": "COST",
+        "value": "80156"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Psicrown"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Power Points - 750; Manifester Level - 15; Powers - Astral Traveler, Dimension Door (Psionic), Teleport (Greater (Psionic)), Teleport (Psionic)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equip.lst",
+    "sha256": "ee850ecc645aa11c2141e634000009f03791ca2fddac722ceaf34c432e75b01f",
+    "line": 47,
+    "record_key": "Psicrown (Traveler)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

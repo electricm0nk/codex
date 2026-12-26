@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Frightful Presence",
+    "name": "Frightful Presence",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Frightful Presence",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MagicGrunt"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats_mod.lst",
+    "sha256": "be3a133ea355a6208c54b6cd25be516e968bf8fbcecf0f64a50bf7a60e14e1ab",
+    "line": 25,
+    "record_key": "CATEGORY=FEAT|Frightful Presence.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

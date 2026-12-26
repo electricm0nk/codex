@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Time",
+    "name": "Time",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyDodgeLevel|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can react to danger before your senses would normally allow you to do so.  You gain the Uncanny Dodge special ability.  You retain your Dexterity bonus to AC (if any) even if you are caught flat-footed or struck by an invisible attacker.  However, you still loose your Dexterity bonus to AC if immobilized.  If you already have Uncanny Dodge from a different source, you automatically gain improved uncanny dodge instead."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Time=1|True Strike|Time=2|Gentle Repose|Time=3|Haste|Time=4|Freedom of Movement|Time=5|Permanency|Time=6|Time Acceleration|Time=7|Haste (Mass)|Time=8|Temporal Stasis|Time=9|Time Stop"
+      }
+    ],
+    "description": "You can react to danger before your senses would normally allow you to do so.  You gain the Uncanny Dodge special ability.  You retain your Dexterity bonus to AC (if any) even if you are caught flat-footed or struck by an invisible attacker.  However, you still loose your Dexterity bonus to AC if immobilized.  If you already have Uncanny Dodge from a different source, you automatically gain improved uncanny dodge instead."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 31,
+    "record_key": "Time"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Conversion (Harming spells)",
+    "name": "Spell Conversion (Harming spells)",
+    "description": "(6 CP). A character with Spell Conversion selects a limited number of spells according to his or her class theme, usually nine (one for each spell level). The user may convert a prepared spell of equal or higher level into one of them spontaneously. The user must already have access to the spells he or she selects for Spell Conversion. Clerics use this the most, but anyone may have it.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClericConversionChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with Spell Conversion selects a limited number of spells according to his or her class theme, usually nine (one for each spell level). The user may convert a prepared spell of equal or higher level into one of them spontaneously. The user must already have access to the spells he or she selects for Spell Conversion. Clerics use this the most, but anyone may have it."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 211,
+    "record_key": "Spell Conversion (Harming spells)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

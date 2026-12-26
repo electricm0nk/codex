@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger",
+    "name": "Arcane Arranger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaAdvancedClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcaneArrangerLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NonEpicArcaneArrangerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NonEpicArcaneArrangerLVL|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcaneArrangerLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Arcane Arranger",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:2,Diplomacy=6,Gather Information=6],[PRESKILL:1,Knowledge (Arcane Lore)=6,Knowledge (Business)=6,Knowledge (Current Events)=6,Knowledge (Popular Culture)=6,Knowledge (Streetwise)=6]"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Arcane Arranger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class|AUTOMATIC|Arcane Arranger ~ Class"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_classes_advanced.lst",
+    "sha256": "0b7fa864118708328483690eba49e89d6c493d9975648eb3675519a48c449730",
+    "line": 6,
+    "record_key": "Arcane Arranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

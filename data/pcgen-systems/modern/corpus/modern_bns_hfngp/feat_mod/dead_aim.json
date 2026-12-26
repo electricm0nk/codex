@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dead Aim",
+    "name": "Dead Aim",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Dead Aim",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "StarshipGunner.StarshipNavigator"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_mod.lst",
+    "sha256": "0d12d72222c3115caf79c732a39f721f76929b71771a6d753893fe246244f9e5",
+    "line": 14,
+    "record_key": "CATEGORY=FEAT|Dead Aim.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

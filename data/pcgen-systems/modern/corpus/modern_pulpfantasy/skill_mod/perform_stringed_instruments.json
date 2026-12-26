@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Perform (Stringed Instruments)",
+    "name": "Perform (Stringed Instruments)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Perform (Stringed Instruments)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform (Stringed Instruments)|max(0,Reputation-INT)|PREABILITY:1,CATEGORY=FEAT,Expert Advice (Perform (Stringed Instruments))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_skills.lst",
+    "sha256": "d1c3d06893411fffd7a07264503a90ca24fe5d17fb245dc209a4bf7bbcdcbd15",
+    "line": 68,
+    "record_key": "Perform (Stringed Instruments).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

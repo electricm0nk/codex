@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Robot(Large)",
+    "name": "Robot(Large)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Robot"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Tracks,0,Wheeled,0"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Expert=1,Warrior=1"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SAB",
+        "value": "Not subject to critical hits, ability damage, ability drain, or energy drain"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to death effects, and necromatic effects"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|STR|20"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|DEX|6"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|INT|12"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|WIS|10"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|CHA|8"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Robot"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon Empire"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "4"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115-123"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_races.lst",
+    "sha256": "8fee75693e58a6c677744b8baea192cdf1a4983d781594a28a99ad570f5f2172",
+    "line": 30,
+    "record_key": "Robot(Large)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

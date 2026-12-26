@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Boundless Realms ~ Lord of Light",
+    "name": "Boundless Realms / Lord of Light",
+    "description": "(6 CP). The base Magnitude of your Channeling attempts changes from (dice + Charisma modifier + user level) to [(dice + user level) x Charisma modifier] with respect to basic Channeling functions. This may be taken more than once, each time adding an additional (Cha Mod -1) to the multiplier. As a side effect, the total hit dice of undead that a negative energy channeler can control is similarly multiplied.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Boundless Realms ~ Lord of Light"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9i_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TheBoundlessRealms.MagnitudeTimes"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,The Boundless Realms ~ Sea of Light"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelPositiveMagnitudeNormal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). The base Magnitude of your Channeling attempts changes from (dice + Charisma modifier + user level) to [(dice + user level) x Charisma modifier] with respect to basic Channeling functions. This may be taken more than once, each time adding an additional (Cha Mod -1) to the multiplier. As a side effect, the total hit dice of undead that a negative energy channeler can control is similarly multiplied."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Channeling Tracker II"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelPositiveMagnitudeNormal|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 190,
+    "record_key": "The Boundless Realms ~ Lord of Light"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

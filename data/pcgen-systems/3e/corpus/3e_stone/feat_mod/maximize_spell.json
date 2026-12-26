@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Maximize Spell",
+    "name": "Maximize Spell",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Maximize Spell",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Elemental"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignfeats.lst",
+    "sha256": "949bc96ad9d0b79546470e66d40eab11cd0563cea8b61ca8ff2f27557044f857",
+    "line": 28,
+    "record_key": "CATEGORY=FEAT|Maximize Spell.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

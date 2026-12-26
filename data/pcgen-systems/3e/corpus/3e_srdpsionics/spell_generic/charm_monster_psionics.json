@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Charm Monster (Psionics)",
+    "name": "Charm Monster",
+    "description": "As charm person except not restricted by creature or size",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charm Monster (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "As charm person except not restricted by creature or size|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 372,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power makes a creature regard the manifester as his or her trusted friend and ally. If the creature is currently being threatened or attacked by the manifester or allies, however, he or she receives a +5 bonus on his or her saving throw. The power does not enable the manifester to control the charmed creature as if he or she was an automaton, but he or she perceives the manifester's words and actions in the most favorable way. The manifester can try to give the subject orders, but must win an opposed Charisma check to convince him or her to do anything he or she would not ordinarily do. (Retries are not allowed.) A charmed person never obeys suicidal or obviously harmful orders. Any act by the manifester or apparent allies that threatens the charmed creature breaks the power. The manifester does not need to be able to speak the subject's language to communicate with him or her.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charm Monster (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "As charm person except not restricted by creature or size|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power makes a creature regard the manifester as his or her trusted friend and ally. If the creature is currently being threatened or attacked by the manifester or allies, however, he or she receives a +5 bonus on his or her saving throw. The power does not enable the manifester to control the charmed creature as if he or she was an automaton, but he or she perceives the manifester's words and actions in the most favorable way. The manifester can try to give the subject orders, but must win an opposed Charisma check to convince him or her to do anything he or she would not ordinarily do. (Retries are not allowed.) A charmed person never obeys suicidal or obviously harmful orders. Any act by the manifester or apparent allies that threatens the charmed creature breaks the power. The manifester does not need to be able to speak the subject's language to communicate with him or her.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 55,
+    "record_key": "Charm Monster (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

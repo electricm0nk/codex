@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Defeater of the Immortal",
+    "name": "Defeater of the Immortal",
+    "description": "You have assisted in the slaying of the Dread Immortal, the mightiest single creature in the Surrounding Lands.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Reward"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must have slain the Dread Immortal."
+      },
+      {
+        "key": "SAB",
+        "value": "Resistance to Fire 5"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 bonus vs. energy drain attacks"
+      },
+      {
+        "key": "DESC",
+        "value": "You have assisted in the slaying of the Dread Immortal, the mightiest single creature in the Surrounding Lands."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.202"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 43,
+    "record_key": "Defeater of the Immortal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

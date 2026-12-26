@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Weird",
+    "name": "Weird",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Weird",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SUBSCHOOL",
+        "value": "Terror"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/schoolillusion_spells.lst",
+    "sha256": "9a38baa32b98960e33990c0ad91724784f33f99cf3a81848806fbaddf532b14c",
+    "line": 126,
+    "record_key": "Weird.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Feral Child",
+    "name": "Feral Child",
+    "description": "You were raised by wolves or other beasts in the wild",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Heritage"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You were raised by wolves or other beasts in the wild"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Intimidate|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.107"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_feats.lst",
+    "sha256": "3443861c8806365883103062070aaf3eb921be4aaac19e16cdf1cd7c2f52dbf3",
+    "line": 45,
+    "record_key": "Feral Child"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Charm",
+    "name": "Charm",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineDomainsandSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Boost Cha by +4 1/day. Activating is a free action. Cha increase lasts 1 minute."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Charm=1|Charm Person|Charm=2|Calm Emotions|Charm=3|Suggestion|Charm=4|Heroism|Charm=5|Charm Monster|Charm=6|Geas/Quest|Charm=7|Insanity|Charm=8|Demand|Charm=9|Dominate Monster"
+      }
+    ],
+    "description": "Boost Cha by +4 1/day. Activating is a free action. Cha increase lasts 1 minute."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 32,
+    "record_key": "Charm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:14Z",
+  "data": {
+    "key": "PCGen_SMC_Onyx_Gem_50",
+    "name": "Onyx (50 gp)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PCGen_SMC_Onyx_Gem_50"
+      },
+      {
+        "key": "TYPE",
+        "value": "MaterialComponent.Consumable.Gem"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "SPROP",
+        "value": "Create Greater Undead, Create Undead"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/pcgen/fantasy/pcgen_ogc_equip_spells.lst",
+    "sha256": "f99178643cc8d0ec98b9e61aa6374664c7361a2df47685e8a8c6a7a2f45e2316",
+    "line": 63,
+    "record_key": "PCGen_SMC_Onyx_Gem_50"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Tyranny ~ Aura of Despair",
+    "name": "Aura of Despair",
+    "description": "Beginning at 3rd level, a paladin of tyranny radiates a malign aura that causes enemies within 10 feet of him to take a -2 penalty on all saving throws. This ability otherwise functions identically to the paladin's aura of courage class feature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin of Tyranny ~ Aura of Despair"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.ClassFeatures.PaladinClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Beginning at 3rd level, a paladin of tyranny radiates a malign aura that causes enemies within 10 feet of him to take a -2 penalty on all saving throws. This ability otherwise functions identically to the paladin's aura of courage class feature."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 108,
+    "record_key": "Paladin of Tyranny ~ Aura of Despair"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

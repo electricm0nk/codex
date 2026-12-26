@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Arcane Archer",
+    "name": "Arcane Archer",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Arcane Archer",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "PRE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRECLASS:1,Arcane Archer=1],[!PRECLASS:1,TYPE.ArcaneArcher=1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "5,[PRETOTALAB:6],[PREABILITY:1,CATEGORY=FEAT,Point Blank Shot],[PREABILITY:1,CATEGORY=FEAT,Precise Shot],[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Longbow),Weapon Focus (Shortbow)],[PRESPELLTYPE:1,Arcane=1],[PREABILITY:1,CATEGORY=FEAT,TYPE.ArcherySchool]"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf%,Half-Elf"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_classes_prestige.lst",
+    "sha256": "a669d99c3178b62ac9e7af590de7702ec752a001bdd6a97d6264c76cf951cf00",
+    "line": 9,
+    "record_key": "CLASS:Arcane Archer.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

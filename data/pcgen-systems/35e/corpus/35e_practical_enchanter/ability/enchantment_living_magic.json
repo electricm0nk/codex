@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Enchantment ~ Living Magic",
+    "name": "Enchantment / Living Magic",
+    "description": "You may enchant living or undead creatures, including your own flesh and blood. This can also embed magic in words, ideas, songs, computer programs, and other intangible \"items\". Use-activated spells embedded in creatures are usually used by them at will or activate when triggered. Words are spoken, songs sung, and ideas concentrated on. You may transfer intangible items to other characters. The original character may still know the song, word, or idea, but it will no longer possess any power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enchantment ~ Living Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EnchantmentFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may enchant living or undead creatures, including your own flesh and blood. This can also embed magic in words, ideas, songs, computer programs, and other intangible \"items\". Use-activated spells embedded in creatures are usually used by them at will or activate when triggered. Words are spoken, songs sung, and ideas concentrated on. You may transfer intangible items to other characters. The original character may still know the song, word, or idea, but it will no longer possess any power."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 173,
+    "record_key": "Enchantment ~ Living Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Elfin Rope (150 ft)",
+    "name": "Elfin Rope (150 ft)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Elfin Rope, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charm"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.192"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Use Rope|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharmCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "This splendid rope has 8 HP, is DC 28 to break, and provides a +4 bonus on Use Rope, mostly because it never slips or comes unknotted when the user doesn't want it to, and does so when lightly shaken if he / she does. It also coils neatly and never tangles. The standard 150 Ft coil weighs 4 Lb."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 85,
+    "record_key": "Elfin Rope (150 ft)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Dragonscale",
+    "name": "Dragonscale",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Splint Mail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Suit.Standard.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "4500"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-4"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "30"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Damage reduction 10 vs. Dragon breath."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequiparmorshields.lst",
+    "sha256": "f65e223c87538228a291ed35332747d8e7c1f4a588c8b1a2299541d8df1ee204",
+    "line": 10,
+    "record_key": "Dragonscale"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "Strength of Margalthas",
+    "name": "Strength of Margalthas",
+    "description": "You are a living testimonial to the power of the Wayjik Demon Hunters of old. Centuries have not allowed the powers manifested by Baazberark through your ancestors to fade into oblivion.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf (Winter)"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "1"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a living testimonial to the power of the Wayjik Demon Hunters of old. Centuries have not allowed the powers manifested by Baazberark through your ancestors to fade into oblivion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_feats.lst",
+    "sha256": "1fbe506a09bd390ae8ee11a4a20e33ba69a7688eff36e6ce2662c54db23b9e92",
+    "line": 13,
+    "record_key": "Strength of Margalthas"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

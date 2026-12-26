@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Maakantu",
+    "name": "Maakantu",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Climb,30,Swim,30"
+      },
+      {
+        "key": "FACE",
+        "value": "20,5"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Knowledge (Nature),Move Silently,Wilderness Lore|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft|TL/2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Climb|Hide|Knowledge (Nature)|Listen|Move Silently|Spellcraft|Spot|Swim|Wilderness Lore"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Draconic|Druidic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon|Constrict|Improved Grab|Maakantu ~ Poison Sting|Maakantu ~ Spells|Scent"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Slashing.Piercing.Bludgeoning,*1,2d6|sting,Weapon.Natural.Melee.Slashing.Piercing.Bludgeoning,*1,1d8"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon:15"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "19,30"
+      },
+      {
+        "key": "CR",
+        "value": "13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_races.lst",
+    "sha256": "afe0cf76bf2f1c261044301a84e69a0736e04a19c3e57699e78e319d0f55a2f7",
+    "line": 23,
+    "record_key": "Maakantu"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

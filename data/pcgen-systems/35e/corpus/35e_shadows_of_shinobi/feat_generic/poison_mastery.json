@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Poison Mastery",
+    "name": "Poison Mastery",
+    "description": "You specialize in poisoning to your enemies during combat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Combat Expertise"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SneakAttackDice,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You specialize in poisoning to your enemies during combat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_feat.lst",
+    "sha256": "98926570b615c897aa30681af4b7f426f5f943600cfa8b3b913e7366502f2e00",
+    "line": 9,
+    "record_key": "Poison Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

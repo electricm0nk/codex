@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Default",
+      "category": "Internal"
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "RacialStatStr|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatDex|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatCon|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatInt|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatWis|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialStatCha|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities.lst",
+    "sha256": "2205eaf6fdb1e24eb3ad45f92056cbb63bdc19b1aa3cd18046d76631183c13eb",
+    "line": 8,
+    "record_key": "CATEGORY=Internal|Default.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

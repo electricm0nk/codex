@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dedicated",
+    "name": "Dedicated",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Dedicated",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_classes_base.lst",
+    "sha256": "acdca1d712f3242f34167e8e764152b6887c837a3f2d5defcae8b5e5326d4e5d",
+    "line": 26,
+    "record_key": "CLASS:Dedicated.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Arcane Eye",
+    "name": "Arcane Eye",
+    "description": "Invisible floating eye moves 30 ft./round.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Unlimited"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Magical sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Invisible floating eye moves 30 ft./round."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 149,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Invisible floating eye moves 30 feet/round.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 269,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster creates an invisible magical sensor that sends him or her visual information. The caster can create the arcane eye at any point he or she can see, but it can then travel outside the caster's line of sight without hindrance. The arcane eye travels 30 feet per round (300 feet per minute) if viewing an area ahead primarily looking at the floor or 10 feet per round (100 feet per minute) if examining the ceiling and walls as well as the floor ahead. The arcane eye sees exactly as the caster would see if he or she were there. The arcane eye can travel in any direction as long as the spell lasts. Solid barriers prevent the passage of an arcane eye, although it can pass through a space no smaller than 1 inch in diameter. The caster must concentrate to use the eye. If the caster does not concentrate, the eye is inert until the caster again concentrates.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Unlimited"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Magical sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Invisible floating eye moves 30 ft./round."
+      },
+      {
+        "key": "DESC",
+        "value": "Invisible floating eye moves 30 feet/round.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster creates an invisible magical sensor that sends him or her visual information. The caster can create the arcane eye at any point he or she can see, but it can then travel outside the caster's line of sight without hindrance. The arcane eye travels 30 feet per round (300 feet per minute) if viewing an area ahead primarily looking at the floor or 10 feet per round (100 feet per minute) if examining the ceiling and walls as well as the floor ahead. The arcane eye sees exactly as the caster would see if he or she were there. The arcane eye can travel in any direction as long as the spell lasts. Solid barriers prevent the passage of an arcane eye, although it can pass through a space no smaller than 1 inch in diameter. The caster must concentrate to use the eye. If the caster does not concentrate, the eye is inert until the caster again concentrates.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 17,
+    "record_key": "Arcane Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

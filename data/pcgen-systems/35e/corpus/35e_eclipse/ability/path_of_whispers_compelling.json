@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Whispers ~ Compelling",
+    "name": "Path of Whispers / Compelling",
+    "description": "(+6 CP, Requires Subliminal). Your art forces those exposed to it to behave in some fashion, ranging from joining a festival to starting a bloodbath. The user may provide a general direction, such as 'Riot!\" or 'Dance!\", but the details are up to the individuals affected.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Whispers ~ Compelling"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_6c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfWhispers"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Whispers ~ Subliminal"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Subliminal). Your art forces those exposed to it to behave in some fashion, ranging from joining a festival to starting a bloodbath. The user may provide a general direction, such as 'Riot!\" or 'Dance!\", but the details are up to the individuals affected."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 394,
+    "record_key": "Path of Whispers ~ Compelling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

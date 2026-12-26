@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "BB_TRP_GDGT_TIW",
+    "name": "Booby Trapped Gadget (Trigger Integrated Weapon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BB_TRP_GDGT_TIW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Alternate"
+      },
+      {
+        "key": "SPROP",
+        "value": "An integrated weapon is triggered and targets the unauthorized user"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 40,
+    "record_key": "BB_TRP_GDGT_TIW"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

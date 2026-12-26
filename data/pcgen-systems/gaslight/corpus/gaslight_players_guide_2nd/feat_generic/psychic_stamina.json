@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Psychic Stamina",
+    "name": "Psychic Stamina",
+    "description": "Your mental strength reinforces your physical endurance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psychic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Psychic Ability,Psychometabolism"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your mental strength reinforces your physical endurance."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|TL*(max(CON,WIS)-CON)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.332"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_special.lst",
+    "sha256": "0e68d49f2591e0c38c542cf5cb1ac2b33b068978fc32c685e60adec8ca202c69",
+    "line": 52,
+    "record_key": "Psychic Stamina"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

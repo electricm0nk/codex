@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Find Traps",
+    "name": "Find Traps",
+    "description": "You gain intuitive insight into the workings of traps. You can use the Awareness skill to detect traps just as a rogue can. In addition, you gain an insight bonus equal to one-half your caster level (maximum +5) on Awareness checks made to find traps while the spell is in effect. Note that Find Traps grants no ability to disable the traps that you may find.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Self"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Self"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain intuitive insight into the workings of traps. You can use the Awareness skill to detect traps just as a rogue can. In addition, you gain an insight bonus equal to one-half your caster level (maximum +5) on Awareness checks made to find traps while the spell is in effect. Note that Find Traps grants no ability to disable the traps that you may find."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 70,
+    "record_key": "Find Traps"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

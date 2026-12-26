@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Whirling Frenzy",
+    "name": "Whirling Frenzy",
+    "description": "%1 times/day (%2 rounds)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whirling Frenzy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageStrBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FrenzyACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FrenzyReflexBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Frenzied|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FrenzyEvasion|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times/day (%2 rounds)|RageTimes|RageDuration"
+      },
+      {
+        "key": "DESC",
+        "value": "Bonues while in Whirling Frenzy (STR +%1, AC +%2, Reflex +%3, Extra Attack with all attacks at -2 penalty)|RageStrBonus|FrenzyACBonus|FrenzyReflexBonus|PREVAREQ:FrenzyEvasion,0"
+      },
+      {
+        "key": "DESC",
+        "value": "Bonues while in Whirling Frenzy (STR +%1, AC +%2, Reflex +%3, Extra Attack with all attacks at -2 penalty, Evasion)|RageStrBonus|FrenzyACBonus|FrenzyReflexBonus|PREVARNEQ:FrenzyEvasion,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageStrBonus|RageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrenzyACBonus,FrenzyReflexBonus|RageBonus/2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Reflex|RageReflexBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|STR|RageStrBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|FrenzyACBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|ATTACKS|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|TOHIT|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Frenzied|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 62,
+    "record_key": "Whirling Frenzy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

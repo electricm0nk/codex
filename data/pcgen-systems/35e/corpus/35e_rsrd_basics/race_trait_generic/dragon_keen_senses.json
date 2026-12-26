@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Dragon ~ Keen Senses",
+    "name": "Keen Senses",
+    "description": "A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon ~ Keen Senses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DragonRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LowLightDistance|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1614,
+    "record_key": "Dragon ~ Keen Senses"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

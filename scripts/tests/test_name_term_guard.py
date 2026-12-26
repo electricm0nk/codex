@@ -111,6 +111,50 @@ class AllowedPath(unittest.TestCase):
         self.assertEqual(guard.scan_diff(stream.split("commit bbbb")[0], HASHES), [])
 
 
+class AllowedPathFile(unittest.TestCase):
+    """The operator ruling of 2026-12-26: exact files of the parked system data, by path hash, read from a file."""
+
+    def diff(self, path):
+        return f"diff --git a/{path} b/{path}\n--- /dev/null\n+++ b/{path}\n@@ -0,0 +1 @@\n+row {WORD}\n"
+
+    def test_the_hash_file_is_read_and_a_bad_line_is_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "allowed.txt"
+            f.write_text(f"# ruling\n{sha('data/pcgen-systems/x/a.json')}\n\n")
+            self.assertEqual(guard.load_allowed_paths(f), {sha("data/pcgen-systems/x/a.json")})
+            f.write_text("data/pcgen-systems/x/a.json\n")
+            with self.assertRaises(ValueError):
+                guard.load_allowed_paths(f)
+            self.assertEqual(guard.load_allowed_paths(Path(d) / "missing.txt"), set())
+
+    def test_an_allowed_system_file_passes_and_the_same_word_in_any_other_system_path_fails(self):
+        allowed = "data/pcgen-systems/35e/corpus/35e_x/ability/one.json"
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "allowed.txt"
+            f.write_text(f"# ruling\n{sha(allowed)}\n")
+            old = guard.ALLOWED_PATH_HASHES
+            guard.ALLOWED_PATH_HASHES = old | guard.load_allowed_paths(f)
+            self.addCleanup(setattr, guard, "ALLOWED_PATH_HASHES", old)
+        self.assertEqual(guard.scan_diff(self.diff(allowed), HASHES), [])
+        for other in ("data/pcgen-systems/35e/corpus/35e_x/ability/two.json",
+                      "data/pcgen-systems/35e/corpus/35e_x/feat_generic/one.json",
+                      "data/pcgen-systems/3e/corpus/3e_x/ability/one.json",
+                      "data/pcgen-systems/35e/corpus/35e_x/ability/one.json.bak"):
+            self.assertEqual(len(guard.scan_diff(self.diff(other), HASHES)), 1, other)
+
+    def test_the_repo_list_names_only_exact_tracked_system_files(self):
+        listed = guard.load_allowed_paths(HERE.parent / "name_term_allowed_path_hashes.txt")
+        self.assertTrue(listed)
+        self.assertTrue(listed <= guard.ALLOWED_PATH_HASHES)
+        tracked = subprocess.run(["git", "ls-files", "data/pcgen-systems"], cwd=HERE.parent.parent,
+                                 capture_output=True, text=True, check=True).stdout.splitlines()
+        by_hash = {sha(p): p for p in tracked}
+        self.assertEqual(listed - set(by_hash), set(), "a listed hash is not a tracked file under data/pcgen-systems")
+        some = by_hash[sorted(listed)[0]]
+        self.assertEqual(guard.scan_diff(self.diff(some), HASHES), [])
+        self.assertEqual(len(guard.scan_diff(self.diff(some + "x"), HASHES)), 1)
+
+
 class TokenShapes(unittest.TestCase):
     def test_token_shapes_hit_without_echoing_the_token(self):
         for prefix in ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"):

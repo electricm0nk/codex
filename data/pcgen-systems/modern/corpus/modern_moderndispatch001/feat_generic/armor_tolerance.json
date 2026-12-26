@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:04Z",
+  "data": {
+    "key": "Armor Tolerance",
+    "name": "Armor Tolerance",
+    "description": "Even the heaviest armor feels light and natural to you",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Armor Proficiency (Light)"
+      },
+      {
+        "key": "DESC",
+        "value": "Even the heaviest armor feels light and natural to you"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|MAXDEX|-1|PREMULT:1,[PREEQUIP:2,TYPE=Armor,TYPE=Light],[PREMULT:2,[PREEQUIP:2,TYPE=Armor,TYPE=Medium],[PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)]],[PREMULT:2,[PREEQUIP:2,TYPE=Armor,TYPE=Heavy],[PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)]]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_feats.lst",
+    "sha256": "01c06867abd0bbb55a2783eece71ae1c4517f871adbbe83948ab8b3820b935e1",
+    "line": 8,
+    "record_key": "Armor Tolerance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

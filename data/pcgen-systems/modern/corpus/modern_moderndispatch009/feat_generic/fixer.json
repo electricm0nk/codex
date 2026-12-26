@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:15Z",
+  "data": {
+    "key": "Fixer",
+    "name": "Fixer",
+    "description": "If the most powerful person is the one with the most friends then you are a powerful person indeed.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Charismatic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Speed Dial,Well Connected"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,9"
+      },
+      {
+        "key": "DESC",
+        "value": "If the most powerful person is the one with the most friends then you are a powerful person indeed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/009_talking_bout_my_reputation/moderndispatch009_feats.lst",
+    "sha256": "779e229dc50d542284402b9a2b8e829b2c7415114eebf756a06218053279e293",
+    "line": 8,
+    "record_key": "Fixer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Dimension Door (Litter Brute)",
+    "name": "Dimension Door (Litter Brute)",
+    "description": "Remove its essence from the objects that form its body, dropping them wherever they happen to land, reconstructing its body from garbage and refuse there (assuming enough raw material exists in the target location).",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dimension Door"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Teleporting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "500"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Personal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      },
+      {
+        "key": "DESC",
+        "value": "Remove its essence from the objects that form its body, dropping them wherever they happen to land, reconstructing its body from garbage and refuse there (assuming enough raw material exists in the target location)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_spells.lst",
+    "sha256": "01e159d1e0d20e1b77220838144c642d9e226e2a9299357aa0a76254d152ca71",
+    "line": 6,
+    "record_key": "Dimension Door (Litter Brute)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

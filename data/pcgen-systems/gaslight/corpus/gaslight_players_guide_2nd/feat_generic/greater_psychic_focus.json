@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Greater Psychic Focus",
+    "name": "Greater Psychic Focus",
+    "description": "Your psychic skills within a particular talent are more potent than normal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psychic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Psychic Ability,Psychic Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "Your psychic skills within a particular talent are more potent than normal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.330"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_special.lst",
+    "sha256": "0e68d49f2591e0c38c542cf5cb1ac2b33b068978fc32c685e60adec8ca202c69",
+    "line": 39,
+    "record_key": "Greater Psychic Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

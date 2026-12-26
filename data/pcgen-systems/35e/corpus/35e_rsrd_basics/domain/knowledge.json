@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Knowledge",
+    "name": "Knowledge",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Knowledge"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SCHOOL.Divination|1|PRERULE:1,SYS_DOMAIN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellListI"
+      },
+      {
+        "key": "DESC",
+        "value": "All knowledge skills are class skills.  You cast divinations at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Knowledge=1|Detect Secret Doors|Knowledge=2|Detect Thoughts|Knowledge=3|Clairaudience/Clairvoyance|Knowledge=4|Divination|Knowledge=5|True Seeing|Knowledge=6|Find the Path|Knowledge=7|Legend Lore|Knowledge=8|Discern Location|Knowledge=9|Foresight"
+      }
+    ],
+    "description": "All knowledge skills are class skills.  You cast divinations at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 16,
+    "record_key": "Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,370 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Titan",
+    "name": "Titan",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "60"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterst"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 209,
+        "head": "CLASS:Titan",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Titan"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Outsider"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "CLASS:Titan",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 212,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Cleric"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 214,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_classes_creature_specific.lst",
+    "sha256": "7471ffdaac4d1c72c0e0dd6c29c3c83fcf25a7b0b7679bd85523b5a1678053f9",
+    "line": 207,
+    "record_key": "Titan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

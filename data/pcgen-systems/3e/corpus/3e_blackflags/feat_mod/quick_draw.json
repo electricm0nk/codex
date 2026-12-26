@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Quick Draw",
+    "name": "Quick Draw",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Quick Draw",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Panache"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_feats.lst",
+    "sha256": "2df3cba23377a9922d6e6b79e01c664537493a9101dec2d8b7c58be5d0c942da",
+    "line": 33,
+    "record_key": "CATEGORY=FEAT|Quick Draw.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

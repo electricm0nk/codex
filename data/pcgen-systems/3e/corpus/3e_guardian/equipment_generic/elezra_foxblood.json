@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:33Z",
+  "data": {
+    "key": "Elezra (Foxblood)",
+    "name": "Elezra (Foxblood)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable.Healing"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardianequip.lst",
+    "sha256": "f3e037b32d696093fe98319738dc73b3f7af96cfcd959215cddc8c413cc86f34",
+    "line": 7,
+    "record_key": "Elezra (Foxblood)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

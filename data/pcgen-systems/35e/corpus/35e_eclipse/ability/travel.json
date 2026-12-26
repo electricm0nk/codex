@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Travel ~ Eclipse",
+    "name": "Travel",
+    "description": "(3 CP). Travel grants the ability to move unhindered by a particular type of natural terrain, such as forest, mountain, tundra, or even asteroid field. It reduces travel time by 25%% in that terrain for the character, but does not add to melee-scale movement.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Travel ~ Eclipse"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Travel_1a_Travel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Travel grants the ability to move unhindered by a particular type of natural terrain, such as forest, mountain, tundra, or even asteroid field. It reduces travel time by 25%% in that terrain for the character, but does not add to melee-scale movement."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 837,
+    "record_key": "Travel ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

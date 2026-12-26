@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Reputation",
+    "name": "Reputation",
+    "description": "Score %1 (6 CP). Reputation means the character is widely known, at least in certain circles, for his or her skills, talents, or deeds. Describe what he or she is known for - and to which groups. The Game Master may simply note the reputation and apply it when appropriate. If a mechanic is desired, NPC's in the affected group make an (Int + Rep Score) check at DC 20 to have heard of the character. A characters base score is equal to his or her (level/3) If an NPC is aware of a character's reputation, the character may gain - or suffer - a modifier of up to + or -5 on relevant social skill checks. A reputation as a criminal mastermind rarely helps with city guards, but is often useful on the street.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReputationScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReputationScoreLevel|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Score %1|ReputationScore"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Reputation means the character is widely known, at least in certain circles, for his or her skills, talents, or deeds. Describe what he or she is known for - and to which groups. The Game Master may simply note the reputation and apply it when appropriate. If a mechanic is desired, NPC's in the affected group make an (Int + Rep Score) check at DC 20 to have heard of the character. A characters base score is equal to his or her (level/3) If an NPC is aware of a character's reputation, the character may gain - or suffer - a modifier of up to + or -5 on relevant social skill checks. A reputation as a criminal mastermind rarely helps with city guards, but is often useful on the street."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScoreLevel|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|floor((TL/3)+(0.500001))|PREVAREQ:ReputationScoreLevel,1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 652,
+    "record_key": "Reputation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

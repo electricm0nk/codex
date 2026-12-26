@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:26:29Z",
+  "data": {
+    "key": "Vestigial Arms",
+    "name": "Vestigial Arms",
+    "description": "A creature with this Defect has exceptionally weak arms and hands, greatly reducing their effectiveness for tasks like wielding weapons or opening jars. Examples include most Tyrannosaurus Rexes and many women.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Defect.SpecialQaulity.Weakness.General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "One or more arms or forelimbs."
+      },
+      {
+        "key": "SAB",
+        "value": "Vestigial Arms"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature with this Defect has exceptionally weak arms and hands, greatly reducing their effectiveness for tasks like wielding weapons or opening jars. Examples include most Tyrannosaurus Rexes and many women."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Defect Bonus Feats"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefectCount|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats_defects.lst",
+    "sha256": "9f59fee8efaa4aefb58e822f820366d6f9e9eecf100cdf7b3a4d89387e5c52a8",
+    "line": 68,
+    "record_key": "Vestigial Arms"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

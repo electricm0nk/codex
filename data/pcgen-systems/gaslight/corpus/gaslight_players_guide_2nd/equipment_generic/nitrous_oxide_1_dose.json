@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Nitrous Oxide (1 dose)",
+    "name": "Nitrous Oxide (1 dose)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.224"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_equipment.lst",
+    "sha256": "cfdffbfa8fca14ed9bf53d8eef30f38b1f505fa7d95e3f38e3df6ea613183888",
+    "line": 123,
+    "record_key": "Nitrous Oxide (1 dose)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Coeurstaw",
+    "name": "Coeurstaw",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Good,Law,War|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|White war-horse on a purple background, or a sun-shaped shield"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Divine Knight, God of Thwarted Love, Light-Bringer, Noble Light, Protector of Pilgrims"
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Paladins, knights, honorable warriors, soldiers, eunuchs, and arms masters"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Lance"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 9,
+    "record_key": "Coeurstaw"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

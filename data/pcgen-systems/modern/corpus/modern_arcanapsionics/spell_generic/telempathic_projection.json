@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Telempathic Projection",
+    "name": "Telempathic Projection",
+    "description": "Modify the subject's emotions",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Telepath=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Charisma"
+      },
+      {
+        "key": "COMPS",
+        "value": "Visual"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaPsionics"
+      },
+      {
+        "key": "DESC",
+        "value": "Modify the subject's emotions"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_powers.lst",
+    "sha256": "40f689850091b47e1f58d0bb37bac3cbae4030e8d85700c23590bfd1ca123e23",
+    "line": 40,
+    "record_key": "Telempathic Projection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

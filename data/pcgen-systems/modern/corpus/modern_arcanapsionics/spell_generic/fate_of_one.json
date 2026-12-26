@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Fate of One",
+    "name": "Fate of One",
+    "description": "Reroll a failed roll",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Telepath=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Wisdom"
+      },
+      {
+        "key": "COMPS",
+        "value": "Mental, Visual"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaPsionics"
+      },
+      {
+        "key": "DESC",
+        "value": "Reroll a failed roll"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_powers.lst",
+    "sha256": "40f689850091b47e1f58d0bb37bac3cbae4030e8d85700c23590bfd1ca123e23",
+    "line": 18,
+    "record_key": "Fate of One"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

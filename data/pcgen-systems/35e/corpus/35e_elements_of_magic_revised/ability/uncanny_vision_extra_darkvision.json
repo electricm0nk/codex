@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Uncanny Vision (Extra Darkvision)",
+    "name": "Uncanny Vision (Extra Darkvision)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ModerateBoon"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVISION",
+        "value": "1,Low-Light Vision=ANY"
+      },
+      {
+        "key": "PREVISION",
+        "value": "1,Darkvision=30"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uncanny Vision Output"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Darkvision|30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_abilities.lst",
+    "sha256": "596482a0d76e4846805f81fd323b656ae14834548b2832a3fb36a8f27f8fc832",
+    "line": 36,
+    "record_key": "Uncanny Vision (Extra Darkvision)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

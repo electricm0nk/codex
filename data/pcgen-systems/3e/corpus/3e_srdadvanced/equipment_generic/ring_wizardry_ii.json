@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Ring (Wizardry II)",
+    "name": "Ring (Wizardry II)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ring of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "40000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "RING"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsrings"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCASTMULT|TYPE=Arcane;LEVEL=2|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_rings.lst",
+    "sha256": "a5945b1629260ce4545e7c95dd38cbf56b54c71829cbfb5af05aa1e6ea61fa47",
+    "line": 42,
+    "record_key": "Ring (Wizardry II)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

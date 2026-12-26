@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Break Enchantment",
+    "name": "Break Enchantment",
+    "description": "Frees subjects from enchantments, alterations, curses, and petrification.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL) creatures, all within 30 ft. of each other"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Frees subjects from enchantments, alterations, curses, and petrification."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 156,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Frees subjects from enchantments, alterations, curses, and petrification.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 276,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell frees creatures from enchantments, transmutations, curses, and petrification (as well as other magical transformations). Break enchantment can reverse even an instantaneous effect. For each such effect, the caster makes a check of 1d20 + caster level (maximum +10) against a DC of 11 + caster level of the effect. Success means that the creature is free of the spell, curse, or effect. For cursed magic items, the DC is 25. If the effect comes from some permanent magic item break enchantment does not remove the curse from the item but merely frees the victim from the item's effects, leaving the item cursed. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to (CASTERLEVEL) creatures, all within 30 ft. of each other"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Frees subjects from enchantments, alterations, curses, and petrification."
+      },
+      {
+        "key": "DESC",
+        "value": "Frees subjects from enchantments, alterations, curses, and petrification.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell frees creatures from enchantments, transmutations, curses, and petrification (as well as other magical transformations). Break enchantment can reverse even an instantaneous effect. For each such effect, the caster makes a check of 1d20 + caster level (maximum +10) against a DC of 11 + caster level of the effect. Success means that the creature is free of the spell, curse, or effect. For cursed magic items, the DC is 25. If the effect comes from some permanent magic item break enchantment does not remove the curse from the item but merely frees the victim from the item's effects, leaving the item cursed. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 24,
+    "record_key": "Break Enchantment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

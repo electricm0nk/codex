@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Calling Cards (100)",
+    "name": "Calling Cards (100)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Psionic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "27"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOrganizations"
+      },
+      {
+        "key": "SPROP",
+        "value": "These cards are psychically attuned to the person whose name is printed on the front, and allow anyone who holds the card to make a \"psychic phone call\" to that person twice per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_organizations.lst",
+    "sha256": "d87308f7351cc476b1d9461b4e2f58e6bca80cb36c24392071de2c4ba89d93c1",
+    "line": 10,
+    "record_key": "Calling Cards (100)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

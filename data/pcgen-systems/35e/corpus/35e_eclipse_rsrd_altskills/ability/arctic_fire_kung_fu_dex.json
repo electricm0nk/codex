@@ -1,0 +1,324 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Arctic Fire Kung Fu (Dex)",
+    "name": "Arctic Fire Kung Fu (Dex)",
+    "description": "This fantastic form allows its users to summon up an aura of flame or to suck the heat away from an opponent, freezing them into a block of ice. While power-intensive, it can be very useful against foes resistant to normal attacks. &nl; [Requires] Improved Unarmed Strike or equivalent point buy. Variants built around using a sword, with an \"unarmed kata\" available later, may also be permitted. &nl; [Basic Techniques] Strike, Power 4 (1d12 unarmed, 1d12+2 with longsword weapon kata) and Defenses 3 &nl; [Advanced Techniques] Instant Stand, Mighty Blow, Weapon Kata (Longsword) and Reach &nl; [Occult Techniques] Inner Strength, Wrath (fire damage) and Paralyze (freezing cold entraps opponents in ice)",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This fantastic form allows its users to summon up an aura of flame or to suck the heat away from an opponent, freezing them into a block of ice. While power-intensive, it can be very useful against foes resistant to normal attacks. &nl; [Requires] Improved Unarmed Strike or equivalent point buy. Variants built around using a sword, with an \"unarmed kata\" available later, may also be permitted. &nl; [Basic Techniques] Strike, Power 4 (1d12 unarmed, 1d12+2 with longsword weapon kata) and Defenses 3 &nl; [Advanced Techniques] Instant Stand, Mighty Blow, Weapon Kata (Longsword) and Reach &nl; [Occult Techniques] Inner Strength, Wrath (fire damage) and Paralyze (freezing cold entraps opponents in ice)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 3)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Instant Stand)"
+          },
+          {
+            "key": "DESC",
+            "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Mighty Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Weapon Kata (Longsword)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Weapon Kata (Longsword))"
+          },
+          {
+            "key": "DESC",
+            "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Reach)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 40,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Inner Strength)"
+          },
+          {
+            "key": "DESC",
+            "value": "Wrath|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Wrath)"
+          },
+          {
+            "key": "DESC",
+            "value": "Paralyze|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Paralyze)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 34,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 3)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Instant Stand)"
+          },
+          {
+            "key": "DESC",
+            "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Mighty Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Weapon Kata (Longsword)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Weapon Kata (Longsword))"
+          },
+          {
+            "key": "DESC",
+            "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Reach)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Inner Strength)"
+          },
+          {
+            "key": "DESC",
+            "value": "Wrath|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Wrath)"
+          },
+          {
+            "key": "DESC",
+            "value": "Paralyze|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Paralyze)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This fantastic form allows its users to summon up an aura of flame or to suck the heat away from an opponent, freezing them into a block of ice. While power-intensive, it can be very useful against foes resistant to normal attacks. &nl; [Requires] Improved Unarmed Strike or equivalent point buy. Variants built around using a sword, with an \"unarmed kata\" available later, may also be permitted. &nl; [Basic Techniques] Strike, Power 4 (1d12 unarmed, 1d12+2 with longsword weapon kata) and Defenses 3 &nl; [Advanced Techniques] Instant Stand, Mighty Blow, Weapon Kata (Longsword) and Reach &nl; [Occult Techniques] Inner Strength, Wrath (fire damage) and Paralyze (freezing cold entraps opponents in ice)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Power 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ BC (Defenses 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Instant Stand|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Instant Stand)"
+      },
+      {
+        "key": "DESC",
+        "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Mighty Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "Weapon Kata (Longsword)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Weapon Kata (Longsword))"
+      },
+      {
+        "key": "DESC",
+        "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ AC (Reach)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Inner Strength)"
+      },
+      {
+        "key": "DESC",
+        "value": "Wrath|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Wrath)"
+      },
+      {
+        "key": "DESC",
+        "value": "Paralyze|PREABILITY:1,CATEGORY=Special Ability,MA ~ Artic Fire Kung Fu ~ OC (Paralyze)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 34,
+    "record_key": "Arctic Fire Kung Fu (Dex)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

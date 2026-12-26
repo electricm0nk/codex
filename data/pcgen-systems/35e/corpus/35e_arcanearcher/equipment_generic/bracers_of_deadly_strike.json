@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Bracers of Deadly Strike",
+    "name": "Bracers of Deadly Strike",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Bracer"
+      },
+      {
+        "key": "COST",
+        "value": "50000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Bow|CRITRANGEDOUBLE|1|TYPE=NonStackingCrit"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Bow|CRITMULTADD|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_equip.lst",
+    "sha256": "194294e0257cc0185bbef4553dcb15206b9045723a868c63c24e2977e579934b",
+    "line": 32,
+    "record_key": "Bracers of Deadly Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

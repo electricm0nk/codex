@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Infamy Reputation Modificator",
+    "name": "Infamy Reputation Modificator",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "This can be used to change the Reputation because of Infamy relevant actions. If you have more than 10 this can be applied multiple times."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|Reputation|%CHOICE|PREABILITY:1,CATEGORY=FEAT,Infamy"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=-10|MAX=10|TITLE=Infamy Reputation modification"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_templates.lst",
+    "sha256": "59fa2fb16df97ac90d962a980e61fb7583524a113eeb859cb84fc6fa0d2b39c6",
+    "line": 7,
+    "record_key": "Infamy Reputation Modificator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

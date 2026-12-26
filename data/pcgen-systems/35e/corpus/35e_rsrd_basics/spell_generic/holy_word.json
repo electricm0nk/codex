@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Holy Word",
+    "name": "Holy Word",
+    "description": "Kills, paralyzes, blinds, or deafens nongood subjects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Good=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Good|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "40 ft."
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nongood creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, paralyzes, blinds, or deafens nongood subjects.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1025,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Any nongood creature within the area that hears the holy word suffers the following ill effects. &nl;HD / Effect &nl;Equal to caster level &pipe;Deafened &nl;Up to caster level &pipe;-1 Blinded, deafened &nl;Up to caster level &pipe;-5 Paralyzed, blinded, deafened &nl;Up to caster level &pipe;-10 Killed, paralyzed, blinded, deafened &nl;The effects are cumulative and concurrent. No saving throw is allowed against these effects. &nl;Deafened: The creature is deafened for 1d4 rounds. &nl;Blinded: The creature is blinded for 2d4 rounds. &nl;Paralyzed: The creature is paralyzed and helpless for 1d10 minutes. &nl;Killed: Living creatures die. Undead creatures are destroyed. &nl;Furthermore, if you are on your home plane when you cast this spell, nongood extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the holy word. The banishment effect allows a Will save [at a -4 penalty] to negate. Creatures whose HD exceed your caster level are unaffected by holy word.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Good=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Good|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "40 ft."
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nongood creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, paralyzes, blinds, or deafens nongood subjects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Any nongood creature within the area that hears the holy word suffers the following ill effects. &nl;HD / Effect &nl;Equal to caster level &pipe;Deafened &nl;Up to caster level &pipe;-1 Blinded, deafened &nl;Up to caster level &pipe;-5 Paralyzed, blinded, deafened &nl;Up to caster level &pipe;-10 Killed, paralyzed, blinded, deafened &nl;The effects are cumulative and concurrent. No saving throw is allowed against these effects. &nl;Deafened: The creature is deafened for 1d4 rounds. &nl;Blinded: The creature is blinded for 2d4 rounds. &nl;Paralyzed: The creature is paralyzed and helpless for 1d10 minutes. &nl;Killed: Living creatures die. Undead creatures are destroyed. &nl;Furthermore, if you are on your home plane when you cast this spell, nongood extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the holy word. The banishment effect allows a Will save [at a -4 penalty] to negate. Creatures whose HD exceed your caster level are unaffected by holy word.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 279,
+    "record_key": "Holy Word"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Companion ~ Eclipse",
+    "name": "Companion ~ Eclipse",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTSKILLPTS",
+        "value": "0"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 401,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Character Points For Companions"
+          }
+        ]
+      },
+      {
+        "line": 402,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+    "sha256": "1f1c679cb9451b0730f8a154d25eefdd335a0d0addc15407ebe52e8a74524f7e",
+    "line": 400,
+    "record_key": "Companion ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

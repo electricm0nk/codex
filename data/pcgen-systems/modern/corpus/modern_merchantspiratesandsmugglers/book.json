@@ -1,0 +1,155 @@
+{
+  "campaign": "RPGObjects - Blood and Space - Merchants Pirates and Smugglers",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_classes_advanced.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_classes_prestige.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_equip_armor.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_equip_drug.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_equip.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats_mods.lst",
+      "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_abilities.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_merchantspiratesandsmugglers",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 45,
+      "pcgen": 45
+    },
+    "feat": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 10,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 101,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "MSRD - Future",
+      "path": "modern/wizards_of_the_coast/msrd/future/msrd_future.pcc",
+      "status": "campaign:modern_msrd_future"
+    },
+    {
+      "campaign": "Future - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics.pcc",
+      "status": "held:modern_futurebasics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers.pcc",
+  "rows": {
+    "mod_rows_as_records": 37,
+    "mod_rows_merged": 7,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "merchantspiratesandsmugglers_classes_advanced.lst:11",
+        "merchantspiratesandsmugglers_classes_advanced.lst:12",
+        "merchantspiratesandsmugglers_classes_advanced.lst:13",
+        "merchantspiratesandsmugglers_classes_advanced.lst:14",
+        "merchantspiratesandsmugglers_classes_advanced.lst:16",
+        "merchantspiratesandsmugglers_classes_advanced.lst:17",
+        "merchantspiratesandsmugglers_classes_advanced.lst:18",
+        "merchantspiratesandsmugglers_classes_advanced.lst:19",
+        "merchantspiratesandsmugglers_classes_advanced.lst:20",
+        "merchantspiratesandsmugglers_classes_advanced.lst:21",
+        "merchantspiratesandsmugglers_classes_advanced.lst:22",
+        "merchantspiratesandsmugglers_classes_advanced.lst:30",
+        "merchantspiratesandsmugglers_classes_advanced.lst:31",
+        "merchantspiratesandsmugglers_classes_advanced.lst:32",
+        "merchantspiratesandsmugglers_classes_advanced.lst:33",
+        "merchantspiratesandsmugglers_classes_advanced.lst:34",
+        "merchantspiratesandsmugglers_classes_advanced.lst:35",
+        "merchantspiratesandsmugglers_classes_advanced.lst:36",
+        "merchantspiratesandsmugglers_classes_advanced.lst:37",
+        "merchantspiratesandsmugglers_classes_advanced.lst:38",
+        "merchantspiratesandsmugglers_classes_advanced.lst:39",
+        "merchantspiratesandsmugglers_classes_advanced.lst:48",
+        "merchantspiratesandsmugglers_classes_advanced.lst:50",
+        "merchantspiratesandsmugglers_classes_advanced.lst:51",
+        "merchantspiratesandsmugglers_classes_advanced.lst:52",
+        "merchantspiratesandsmugglers_classes_advanced.lst:53",
+        "merchantspiratesandsmugglers_classes_advanced.lst:54",
+        "merchantspiratesandsmugglers_classes_advanced.lst:55",
+        "merchantspiratesandsmugglers_classes_advanced.lst:56",
+        "merchantspiratesandsmugglers_classes_advanced.lst:64",
+        "merchantspiratesandsmugglers_classes_advanced.lst:65",
+        "merchantspiratesandsmugglers_classes_advanced.lst:66",
+        "merchantspiratesandsmugglers_classes_advanced.lst:67",
+        "merchantspiratesandsmugglers_classes_advanced.lst:68",
+        "merchantspiratesandsmugglers_classes_advanced.lst:69",
+        "merchantspiratesandsmugglers_classes_advanced.lst:70",
+        "merchantspiratesandsmugglers_classes_prestige.lst:12",
+        "merchantspiratesandsmugglers_classes_prestige.lst:14",
+        "merchantspiratesandsmugglers_classes_prestige.lst:15",
+        "merchantspiratesandsmugglers_classes_prestige.lst:16"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "merchantspiratesandsmugglers_classes_advanced.lst:27",
+        "merchantspiratesandsmugglers_classes_advanced.lst:29",
+        "merchantspiratesandsmugglers_classes_advanced.lst:44",
+        "merchantspiratesandsmugglers_classes_advanced.lst:46",
+        "merchantspiratesandsmugglers_classes_advanced.lst:61",
+        "merchantspiratesandsmugglers_classes_advanced.lst:63",
+        "merchantspiratesandsmugglers_classes_advanced.lst:7",
+        "merchantspiratesandsmugglers_classes_advanced.lst:9",
+        "merchantspiratesandsmugglers_classes_prestige.lst:10",
+        "merchantspiratesandsmugglers_classes_prestige.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 158
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_merchantspiratesandsmugglers -path '*_mod/*.json' | wc -l",
+      "what": "37 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "merchantspiratesandsmugglers_feats_mods.lst"
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "campaign": "Sagaborn Roleplaying System",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "_universal/races.lst"
+    ],
+    "not_enumerated": [
+      "srs__align.lst",
+      "srs__datacontrols.lst",
+      "srs__saves.lst",
+      "srs__sizes.lst",
+      "srs__stats.lst",
+      "srs_abilitycategories.lst",
+      "srs_companionmods.lst",
+      "srs_kits.lst",
+      "srs_profs_armor.lst",
+      "srs_profs_shield.lst",
+      "srs_profs_weapon.lst"
+    ],
+    "not_ingested": {
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__align.lst": {
+        "rows": 11,
+        "tag": "ALIGNMENT"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__datacontrols.lst": {
+        "rows": 34,
+        "tag": "DATACONTROL"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__saves.lst": {
+        "rows": 3,
+        "tag": "SAVE"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__sizes.lst": {
+        "rows": 71,
+        "tag": "SIZE"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__stats.lst": {
+        "rows": 6,
+        "tag": "STAT"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilitycategories.lst": {
+        "rows": 21,
+        "tag": "ABILITYCATEGORY"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_companionmods.lst": {
+        "rows": 34,
+        "tag": "COMPANIONMOD"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_kits.lst": {
+        "rows": 0,
+        "tag": "KIT"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_armor.lst": {
+        "rows": 12,
+        "tag": "ARMORPROF"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_shield.lst": {
+        "rows": 3,
+        "tag": "SHIELDPROF"
+      },
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_weapon.lst": {
+        "rows": 32,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__align.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__datacontrols.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__saves.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__stats.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__sizes.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilitycategories.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_classes.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equip.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_languages.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_races.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_weapon.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_shield.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_armor.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_companionmods.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equipmods.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_feats.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_kits.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_templates.lst"
+    ],
+    "read_as_windows_1252": [
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+      "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst"
+    ]
+  },
+  "game_mode": "Sagaborn",
+  "generated_by": "scripts/book_lane.py",
+  "id": "sagaborn_rpg_sagaborn",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 177,
+      "pcgen": 177
+    },
+    "class": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 96,
+      "pcgen": 96
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "language": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "monster": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "race": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "skill": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "spell": {
+      "excluded": {},
+      "held": 216,
+      "pcgen": 216
+    },
+    "template": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 5,
+    "pi_review": "not needed",
+    "records_processed": 543,
+    "records_redacted": 7,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "INCLUDESBOOKTYPE=Core Rules[Sagaborn - Sagaborn Roleplaying System]",
+      "path": null,
+      "reason": "not in the pinned data",
+      "status": "excluded"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 59,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "srs_classes.lst:100",
+        "srs_classes.lst:102",
+        "srs_classes.lst:11",
+        "srs_classes.lst:113",
+        "srs_classes.lst:114",
+        "srs_classes.lst:115",
+        "srs_classes.lst:116",
+        "srs_classes.lst:117",
+        "srs_classes.lst:118",
+        "srs_classes.lst:120",
+        "srs_classes.lst:122",
+        "srs_classes.lst:123",
+        "srs_classes.lst:124",
+        "srs_classes.lst:125",
+        "srs_classes.lst:126",
+        "srs_classes.lst:127",
+        "srs_classes.lst:128",
+        "srs_classes.lst:129",
+        "srs_classes.lst:13",
+        "srs_classes.lst:14",
+        "srs_classes.lst:140",
+        "srs_classes.lst:141",
+        "srs_classes.lst:142",
+        "srs_classes.lst:143",
+        "srs_classes.lst:144",
+        "srs_classes.lst:145",
+        "srs_classes.lst:147",
+        "srs_classes.lst:148",
+        "srs_classes.lst:149",
+        "srs_classes.lst:15",
+        "srs_classes.lst:158",
+        "srs_classes.lst:159",
+        "srs_classes.lst:16",
+        "srs_classes.lst:160",
+        "srs_classes.lst:161",
+        "srs_classes.lst:162",
+        "srs_classes.lst:164",
+        "srs_classes.lst:165",
+        "srs_classes.lst:17",
+        "srs_classes.lst:19",
+        "srs_classes.lst:21",
+        "srs_classes.lst:22",
+        "srs_classes.lst:24",
+        "srs_classes.lst:33",
+        "srs_classes.lst:34",
+        "srs_classes.lst:35",
+        "srs_classes.lst:36",
+        "srs_classes.lst:37",
+        "srs_classes.lst:39",
+        "srs_classes.lst:47",
+        "srs_classes.lst:48",
+        "srs_classes.lst:49",
+        "srs_classes.lst:50",
+        "srs_classes.lst:52",
+        "srs_classes.lst:64",
+        "srs_classes.lst:65",
+        "srs_classes.lst:66",
+        "srs_classes.lst:67",
+        "srs_classes.lst:68",
+        "srs_classes.lst:70",
+        "srs_classes.lst:71",
+        "srs_classes.lst:73",
+        "srs_classes.lst:75",
+        "srs_classes.lst:76",
+        "srs_classes.lst:77",
+        "srs_classes.lst:78",
+        "srs_classes.lst:79",
+        "srs_classes.lst:80",
+        "srs_classes.lst:81",
+        "srs_classes.lst:82",
+        "srs_classes.lst:93",
+        "srs_classes.lst:94",
+        "srs_classes.lst:95",
+        "srs_classes.lst:96",
+        "srs_classes.lst:97",
+        "srs_classes.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "srs_classes.lst:10",
+        "srs_classes.lst:108",
+        "srs_classes.lst:110",
+        "srs_classes.lst:112",
+        "srs_classes.lst:137",
+        "srs_classes.lst:139",
+        "srs_classes.lst:155",
+        "srs_classes.lst:157",
+        "srs_classes.lst:175",
+        "srs_classes.lst:177",
+        "srs_classes.lst:30",
+        "srs_classes.lst:32",
+        "srs_classes.lst:44",
+        "srs_classes.lst:46",
+        "srs_classes.lst:59",
+        "srs_classes.lst:61",
+        "srs_classes.lst:63",
+        "srs_classes.lst:8",
+        "srs_classes.lst:88",
+        "srs_classes.lst:90",
+        "srs_classes.lst:92"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 68,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|Class|Default|Base"
+      },
+      {
+        "line": 69,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma"
+      },
+      {
+        "line": 75,
+        "tag": "OPTION",
+        "text": "OPTION:useHigherLevelSlotsDefault=true"
+      },
+      {
+        "line": 76,
+        "tag": "OPTION",
+        "text": "OPTION:optionAllowedInSources=true"
+      },
+      {
+        "line": 77,
+        "tag": "OPTION",
+        "text": "OPTION:gameMode.Sagaborn.purchaseMethodName=Sagaborn Default"
+      },
+      {
+        "line": 78,
+        "tag": "OPTION",
+        "text": "OPTION:gameMode.Sagaborn.rollMethod=2"
+      }
+    ],
+    "source_rows": 699
+  },
+  "schema_version": 1,
+  "system": "sagaborn_rpg",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilitycategories.lst\"",
+      "what": "21 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__align.lst\"",
+      "what": "11 row(s) of 1 ALIGNMENT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__align.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_armor.lst\"",
+      "what": "12 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_companionmods.lst\"",
+      "what": "34 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__datacontrols.lst\"",
+      "what": "34 row(s) of 1 DATACONTROL file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__datacontrols.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_kits.lst\"",
+      "what": "0 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__saves.lst\"",
+      "what": "3 row(s) of 1 SAVE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__saves.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_shield.lst\"",
+      "what": "3 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_shield.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__sizes.lst\"",
+      "what": "71 row(s) of 1 SIZE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__sizes.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__stats.lst\"",
+      "what": "6 row(s) of 1 STAT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs__stats.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_weapon.lst\"",
+      "what": "32 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_profs_weapon.lst"
+    },
+    {
+      "command": "python3 -c \"open('$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst', encoding='utf-8').read()\"",
+      "what": "2 own file(s) not UTF-8, read as Windows-1252 (book.json files.read_as_windows_1252): check the accented letters of their records",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HIDETYPE|OPTION):' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc\"",
+      "what": "6 .pcc rule line(s) (HIDETYPE, OPTION) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc"
+    },
+    {
+      "command": "grep -n -F 'INCLUDES=INCLUDESBOOKTYPE=Core Rules[Sagaborn - Sagaborn Roleplaying System]' \"$PCGEN_CORPUS_ROOT/sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc\"",
+      "what": "needed campaign 'INCLUDESBOOKTYPE=Core Rules[Sagaborn - Sagaborn Roleplaying System]' excluded: not in the pinned data",
+      "where": "sagaborn_rpg/lone_wanderer_entertainment/campaign/_sagaborn.pcc"
+    }
+  ]
+}

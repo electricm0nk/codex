@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Improved Craft Focus",
+    "name": "Improved Craft Focus",
+    "description": "+4 to one selected craft skill",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 to one selected craft skill"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Craft"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_feats.lst",
+    "sha256": "e594d9658068b41b0f72fac7e10a291443cceae436074ee6cbd365b8d7d83cdb",
+    "line": 15,
+    "record_key": "Improved Craft Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

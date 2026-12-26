@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "SCROLL_ARCANE_EPIC",
+    "name": "|Spell Effect (Single Use/Completion)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SCROLL_ARCANE_EPIC"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Scroll.Arcane.Epic"
+      },
+      {
+        "key": "COST",
+        "value": "(250*(max((%SPELLLEVEL),(1/2)))*%CASTERLEVEL)+%SPELLCOST+(5*%SPELLXPCOST)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Consumable"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicMagicItemsOther"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Scroll,Arcane.Epic"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQBUILDER.SPELL|Arcane|10|30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 113,
+    "record_key": "SCROLL_ARCANE_EPIC"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

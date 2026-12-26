@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Armor Focus (Medium)",
+    "name": "Armor Focus (Medium)",
+    "description": "You have trained for hours in medium armor, learning to bend where it bends.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Armor Proficiency (Medium)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArmorFocusMediumBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have trained for hours in medium armor, learning to bend where it bends."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|ArmorFocusMediumBonus|PREEQUIP:1,TYPE.Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|ACCHECK|ArmorFocusMediumBonus|PREEQUIP:1,TYPE.Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmorFocusMediumBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 30,
+    "record_key": "Armor Focus (Medium)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

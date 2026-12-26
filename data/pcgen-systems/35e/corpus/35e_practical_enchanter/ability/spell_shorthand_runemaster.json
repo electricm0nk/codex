@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Spell Shorthand PE~ Runemaster",
+    "name": "Spell Shorthand / Runemaster",
+    "description": "You may mystically inscribe spells on bizarre mediums. For example, you may embed them in pearls, paint them on shields, or tattoo them as strange glyphs on the skin.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Shorthand PE~ Runemaster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellShorthandFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may mystically inscribe spells on bizarre mediums. For example, you may embed them in pearls, paint them on shields, or tattoo them as strange glyphs on the skin."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 223,
+    "record_key": "Spell Shorthand PE~ Runemaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

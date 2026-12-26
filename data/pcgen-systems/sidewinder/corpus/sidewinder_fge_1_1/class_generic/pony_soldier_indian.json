@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:07:59Z",
+  "data": {
+    "key": "Pony Soldier (Indian)",
+    "name": "Pony Soldier (Indian)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PslI"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 32,
+        "head": "CLASS:Pony Soldier (Indian)",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Defensive Riding,Archaic Weapons Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Ride=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "CLASS:Pony Soldier (Indian)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Concentration|Demolitions|Handle Animal|Intimidate|Knowledge (Current Events)|Knowledge (History)|Knowledge (Popular Culture)|Knowledge (Tactics)|Listen|Navigate|Profession|Read/Write Language|Ride|Search|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Born in the Saddle +%|BornInTheSaddle"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BornInTheSaddle|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BornInTheSaddle|0"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Effortless Control"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pony Soldier Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Cavalry Charge"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Expert Charge"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pony Soldier Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Battlefield Savvy"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BornInTheSaddle|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pony Soldier Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Domino Charge"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_classes_prestige.lst",
+    "sha256": "bbb3ff54583fd313f4d642f1762bf259918819cd268017169d2ba116b2aae9ed",
+    "line": 30,
+    "record_key": "Pony Soldier (Indian)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

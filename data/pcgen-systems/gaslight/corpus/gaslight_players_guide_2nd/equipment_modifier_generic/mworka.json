@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "MWORKA",
+    "name": "Masterwork",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MWORKA"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "COST",
+        "value": "3*%CHOICE"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor,Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mastercraft (%CHOICE)"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=3|TITLE=Armor/Shield Bonus"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_equipmods.lst",
+    "sha256": "1f301dedfb3517d9eade360eb53f086f57266807d3ee50133ec4dd28b52c41c6",
+    "line": 29,
+    "record_key": "MWORKA"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

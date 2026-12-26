@@ -1,0 +1,220 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Channeling ~ Negative",
+    "name": "Channeling / Negative",
+    "description": "Channel Negative Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4x%5 with a Range of %6 feet, Channeling Level=%8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Channeling ~ Negative"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_2a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingBase"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ChannelingBase],[PREABILITY:1,CATEGORY=Special Ability,Basic Upgrade ~ Dualism]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseChannelNegative|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeChaBonus|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Negative Normal|PREVAREQ:ChannelNegativeMagnitudeNormal,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Negative Special|PREVAREQ:ChannelNegativeMagnitudeNormal,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseChannelNegative|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeIntensity|EcliseHD+(TL-EclipseLevel)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeUses|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeMagnitudeDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeMagnitudeBonus|CHA+EcliseHD+(TL-EclipseLevel)|PREVAREQ:ChannelNegativeMagnitudeNormal,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeBonus|((TL-EclipseLevel)+(EcliseHD))|PREVARGTEQ:ChannelNegativeMagnitudeNormal,1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+        "line": 21,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "ChannelNegativeMagnitudeNormal|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ChannelingChangeNegative|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.66"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Channel Negative Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4x%5 with a Range of %6 feet, Channeling Level=%8|ChannelingNegativeUses|ChannelingNegativeIntensity|ChannelingNegativeMagnitudeDice|ChannelingNegativeMagnitudeSize|ChannelingNegativeMagnitudeBonus|ChannelingNegativeRange|ChannelingCheck|ChannelingLevel|PREVARGTEQ:ChannelNegativeMagnitudeNormal,1"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.66"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Channeling ~ Negative"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_2a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingBase"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ChannelingBase],[PREABILITY:1,CATEGORY=Special Ability,Basic Upgrade ~ Dualism]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseChannelNegative|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeChaBonus|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Negative Normal|PREVAREQ:ChannelNegativeMagnitudeNormal,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Negative Special|PREVAREQ:ChannelNegativeMagnitudeNormal,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseChannelNegative|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeIntensity|EcliseHD+(TL-EclipseLevel)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeUses|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeMagnitudeDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeMagnitudeBonus|CHA+EcliseHD+(TL-EclipseLevel)|PREVAREQ:ChannelNegativeMagnitudeNormal,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeBonus|((TL-EclipseLevel)+(EcliseHD))|PREVARGTEQ:ChannelNegativeMagnitudeNormal,1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelNegativeMagnitudeNormal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingChangeNegative|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Channel Negative Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4x%5 with a Range of %6 feet, Channeling Level=%8|ChannelingNegativeUses|ChannelingNegativeIntensity|ChannelingNegativeMagnitudeDice|ChannelingNegativeMagnitudeSize|ChannelingNegativeMagnitudeBonus|ChannelingNegativeRange|ChannelingCheck|ChannelingLevel|PREVARGTEQ:ChannelNegativeMagnitudeNormal,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 14,
+    "record_key": "Channeling ~ Negative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Obstacles_2",
+    "name": "Connections / Obstacles / 2",
+    "description": "are negative connections - groups and organizations which simply get in your way or are abnormally unhelpful, whether due to the dictates of fate, the enmity of some minor functionary, or mere disapproval. While this can be overcome with a sufficient payment or similar means, to be worth anything obstacles must be groups that you'll simply have to get involved with.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Obstacles_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "are negative connections - groups and organizations which simply get in your way or are abnormally unhelpful, whether due to the dictates of fate, the enmity of some minor functionary, or mere disapproval. While this can be overcome with a sufficient payment or similar means, to be worth anything obstacles must be groups that you'll simply have to get involved with."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 230,
+    "record_key": "Demerit_Obstacles_2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

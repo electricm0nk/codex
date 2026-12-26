@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Carpenter",
+    "name": "Carpenter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Car"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 130,
+        "head": "CLASS:Carpenter",
+        "raw_tokens": [
+          {
+            "key": "!PRECLASS",
+            "value": "1,Priest=1,Noble=1"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=1"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Damage Control (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Climb|2|TYPE=Class"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft (Carpentry)|4|TYPE=Class"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Amputate"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 128,
+    "record_key": "Carpenter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

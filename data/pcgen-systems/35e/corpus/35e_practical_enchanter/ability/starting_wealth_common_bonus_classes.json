@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Starting Wealth ~ Common Classes",
+    "name": "Starting Wealth / Common Bonus Classes",
+    "description": "Alternatively, they may take two levels in non-adventuring classes (like Adept, Noble, and Expert) and count them as a +1 ECL adjustment together. This is often well worthwhile.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Starting Wealth ~ Common Classes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTCommonChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "Alternatively, they may take two levels in non-adventuring classes (like Adept, Noble, and Expert) and count them as a +1 ECL adjustment together. This is often well worthwhile."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Poor Wealth ECL Modifier"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.186"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 81,
+    "record_key": "Starting Wealth ~ Common Classes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

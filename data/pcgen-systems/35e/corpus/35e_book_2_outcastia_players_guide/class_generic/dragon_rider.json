@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Dragon Rider",
+    "name": "Dragon Rider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DrR"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 219,
+        "head": "CLASS:Dragon Rider",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Mounted Archery,Mounted Combat,Ride-By Attack,Far Shot"
+          },
+          {
+            "key": "PRELANG",
+            "value": "1,Draconic"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "5,Dragon Lore=10,Handle Animal=6,Knowledge (dragons)=6,Ride=10,Speak Language=1"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "CLASS:Dragon Rider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|TYPE=Craft|Dragon Lore|Handle Animal|Intimidate|Knowledge (Dragons)|Ride|Spot"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Shortbow|Net|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "ARMORPROF|ARMORTYPE=Light|ARMORTYPE=Medium"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Special Mount ~ Dragon Rider"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonus Feat ~ Dragon Rider|Draconic Friendship ~ Dragon Rider"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Empathic Link ~ Dragon Rider"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Telepathic Link ~ Dragon Rider"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dragon Rider Bonus Feat|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_prestige.lst",
+    "sha256": "f801d7a59fddf30598a19b4aa7d19fc478b2380b9a59c34366547d30b9fa5d8b",
+    "line": 217,
+    "record_key": "Dragon Rider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Arcane Trickster ~ Ranged Legerdemain",
+    "name": "Ranged Legerdemain",
+    "description": "%1/day (Su)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Trickster ~ Ranged Legerdemain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Arcane TricksterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangedLegermain|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (Su)|RangedLegermain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangedLegermainTimes|(ArcaneTricksterLVL+3)/4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Ranged Legerdemain %1/day|RangedLegermainTimes"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "An arcane trickster can perform one of the following class skills at a range of 30 feet: Disable Device, Open Lock, or Sleight of Hand. Working at a distance increases the normal skill check DC by 5, and an arcane trickster cannot take 10 on this check. Any object to be manipulated must weigh 5 pounds or less. An arcane trickster can use ranged legerdemain once per day initially, twice per day upon attaining 5th level, and three times per day at 9th level or higher. He can make only one ranged legerdemain skill check each day, and only if he has at least 1 rank in the skill being used."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 634,
+    "record_key": "Arcane Trickster ~ Ranged Legerdemain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

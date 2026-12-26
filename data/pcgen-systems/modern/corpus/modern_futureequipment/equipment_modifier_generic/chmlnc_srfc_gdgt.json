@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "CHMLNC_SRFC_GDGT",
+    "name": "Chameleonic Surface Gadget",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "CHMLNC_SRFC_GDGT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|4|PRETYPE:1,Light|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|4|PRETYPE:1,Medium|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|10|PRETYPE:1,Heavy,Powered,Environmental|TYPE=Equipment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 104,
+    "record_key": "CHMLNC_SRFC_GDGT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

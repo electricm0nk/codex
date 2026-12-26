@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Madness",
+    "name": "Madness",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|TYPE.Divine|Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|-Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Wisdom|-Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT|Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Insanity|(var(\"classlevel()=Acolyte\")+var(\"BL=Acolyte\"))/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.277"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain an Insanity score equal to half your class level. For spellcasting (determining bonus spells and DCs), you use your Wisdom score plus your Insanity score in place of Wisdom alone."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Madness=1|Daze|Madness=2|Bloodcurdling Scream|Madness=3|[redacted PI]|Madness=4|Confusion|Madness=5|Crawling Carpet"
+      }
+    ],
+    "description": "You gain an Insanity score equal to half your class level. For spellcasting (determining bonus spells and DCs), you use your Wisdom score plus your Insanity score in place of Wisdom alone."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_domains.lst",
+    "sha256": "bcd86ee44274503fbb6290e09d9bbd1828251d0bb55a338a7858c664c1b771e6",
+    "line": 12,
+    "record_key": "Madness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

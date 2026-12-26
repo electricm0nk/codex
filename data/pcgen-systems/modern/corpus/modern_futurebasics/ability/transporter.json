@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Transporter",
+    "name": "Transporter",
+    "description": "Skilled drivers and pilots, transporters move people, information, and precious cargo safely from one destination to another. They treat their vehicles as extensions of their bodies and are most comfortable behind the wheels of skycabs or the thruster controls of cargo shuttles.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Skilled drivers and pilots, transporters move people, information, and precious cargo safely from one destination to another. They treat their vehicles as extensions of their bodies and are most comfortable behind the wheels of skycabs or the thruster controls of cargo shuttles."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Transporter Occupation Skills|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Transporter Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_occupations.lst",
+    "sha256": "4684caa945c961badd62ea9a47c13575cab9f1d4845ae5aaa15acca956c90b85",
+    "line": 14,
+    "record_key": "Transporter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

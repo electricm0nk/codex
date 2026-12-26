@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Alter Ego",
+    "name": "Alter Ego",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced.Slasher"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|AEgo"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 47,
+        "head": "CLASS:Alter Ego",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Mental Disorder (Dissociative),Slasher Occupation (Organized Killer)"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "CurrentSanity,-10"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "CLASS:Alter Ego",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Disguise|Forgery|Intimidate|Hide|Listen|Move Silently|Perform (Act)|Profession|READ/WRITE LANGUAGE|Repair|Search|Sense Motive|Sleight of Hand|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Other Personality(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Signature(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Forgery|CL|TYPE=Insight"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ladykiller +%|Ladykiller"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Ladykiller|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Ladykiller|0"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Peep(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spot|4"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hear Voices(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Ladykiller|2"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master of Disguise(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Disguise|CL*2|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Truthful(Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Bluff|CL|TYPE=Insight"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Mental Retreat(Ex)"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Ladykiller|2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_classes_advanced.lst",
+    "sha256": "65389425e0ae1da3d5bf188961fbe04118c6177b8f2e0d04cddb4e507e66b462",
+    "line": 45,
+    "record_key": "Alter Ego"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

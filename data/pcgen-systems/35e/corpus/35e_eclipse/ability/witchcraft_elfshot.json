@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ Elfshot",
+    "name": "Witchcraft / Elfshot",
+    "description": "Elfshot allows the user to lay minor curses. Such curses may reduce an attribute by -2, cause some type of misfortune, penalize a group of checks by -6, hinder activity, induce sterility or miscarriages, and so on. Classic examples include causing cows to go dry, mules and horses to bolt, and pets to bite their owners. Such curses are generally either instant or last until they are countered. Lesser diseases may also be inflicted in this fashion. Curses usually cost 1 Power for quick effects, 2 for lingering curses, and 3 for permanent ones. The Remove Curse spell, or any effect which eliminates the symptoms or curse directly, heals the mystical injury.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ Elfshot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "Elfshot allows the user to lay minor curses. Such curses may reduce an attribute by -2, cause some type of misfortune, penalize a group of checks by -6, hinder activity, induce sterility or miscarriages, and so on. Classic examples include causing cows to go dry, mules and horses to bolt, and pets to bite their owners. Such curses are generally either instant or last until they are countered. Lesser diseases may also be inflicted in this fashion. Curses usually cost 1 Power for quick effects, 2 for lingering curses, and 3 for permanent ones. The Remove Curse spell, or any effect which eliminates the symptoms or curse directly, heals the mystical injury."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 585,
+    "record_key": "Witchcraft ~ Elfshot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

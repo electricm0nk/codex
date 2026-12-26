@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Dagger of Banishment",
+    "name": "Dagger of Banishment",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Knife"
+      },
+      {
+        "key": "TYPE",
+        "value": "FX.Weapon.Simple.Melee.Piercing.Specific.Finesseable"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Knife"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1W"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2d6 points of bonus holy (good) damage against all of evil allegiance."
+      },
+      {
+        "key": "SPROP",
+        "value": "Extraplanar creature must make a Will save (DC 15) or be banished back to its home plane."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_equip_FX.lst",
+    "sha256": "eb4b870fbb4d36e2b980b848db7809f64a267f8c1b5aa54f63766d5e9c985018",
+    "line": 7,
+    "record_key": "Dagger of Banishment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

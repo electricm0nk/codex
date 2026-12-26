@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Brawler",
+    "name": "Brawler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Brl"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 27,
+        "head": "CLASS:Brawler",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Alertness,Improved Unarmed Strike"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,STR=15"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "CLASS:Brawler",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Intimidate|Jump|Swim"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1,1,1d2,1d3,1d4,1d6,1d8,1d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1,1,1d2,1d3,1d4,1d6,1d8,1d10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Combat Awareness ~ Brawler"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Surprise Guard ~ Brawler"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BarroomFury|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BarroomFury|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Barroom Fury ~ Brawler"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterclasses.lst",
+    "sha256": "e36f1f6d5538a3bbe21d5aedefbf92eba910a7d352ef317677a7138c4656d6ee",
+    "line": 25,
+    "record_key": "Brawler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

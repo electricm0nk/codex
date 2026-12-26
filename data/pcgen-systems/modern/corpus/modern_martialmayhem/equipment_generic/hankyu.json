@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Hankyu",
+    "name": "Hankyu",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Hankyu"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Archaic.Standard.Piercing.Wooden.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "7"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "CLOTHYRD_SHAFT"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|STR"
+      },
+      {
+        "key": "SPROP",
+        "value": "1 Arrow"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equip_weap_ranged.lst",
+    "sha256": "67e3c7df35015424063e912bdf8f919774c6444a35fb8787fab4909abd7fc43b",
+    "line": 7,
+    "record_key": "Hankyu"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

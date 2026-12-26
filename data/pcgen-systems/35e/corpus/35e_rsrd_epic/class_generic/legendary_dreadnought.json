@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Legendary Dreadnought",
+    "name": "Legendary Dreadnought",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Dre"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 93,
+        "head": "CLASS:Legendary Dreadnought",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Combat Reflexes,Great Cleave,Improved Bull Rush,Improved Critical"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidate=15"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BAB+var(\"BONUS.COMBAT.TOHIT.Epic\"),23"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "CLASS:Legendary Dreadnought",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Intimidate|Jump|Swim|TYPE=Craft"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LDUnstoppable|ceil(CL/5)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legendary Dreadnought ~ Unstoppable"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LDUnmovable|(CL+3)/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legendary Dreadnought ~ Unmovable"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LDShrugOff|12*floor((CL+2)/5)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legendary Dreadnought ~ Shrug Off Punishment"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "3/-"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ThickSkinnedDR|3*((CL+1)/5-1)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legendary Dreadnought ~ Thick Skinned"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "5:REPEATLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Legendary Dreadnought Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 91,
+    "record_key": "Legendary Dreadnought"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

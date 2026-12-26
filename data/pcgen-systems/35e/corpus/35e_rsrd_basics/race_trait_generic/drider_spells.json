@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Drider ~ Spells",
+    "name": "Spells",
+    "description": "Driders cast spells as 6th-level clerics, wizards, or sorcerers. Drider clerics can choose from the following domains: Chaos, Destruction, Evil, and Trickery. The typical spells prepared shown here are for a drider sorcerer. &nl; Typical Sorcerer Spells Known (6/7/6/4, base save DC 13 + spell level): 0-daze, detect magic, ghost sound, mage hand, ray of frost, read magic, resistance; 1st-mage armor, magic missile, ray of enfeeblement, silent image; 2nd- invisibility, web; 3rd-lightning bolt.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drider ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DriderRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Driders cast spells as 6th-level clerics, wizards, or sorcerers. Drider clerics can choose from the following domains: Chaos, Destruction, Evil, and Trickery. The typical spells prepared shown here are for a drider sorcerer."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Sorcerer Spells Known (6/7/6/4, base save DC 13 + spell level): 0-daze, detect magic, ghost sound, mage hand, ray of frost, read magic, resistance; 1st-mage armor, magic missile, ray of enfeeblement, silent image; 2nd- invisibility, web; 3rd-lightning bolt."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Drider Caster Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Drider Domain|2|PREABILITY:1,CATEGORY=Internal,Cleric Class"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Cleric|5|PREABILITY:1,CATEGORY=Internal,Cleric Class"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Sorcerer|5|PREABILITY:1,CATEGORY=Internal,Sorcerer Class"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Wizard|5|PREABILITY:1,CATEGORY=Internal,Wizard Class"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1636,
+    "record_key": "Drider ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

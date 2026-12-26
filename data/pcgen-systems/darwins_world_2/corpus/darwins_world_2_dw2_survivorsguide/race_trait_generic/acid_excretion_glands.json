@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Acid Excretion Glands",
+    "name": "Acid Excretion Glands",
+    "description": "can make a ranged touch Acid attack (%1d6+%2 damage, %3' range) %4x/day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AcidExcretionGlands|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "acidDmg|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "acidPlus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "acidRng|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "acidTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "can make a ranged touch Acid attack (%1d6+%2 damage, %3' range) %4x/day|acidDmg|acidPlus|acidRng|acidTimes"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidExcretionGlands|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|acidDmg|min(5,count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Acid Excretion Glands\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|acidPlus|min(TL,10)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|acidRng|min(30,(5+(5*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Acid Excretion Glands\"))))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|acidTimes|max(CON,1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidExcretionGlands|1|TYPE=Mutation.STACK"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 373,
+    "record_key": "Acid Excretion Glands"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

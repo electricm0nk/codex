@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Breadth of Knowledge",
+    "name": "Breadth of Knowledge",
+    "description": "[Not Implemented] Your time spent plumbing the depths of magic knowledge has resulted in a treasure trove of obscure facts.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to legend lore or vision spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] Your time spent plumbing the depths of magic knowledge has resulted in a treasure trove of obscure facts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "All Knowledge checks you make are treated as trained checks, even if you don't have any ranks in the specific skill. If you have at least one rank in the specific Knowledge skill in question, you gain a +1 bonus on the check."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 23,
+    "record_key": "Breadth of Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

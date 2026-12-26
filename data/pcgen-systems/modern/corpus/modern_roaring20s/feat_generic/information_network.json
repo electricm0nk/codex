@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "Information Network",
+    "name": "Information Network",
+    "description": "You have informants on the ground that alert you of trouble.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Charismatic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Henchmen"
+      },
+      {
+        "key": "DESC",
+        "value": "You have informants on the ground that alert you of trouble."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/timeline/roaring20s_feats_mod.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "MobBoss"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Charismatic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Henchmen"
+      },
+      {
+        "key": "DESC",
+        "value": "You have informants on the ground that alert you of trouble."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "TYPE",
+        "value": "MobBoss"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_feats.lst",
+    "sha256": "8eed3aea320339d8b376b43817633d222ab515909edaf7967fa06da89d54f88a",
+    "line": 10,
+    "record_key": "Information Network"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

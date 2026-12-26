@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Sense Link",
+    "name": "Sense Link",
+    "description": "You sense what the subject senses",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You sense what the subject senses|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 561,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester senses what the subject creature senses. Only one sense is linked, and the manifester may not switch between senses with the same manifestation.  Once sense link is manifested, the link persists even if the subject creature moves out of the original manifestation range (but the link does not work across planes). The manifester does not control the creature, nor can the manifester communicate with it via this power.  The manifester must concentrate to access the sense link. If he or she does not concentrate, that sense returns to the manifester's own immediate surroundings. The powers of the subject creature's senses could be enhanced by other powers or items, if desired, allowing the manifester the same enhanced sense. The manifester is subject to any gaze attack met by the subject creature (if the linked sense is sight). A successful negate psionics manifested on the manifester or the linked creature ends the power. With respect to the manifester's own blindness, deafness, and so on, the linked creature is an independent sensory organ. When linked to a subject, the manifester make his or her own perception checks, such as Spot and Listen, regardless of the subject's Spot and Listen results, if any.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You sense what the subject senses|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester senses what the subject creature senses. Only one sense is linked, and the manifester may not switch between senses with the same manifestation.  Once sense link is manifested, the link persists even if the subject creature moves out of the original manifestation range (but the link does not work across planes). The manifester does not control the creature, nor can the manifester communicate with it via this power.  The manifester must concentrate to access the sense link. If he or she does not concentrate, that sense returns to the manifester's own immediate surroundings. The powers of the subject creature's senses could be enhanced by other powers or items, if desired, allowing the manifester the same enhanced sense. The manifester is subject to any gaze attack met by the subject creature (if the linked sense is sight). A successful negate psionics manifested on the manifester or the linked creature ends the power. With respect to the manifester's own blindness, deafness, and so on, the linked creature is an independent sensory organ. When linked to a subject, the manifester make his or her own perception checks, such as Spot and Listen, regardless of the subject's Spot and Listen results, if any.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 258,
+    "record_key": "Sense Link"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

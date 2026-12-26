@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Level Dependent ~ 2",
+    "name": "2nd Level",
+    "description": "Bonus Hit Point, +1 Skill Point",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Level Dependent ~ 2"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "Bonus Hit Point, +1 Skill Point"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 89,
+    "record_key": "Level Dependent ~ 2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

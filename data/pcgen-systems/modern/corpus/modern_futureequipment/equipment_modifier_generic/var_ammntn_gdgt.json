@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "VAR_AMMNTN_GDGT",
+    "name": "Variable Ammunition Gadget",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "VAR_AMMNTN_GDGT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Ranged,Ballistic"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows the user to load %CHOICE. This essentially doubles the ammunition capacity of the weapon and allows the user to switch between the two different types of ammunition as a free action"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQUIPMENT|TYPE=Ammunition|TYPE=Bullet"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 54,
+    "record_key": "VAR_AMMNTN_GDGT"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

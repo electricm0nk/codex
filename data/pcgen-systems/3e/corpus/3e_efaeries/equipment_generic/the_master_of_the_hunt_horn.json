@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:14Z",
+  "data": {
+    "key": "The Master of the Hunt Horn",
+    "name": "The Master of the Hunt Horn",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Horn"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|TIMEUNIT=Hunt|CASTERLEVEL=12|Charm Person,11+WIS|Dominate Person,15+WIS|Enthrall,12+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/efaeries_web/efaeries_equipment.lst",
+    "sha256": "3d013c3596bbef4ada7c479de47c4c4f7d8dc45e263da72900bdd0ed988d9486",
+    "line": 8,
+    "record_key": "The Master of the Hunt Horn"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Initiative",
+    "name": "Improved Initiative",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Improved Initiative",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "General.Pilot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats.lst",
+    "sha256": "017dbf4b18adae048acb65546a4be9cce0e3aa532c6697205069f3aa0d835fa5",
+    "line": 8,
+    "record_key": "CATEGORY=FEAT|Improved Initiative.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

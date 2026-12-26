@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot Locomotion (Propeller/Water)",
+    "name": "Robot Locomotion (Propeller/Water)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Robotic.LocomotionSwim.PL5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Swim|20|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "SPROP",
+        "value": "Purchase DC: %|RobotSpeedIncreaseCost+(RobotPurchaseDC/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equip_robotics.lst",
+    "sha256": "24511e52774725053bbe98bd85e32bcefa8bf0b140a089160c84ef75864e0e75",
+    "line": 12,
+    "record_key": "Robot Locomotion (Propeller/Water)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Armour Specialisation (Heavy)",
+    "name": "Armour Specialisation (Heavy)",
+    "description": "You are especially adept at wearing Heavy Armour.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Armor Proficiency (Heavy)"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "2"
+      },
+      {
+        "key": "DESC",
+        "value": "You are especially adept at wearing Heavy Armour."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "bdb72b2f11bedd3ae0dedeb1d91e15400ca3198fafe6b3835ba36577a6e9e73e",
+    "line": 9,
+    "record_key": "Armour Specialisation (Heavy)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

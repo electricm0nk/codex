@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Valor",
+    "name": "Valor",
+    "description": "Gain a +1 morale bonus on saving throws.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Battle Mind=0"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Strength"
+      },
+      {
+        "key": "COMPS",
+        "value": "Audible"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "See text"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdpsionics"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 morale bonus on saving throws."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_powers.lst",
+    "sha256": "24e6514c02ea9ab31d9c1b09c3d25affb42bfd8fab8875b0a49e806b993cc367",
+    "line": 60,
+    "record_key": "Valor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

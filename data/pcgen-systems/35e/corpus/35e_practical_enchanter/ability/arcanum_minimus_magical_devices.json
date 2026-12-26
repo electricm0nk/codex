@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Arcanum Minimus ~ Magical Devices",
+    "name": "Arcanum Minimus / Magical Devices",
+    "description": "The energies stored within charged, or \"uses-per-day\", magical items may provide power for compatible spells. Simply enough, this depletes one charge or use per spell. Certain items, such as the Rod of Wonder, are compatible with almost any spell. The GM must rule on compatibility for other items. In general, a similar effect or descriptor is compatible.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanum Minimus ~ Magical Devices"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ArcanumMinimusFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "The energies stored within charged, or \"uses-per-day\", magical items may provide power for compatible spells. Simply enough, this depletes one charge or use per spell. Certain items, such as the Rod of Wonder, are compatible with almost any spell. The GM must rule on compatibility for other items. In general, a similar effect or descriptor is compatible."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 159,
+    "record_key": "Arcanum Minimus ~ Magical Devices"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

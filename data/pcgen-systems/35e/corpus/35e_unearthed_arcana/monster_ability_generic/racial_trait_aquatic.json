@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Racial Trait ~ Aquatic",
+    "name": "General Aquatic Racial Traits",
+    "description": "All aquatic races have the following racial traits. &nl;Aquatic: An aquatic race gains the aquatic subtype. An aquatic creature can breathe underwater. It cannot also breathe air unless it also has the amphibious special quality. An aquatic creature can hold its breath outside the water for 2 rounds per point of Constitution. After that, it begins to suffocate (see page 304 of the Dungeon Master's Guide). &nl;Swim speed: An aquatic creature always has a swim speed. It can move through water at its swim speed without making Swim checks. It has a +8 racial bonus on any Swim check to perform some action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. &nl;Bonus Language: Aquan. Aquatic races are familiar with the language of water-based creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Trait ~ Aquatic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "All aquatic races have the following racial traits."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Aquatic: An aquatic race gains the aquatic subtype. An aquatic creature can breathe underwater. It cannot also breathe air unless it also has the amphibious special quality. An aquatic creature can hold its breath outside the water for 2 rounds per point of Constitution. After that, it begins to suffocate (see page 304 of the Dungeon Master's Guide)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Swim speed: An aquatic creature always has a swim speed. It can move through water at its swim speed without making Swim checks. It has a +8 racial bonus on any Swim check to perform some action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Bonus Language: Aquan. Aquatic races are familiar with the language of water-based creatures."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Aquan|Aquatic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 11,
+    "record_key": "Racial Trait ~ Aquatic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

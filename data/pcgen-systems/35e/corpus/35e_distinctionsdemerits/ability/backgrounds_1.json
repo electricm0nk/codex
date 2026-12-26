@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Backgrounds_1",
+    "name": "Backgrounds / 1",
+    "description": "are things like; \"Father was a fisherman and he used to take me out with him sometimes before I was apprenticed out\". They're normally only taken during character creation, game masters may occasionally allow it later on if it doesn't conflict with the existing backstory. They normally provide basic (+4) competence in two relevant, if nonadventurous, skills (Generally in \"Craft\", \"Profession\", or \"Area Knowledge\") and a few basic local contacts. Backgrounds like \"I'm the son of a pirate king\" tend to cost more - and often require buying some other perks to back them up. The \"Classical Education\" background is a common variant (implying a fair knowledge of literature, possibly knowing a dead - and mostly useless - language or two, and either some theology or whatever passes for \"general science\" in the setting. Sadly, much of this information may be wrong, and almost none of it is practical). Other educational backgrounds may be considerably more practical - and more expensive. More unusual backgrounds are also straightforward, although they usually cost three or four distinction points. You'll probably have to come up with a character history to be able to get one - but if you want to have an odd character class from 2000 miles away, hail from another world entirely, or to have been raised by wolves, then this is the distinction for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Backgrounds_1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "are things like; \"Father was a fisherman and he used to take me out with him sometimes before I was apprenticed out\". They're normally only taken during character creation, game masters may occasionally allow it later on if it doesn't conflict with the existing backstory. They normally provide basic (+4) competence in two relevant, if nonadventurous, skills (Generally in \"Craft\", \"Profession\", or \"Area Knowledge\") and a few basic local contacts. Backgrounds like \"I'm the son of a pirate king\" tend to cost more - and often require buying some other perks to back them up. The \"Classical Education\" background is a common variant (implying a fair knowledge of literature, possibly knowing a dead - and mostly useless - language or two, and either some theology or whatever passes for \"general science\" in the setting. Sadly, much of this information may be wrong, and almost none of it is practical). Other educational backgrounds may be considerably more practical - and more expensive. More unusual backgrounds are also straightforward, although they usually cost three or four distinction points. You'll probably have to come up with a character history to be able to get one - but if you want to have an odd character class from 2000 miles away, hail from another world entirely, or to have been raised by wolves, then this is the distinction for you."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 36,
+    "record_key": "Dist_Backgrounds_1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

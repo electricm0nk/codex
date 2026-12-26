@@ -1,0 +1,224 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Champion",
+    "name": "Champion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Epic"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Reputation|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Wealth|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1+((CL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ActionLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6+(CL/2)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Chm"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 303,
+        "head": "CLASS:Champion",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Iron Will,Toughness"
+          },
+          {
+            "key": "PRESA",
+            "value": "1,Defender%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Tactics)=8,Intimidate=10"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "line": 305,
+        "head": "CLASS:Champion",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Handle Animal|Hide|Intimidate|Jump|Listen|Move Silently|Navigate|Search|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 307,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Rallying Cry (+%)|rallyingCry"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|rallyingCry|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "rallyingCry|0"
+          }
+        ]
+      },
+      {
+        "line": 308,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Tactical Aid (Improved)|PREVARGTEQ:tactAid,1"
+          }
+        ]
+      },
+      {
+        "line": 309,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Tactical Aid|PREVARLT:tactAid,1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "tactAid|0"
+          }
+        ]
+      },
+      {
+        "line": 310,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Champion Feat|CL/3"
+          }
+        ]
+      },
+      {
+        "line": 311,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|rallyingCry|1"
+          }
+        ]
+      },
+      {
+        "line": 312,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Awesome Presence"
+          }
+        ]
+      },
+      {
+        "line": 313,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Challenge"
+          }
+        ]
+      },
+      {
+        "line": 314,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|rallyingCry|1"
+          }
+        ]
+      },
+      {
+        "line": 315,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "To the Bitter End"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 301,
+    "record_key": "Champion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

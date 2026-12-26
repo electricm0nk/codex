@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Immunity ~ 4CP",
+    "name": "Immunity to Antimagic and Dispelling",
+    "description": "(Common, Minor, Great, Specialized: only protects personal magical buffs, Corrupted, only protects Innate Enchantments, 4 CP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Immunity ~ 4CP"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities"
+      },
+      {
+        "key": "DESC",
+        "value": "(Common, Minor, Great, Specialized: only protects personal magical buffs, Corrupted, only protects Innate Enchantments, 4 CP)."
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 221,
+    "record_key": "Immunity ~ 4CP"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

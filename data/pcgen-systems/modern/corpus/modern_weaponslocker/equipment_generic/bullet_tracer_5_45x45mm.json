@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Bullet Tracer (5.45x45mm)",
+    "name": "Bullet Tracer (5.45x45mm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "5.45x45mm Tracer Bullet"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Metal.Bullet.Individual.Tracer"
+      },
+      {
+        "key": "COST",
+        "value": "6.00"
+      },
+      {
+        "key": "WT",
+        "value": "0.05"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "If on autofire and 10 bullets are used in attack, +1 to attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_ammo.lst",
+    "sha256": "926f5f0e368946ae8f205b461c3983c644a0dbff65c94b5b16419a82f6bd401b",
+    "line": 807,
+    "record_key": "Bullet Tracer (5.45x45mm)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

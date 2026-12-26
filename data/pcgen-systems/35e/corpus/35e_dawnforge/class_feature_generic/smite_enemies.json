@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Smite Enemies",
+    "name": "Smite Enemies",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritAdeptPowers"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Level 1 - (One attack deals +2d6 points of damage as a full round action)"
+      },
+      {
+        "key": "SAB",
+        "value": "Level 2 - (One attack deals +2d6 points of damage as a normal action)|PRECLASS:1,Spirit Adept=6"
+      },
+      {
+        "key": "SAB",
+        "value": "Level 3 - (All attacks in one round deal +2d6 damage)|PRECLASS:1,Spirit Adept=11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class.lst",
+    "sha256": "7c71c9efc90ac47e42bab4533675947efbe7f8114caa0d8e58efb8f94c142dcf",
+    "line": 90,
+    "record_key": "Smite Enemies"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

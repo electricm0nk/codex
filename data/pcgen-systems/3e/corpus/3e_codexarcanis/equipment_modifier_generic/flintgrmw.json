@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "FLINTGRMW",
+    "name": "Greater Mastercraft",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FLINTGRMW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Masterwork.GreaterMastercraft"
+      },
+      {
+        "key": "COST",
+        "value": "BASECOST*5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.184"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Firearms"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "+10 Hardness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_equipmods.lst",
+    "sha256": "653e29a2450ebf77409020dfeb5ab06361f01a5efc3756379f18557ccc9aef12",
+    "line": 9,
+    "record_key": "FLINTGRMW"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,502 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Shaman (Alternate)",
+    "name": "Shaman (Alternate)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex-Shamans"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|var(\"ShamanBAB\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 65,
+        "head": "CLASS:Shaman (Alternate)",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,TN,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "CLASS:Shaman (Alternate)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Knowledge (Dreams)|Knowledge (Nature)|Knowledge (Spirits)|Spellcraft|Survival"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "CLASS:Shaman (Alternate)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Shaman (Alternate)|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Shaman"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DanceOfTheShamanBonus|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ShamanBAB|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Dance of the Shaman|Druid ~ Animal Companion|Interpret Dream|Turn Undead|Wild Empathy"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Woodland Stride"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DanceOfTheShamanBonus|(CL/5)*2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Trackless Step|War Summoning"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Commune with Nature"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Astral Projection ~ Shaman"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ageless Being"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanBAB|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Astral Projection"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,4,4,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,5,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,7,5,5,4,4,3,3,2,2"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,7,6,5,5,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,8,6,5,5,4,4,3,3,2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_base.lst",
+    "sha256": "3fd7a645dad29c1957e2ccc4b66b54467745d98281516e3fb29ffbe3bf57f938",
+    "line": 63,
+    "record_key": "Shaman (Alternate)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

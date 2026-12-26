@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "PLUS3W",
+    "name": "PLUS3W",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "PLUS3W",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "REPLACES",
+        "value": "PLUS1W,PLUS2W,PLUS4W,PLUS5W,PLUS_6_WEAP,PLUS_7_WEAP,PLUS_8_WEAP,PLUS_9_WEAP,PLUS_10_WEAP,MWORKW"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Ammunition|400*PLUSTOTAL*PLUSTOTAL-40*PLUSTOTAL*PLUSTOTAL|PREMULT:1,[PRETYPE:1,Epic],[PREVARGTEQ:PLUSTOTAL,11]"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Weapon|20000*HEADPLUSTOTAL*HEADPLUSTOTAL-2000*HEADPLUSTOTAL*HEADPLUSTOTAL|PREMULT:1,[PRETYPE:1,Epic],[PREVARGTEQ:HEADPLUSTOTAL,11]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 127,
+    "record_key": "PLUS3W.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

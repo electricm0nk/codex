@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Lesser Natural Armor",
+    "name": "Lesser Natural Armor",
+    "description": "Gain +1 natural armor bonus to Defense",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Battle Mind=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Strength"
+      },
+      {
+        "key": "COMPS",
+        "value": "Material, Olfactory"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaPsionics"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain +1 natural armor bonus to Defense"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|1|TYPE=NaturalArmor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_powers.lst",
+    "sha256": "40f689850091b47e1f58d0bb37bac3cbae4030e8d85700c23590bfd1ca123e23",
+    "line": 30,
+    "record_key": "Lesser Natural Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

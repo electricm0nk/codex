@@ -1,0 +1,87 @@
+{
+  "campaign": "Future - Cybernetics",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "futurecybernetics_weaponprof.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_weaponprof.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_abilities.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_implants.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_equipmods.lst",
+      "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_weaponprof.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_futurecybernetics",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 131,
+      "pcgen": 131
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 137,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Future - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics.pcc",
+      "status": "held:modern_futurebasics"
+    },
+    {
+      "campaign": "MSRD - Future",
+      "path": "modern/wizards_of_the_coast/msrd/future/msrd_future.pcc",
+      "status": "campaign:modern_msrd_future"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 137
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_weaponprof.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_weaponprof.lst"
+    }
+  ]
+}

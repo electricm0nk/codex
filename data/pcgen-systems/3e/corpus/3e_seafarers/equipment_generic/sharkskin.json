@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Sharkskin",
+    "name": "Sharkskin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Sharkskin"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Light.Standard.Suit.Specific.Aquatic"
+      },
+      {
+        "key": "COST",
+        "value": "11160"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Piercing|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|10|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_armorshields_specific.lst",
+    "sha256": "5fc9f28f06c144bad6d83fe5556d9d4240395faa9d95a05162a5394d5a5673fa",
+    "line": 6,
+    "record_key": "Sharkskin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

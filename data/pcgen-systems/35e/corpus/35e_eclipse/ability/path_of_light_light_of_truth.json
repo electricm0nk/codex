@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Light ~ Light of Truth",
+    "name": "Path of Light / Light of Truth",
+    "description": "A Witch with this rare ability may call forth holy energy to drive off evil beings. This deals 3d8 damage and forces a creature to save or be stunned for 1d4 rounds. Neutral creatures can be stunned with this, but not injured, and even good ones can be momentarily blinded. This costs 2 Power. On a less combative level, this dispels darkness and illusion effects up to 2/3 of the character's level ~ if the target spell's caster fails the save and reveals the true forms of shapeshifters. It can grant a +5 bonus to Sense Motive, Spot, and Search. These effects cost 1 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Light ~ Light of Truth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6n"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "A Witch with this rare ability may call forth holy energy to drive off evil beings. This deals 3d8 damage and forces a creature to save or be stunned for 1d4 rounds. Neutral creatures can be stunned with this, but not injured, and even good ones can be momentarily blinded. This costs 2 Power. On a less combative level, this dispels darkness and illusion effects up to 2/3 of the character's level ~ if the target spell's caster fails the save and reveals the true forms of shapeshifters. It can grant a +5 bonus to Sense Motive, Spot, and Search. These effects cost 1 Power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 722,
+    "record_key": "The Path of Light ~ Light of Truth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

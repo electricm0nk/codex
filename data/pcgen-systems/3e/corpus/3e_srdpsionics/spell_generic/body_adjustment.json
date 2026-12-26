@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Body Adjustment",
+    "name": "Body Adjustment",
+    "description": "Cure 3d6 or help against disease and poison",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Cure 3d6 or help against disease and poison|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 360,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester cures him or herself of 3d6 points of damage. Alternatively, the manifester can focus on a disease or poison. He or she must manifest body adjustment separately for each different condition. If used against a disease, the next daily Fortitude save to attempt to throw off the infection gains a bonus equal to 4 + the character's manifester level. If used against a poison, the secondary Fortitude save (usually made 1 minute after the first exposure to poison) gains a bonus equal to 4 + the character's manifester level. Multiple uses of body adjustment for use against poison or disease do not stack. Finally, a character can use body adjustment to heal 2 points of temporary ability damage. The manifester doesn't gain all three benefits from a single manifestation of this power.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Cure 3d6 or help against disease and poison|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester cures him or herself of 3d6 points of damage. Alternatively, the manifester can focus on a disease or poison. He or she must manifest body adjustment separately for each different condition. If used against a disease, the next daily Fortitude save to attempt to throw off the infection gains a bonus equal to 4 + the character's manifester level. If used against a poison, the secondary Fortitude save (usually made 1 minute after the first exposure to poison) gains a bonus equal to 4 + the character's manifester level. Multiple uses of body adjustment for use against poison or disease do not stack. Finally, a character can use body adjustment to heal 2 points of temporary ability damage. The manifester doesn't gain all three benefits from a single manifestation of this power.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 40,
+    "record_key": "Body Adjustment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

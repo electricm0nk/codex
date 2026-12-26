@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Trap Sense",
+    "name": "Trap Sense",
+    "description": "You gain an intuitive sense that alerts you to danger from traps, giving you a +%1 bonus on Reflex saves made to avoid traps and a +%1 dodge bonus to AC against attacks made by traps.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapSenseBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain an intuitive sense that alerts you to danger from traps, giving you a +%1 bonus on Reflex saves made to avoid traps and a +%1 dodge bonus to AC against attacks made by traps.|TrapSenseBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Trap Sense +%1|TrapSenseBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus on Reflex saves made to avoid traps and a +%1 dodge bonus to AC against attacks made by traps.|TrapSenseBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 83,
+    "record_key": "Trap Sense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

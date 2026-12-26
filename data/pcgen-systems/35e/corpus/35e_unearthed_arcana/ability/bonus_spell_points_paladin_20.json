@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points ~ Paladin 20",
+    "name": "Bonus Spell Points ~ Paladin 20",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|2|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|5|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|10|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|17|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|26|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 216,
+    "record_key": "Bonus Spell Points ~ Paladin 20"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Legacy Armor",
+    "name": "Legacy Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Shield.Armor"
+      },
+      {
+        "key": "DR",
+        "value": "LegacyDamageReduction/-"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|LegacyEnhancementBonus|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "+% enhancement bonus to armor class|LegacyEnhancementBonus"
+      },
+      {
+        "key": "SPROP",
+        "value": "DR %/-|LegacyDamageReduction"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equipmods.lst",
+    "sha256": "ea97b3666a792179cd949c112f486ce3cbd50848032252b47a5b3002e505e57f",
+    "line": 18,
+    "record_key": "Legacy Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

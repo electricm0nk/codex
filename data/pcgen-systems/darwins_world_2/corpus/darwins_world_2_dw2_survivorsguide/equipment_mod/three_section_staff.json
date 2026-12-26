@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Three-Section Staff",
+    "name": "Three-Section Staff",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Three-Section Staff",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_arms_armor.lst",
+    "sha256": "867b7c9e866066c852e5224cca0184ebf0954ab7fbb5370d5d247591eda638b4",
+    "line": 174,
+    "record_key": "Three-Section Staff.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

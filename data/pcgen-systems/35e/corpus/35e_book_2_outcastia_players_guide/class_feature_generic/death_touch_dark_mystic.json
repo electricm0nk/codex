@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Death Touch ~ Dark Mystic",
+    "name": "Death Touch",
+    "description": "[%1/day] You must succeed at a melee touch attack, causing his victim to suffer %2d4 points of temporary Constitution damage if they fail a Fort save DC %3. You then gains a number of temporary hit points equal to the hit dice of damage drained from the victim.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Death Touch ~ Dark Mystic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkMysticDeathTouchTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkMysticDeathTouchDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkMysticDeathTouchDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "[%1/day] You must succeed at a melee touch attack, causing his victim to suffer %2d4 points of temporary Constitution damage if they fail a Fort save DC %3. You then gains a number of temporary hit points equal to the hit dice of damage drained from the victim.|DarkMysticDeathTouchTimes|DarkMysticDeathTouchDie|DarkMysticDeathTouchDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkMysticDeathTouchDC|CHA+classlevel(\"Dark Mystic\")+10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkMysticDeathTouchTimes|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkMysticDeathTouchDie|MIN(classlevel(\"Dark Mystic\"),5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 82,
+    "record_key": "Death Touch ~ Dark Mystic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

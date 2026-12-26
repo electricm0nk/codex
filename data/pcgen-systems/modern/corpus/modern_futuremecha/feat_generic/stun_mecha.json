@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Stun Mecha",
+    "name": "Stun Mecha",
+    "description": "If you threaten a critical hit with an electricity attack against another mecha, you may automatically confirm the critical. In addition to suffering the effects of the critical hit, the mecha is automatically stunned for 2d4 rounds. The stunned mecha automatically drops what it is holding and can take no attack or move actions. While the mecha is stunned, apply a -2 penalty to the mecha operator's Defense (even though the operator is not stunned).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Mecha Operation,Precise Shot"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DESC",
+        "value": "If you threaten a critical hit with an electricity attack against another mecha, you may automatically confirm the critical. In addition to suffering the effects of the critical hit, the mecha is automatically stunned for 2d4 rounds. The stunned mecha automatically drops what it is holding and can take no attack or move actions. While the mecha is stunned, apply a -2 penalty to the mecha operator's Defense (even though the operator is not stunned)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 24,
+    "record_key": "Stun Mecha"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

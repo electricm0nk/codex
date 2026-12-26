@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "RSRD Feat Gain Bypass",
+    "name": "RSRD Feat Gain Bypass",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CPBonusFeat|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|FEAT|-floor(TL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|FEAT|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|FEAT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Points|var(\"CPBonusFeat\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CPBonusFeat|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CPBonusFeat|6*floor(TL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CPBonusFeat|6|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPointsTotal|var(\"CPBonusFeat\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 11,
+    "record_key": "RSRD Feat Gain Bypass"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

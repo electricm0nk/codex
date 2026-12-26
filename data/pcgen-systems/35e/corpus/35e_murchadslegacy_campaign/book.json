@@ -1,0 +1,92 @@
+{
+  "campaign": "PBG - Murchad's Legacy - Full Campaign Options",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_languages_alt.lst",
+      "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_races_alt.lst",
+      "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_skills_alt.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_murchadslegacy_campaign",
+  "kinds": {},
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 14,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "PBG - Murchad's Legacy Campaign Setting",
+      "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy.pcc",
+      "status": "held:35e_murchadslegacy"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_campaign.pcc",
+  "rows": {
+    "mod_rows_as_records": 14,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      ".FORGET row (it removes an object; no record of its own)": [
+        "murchadslegacy_languages_alt.lst:10",
+        "murchadslegacy_languages_alt.lst:11",
+        "murchadslegacy_languages_alt.lst:12",
+        "murchadslegacy_languages_alt.lst:6",
+        "murchadslegacy_languages_alt.lst:7",
+        "murchadslegacy_languages_alt.lst:8",
+        "murchadslegacy_languages_alt.lst:9",
+        "murchadslegacy_skills_alt.lst:6"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 33,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:SKILL|Knowledge (Local)"
+      },
+      {
+        "line": 34,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:LANGUAGE|Common,Dwarven,Elven,Gnome,Halfling,Orc,Undercommon"
+      }
+    ],
+    "source_rows": 22
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_campaign.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_campaign.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_murchadslegacy_campaign -path '*_mod/*.json' | wc -l",
+      "what": "14 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "murchadslegacy_races_alt.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(FORWARDREF):' \"$PCGEN_CORPUS_ROOT/35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_campaign.pcc\"",
+      "what": "2 .pcc rule line(s) (FORWARDREF) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_campaign.pcc"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Magic Circle against Chaos",
+    "name": "Magic Circle against Chaos",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Magic Circle against Chaos",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Circle Walker=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_spells.lst",
+    "sha256": "8b6dddc28530db9f74716e695846aae28f1403427914de870722d927cca81301",
+    "line": 32,
+    "record_key": "Magic Circle against Chaos.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

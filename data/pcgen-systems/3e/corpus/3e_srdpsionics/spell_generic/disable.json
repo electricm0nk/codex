@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Disable",
+    "name": "Disable",
+    "description": "Convinces 2d4 HD of creatures they are disabled",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Several living creatures within a 15-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Convinces 2d4 HD of creatures they are disabled|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 410,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester broadcasts a compulsion that convinces one or more creatures that they are disabled (at 0 hit points). Roll 2d4 to determine how many total HD of creatures can be affected. Creatures with the fewest HD are affected first. Among creatures with equal HD, those who are closest to the power's point of origin are affected first. No creature with 5 or more HD is affected, and HD that are not sufficient to affect a creature are wasted. Creatures affected by the pow?er believe that they have somehow been reduced to 0 hit points, and must act accordingly.  Creatures that do attempt to take actions immediately pierce the compulsion, and may act normally. Creatures that attempt to heal themselves or who receive healing are likewise freed of the compulsion, and if they are not otherwise wounded, the healing is wasted. Creatures who are attacked and take damage are also instantly freed of the compulsion. When the duration ends, the creatures' hit points \"return\" to their previous level (as they perceive the true state of their health). Note: Extra hit points are irrelevant for determining how many HD a creature has.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Several living creatures within a 15-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Convinces 2d4 HD of creatures they are disabled|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester broadcasts a compulsion that convinces one or more creatures that they are disabled (at 0 hit points). Roll 2d4 to determine how many total HD of creatures can be affected. Creatures with the fewest HD are affected first. Among creatures with equal HD, those who are closest to the power's point of origin are affected first. No creature with 5 or more HD is affected, and HD that are not sufficient to affect a creature are wasted. Creatures affected by the pow?er believe that they have somehow been reduced to 0 hit points, and must act accordingly.  Creatures that do attempt to take actions immediately pierce the compulsion, and may act normally. Creatures that attempt to heal themselves or who receive healing are likewise freed of the compulsion, and if they are not otherwise wounded, the healing is wasted. Creatures who are attacked and take damage are also instantly freed of the compulsion. When the duration ends, the creatures' hit points \"return\" to their previous level (as they perceive the true state of their health). Note: Extra hit points are irrelevant for determining how many HD a creature has.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 95,
+    "record_key": "Disable"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

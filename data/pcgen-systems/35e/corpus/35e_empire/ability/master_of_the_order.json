@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Master of the Order",
+    "name": "Master of the Order",
+    "description": "Each season, the monk may raise a medium-sized unit of monks per his Leader of the Way ability.  This unit dissolves at the end of the season, but may be used next season to keep it together.  Also, if the domain is invaded, 10%% of the peasant population may be converted to 1st level monk units.  These warriors fight with a +1 morale bonus to attacks and a +4 morale bonus to all Morale saves.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Each season, the monk may raise a medium-sized unit of monks per his Leader of the Way ability.  This unit dissolves at the end of the season, but may be used next season to keep it together.  Also, if the domain is invaded, 10%% of the peasant population may be converted to 1st level monk units.  These warriors fight with a +1 morale bonus to attacks and a +4 morale bonus to all Morale saves."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_abilities.lst",
+    "sha256": "2308d513d54606d1dd0c98bb5a660db9a0729da3ab1014ddb0e4d073e574b7cd",
+    "line": 64,
+    "record_key": "Master of the Order"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

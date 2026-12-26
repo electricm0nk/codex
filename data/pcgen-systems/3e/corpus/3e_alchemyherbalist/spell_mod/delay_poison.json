@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Delay Poison",
+    "name": "Delay Poison",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Delay Poison",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Taraston Apothecary=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistspells.lst",
+    "sha256": "b9f6f83c97bbb6ba5d6eec92f3f599374e5955e1c31e0abb197001495651fef0",
+    "line": 10,
+    "record_key": "Delay Poison.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

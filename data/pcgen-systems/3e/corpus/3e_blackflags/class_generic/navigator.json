@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Navigator",
+    "name": "Navigator",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Nav"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 185,
+        "head": "CLASS:Navigator",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "1,Navigation=12"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intuit Direction=8"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Piloting=6"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,WIS=13"
+          }
+        ]
+      },
+      {
+        "line": 187,
+        "head": "CLASS:Navigator",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|Decipher Script|Gather Information|Intuit Direction|Navigation|Piloting|Profession (Cartographer)|Speak Language|Spot|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 188,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Familiar Waters x% (Ex)|BFFamiliarWaters"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFFamiliarWaters|CL/4+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFFamiliarWaters|0"
+          }
+        ]
+      },
+      {
+        "line": 189,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Know Direction %/day (Sp)|BFKnowDirection"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFKnowDirection|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFKnowDirection|0"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Efficient Plotting (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 191,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFKnowDirection|1"
+          }
+        ]
+      },
+      {
+        "line": 192,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Piloting (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 193,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Tactical Navigation (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 194,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFKnowDirection|1"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Never Lost (Su)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 183,
+    "record_key": "Navigator"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

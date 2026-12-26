@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points (Wizard)",
+    "name": "Bonus Spell Points (Wizard)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Wizard_Bonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardSpellStatScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardSpellLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 12|PREVAREQ:WizardSpellStatScore,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 14|PREVAREQ:WizardSpellStatScore,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 16|PREVAREQ:WizardSpellStatScore,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 18|PREVAREQ:WizardSpellStatScore,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 20|PREVAREQ:WizardSpellStatScore,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 22|PREVAREQ:WizardSpellStatScore,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 24|PREVAREQ:WizardSpellStatScore,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 26|PREVAREQ:WizardSpellStatScore,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 28|PREVAREQ:WizardSpellStatScore,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 30|PREVAREQ:WizardSpellStatScore,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 32|PREVAREQ:WizardSpellStatScore,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 34|PREVAREQ:WizardSpellStatScore,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 36|PREVAREQ:WizardSpellStatScore,13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 38|PREVAREQ:WizardSpellStatScore,14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 40|PREVAREQ:WizardSpellStatScore,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 42|PREVAREQ:WizardSpellStatScore,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 44|PREVAREQ:WizardSpellStatScore,17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 46|PREVAREQ:WizardSpellStatScore,18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 48|PREVAREQ:WizardSpellStatScore,19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Wizard 50|PREVARGTEQ:WizardSpellStatScore,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardSpellStatScore|(WISSCORE-10)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardSpellLVL|1+((WizardLVL)/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 145,
+    "record_key": "Bonus Spell Points (Wizard)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

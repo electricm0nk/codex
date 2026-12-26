@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:01Z",
+  "data": {
+    "key": "Bargain",
+    "name": "Bargain",
+    "description": "+4 Competence bonus to Profession (Merchant) checks whilst buying/selling",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 Competence bonus to Profession (Merchant) checks whilst buying/selling"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Merchant)|4|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodfeats.lst",
+    "sha256": "6f0f52059317df00e37bf0c229acc23cc13f50c1b59da6d759affada479f0ccd",
+    "line": 7,
+    "record_key": "Bargain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

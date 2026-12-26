@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Power Words ~ Superior",
+    "name": "Power Words / Superior",
+    "description": "(+3 CP) requires Improved and increases the total spell levels which can be stored to (2*Con score/3).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Power Words ~ Superior"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Power Words_1c"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Words / Superior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Power Words,Power Words ~ Improved"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) requires Improved and increases the total spell levels which can be stored to (2*Con score/3)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerWordsSpellLevels|(2*CONSCORE)/3|PREVAREQ:PowerWordTier,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerWordTier|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 634,
+    "record_key": "Power Words ~ Superior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Ooze",
+    "name": "Ooze",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdcreatureoverview"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 135,
+        "head": "CLASS:Ooze",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Ooze"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "CLASS:Ooze",
+        "raw_tokens": [
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_classes_creature_types.lst",
+    "sha256": "e59a51980baa2aa09f2176dd504053fc62c7e921c30cedc9a734df1761288063",
+    "line": 133,
+    "record_key": "Ooze"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

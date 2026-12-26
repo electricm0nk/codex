@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:34Z",
+  "data": {
+    "key": "BASE_MV_25",
+    "name": "25 Base Movement",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BASE_MV_25"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "PoweredArmorMod"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Armor,Powered"
+      },
+      {
+        "key": "SPROP",
+        "value": "Base Move - 25'"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equipmods.lst",
+    "sha256": "0edb9b7ccab89a76749fe4645fbaf7e9ea6954813f824dd7380d11f4bc4644c4",
+    "line": 76,
+    "record_key": "BASE_MV_25"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

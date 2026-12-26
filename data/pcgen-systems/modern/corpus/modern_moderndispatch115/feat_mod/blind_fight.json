@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Blind-Fight",
+    "name": "Blind-Fight",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Blind-Fight",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "AirborneLegionnaire"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/115_airborne_legionnaire/moderndispatch115_feat.lst",
+    "sha256": "62ad177f75843fefb716cb3c64fecc72c9e6a73a4e520d6f4e584f7db0041a76",
+    "line": 6,
+    "record_key": "CATEGORY=FEAT|Blind-Fight.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

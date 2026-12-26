@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bard ~ Soothing Song",
+    "name": "Soothing Song",
+    "description": "A bard performs for one uninterrupted hour and heal all those who hear his performance for 1d8+4 HP. If interrupted, the spellsong fails, but the bard may continue to attempt the spellsong until successful.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard ~ Soothing Song"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Bard Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard performs for one uninterrupted hour and heal all those who hear his performance for 1d8+4 HP. If interrupted, the spellsong fails, but the bard may continue to attempt the spellsong until successful."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 192,
+    "record_key": "Bard ~ Soothing Song"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

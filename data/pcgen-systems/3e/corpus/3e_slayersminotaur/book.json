@@ -1,0 +1,112 @@
+{
+  "campaign": "Mongoose - Slayers Guide - Minotaurs",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "slayersminotaurbiosettings.lst",
+      "slayersminotaurkits_races.lst"
+    ],
+    "not_ingested": {
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurbiosettings.lst": {
+        "rows": 5,
+        "tag": "BIOSET"
+      },
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurkits_races.lst": {
+        "rows": 44,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurbiosettings.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurlanguages.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurraces.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurfeats.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurskills.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurspells.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurequip.lst",
+      "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurkits_races.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_slayersminotaur",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "language": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "skill": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 16,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaur.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 16
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaur.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaur.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurbiosettings.lst\"",
+      "what": "5 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurbiosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurkits_races.lst\"",
+      "what": "44 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurkits_races.lst"
+    }
+  ]
+}

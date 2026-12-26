@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Duergar ~ Light Sensitivity",
+    "name": "Light Sensitivity",
+    "description": "Deep dwarves are dazzled in bright sunlight or within the radius of a daylight spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duergar ~ Light Sensitivity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Deep dwarves are dazzled in bright sunlight or within the radius of a daylight spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 482,
+    "record_key": "Duergar ~ Light Sensitivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

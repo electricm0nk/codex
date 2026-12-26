@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chords of Fate ~ Harmonics",
+    "name": "Chords of Fate / Harmonics",
+    "description": "(+6 CP). Your art affects beings of some type which are normally immune, such as the Undead. This may be taken repeatedly, each time adding a new type of normally-immune creature to affect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chords of Fate ~ Harmonics"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_7a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ChordsOfFate"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP). Your art affects beings of some type which are normally immune, such as the Undead. This may be taken repeatedly, each time adding a new type of normally-immune creature to affect."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 400,
+    "record_key": "Chords of Fate ~ Harmonics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

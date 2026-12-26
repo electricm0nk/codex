@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Arcane Crossbowman",
+    "name": "Arcane Crossbowman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.ArcaneArcher"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 15,
+        "head": "CLASS:Arcane Crossbowman",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PRECLASS:1,Arcane Crossbowman=1],[!PRECLASS:1,TYPE.ArcaneArcher=1]"
+          },
+          {
+            "key": "PREMULT",
+            "value": "6,[PRETOTALAB:5],[PREABILITY:1,CATEGORY=FEAT,Point Blank Shot],[PREABILITY:1,CATEGORY=FEAT,Rapid Reload],[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Crossbow (Hand))],[PRESKILL:1,Craft (Poison Making)=10],[PRESPELLTYPE:1,Arcane=1],[PREABILITY:1,CATEGORY=FEAT,TYPE.ArcherySchool]"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Drow),Half-Elf"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "CLASS:Arcane Crossbowman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|TYPE=Craft|Hide|Listen|Move Silently|Spot|Survival|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EnhanceBolt|(CL+2)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Assassin ~ Poison Use|Enhance Bolt"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL+1)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Imbue Bolt"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SeekerBoltTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Seeker Bolt"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PhaseBoltTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Phase Bolt"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_classes_prestige.lst",
+    "sha256": "a669d99c3178b62ac9e7af590de7702ec752a001bdd6a97d6264c76cf951cf00",
+    "line": 13,
+    "record_key": "Arcane Crossbowman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

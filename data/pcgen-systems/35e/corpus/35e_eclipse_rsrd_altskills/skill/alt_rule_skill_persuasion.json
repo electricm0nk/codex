@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Persuasion",
+    "name": "Persuasion",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Persuasion"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.CHA.Base.Eclipse.Persuasion"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Diplomacy and Intimidation, as well as propaganda, writing to persuade, writing treaties, acting as a judge, and salesmanship. At rank 10+ you may use up to (Cha Mod) levels worth of appropriate Enchantment/Charm spells of up to level three daily through your words alone (Save DC is Charisma-Based, Caster Level = User Level). At rank 20+ the limit increases to spell level five and (2x Cha Mod) spell levels. At rank 30+ the limit increases to spell level seven and (3x Cha Mod) spell levels - the maximum. Appropriate effects include Charm effects, Hypnotism, Heroism, Good Hope, Fascination, and Suggestion. This replaces the (troublesome) Diplomacy ability to simply change long-term attitudes."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 23,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Persuasion|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Persuasion),Full Skill Buy (Alt Rule Skill ~ Persuasion)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Persuasion"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.CHA.Base.Eclipse.Persuasion"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Diplomacy and Intimidation, as well as propaganda, writing to persuade, writing treaties, acting as a judge, and salesmanship. At rank 10+ you may use up to (Cha Mod) levels worth of appropriate Enchantment/Charm spells of up to level three daily through your words alone (Save DC is Charisma-Based, Caster Level = User Level). At rank 20+ the limit increases to spell level five and (2x Cha Mod) spell levels. At rank 30+ the limit increases to spell level seven and (3x Cha Mod) spell levels - the maximum. Appropriate effects include Charm effects, Hypnotism, Heroism, Good Hope, Fascination, and Suggestion. This replaces the (troublesome) Diplomacy ability to simply change long-term attitudes."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Persuasion|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Persuasion),Full Skill Buy (Alt Rule Skill ~ Persuasion)"
+      }
+    ],
+    "description": "Includes Diplomacy and Intimidation, as well as propaganda, writing to persuade, writing treaties, acting as a judge, and salesmanship. At rank 10+ you may use up to (Cha Mod) levels worth of appropriate Enchantment/Charm spells of up to level three daily through your words alone (Save DC is Charisma-Based, Caster Level = User Level). At rank 20+ the limit increases to spell level five and (2x Cha Mod) spell levels. At rank 30+ the limit increases to spell level seven and (3x Cha Mod) spell levels - the maximum. Appropriate effects include Charm effects, Hypnotism, Heroism, Good Hope, Fascination, and Suggestion. This replaces the (troublesome) Diplomacy ability to simply change long-term attitudes."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 18,
+    "record_key": "Alt Rule Skill ~ Persuasion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

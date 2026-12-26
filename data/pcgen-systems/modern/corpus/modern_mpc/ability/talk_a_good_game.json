@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Talk a Good Game",
+    "name": "Talk a Good Game",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.SmartTalent.Deduction"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Arcane lore],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Arcane lore]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Art],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Art]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Behavioral sciences],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Behavioral sciences]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Business],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Business]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Civics],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Civics]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Current events],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Current events]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Earth and life sciences],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Earth and life sciences]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category History],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category History]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Physical sciences],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Physical sciences]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Popular culture],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Popular culture]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Streetwise],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Streetwise]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Tactics],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Tactics]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Technology],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Technology]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Logical Choice / Category Theology and philosophy],[!PREABILITY:1,CATEGORY=FEAT,Talk a Good Game / Category Theology and philosophy]]"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "SmartTalentPool,SmartTalentUsed"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|ABILITYSELECTION|FEAT|TYPE=TalkAGoodGameChoice|TITLE=Add a Feat"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmartTalentUsed|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities.lst",
+    "sha256": "b4bbf088c912bbbad9c08c311018f7fd1af4b34a3c87313f853d7ac850aa27eb",
+    "line": 37,
+    "record_key": "Talk a Good Game"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

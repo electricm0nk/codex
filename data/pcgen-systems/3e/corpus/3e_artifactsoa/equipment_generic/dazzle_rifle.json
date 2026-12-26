@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Dazzle Rifle",
+    "name": "Dazzle Rifle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dazzle Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Energy.Light.Container.Metal"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "2300"
+      },
+      {
+        "key": "WT",
+        "value": "7"
+      },
+      {
+        "key": "RANGE",
+        "value": "50"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.73,76"
+      },
+      {
+        "key": "SPROP",
+        "value": "Power=Clip|Backpack|Beltpack, Rate=Ranged Touch Attack, Reload=Standard Action"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapranged.lst",
+    "sha256": "9ec5824aaacaa89348eebee4c02620ffce685069f09c8f56f3e41140ddabf4f8",
+    "line": 64,
+    "record_key": "Dazzle Rifle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

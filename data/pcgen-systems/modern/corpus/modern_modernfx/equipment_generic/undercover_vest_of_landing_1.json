@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Undercover Vest of Landing +1",
+    "name": "Undercover Vest of Landing +1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Undercover Vest"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Concealable"
+      },
+      {
+        "key": "TYPE",
+        "value": "Specific"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Undercover Vest"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1A"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ignore the first 20 feet of damage from any fall. Wearer always lands on feet."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+    "sha256": "d488e31c8d8f1efd9cfa2467e38955d8b3881b410f66180e321ef993a5266b10",
+    "line": 17,
+    "record_key": "Undercover Vest of Landing +1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

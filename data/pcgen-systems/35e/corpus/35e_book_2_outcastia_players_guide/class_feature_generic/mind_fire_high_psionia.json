@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mind Fire ~ High Psionia",
+    "name": "Mind Fire",
+    "description": "The mastermind gains the ability to channel power points into mind fire, manifesting as a bolt of raw psionic energy. The bolt is a ranged touch attack with long range (400 feet + 40 feet/level) and deals 1d6 points of damage per mastermind level plus 1d6 points of damage per power level (levels are: 1, 3, 5, 7, 9, 11, 13, 15, 17 for 1st thru 9th levels, respectively) of the level of the power channeled to create the effect. Therefore, a 5th level mastermind that channels a 9th level power or 17 power points into psionic fire deals 14d6 points of damage to the target if it hits (such a mastermind must be at least a 17th level manifester to do this). Furthermore, a manifester of 19th level or higher can channel up to 19 power points to get an extra 1d6 of damage with this power. This ability costs you a permanent 17 power points.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mind Fire ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The mastermind gains the ability to channel power points into mind fire, manifesting as a bolt of raw psionic energy. The bolt is a ranged touch attack with long range (400 feet + 40 feet/level) and deals 1d6 points of damage per mastermind level plus 1d6 points of damage per power level (levels are: 1, 3, 5, 7, 9, 11, 13, 15, 17 for 1st thru 9th levels, respectively) of the level of the power channeled to create the effect. Therefore, a 5th level mastermind that channels a 9th level power or 17 power points into psionic fire deals 14d6 points of damage to the target if it hits (such a mastermind must be at least a 17th level manifester to do this). Furthermore, a manifester of 19th level or higher can channel up to 19 power points to get an extra 1d6 of damage with this power. This ability costs you a permanent 17 power points."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 237,
+    "record_key": "Mind Fire ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

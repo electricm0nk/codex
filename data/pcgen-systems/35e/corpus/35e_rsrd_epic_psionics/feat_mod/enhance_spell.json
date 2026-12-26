@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Enhance Spell",
+    "name": "Enhance Spell",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Enhance Spell",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "EpicCerebremancer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+    "sha256": "8623bf18e0bf3613327aecab016d8c3f96000e4ed85f96dd8392611edef8d318",
+    "line": 68,
+    "record_key": "CATEGORY=FEAT|Enhance Spell.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

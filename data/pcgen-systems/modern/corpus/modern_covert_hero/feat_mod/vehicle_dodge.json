@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Vehicle Dodge",
+    "name": "Vehicle Dodge",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Vehicle Dodge",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CovertHero"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_mods.lst",
+    "sha256": "afd12808e217e61bce85d359345dd000f6d13645dfa0867db4be613b5ce12af7",
+    "line": 35,
+    "record_key": "CATEGORY=FEAT|Vehicle Dodge.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Toxin Purge",
+    "name": "Toxin Purge",
+    "description": "Through sheer will and meditation, you can alter your metabolism and purge venom in your blood.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:3,[PRESTAT:2,CON=13,WIS=13],[PRESKILL:1,Concentration=6],[PREABILITY:2,CATEGORY=FEAT,Great Fortitude,Iron Will]],[PREMULT:3,[PRECLASS:1,Monk=1],[PRESTAT:1,WIS=12],[PREABILITY:1,CATEGORY=FEAT,Iron Will]]"
+      },
+      {
+        "key": "DESC",
+        "value": "Through sheer will and meditation, you can alter your metabolism and purge venom in your blood."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 642,
+    "record_key": "Toxin Purge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:59Z",
+  "data": {
+    "key": "Starship Designer",
+    "name": "Starship Designer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+6)*2/5-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Starship Designer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Starship Operation"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Craft (Mechanical)=3,Craft (Structural)=6,Knowledge (Physical Sciences)=6,Pilot=6"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Starship Designer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Craft (Electronic)|Craft (Mechanical)|Craft (Structural)|Disable Device|Knowledge (Business)|Knowledge (Current Events)|Knowledge (Physical Sciences)|Knowledge (Popular Culture)|Knowledge (Technology)|Navigate|Pilot|Repair|Research"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Starship Affinity +%|StarshipAffinity"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|StarshipAffinity|CL/5+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "StarshipAffinity|0"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bug Hunter (Starship) +%|BugHunterStarship"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BugHunterStarship|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BugHunterStarship|0"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipDesigner"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipDesigner"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Slipstream"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipDesigner"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_classes_advanced.lst",
+    "sha256": "a186647a1063be298656c5a51e6b2327fa139504edbd442ff3d4dc28848725c0",
+    "line": 6,
+    "record_key": "Starship Designer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAWEIGHTLESSA",
+    "name": "Weightless",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAWEIGHTLESSA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Armor,Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTMULT|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|MAXDEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|SPELLFAILURE|-10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 122,
+    "record_key": "AAWEIGHTLESSA"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

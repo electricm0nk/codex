@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Satanic Ichor Immunities",
+    "name": "Satanic Ichor Immunities",
+    "description": "Immune to all weapons except ones that deal energy damage, such as stun guns and kroath dark plasma rifles",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Immune to all weapons except ones that deal energy damage, such as stun guns and kroath dark plasma rifles"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Immune to all weapons except ones that deal energy damage, such as stun guns and kroath dark plasma rifles"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 413,
+    "record_key": "Satanic Ichor Immunities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

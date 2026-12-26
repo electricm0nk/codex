@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Claw",
+    "name": "Claw",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Natural Attack"
+      },
+      {
+        "key": "TYPE",
+        "value": "NaturalAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NaturalClawReach|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NumberOfClawAttacks|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawAttackBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawDamageSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawThreatRange|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Claw"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NaturalClawReach|REACH.VAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NumberOfClawAttacks|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClawAttackBonus|1|PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Claw)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClawThreatRange|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClawThreatRange|-1|PREABILITY:1,CATEGORY=FEAT,Improved Critical (Claw)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackName|Claw x%1|NumberOfClawAttacks"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackToHit|+%1|ClawAttackBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackToHit|+%1/+%2|ClawAttackBonus|ClawAttackBonus-5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackDamage|%1d%2+%3|ClawDamageDice|ClawDamageSize|ClawDamageBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackDamageBonus|%1|ClawDamageBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackReach|%1|NaturalClawReach"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackType|Lethal"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NaturalAttackThreatRange|%1|ClawThreatRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3063,
+    "record_key": "Claw"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

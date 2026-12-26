@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Snap Shield",
+    "name": "Snap Shield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Snap Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Steamcraft.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "SLOTS",
+        "value": "0"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Steamcraft Armor Option"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.134"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spell Failure and Armor Check 0 when retracted"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_armor.lst",
+    "sha256": "ceb793b2dfe9882cfa6a74c17c3d99aeb2a362306c3a370eea936120a21c9ca3",
+    "line": 17,
+    "record_key": "Snap Shield"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

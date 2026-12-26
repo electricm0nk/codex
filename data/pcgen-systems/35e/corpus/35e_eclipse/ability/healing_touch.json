@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Healing Touch",
+    "name": "Healing Touch",
+    "description": "(6 CP). Healing Touch allows characters to heal themselves or another by touch for %1 ([Cha Mod] x [character level]) points per day. The healing may be split up rather than used all at once.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Healing Touch_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Healing Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HealingTouchTotalHP|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Healing Touch allows characters to heal themselves or another by touch for %1 ([Cha Mod] x [character level]) points per day. The healing may be split up rather than used all at once.|HealingTouchTotalHP"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HealingTouchTotalHP|TL*max(CHA,0)"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 302,
+    "record_key": "Healing Touch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

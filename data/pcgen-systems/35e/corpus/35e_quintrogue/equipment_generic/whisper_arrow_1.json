@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Whisper Arrow +1",
+    "name": "Whisper Arrow +1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ammunition.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "132"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59-60"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Transmit 30-word message to target struck or whoever picks up arrow."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapammospecific.lst",
+    "sha256": "0e60b868bbfa54e1a5d769a53379f462dc62a0f812b3ca0db500e4f314a26437",
+    "line": 7,
+    "record_key": "Whisper Arrow +1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

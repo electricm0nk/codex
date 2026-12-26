@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:20Z",
+  "data": {
+    "key": "Poison (Mock Shakes)",
+    "name": "Poison (Mock Shakes)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "228"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "6-7,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/power_classes/assassin/assassinpotionspoisons.lst",
+    "sha256": "73d47b1197b859abbceba1ee0effdc8448638306d19d5b4458816ae7edded4f4",
+    "line": 12,
+    "record_key": "Poison (Mock Shakes)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

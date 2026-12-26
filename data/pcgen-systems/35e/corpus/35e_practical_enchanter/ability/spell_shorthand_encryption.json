@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Spell Shorthand PE~ Encryption",
+    "name": "Spell Shorthand / Encryption",
+    "description": "You may convert spell formulas into complex mystical diagrams. While they take up only one page in this format regardless of level, no one without this enhancement can understand them at all.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Shorthand PE~ Encryption"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellShorthandFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may convert spell formulas into complex mystical diagrams. While they take up only one page in this format regardless of level, no one without this enhancement can understand them at all."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 221,
+    "record_key": "Spell Shorthand PE~ Encryption"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

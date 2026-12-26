@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Changeling (Young Child)",
+    "name": "Changeling (Young Child)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|5|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|6|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,WIS|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Hide|Listen|Move Silently|Spot"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Piercing,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Hearth Curse (Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Humanoid:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Changeling"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fey"
+      },
+      {
+        "key": "CR",
+        "value": "1/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_race_monster.lst",
+    "sha256": "c0e86295a0fb994cc5cf0645a6d81f777690fecd0edd18c9cf74e99e9ad23c55",
+    "line": 11,
+    "record_key": "Changeling (Young Child)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

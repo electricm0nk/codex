@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Improved Darkvision ~ Dwarf Paragon",
+    "name": "Improved Darkvision",
+    "description": "At 2nd level, a dwarf paragon's darkvision range increases by 30 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Darkvision ~ Dwarf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a dwarf paragon's darkvision range increases by 30 feet."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 281,
+    "record_key": "Improved Darkvision ~ Dwarf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

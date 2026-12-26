@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "member_types": [
+      "RunePriest"
+    ],
+    "key": "Rune of Sharpness",
+    "name": "Rune of Sharpness",
+    "description": "These runes are used on weapons with an unusually keen edge.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on slashing weapon"
+      },
+      {
+        "key": "DESC",
+        "value": "These runes are used on weapons with an unusually keen edge."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+        "line": 60,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "RunePriest"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "inscribe on slashing weapon"
+      },
+      {
+        "key": "DESC",
+        "value": "These runes are used on weapons with an unusually keen edge."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "TYPE",
+        "value": "RunePriest"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 44,
+    "record_key": "Rune of Sharpness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

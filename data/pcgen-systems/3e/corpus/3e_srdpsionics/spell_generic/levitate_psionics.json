@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Levitate (Psionics)",
+    "name": "Levitate",
+    "description": "Subject moves up and down at your direction",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Levitate (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=2"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or one willing creature or one object - total weight up to (100*CASTERLEVEL) lbs."
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves up and down at your direction|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 501,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Levitate allows the manifester to move him or herself, another creature, or an object up and down as the manifester wishes. A creature must be willing to be levitated, and an object must be unattended or possessed by a willing creature. The manifester can mentally direct the recipient to move up or down up to 20 feet each round; doing so is a move-equivalent action. The manifester cannot move the recipient horizontally, but the recipient push or pull themselves along surfaces (generally at half its base speed). A levitating creature who attacks with a melee or ranged weapon finds him or herself increasingly unstable; the first attack has an attack roll penalty of -1, the second -2, and so on, up to a maximum penalty of -5. A full round spent stabilizing allows the creature to begin again at -1.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Levitate (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=2"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or one willing creature or one object - total weight up to (100*CASTERLEVEL) lbs."
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves up and down at your direction|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Levitate allows the manifester to move him or herself, another creature, or an object up and down as the manifester wishes. A creature must be willing to be levitated, and an object must be unattended or possessed by a willing creature. The manifester can mentally direct the recipient to move up or down up to 20 feet each round; doing so is a move-equivalent action. The manifester cannot move the recipient horizontally, but the recipient push or pull themselves along surfaces (generally at half its base speed). A levitating creature who attacks with a melee or ranged weapon finds him or herself increasingly unstable; the first attack has an attack roll penalty of -1, the second -2, and so on, up to a maximum penalty of -5. A full round spent stabilizing allows the creature to begin again at -1.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 192,
+    "record_key": "Levitate (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

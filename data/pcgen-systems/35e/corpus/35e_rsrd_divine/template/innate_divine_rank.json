@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:29:44Z",
+  "data": {
+    "key": "Innate Divine Rank",
+    "name": "Innate Divine Rank",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Divine Rank"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DivineRank|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DivineFireResistance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SalientDivinePool|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DivineRank|TYPE=Divine.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|max(CHA,0)|TYPE=Deflection.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DivineRank|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|13|TYPE=NaturalArmor.STACK|PRECLASS:1,Outsider=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|DivineRank|TYPE=Divine"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|5+DivineRank"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Rank|Immortal|Immunity to Ability Damage|Immunity to Ability Drain|Immunity To Energy Drain|Immunity To Mind-Affecting|Immunity To Transmutation|Resistance To Fire"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Grant Spells|Immunity To Acid|Immunity To Cold|Immunity To Electricity|PREVARGTEQ:DivineRank,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Divine Speed"
+      },
+      {
+        "key": "SR",
+        "value": "32+DivineRank"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_templates.lst",
+    "sha256": "e073fecc33b3b8b556aca976bec4b1ad3d1018e9490ae0fd00918ccdab2e516f",
+    "line": 16,
+    "record_key": "Innate Divine Rank"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

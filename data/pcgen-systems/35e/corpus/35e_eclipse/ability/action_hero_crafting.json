@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Crafting",
+    "name": "Action Hero / Crafting",
+    "description": "lets a character with the appropriate skills and abilities expend Action Points in lieu of the time and XP that would normally be required to complete a project; the user is simply presumed to \"have been working on it.\" In general, it costs 1 AP to complete a minor project, such as forging a masterwork dagger, scribing a couple of ordinary scrolls, or brewing a couple of potions. Notable projects, such as a wand, cost 3. Impressive projects, such as building a small boat or a minor permanent enchantment, cost 6. Major projects, such as building a private tower in the woods, enchanting midrange permanent items, or making a lesser magical staff, cost 10. Huge projects, such as enchanting a ship, creating a powerful permanent item, or making a major magical staff, cost 15. Finally, Grandiose projects, such as creating an epic item or building a fortification, cost 21. Crafting is useful in games which don't allow a lot of downtime for would-be crafters and enchanters to work in. Without it they may never get to use the abilities they've purchased. The Game Master is entitled to some advance notice of any project worth 10 AP or more.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Crafting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.ActionHeroChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "lets a character with the appropriate skills and abilities expend Action Points in lieu of the time and XP that would normally be required to complete a project; the user is simply presumed to \"have been working on it.\" In general, it costs 1 AP to complete a minor project, such as forging a masterwork dagger, scribing a couple of ordinary scrolls, or brewing a couple of potions. Notable projects, such as a wand, cost 3. Impressive projects, such as building a small boat or a minor permanent enchantment, cost 6. Major projects, such as building a private tower in the woods, enchanting midrange permanent items, or making a lesser magical staff, cost 10. Huge projects, such as enchanting a ship, creating a powerful permanent item, or making a major magical staff, cost 15. Finally, Grandiose projects, such as creating an epic item or building a fortification, cost 21. Crafting is useful in games which don't allow a lot of downtime for would-be crafters and enchanters to work in. Without it they may never get to use the abilities they've purchased. The Game Master is entitled to some advance notice of any project worth 10 AP or more."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 89,
+    "record_key": "Action Hero ~ Crafting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

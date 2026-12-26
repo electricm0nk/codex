@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Rechargeable",
+    "name": "Spell Storing / Rechargeable",
+    "description": "(+3 CP). The item may be recharged by simply throwing appropriate spells at it with the intent of recharging it. Applying this option divides the total number of charges by ten. Self-Charging items are avariant which have been imbued with a relevant usesper- day spell devoted to recharging the item via Create Item. Absorbing items are simply rechargeable items with a more or less specialized Absorption spell effect (usually level 9) built into the via Create Item.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Rechargeable"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1q"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring.Focusing"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell Storing ~ Occult Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP). The item may be recharged by simply throwing appropriate spells at it with the intent of recharging it. Applying this option divides the total number of charges by ten. Self-Charging items are avariant which have been imbued with a relevant usesper- day spell devoted to recharging the item via Create Item. Absorbing items are simply rechargeable items with a more or less specialized Absorption spell effect (usually level 9) built into the via Create Item."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 538,
+    "record_key": "Spell Storing ~ Rechargeable"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Argoeth",
+    "name": "Argoeth",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Air,Chaos,Good|PREALIGN:NG,CG,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "Demigod"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Light blue triangular banner or a staff of feathers."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Dragon of the Sky, He Who Sows the Winds, Rider of the Clouds."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Acrobats, air elementalists, sailors, escaped slaves, and freedom fighters."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Shortbow"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ],
+    "description": "Demigod"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 51,
+    "record_key": "Argoeth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

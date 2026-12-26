@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Thrall",
+    "name": "Thrall",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "SAB",
+        "value": "Mind Leech"
+      },
+      {
+        "key": "SAB",
+        "value": "Master"
+      },
+      {
+        "key": "SAB",
+        "value": "Limited Mindlessness"
+      },
+      {
+        "key": "SAB",
+        "value": "Tireless"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|+1|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE=Intelligence|-1*(INT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE=Wisdom|-1*(WIS)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE=Charisma|-1*(CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Endurance|Great Fortitude|Toughness"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_templates.lst",
+    "sha256": "afd0a7a69e14244e62c34408b77db940a4b120db20d136be3c342157525ce3b7",
+    "line": 5,
+    "record_key": "Thrall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

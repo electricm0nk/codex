@@ -1,0 +1,100 @@
+{
+  "campaign": "Eldritch Sorcery",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "eldritchsorcery_kits_races.lst"
+    ],
+    "not_ingested": {
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_kits_races.lst": {
+        "rows": 8,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_abilities.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_feats.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_spells.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_races.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_templates.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_equipmods.lst",
+      "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_kits_races.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_eldritchsorcery",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "domain": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "monster": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 496,
+      "pcgen": 496
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 7,
+    "pi_review": "not needed",
+    "records_processed": 545,
+    "records_redacted": 7,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 2,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 547
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/necromancer_games/eldritch_sorcery/eldritchsorcery_kits_races.lst\"",
+      "what": "8 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_kits_races.lst"
+    }
+  ]
+}

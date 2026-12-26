@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Magical Affinity",
+    "name": "Magical Affinity",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Magical Affinity",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Thaumaturgical"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats_mod.lst",
+    "sha256": "be3a133ea355a6208c54b6cd25be516e968bf8fbcecf0f64a50bf7a60e14e1ab",
+    "line": 32,
+    "record_key": "CATEGORY=FEAT|Magical Affinity.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

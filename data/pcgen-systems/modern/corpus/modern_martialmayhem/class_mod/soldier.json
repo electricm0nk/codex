@@ -1,0 +1,138 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Soldier",
+    "name": "Soldier",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Soldier",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 21,
+        "head": "SUBSTITUTIONCLASS:Soldier (Military Martial Arts Option)",
+        "raw_tokens": []
+      },
+      {
+        "line": 22,
+        "head": "SUBSTITUTIONLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "SUBSTITUTIONLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "SUBSTITUTIONLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WeapSpecQualify|-1"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "SUBSTITUTIONLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "SUBSTITUTIONLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "SUBSTITUTIONLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "SUBSTITUTIONLEVEL:7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "SUBSTITUTIONLEVEL:8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "SUBSTITUTIONLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "SUBSTITUTIONLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MilitaryMA,TYPE=MilitaryMAPre"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_classes_mods.lst",
+    "sha256": "9b242416086a826b42e55a29b5a9b4428cb5a59b678b628a92e6b5edee520608",
+    "line": 20,
+    "record_key": "CLASS:Soldier.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

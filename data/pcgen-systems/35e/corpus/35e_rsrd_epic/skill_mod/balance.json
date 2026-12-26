@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Balance",
+    "name": "Balance",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Balance",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance|max(0,floor((var(\"SKILLRANK=Tumble\")-5)/20))*SynergyBonus|TYPE=Synergy.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_skills_epic.lst",
+    "sha256": "942a6b0160950c786630b9217b17d84d628736710a080f6d6e90aa7ac41820a3",
+    "line": 10,
+    "record_key": "Balance.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

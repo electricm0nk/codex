@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Talent ~ Spell Resistance",
+    "name": "Spell Resistance",
+    "description": "You get a +3 to all saves vs magic.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talent ~ Spell Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent"
+      },
+      {
+        "key": "DESC",
+        "value": "You get a +3 to all saves vs magic."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+3 to all saves vs magic."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 299,
+    "record_key": "Talent ~ Spell Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

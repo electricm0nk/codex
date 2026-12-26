@@ -1,0 +1,358 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Elemental Mage (Water)",
+    "name": "Elemental Mage (Water)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|EleMage"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 105,
+        "head": "CLASS:Elemental Mage (Water)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Heal|TYPE=Knowledge|Literacy|TYPE=Profession|Scry|Speak Language|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "CLASS:Elemental Mage (Water)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Elemental Mage (Water)|CL"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ELEMAGELEVEL|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SPELLCASTINBONUS|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|QUICKREFERENCE|40+(CL*10)+(INT*10)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|INTIMATEKNOWLEDGE|20+(CL*5)+(INT*10)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ELEMAGELEVEL|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SPELLCASTINBONUS|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "QUICKREFERENCE|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "INTIMATEKNOWLEDGE|0"
+          },
+          {
+            "key": "ADD",
+            "value": "LANGUAGE|Dunkrass,Elder Speak,Fae,Fringrese,Karna,Naru,Naru-Toma,Pharn'lan,Sanki,Tirniv,Tomagai,Twithil"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcaster Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "10"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcaster Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "13"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "15"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcaster Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "13"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "20"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcaster Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignmageclasses.lst",
+    "sha256": "9e88cc158e42c4cc0e72eef3d554d4deae71937ae143d6b18e50bf2c030e1de1",
+    "line": 103,
+    "record_key": "Elemental Mage (Water)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

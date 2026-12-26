@@ -1,0 +1,388 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Devoted Evoker",
+    "name": "Devoted Evoker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Evoc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 12,
+        "head": "CLASS:Devoted Evoker",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,LE,TN,NE,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "CLASS:Devoted Evoker",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "CLASS:Devoted Evoker",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "PROHIBITED",
+            "value": "Abjuration,Conjuration,Divination,Enchantment,Illusion,Necromancy,Transmutation"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Devoted Evoker|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Devoted Evoker Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "DC|SCHOOL.Evocation|EvocationFocus"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EvocationFocus|0"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Devotion"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Devoted Evoker|1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "SAB",
+            "value": "Augment evocation (% levels)|AugmentEvocation"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AugmentEvocation|CL/4+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AugmentEvocation|0"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Evocation focus (+%)|EvocationFocus"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EvocationFocus|CL/6+1"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,4,4,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Devoted Evoker|1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,4,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Evocation Resistance (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,5,4,4"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,5,5,5,5,5,5,5,5,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Devoted Evoker|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_classes.lst",
+    "sha256": "16499503c5cc87bc6acc09c100ae52900690fccc124c4d0b2407277450c39b8f",
+    "line": 10,
+    "record_key": "Devoted Evoker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

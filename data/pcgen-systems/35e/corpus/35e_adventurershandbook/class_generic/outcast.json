@@ -1,0 +1,346 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Outcast",
+    "name": "Outcast",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 32,
+        "head": "CLASS:Outcast",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|Concentration|TYPE=Craft|Disable Device|Disguise|Handle Animal|Hide|Intimidate|Jump|TYPE=Knowledge|Listen|Move Silently|Open Lock|TYPE=Profession|Sailing|Search|Sense Motive|Speak Language|Spellcraft|Spot|Swim|Tumble|Use Magic Device|Use Rope|Survival"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "CLASS:Outcast",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Outcast|CL"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Outcast Exotic Weapon|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency Output|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0"
+          },
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Outcast;LEVEL=0|INT"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "1,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Outcast;LEVEL=1|INT"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "1,0"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "1,1,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Outcast;LEVEL=2|INT"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Outcast;LEVEL=3|INT"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,2,2,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Outcast;LEVEL=4|INT"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,4,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,3,3,2,2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_base.lst",
+    "sha256": "3fd7a645dad29c1957e2ccc4b66b54467745d98281516e3fb29ffbe3bf57f938",
+    "line": 30,
+    "record_key": "Outcast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

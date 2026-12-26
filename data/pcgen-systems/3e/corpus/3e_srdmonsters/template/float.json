@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Float",
+    "name": "Float",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersa"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Animated Object%"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Speed(Float)"
+      },
+      {
+        "key": "MOVECLONE",
+        "value": "Walk,Swim,/2"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates_creatures.lst",
+    "sha256": "fa3c99e894b6b24fdcf810372649786aedaf199d0303cd5ba60ea705f41d2f05",
+    "line": 20,
+    "record_key": "Float"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

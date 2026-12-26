@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Point Blank Shot",
+    "name": "Point Blank Shot",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Point Blank Shot",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CombatHero"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/combat_hero/combathero_feats_mod.lst",
+    "sha256": "91d918dcb47dd167a5ac4e6d7625f7f8363f9a360ebebf1cfe3900fd16a24fd1",
+    "line": 30,
+    "record_key": "CATEGORY=FEAT|Point Blank Shot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

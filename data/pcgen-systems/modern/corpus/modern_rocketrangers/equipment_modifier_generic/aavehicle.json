@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:04Z",
+  "data": {
+    "key": "AAVEHICLE",
+    "name": "Vehicle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "SPROP",
+        "value": "Crew: %|vcrew"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pass: %|vpass"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pass: 0|PREVAREQ:vpass,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo: % lbs.|vcargo"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo: none|PREVAREQ:vcargo,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Init: %|vinit"
+      },
+      {
+        "key": "SPROP",
+        "value": "Init:+0|PREVAREQ:vinit,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Maneuver: %|vmaneuver"
+      },
+      {
+        "key": "SPROP",
+        "value": "Maneuver:+0|PREVAREQ:vmaneuver,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Top Speed: %(%)|max(v_max_speed,vt_speed)|max(v_max_speed/10,vt_speed/10)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense: %|vdefense"
+      },
+      {
+        "key": "SPROP",
+        "value": "Hardness: %|vhard"
+      },
+      {
+        "key": "SPROP",
+        "value": "hp %|vhpee"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:S|PREVAREQ:vsize,3"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:M|PREVAREQ:vsize,4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:L|PREVAREQ:vsize,5"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:H|PREVAREQ:vsize,6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:G|PREVAREQ:vsize,7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:C|PREVAREQ:vsize,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equipmods.lst",
+    "sha256": "b14e3fffffd420c5942cb991d0546aff278225464608b8b850bda9ab5bba30ed",
+    "line": 14,
+    "record_key": "AAVEHICLE"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

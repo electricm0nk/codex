@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sense Motive(+1 to skill)",
+    "name": "Sense Motive(+1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Sense Motive(+1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Clergy_Skills.Merchant_Skills.Politician_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_abilities_occupations.lst",
+    "sha256": "641391a6cae02c8a43a4fbf1a499a9282143968d161c3f3bbb146282821a30a3",
+    "line": 217,
+    "record_key": "CATEGORY=Starting Occupation|Sense Motive(+1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

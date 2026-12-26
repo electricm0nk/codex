@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Extend Spell",
+    "name": "Extend Spell",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Extend Spell",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "PREVARLT",
+        "value": "EOMCasterLevel,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+    "sha256": "52959a5109ae97998299524bb1acb733abf0001739f4db677b9b1805b00dc63b",
+    "line": 39,
+    "record_key": "CATEGORY=FEAT|Extend Spell.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

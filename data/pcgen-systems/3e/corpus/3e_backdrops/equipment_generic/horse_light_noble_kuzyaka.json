@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:05Z",
+  "data": {
+    "key": "Horse (Light Noble/Kuzyaka)",
+    "name": "Horse (Light Noble/Kuzyaka)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Noble Horse (Kuzyaka)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Mount.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "600|Any=600"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/backdrops/backdropsequip.lst",
+    "sha256": "8e177e9640ebdd2ffb8bd64a1fdee338db65d4afd3d8ffaedd5452b0aac3158f",
+    "line": 5,
+    "record_key": "Horse (Light Noble/Kuzyaka)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

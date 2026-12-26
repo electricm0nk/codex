@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Animal Form",
+    "name": "Animal Form",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class.Hidden"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Form (Sp)|PREVAREQ:AnimalFormTimes,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Form (Sp) (3/day)|PREVAREQ:AnimalFormTimes,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Growth (Sp) (unlimited)|PREVAREQ:AnimalFormTimes,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalFormTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=1|CASTERLEVEL=10+var(\"CL=Animal Champion\")|Animal Form|PREVAREQ:AnimalFormTimes,1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=3|CASTERLEVEL=10+var(\"CL=Animal Champion\")|Animal Form|PREVAREQ:AnimalFormTimes,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=10+var(\"CL=Animal Champion\")|Animal Form|PREVAREQ:AnimalFormTimes,3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_class.lst",
+    "sha256": "9f73acfc63d11a7b05453028d98f444032111968fda59acb7bf11a0044251f90",
+    "line": 12,
+    "record_key": "Animal Form"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

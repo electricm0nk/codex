@@ -1,0 +1,338 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:39Z",
+  "data": {
+    "key": "Bull Lord",
+    "name": "Bull Lord",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 51,
+        "head": "CLASS:Bull Lord",
+        "raw_tokens": [
+          {
+            "key": "PRECLASS",
+            "value": "1,Minotaur=8"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "CLASS:Bull Lord",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Intimidate|Jump|Listen|Search|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MOVEADD|TYPE.Walk|10"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|2"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Bull Lord"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Great Fortitude"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pounce"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Onslaught"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Bull Rush"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Freedom"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Minotaur Favored Class"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|CL/2|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_classes.lst",
+    "sha256": "b5de922c5ad74937160633cbbfeb0fd130910b1c1f27a20efdf23d06175bd813",
+    "line": 49,
+    "record_key": "Bull Lord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

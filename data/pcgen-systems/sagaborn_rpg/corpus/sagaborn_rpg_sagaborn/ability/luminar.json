@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Luminar",
+    "name": "Luminar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Luminar Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ManaPool|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|02|PRECLASS:1,Luminar=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|03|PRECLASS:1,Luminar=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|04|PRECLASS:1,Luminar=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|05|PRECLASS:1,Luminar=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|08|PRECLASS:1,Luminar=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|09|PRECLASS:1,Luminar=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|11|PRECLASS:1,Luminar=8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Mana Pool: %1|ManaPool+ManaPoolBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 178,
+    "record_key": "Luminar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

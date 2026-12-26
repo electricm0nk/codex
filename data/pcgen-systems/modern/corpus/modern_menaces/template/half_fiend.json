@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Half-Fiend",
+    "name": "Half-Fiend",
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Half-Fiend (no wings)|Half-Fiend (wings)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Half-Fiend Fine|Half-Fiend Diminutive|Half-Fiend Tiny|Half-Fiend Small|Half-Fiend Medium-size|Half-Fiend Large|Half-Fiend Huge|Half-Fiend Gargantuan|Half-Fiend Colossal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesA-I"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Telepathy ~Su|PRESTAT:1,INT=12"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Mage Hand,10+INT|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Daze,10+INT|PRELEVEL:MIN=3|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Change Self,11+INT|PRELEVEL:MIN=5|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Blur,12+INT|PRELEVEL:MIN=9|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Levitate,12+CHA|PRELEVEL:MIN=11|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Displacement,13+INT|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Tongues,13+INT|PRELEVEL:MIN=15|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Bestow Curse,14+INT|PRELEVEL:MIN=17|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Animate Dead,14+INT|PRELEVEL:MIN=19|PRESTAT:1,INT=8,WIS=8"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_templates.lst",
+    "sha256": "426183117e8fbaf0dd6c3499de35a29c8016d5c8e69ee6e09eff2877174a2b03",
+    "line": 7,
+    "record_key": "Half-Fiend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

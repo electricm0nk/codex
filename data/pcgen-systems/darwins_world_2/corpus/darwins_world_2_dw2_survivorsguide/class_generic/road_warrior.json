@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Road Warrior",
+    "name": "Road Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Reputation|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Wealth|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1+(CL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ActionLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6+(CL/2)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RdWar"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 168,
+        "head": "CLASS:Road Warrior",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Vehicle Expert"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Repair=6,Drive=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "CLASS:Road Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|Drive|Intimidate|Jump|Knowledge (Tactics)|Knowledge (Technology)|Pilot|Repair|Spot|Survival|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Road Warrior Feat|(CL/3)"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Boarding Party"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Offensive Driving"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Vehicular Evasion"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Repair|4|TYPE=Competence"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Master Mechanic"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Improved Sideswipe"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Improved Hardness"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Road Warrior Class Feature|AUTOMATIC|Road Warrior ~ Improved Ramming"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 166,
+    "record_key": "Road Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

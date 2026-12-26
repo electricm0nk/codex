@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "El Diablo Rojo",
+    "name": "El Diablo Rojo",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Black Magician"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Black Magic,Concentration,TYPE.Craft,Hide,Intimidate,Knowledge (Arcana),Knowledge (Indian Lore),Listen,Move Silently,Ride,Spot,Wilderness Lore|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Athabaskan"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Knife|Tomahawk|Rifle"
+      },
+      {
+        "key": "SAB",
+        "value": "Spells(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Pact(Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Fey:9"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      },
+      {
+        "key": "KIT",
+        "value": "1|NE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracese.lst",
+    "sha256": "7d43b129b8e5901dda858f3b8f5f03b01128907799fc90a715229cd5a1abdf97",
+    "line": 7,
+    "record_key": "El Diablo Rojo"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

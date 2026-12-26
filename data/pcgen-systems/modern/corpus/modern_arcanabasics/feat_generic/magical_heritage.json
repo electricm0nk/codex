@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "member_types": [
+      "HedgeWizard"
+    ],
+    "key": "Magical Heritage",
+    "name": "Magical Heritage",
+    "description": "You have magical ability in your background, such as a sorcerer in your bloodline, or you gained access to magic at a particularly young age (by discovering a spellbook in your attic, for example). As a result, you mastered some basic spellcasting.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have magical ability in your background, such as a sorcerer in your bloodline, or you gained access to magic at a particularly young age (by discovering a spellbook in your attic, for example). As a result, you mastered some basic spellcasting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Magical Heritage|3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+        "line": 69,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "ShadowkindHuman.HedgeWizard"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have magical ability in your background, such as a sorcerer in your bloodline, or you gained access to magic at a particularly young age (by discovering a spellbook in your attic, for example). As a result, you mastered some basic spellcasting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Magical Heritage|3"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShadowkindHuman.HedgeWizard"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 62,
+    "record_key": "Magical Heritage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "TOOLSGRMW",
+    "name": "Greater Mastercraft",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TOOLSGRMW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tools.Masterwork.GreaterMastercraft"
+      },
+      {
+        "key": "COST",
+        "value": "BASECOST*3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.184"
+      },
+      {
+        "key": "SPROP",
+        "value": "+10 Hardness"
+      },
+      {
+        "key": "SPROP",
+        "value": "+3 circumstance bonus to related checks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_equipmods.lst",
+    "sha256": "653e29a2450ebf77409020dfeb5ab06361f01a5efc3756379f18557ccc9aef12",
+    "line": 10,
+    "record_key": "TOOLSGRMW"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:45Z",
+  "data": {
+    "key": "Ignore Pain ~ Bloodcarver",
+    "name": "Ignore Pain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ignore Pain ~ Bloodcarver"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_abilities_class.lst",
+    "sha256": "4031d5f63213379bc5bdb7457a17840e9e1269b9d9898672103dc7d7d55acf35",
+    "line": 14,
+    "record_key": "Ignore Pain ~ Bloodcarver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Stunning Beauty",
+    "name": "Stunning Beauty",
+    "description": "Your magical powers of seduction and attraction have become so subconscious, they occure constantly.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enchantment"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Bluff=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=18"
+      },
+      {
+        "key": "DESC",
+        "value": "Your magical powers of seduction and attraction have become so subconscious, they occure constantly."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+    "sha256": "425d88c6879632521c1fe9b413cba034406586ba24b5c4e024f1350f9b649fec",
+    "line": 15,
+    "record_key": "Stunning Beauty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

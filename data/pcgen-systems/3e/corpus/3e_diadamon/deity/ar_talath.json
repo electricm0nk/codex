@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Ar Talath",
+    "name": "Ar Talath",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ar-Talath"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Good,Law,Plant,Sun|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Greater Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Bough of cereal stalks"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Bow of Heaven, Lord of the Steppe, Old God, Sun God, Torch of the Gods"
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Peasants, farmers, gardeners, merchants, steppe nomads, plain dwellers, and manor lords"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Flail"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ],
+    "description": "Greater Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 7,
+    "record_key": "Ar Talath"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

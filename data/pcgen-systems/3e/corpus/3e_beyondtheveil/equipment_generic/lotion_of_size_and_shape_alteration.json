@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:11Z",
+  "data": {
+    "key": "Lotion of Size and Shape Alteration",
+    "name": "Lotion of Size and Shape Alteration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Potion.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/beyond_the_veil/beyondtheveilequippotionspoisons.lst",
+    "sha256": "c72878d1c0e623bd644c2144f43e6ed158782003cebcf9c1607960ed0473da00",
+    "line": 5,
+    "record_key": "Lotion of Size and Shape Alteration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

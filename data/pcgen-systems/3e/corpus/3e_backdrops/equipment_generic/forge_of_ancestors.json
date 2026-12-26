@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:05Z",
+  "data": {
+    "key": "Forge of Ancestors",
+    "name": "Forge of Ancestors",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Artifact.Minor"
+      },
+      {
+        "key": "WT",
+        "value": "999999"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/backdrops/backdropsequipartifacts.lst",
+    "sha256": "e3b42029bba8ebbd7b0de132f76a1160ac08e2891c7340ae63c436e7a3b29b41",
+    "line": 6,
+    "record_key": "Forge of Ancestors"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

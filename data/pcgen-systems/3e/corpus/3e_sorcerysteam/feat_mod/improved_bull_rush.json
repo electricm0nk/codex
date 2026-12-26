@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Bull Rush",
+    "name": "Improved Bull Rush",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Improved Bull Rush",
+      "category": "Feat"
+    },
+    "raw_tokens": [
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Boar Ability - Charge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/ss_abilities.lst",
+    "sha256": "c135e7fd352b24eb85a1866edc04969d769ace2007182ae74ae0a41ae7a92256",
+    "line": 131,
+    "record_key": "CATEGORY=Feat|Improved Bull Rush.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

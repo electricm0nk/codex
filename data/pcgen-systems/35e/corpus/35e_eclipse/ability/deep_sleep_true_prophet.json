@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Deep Sleep ~ True Prophet",
+    "name": "Deep Sleep / True Prophet",
+    "description": "(+6 CP), requires Cosmic Awareness. You may shape destiny. Your words WILL come to pass barring intervention by a deity or similar power. Your pronouncements must, however, be either vague and open-ended (\"Disaster and misfortune shall follow you all the days of your life!\"), contain an either-or escape hatch (\"Either all the clans shall be united or all shall fall!\"), or be of very limited scope and fairly immediate effect (\"Don't worry Madam! We WILL find your child before he freezes to death!\"). The GM must rule on the acceptability of a prophecy before the user pronounces it; this may reveal information (e.g., if the kid's already dead no meaningful prophecy can be made about finding him alive) otherwise unavailable, but does not count as a use of this ability. The GM must pre-approve this ability, since he or she has to work with the player to produce interesting and appropriate prophecies. Always remember; prophecies can be distinctly double-edged. This ability may be used for both major (once per session or game month, whichever is longer) and minor (up to three times per session) prophecies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Sleep ~ True Prophet"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Deep Sleep_1e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Deep Sleep ~ Cosmic Awareness"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP), requires Cosmic Awareness. You may shape destiny. Your words WILL come to pass barring intervention by a deity or similar power. Your pronouncements must, however, be either vague and open-ended (\"Disaster and misfortune shall follow you all the days of your life!\"), contain an either-or escape hatch (\"Either all the clans shall be united or all shall fall!\"), or be of very limited scope and fairly immediate effect (\"Don't worry Madam! We WILL find your child before he freezes to death!\"). The GM must rule on the acceptability of a prophecy before the user pronounces it; this may reveal information (e.g., if the kid's already dead no meaningful prophecy can be made about finding him alive) otherwise unavailable, but does not count as a use of this ability. The GM must pre-approve this ability, since he or she has to work with the player to produce interesting and appropriate prophecies. Always remember; prophecies can be distinctly double-edged. This ability may be used for both major (once per session or game month, whichever is longer) and minor (up to three times per session) prophecies."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 239,
+    "record_key": "Deep Sleep ~ True Prophet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "AMMO_INT_ITEM_4",
+    "name": "Int. Item (Two abilities at 15)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AMMO_INT_ITEM_4"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition"
+      },
+      {
+        "key": "COST",
+        "value": "5000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Type4"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AMMO_INT_ITEM_1,AMMO_INT_ITEM_2,AMMO_INT_ITEM_3,AMMO_INT_ITEM_5,AMMO_INT_ITEM_6,AMMO_INT_ITEM_7,AMMO_INT_ITEM_8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD MagicItemsVI"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,IntItem,Ammunition"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Type1,Type2,Type3,Type4,Type5,Type6,Type7,Type8"
+      },
+      {
+        "key": "SPROP",
+        "value": "Speech, 60' darkvision and hearing"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 588,
+    "record_key": "AMMO_INT_ITEM_4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

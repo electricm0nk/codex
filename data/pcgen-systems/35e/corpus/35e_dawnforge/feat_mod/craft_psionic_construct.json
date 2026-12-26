@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft Psionic Construct",
+    "name": "Craft Psionic Construct",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Craft Psionic Construct",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "ThinbloodTalentFeat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_feats.lst",
+    "sha256": "adc18b565c4adde6c43507bc5d1e31bfe39efec8fa740a23ddea910a94f52322",
+    "line": 54,
+    "record_key": "CATEGORY=FEAT|Craft Psionic Construct.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

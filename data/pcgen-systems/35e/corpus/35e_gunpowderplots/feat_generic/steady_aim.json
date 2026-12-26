@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:37Z",
+  "data": {
+    "key": "Steady Aim",
+    "name": "Steady Aim",
+    "description": "The character has steady hands and eagle eyes when taking the time to aim a gunpowder weapon.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Marksman"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has steady hands and eagle eyes when taking the time to aim a gunpowder weapon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_feat.lst",
+    "sha256": "c071322308ba72b357dd5dcdb9b435a0ba04073d510a66ec1b5d19118b8e3891",
+    "line": 9,
+    "record_key": "Steady Aim"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Gnoll ~ Written",
+    "name": "Gnoll",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnoll ~ Written"
+      },
+      {
+        "key": "TYPE",
+        "value": "Written"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_languages.lst",
+    "sha256": "185d1dcd1eb3338741da9043f1644575d3505d56d72876464369708154328cbe",
+    "line": 14,
+    "record_key": "Gnoll ~ Written"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

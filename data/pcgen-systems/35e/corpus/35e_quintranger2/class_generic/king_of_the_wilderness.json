@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "King of the Wilderness",
+    "name": "King of the Wilderness",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KingOfTheWildernessLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|KotW"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 54,
+        "head": "CLASS:King of the Wilderness",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Skill Focus (Knowledge (Geography)),Endurance,Track"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Geography)=10,Knowledge (Nature)=10,Survival=10"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "CLASS:King of the Wilderness",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Handle Animal|Hide|Jump|Knowledge (geography)|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Spot|Survival|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|King of the Wilderness Tireless Voyager|Natural Explorer"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Terrain Immersion|CL/2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Trackless Step|Self-Contained"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FastMovementBonus|10"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fast Movement|King of the Road"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Treestrider"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Unstoppable Voyager"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FastMovementBonus|10"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_classes_prestige.lst",
+    "sha256": "dbba42ff7f8ef7c4f5b04321b1a32d00c00e124ee895490e9d70b18da89c7ebe",
+    "line": 52,
+    "record_key": "King of the Wilderness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

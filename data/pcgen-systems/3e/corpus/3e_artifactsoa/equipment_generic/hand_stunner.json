@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Hand Stunner",
+    "name": "Hand Stunner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Hand Stunner"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Energy.Subdual.Container.Metal"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "0|Total=1|Clip=1"
+      },
+      {
+        "key": "COST",
+        "value": "450"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.73,76"
+      },
+      {
+        "key": "SPROP",
+        "value": "Power=Clip, Rate=Ranged Touch Attack, Reload=Standard Action"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapranged.lst",
+    "sha256": "9ec5824aaacaa89348eebee4c02620ffce685069f09c8f56f3e41140ddabf4f8",
+    "line": 20,
+    "record_key": "Hand Stunner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

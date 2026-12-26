@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Thresh",
+    "name": "Thresh",
+    "description": "Thresh converts a steady stream of rice, grain, corn on the cob, or similar foodstuffs into separate streams of prepared seed and husks. Similarly, fruit can be peeled, pitted, and cored, roots can be cleaned and pulped, and fish can be filleted. While the material to be so processed must be unresisting, and must all be processed in the same, simple, way, the spell allows such processing to be performed as quickly as (Wis) men could normally do it. Sadly, while Thresh is another enormously useful spell for the general population, adventurer's rarely have too much use for it.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Time of Concentration"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Thresh converts a steady stream of rice, grain, corn on the cob, or similar foodstuffs into separate streams of prepared seed and husks. Similarly, fruit can be peeled, pitted, and cored, roots can be cleaned and pulped, and fish can be filleted. While the material to be so processed must be unresisting, and must all be processed in the same, simple, way, the spell allows such processing to be performed as quickly as (Wis) men could normally do it. Sadly, while Thresh is another enormously useful spell for the general population, adventurer's rarely have too much use for it."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 680,
+    "record_key": "Thresh"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

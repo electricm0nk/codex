@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Revenant Special Vulnerability Cold",
+    "name": "Cold",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Revenant Special Vulnerability Cold"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Vulnerability to Cold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Weakness.RevenantSpecialVulnerability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Special Vulnerability to Cold (Ex)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_abilities_monster.lst",
+    "sha256": "fd3d7478c3cebeb7317d0645b371b381cd38f78147dcc7bf6966b425a0cc3fcd",
+    "line": 9,
+    "record_key": "Revenant Special Vulnerability Cold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

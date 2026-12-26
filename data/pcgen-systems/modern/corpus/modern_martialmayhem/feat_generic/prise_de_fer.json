@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Prise de Fer",
+    "name": "Prise de Fer",
+    "description": "You can use a melee weapon to bind an opponent's weapon.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Swordplay"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,2nd Degree Mastery - Swordplay"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use a melee weapon to bind an opponent's weapon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_schools.lst",
+    "sha256": "a6dbca59795b1077a768849ce02cab628ec29f47444cff7244d493b8cda0f9d6",
+    "line": 94,
+    "record_key": "Prise de Fer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Spell Expertise ~ Free Cast",
+    "name": "Spell Expertise / Free Cast",
+    "description": "You may invoke it once per day without expending a spell slot or requiring any components worth less then one GP (three times maximum).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Expertise ~ Free Cast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellExpertiseFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may invoke it once per day without expending a spell slot or requiring any components worth less then one GP (three times maximum)."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|ALL[KNOWN=YES]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 213,
+    "record_key": "Spell Expertise ~ Free Cast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "HUD_SFTWR_AMMO_TRK",
+    "name": "HUD Software (Ammunition Tracker)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HUD_SFTWR_AMMO_TRK"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,HUD"
+      },
+      {
+        "key": "SPROP",
+        "value": "ammunition Tracker is able to keep track of exactly how many shots have been expended from a particular weapon with an integrated computer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 108,
+    "record_key": "HUD_SFTWR_AMMO_TRK"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

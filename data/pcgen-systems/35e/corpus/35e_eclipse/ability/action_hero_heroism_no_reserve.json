@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Heroism ~ Spend one AP without spending reserve",
+    "name": "Action Hero / Heroism / No Reserve",
+    "description": "Finally, for +6 CP more, you may spend one AP per day without having to reduce your reserve. This last option is NOT usable with any of the other expenditure options.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Heroism ~ Spend one AP without spending reserve"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1k"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Heroism, Spend AP without spending reserve"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "5,CATEGORY=Special Ability,Action Hero,Action Hero ~ Heroism,Action Hero ~ Heroism ~ Increase to d8,Action Hero ~ Heroism ~ Increase to d10,Action Hero ~ Heroism ~ Spend two points a round"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Action Hero"
+      },
+      {
+        "key": "DESC",
+        "value": "Finally, for +6 CP more, you may spend one AP per day without having to reduce your reserve. This last option is NOT usable with any of the other expenditure options."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 97,
+    "record_key": "Action Hero ~ Heroism ~ Spend one AP without spending reserve"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

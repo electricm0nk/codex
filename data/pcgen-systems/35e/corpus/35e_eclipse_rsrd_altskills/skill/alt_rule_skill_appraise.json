@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Appraise",
+    "name": "Appraise",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Appraise"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Appraise"
+      },
+      {
+        "key": "DESC",
+        "value": " May be used to identify magical items, evaluate animals, and bargain. Characters with at least (Level/2) ranks of Appraise effectively get 10% extra when treasure or rewards are split up. Those with at least (Level) ranks of Appraise get 20% extra. This doesn't actually reduce anyone's allotment of treasure; those who are skilled in getting the best prices can simply make their cash go further. Why are these shifting minimums? Because you're presumed to be buying level-appropriate stuff for the most part - and thus will be negotiating with higher-level sellers with better skills of their own."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Appraise|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Appraise),Full Skill Buy (Alt Rule Skill ~ Appraise)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Appraise"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Appraise"
+      },
+      {
+        "key": "DESC",
+        "value": " May be used to identify magical items, evaluate animals, and bargain. Characters with at least (Level/2) ranks of Appraise effectively get 10% extra when treasure or rewards are split up. Those with at least (Level) ranks of Appraise get 20% extra. This doesn't actually reduce anyone's allotment of treasure; those who are skilled in getting the best prices can simply make their cash go further. Why are these shifting minimums? Because you're presumed to be buying level-appropriate stuff for the most part - and thus will be negotiating with higher-level sellers with better skills of their own."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Appraise|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Appraise),Full Skill Buy (Alt Rule Skill ~ Appraise)"
+      }
+    ],
+    "description": "May be used to identify magical items, evaluate animals, and bargain. Characters with at least (Level/2) ranks of Appraise effectively get 10% extra when treasure or rewards are split up. Those with at least (Level) ranks of Appraise get 20% extra. This doesn't actually reduce anyone's allotment of treasure; those who are skilled in getting the best prices can simply make their cash go further. Why are these shifting minimums? Because you're presumed to be buying level-appropriate stuff for the most part - and thus will be negotiating with higher-level sellers with better skills of their own."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 6,
+    "record_key": "Alt Rule Skill ~ Appraise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

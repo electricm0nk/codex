@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Spirits ~ Siphon",
+    "name": "Path of Spirits / Siphon",
+    "description": "Siphon allows the Witch to bargain with spirits for a reflexive powers - continuous links which don't need to be invoked before each use. For example, the Witch could borrow a fire spirit's elemental attack or resistance. There are problems with this ability of course. First and foremost, the Witch must actually find and bargain with the relevant spirit - meaning the GM has final say over any deal ~ they're usually for a limited time, expensive, may or may not cost Power, and restrict how the granted power or powers may be used. The Witch must also spend actions to use the power. Purely defensive powers use Immediate Actions, while offensive ones are Move-Equivalent Actions. Finally, while Witches may bargain with many spirits, they can only have one link active at a time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Spirits ~ Siphon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4n"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Siphon allows the Witch to bargain with spirits for a reflexive powers - continuous links which don't need to be invoked before each use. For example, the Witch could borrow a fire spirit's elemental attack or resistance. There are problems with this ability of course. First and foremost, the Witch must actually find and bargain with the relevant spirit - meaning the GM has final say over any deal ~ they're usually for a limited time, expensive, may or may not cost Power, and restrict how the granted power or powers may be used. The Witch must also spend actions to use the power. Purely defensive powers use Immediate Actions, while offensive ones are Move-Equivalent Actions. Finally, while Witches may bargain with many spirits, they can only have one link active at a time."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 667,
+    "record_key": "The Path of Spirits ~ Siphon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Armor ~ Scale mail",
+    "name": "Scale mail",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armor ~ Scale mail"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Scale mail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium Armor"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equip.lst",
+    "sha256": "43bfd898f2148029550c3c0204500ab69efd843c3abcdaeb39451608736cce8d",
+    "line": 78,
+    "record_key": "Armor ~ Scale mail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

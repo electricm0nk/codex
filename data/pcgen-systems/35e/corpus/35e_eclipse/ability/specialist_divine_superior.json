@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Specialist ~ Divine Superior",
+    "name": "Specialist Divine / Superior",
+    "description": "Requires Improved and extends the spell slots up to level 9. &nl;Gain an extra spell slot for levels 7 through 9 for any divine spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Specialist ~ Divine Superior"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Specialist_2c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Specialist ~ Improved"
+      },
+      {
+        "key": "DESC",
+        "value": "Requires Improved and extends the spell slots up to level 9."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Gain an extra spell slot for levels 7 through 9 for any divine spell."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 772,
+    "record_key": "Specialist ~ Divine Superior"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

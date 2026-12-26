@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Cure Critical Wounds",
+    "name": "Cure Critical Wounds",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Cure Critical Wounds",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Blackguard=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_spells_mods.lst",
+    "sha256": "4cfb8ee1e1d8e939894a56c6918d0ea13d316da243db0fb3b8786b80fa67f1b4",
+    "line": 30,
+    "record_key": "Cure Critical Wounds.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

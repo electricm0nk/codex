@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Logic Hound",
+    "name": "Logic Hound",
+    "description": "You are allowed a Will save (DC 10 or more) anytime a gnome or halfling confronts you as you know that shouldn't exist. The DC to resist gnome or halfling effects could be higher in situation where the creature is part of alcohol-related vision or an illusion create by some sick, deranged elf",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Having a brain"
+      },
+      {
+        "key": "DESC",
+        "value": "You are allowed a Will save (DC 10 or more) anytime a gnome or halfling confronts you as you know that shouldn't exist. The DC to resist gnome or halfling effects could be higher in situation where the creature is part of alcohol-related vision or an illusion create by some sick, deranged elf"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_appendix.lst",
+    "sha256": "328ef7980df61548611747dae5e401600408bd4827323d88ca8169cbad203648",
+    "line": 12,
+    "record_key": "Logic Hound"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

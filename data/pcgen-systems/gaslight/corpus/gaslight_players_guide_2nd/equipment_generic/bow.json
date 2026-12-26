@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Bow",
+    "name": "Bow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Bow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Archaic.Ranged.Standard.Piercing.Wooden.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.206"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|STR"
+      },
+      {
+        "key": "SPROP",
+        "value": "1 Arrow"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_equip_weap.lst",
+    "sha256": "c4c11fcf016e307ce28d9050bf92ffc3c862d6604430244aa05c0d8b48f5ecdb",
+    "line": 55,
+    "record_key": "Bow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

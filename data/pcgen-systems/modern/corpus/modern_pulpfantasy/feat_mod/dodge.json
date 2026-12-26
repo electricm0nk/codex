@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dodge",
+    "name": "Dodge",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Dodge",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ambassador.Daredevil.Detective.Driver.Explorer.Mystery_Man.Relic_Hunter.Shadowy_Avenger.Operator"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_mod.lst",
+    "sha256": "d8bd14bee239e696603a6add4ea172fa62733db291a3177c6f955200e5457241",
+    "line": 36,
+    "record_key": "CATEGORY=FEAT|Dodge.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Darkness (ES)",
+    "name": "Darkness",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkness (ES)"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Darkvision|60"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain darkvision to a range of 60 feet.  If you already possess this ability, the range increases by 60 feet."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Darkness (ES)=1|Obscuring Mist|Darkness (ES)=2|Darkness|Darkness (ES)=3|Deeper Darkness|Darkness (ES)=4|Solid Fog|Darkness (ES)=5|Nightmare|Darkness (ES)=6|Shadow Walk|Darkness (ES)=7|Control Weather|Darkness (ES)=8|Power Word Blind|Darkness (ES)=9|Imprisonment"
+      }
+    ],
+    "description": "You gain darkvision to a range of 60 feet.  If you already possess this ability, the range increases by 60 feet."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 19,
+    "record_key": "Darkness (ES)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

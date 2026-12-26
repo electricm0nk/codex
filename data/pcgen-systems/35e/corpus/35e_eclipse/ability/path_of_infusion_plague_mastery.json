@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Infusion ~ Plague Mastery",
+    "name": "Path of Infusion / Plague Mastery",
+    "description": "(6 CP). Negative energy wielders may inflict new and hideous plagues (in general as per Contagion, original afflictions must be approved by the Game Master but their effect should be related to the Intensity) on up to (Magnitude) creatures. In either case a Fortitude save at DC %1 (18 + Cha Mod) negates the effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Infusion ~ Plague Mastery"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_7f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutputOfInfusions"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Infusion ~ Forge of Will ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Negative energy wielders may inflict new and hideous plagues (in general as per Contagion, original afflictions must be approved by the Game Master but their effect should be related to the Intensity) on up to (Magnitude) creatures. In either case a Fortitude save at DC %1 (18 + Cha Mod) negates the effect.|18+CHA"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 153,
+    "record_key": "Path of Infusion ~ Plague Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

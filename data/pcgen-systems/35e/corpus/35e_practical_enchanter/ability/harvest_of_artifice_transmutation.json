@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Harvest of Artifice ~ Transmutation",
+    "name": "Harvest of Artifice / Transmutation",
+    "description": "You may infuse XP into material to transmute it into more useful forms. This costs 1 XP per 2 GP worth of equipment so produced.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harvest of Artifice ~ Transmutation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HarvestOfArtificeFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may infuse XP into material to transmute it into more useful forms. This costs 1 XP per 2 GP worth of equipment so produced."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 181,
+    "record_key": "Harvest of Artifice ~ Transmutation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

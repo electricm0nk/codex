@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:14Z",
+  "data": {
+    "key": "Faerie Dragon Breath Weapon",
+    "name": "Breath Weapon",
+    "description": "Cloud of Euphoric Gas ~ Fortitude save DC %1 or wanders around blissfully for the 3d4 minutes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Faerie Dragon Breath Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Cloud of Euphoric Gas ~ Fortitude save DC %1 or wanders around blissfully for the 3d4 minutes|BreathWeaponDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/efaeries_web/efaeries_abilities_racial.lst",
+    "sha256": "ae732f22b2ecb0ec9af5787e505350f539acc0794b4008376bb1895ca1aadd5c",
+    "line": 10,
+    "record_key": "Faerie Dragon Breath Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

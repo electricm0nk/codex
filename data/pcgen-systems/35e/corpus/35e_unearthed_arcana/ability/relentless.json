@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Relentless",
+    "name": "Relentless",
+    "description": "You don't know the meaning of the word \"tired.\" You go all out until you simply can't continue.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Relentless"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You don't know the meaning of the word \"tired.\" You go all out until you simply can't continue."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +2 bonus on Constitution checks and similar checks made to continue tiring activities (see the Endurance feat, page 93 of the Player's Handbook, for a mention of all the checks and saves to which this benefit applies). Drawback - Any effect or condition that would normally cause you to become fatigued instead causes you to become exhausted."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 301,
+    "record_key": "Trait ~ Relentless"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

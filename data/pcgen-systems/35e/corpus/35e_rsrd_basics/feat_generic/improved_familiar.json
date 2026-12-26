@@ -1,0 +1,174 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Improved Familiar",
+    "name": "Improved Familiar",
+    "description": "This feat allows spellcasters to acquire a new familiar from a nonstandard list, but only when they could normally acquire a new familiar.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "This feat allows spellcasters to acquire a new familiar from a nonstandard list, but only when they could normally acquire a new familiar."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 128,
+        "raw_tokens": [
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Demon (Quasit)|PREALIGN:CE,CN,NE,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Devil (Imp)|PREALIGN:LN,LE,NE,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Shocker Lizard,Companion ~ Stirge|PRECLASS:1,SPELLCASTER.Arcane=5"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Formian (Worker)|PREALIGN:LG,LN,LE,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Pseudodragon|PREALIGN:LG,NG,CG,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Elemental (Air Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Elemental (Earth Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Elemental (Fire Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Elemental (Water Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Mephit (Ice)|PRECLASS:1,SPELLCASTER.Arcane=7"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Snake (Fiendish Viper/Tiny|PRECLASS:1,SPELLCASTER.Arcane=3"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Celestial Hawk|PRECLASS:1,SPELLCASTER.Arcane=3"
+          },
+          {
+            "key": "COMPANIONLIST",
+            "value": "Familiar|Companion ~ Homunculus|PRECLASS:1,SPELLCASTER.Arcane=7"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "This feat allows spellcasters to acquire a new familiar from a nonstandard list, but only when they could normally acquire a new familiar."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Demon (Quasit)|PREALIGN:CE,CN,NE,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Devil (Imp)|PREALIGN:LN,LE,NE,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Shocker Lizard,Companion ~ Stirge|PRECLASS:1,SPELLCASTER.Arcane=5"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Formian (Worker)|PREALIGN:LG,LN,LE,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Pseudodragon|PREALIGN:LG,NG,CG,TN|PRECLASS:1,SPELLCASTER.Arcane=7"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Elemental (Air Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Elemental (Earth Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Elemental (Fire Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Elemental (Water Small)|PRECLASS:1,SPELLCASTER.Arcane=5"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Mephit (Ice)|PRECLASS:1,SPELLCASTER.Arcane=7"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Snake (Fiendish Viper/Tiny|PRECLASS:1,SPELLCASTER.Arcane=3"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Celestial Hawk|PRECLASS:1,SPELLCASTER.Arcane=3"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Homunculus|PRECLASS:1,SPELLCASTER.Arcane=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 61,
+    "record_key": "Improved Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

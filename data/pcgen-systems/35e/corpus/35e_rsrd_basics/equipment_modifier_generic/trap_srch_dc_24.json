@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "TRAP_SRCH_DC_24",
+    "name": "Trap Search DC 24",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TRAP_SRCH_DC_24"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trap"
+      },
+      {
+        "key": "COST",
+        "value": "800"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "TrapAddOn.SearchDC"
+      },
+      {
+        "key": "REPLACES",
+        "value": "TRAP_SRCH_DC_14,TRAP_SRCH_DC_15,TRAP_SRCH_DC_16,TRAP_SRCH_DC_17,TRAP_SRCH_DC_18,TRAP_SRCH_DC_19,TRAP_SRCH_DC_20,TRAP_SRCH_DC_21,TRAP_SRCH_DC_22,TRAP_SRCH_DC_23,TRAP_SRCH_DC_13,TRAP_SRCH_DC_25,TRAP_SRCH_DC_26,TRAP_SRCH_DC_27,TRAP_SRCH_DC_28,TRAP_SRCH_DC_29,TRAP_SRCH_DC_30,TRAP_SRCH_DC_31,TRAP_SRCH_DC_32,TRAP_SRCH_DC_33,TRAP_SRCH_DC_34,TRAP_SRCH_DC_35"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD Traps"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Mechanical"
+      },
+      {
+        "key": "SPROP",
+        "value": "Trap Search DC 24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 264,
+    "record_key": "TRAP_SRCH_DC_24"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

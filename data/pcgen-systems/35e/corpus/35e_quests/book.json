@@ -1,0 +1,138 @@
+{
+  "campaign": "APG - Quests",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "quests_abilitycategories.lst",
+      "quests_kit.lst"
+    ],
+    "not_ingested": {
+      "35e/alea_publishing_group/game_enhancement/quests/quests_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/alea_publishing_group/game_enhancement/quests/quests_kit.lst": {
+        "rows": 7,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/alea_publishing_group/game_enhancement/quests/quests_abilities_class.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_abilitycategories.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_class_prestige.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_equipmod.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_feat.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_kit.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_race.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_skill.lst",
+      "35e/alea_publishing_group/game_enhancement/quests/quests_spell.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_quests",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 24,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/alea_publishing_group/game_enhancement/quests/quests.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "quests_class_prestige.lst:10",
+        "quests_class_prestige.lst:11",
+        "quests_class_prestige.lst:12",
+        "quests_class_prestige.lst:13",
+        "quests_class_prestige.lst:14",
+        "quests_class_prestige.lst:15",
+        "quests_class_prestige.lst:16",
+        "quests_class_prestige.lst:17",
+        "quests_class_prestige.lst:25",
+        "quests_class_prestige.lst:26",
+        "quests_class_prestige.lst:27"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "quests_class_prestige.lst:22",
+        "quests_class_prestige.lst:24",
+        "quests_class_prestige.lst:7",
+        "quests_class_prestige.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 39
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/alea_publishing_group/game_enhancement/quests/quests.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/alea_publishing_group/game_enhancement/quests/quests.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alea_publishing_group/game_enhancement/quests/quests_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alea_publishing_group/game_enhancement/quests/quests_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alea_publishing_group/game_enhancement/quests/quests_kit.lst\"",
+      "what": "7 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alea_publishing_group/game_enhancement/quests/quests_kit.lst"
+    }
+  ]
+}

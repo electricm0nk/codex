@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Basic Upgrade ~ Conversion_Epic",
+    "name": "Basic Upgrade / Conversion Epic",
+    "description": "You may convert the positive or negative energy from a Channeling attempt into a single divine spell effect (chosen when this ability is selected) appropriate to the energy type of up to level 2/3/5/6 for 3/6/9/12 CP. For an additional +3 CP you may select a group of four spells related to a particular theme. Gods and epic-level characters may go up to ninth level spells at a cost of 18/24/30 CP for levels 7/8/9. Note that this may be used to power an \"Add Metamagic\" spell like the Metamagical Rods, adding +2 metamagic levels per 3 spell levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Basic Upgrade ~ Conversion_Epic"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_3b3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.ChannelingBasicUpgrade"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "5,CATEGORY=Special Ability,Basic Upgrade ~ Conversion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "DESC",
+        "value": "You may convert the positive or negative energy from a Channeling attempt into a single divine spell effect (chosen when this ability is selected) appropriate to the energy type of up to level 2/3/5/6 for 3/6/9/12 CP. For an additional +3 CP you may select a group of four spells related to a particular theme. Gods and epic-level characters may go up to ninth level spells at a cost of 18/24/30 CP for levels 7/8/9. Note that this may be used to power an \"Add Metamagic\" spell like the Metamagical Rods, adding +2 metamagic levels per 3 spell levels."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ConversionSpellLVL|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 60,
+    "record_key": "Basic Upgrade ~ Conversion_Epic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

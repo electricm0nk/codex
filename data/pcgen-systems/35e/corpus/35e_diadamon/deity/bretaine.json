@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Bretaine",
+    "name": "Bretaine",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Good,Knowledge,Thought|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "DESC",
+        "value": "Demigod"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Trefoil on a golden onion dome."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|All Wisdom, Averness, He Who Guides, Islerna, Tail Biter."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Pacifists, monks, sages, farmers, elders, and counselors."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Sling"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ],
+    "description": "Demigod"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 52,
+    "record_key": "Bretaine"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Chain Dancer",
+    "name": "Chain Dancer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")-1|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|CnDcr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:Chain Dancer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Desolati"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Perform (Spiked Chain Dancing)=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Chain Dancer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Jump|Listen|Move Silently|TYPE=Perform|Search|Sense Motive|Spot|Survival|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EnthralledCreatures|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EnthralledCreatures|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Enthrall ~ Chain Dancer"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EnthrallDuration|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EnthrallDuration|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Enthrall ~ Chain Dancer"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EnthrallDuration|CL"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ChainParryAC|CL"
+          },
+          {
+            "key": "TEMPDESC",
+            "value": "when armed with a spiked chain or elongated spiked chain the chain dancer can use his weapon of choice to attempt to automatically parry other attacks. This will apply an AC bonus valid when the character has a spiked chain and is not flatfooted."
+          },
+          {
+            "key": "DEFINE",
+            "value": "ChainParryAC|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Chain Parry ~ Chain Dancer"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Weapon Specialization(Chain (Spiked))"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|COMBAT|AC|ChainParryAC|TYPE=Temporary"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Weapon Use (Elongated Spiked Chain) ~ Chain Dancer"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Weapon Proficiency (Elongated Spiked Chain) ~ Chain Dancer"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_classes.lst",
+    "sha256": "21d3bb859cd490f4590fca6420c51d071beae5f95b7517f3dd0713e70b9adedb",
+    "line": 7,
+    "record_key": "Chain Dancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

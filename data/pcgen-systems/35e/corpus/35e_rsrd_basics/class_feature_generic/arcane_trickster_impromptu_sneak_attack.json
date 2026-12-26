@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Arcane Trickster ~ Impromptu Sneak Attack",
+    "name": "Impromptu Sneak Attack",
+    "description": "%1/day (Su)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Trickster ~ Impromptu Sneak Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Arcane TricksterClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImpromptuSneak|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImpromptuSneakAttackTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (Su)|ImpromptuSneak"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImpromptuSneakAttackTimes|(ArcaneTricksterLVL+1)/4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Impromptu Sneak Attack %1/day|ImpromptuSneakAttackTimes"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Beginning at 3rd level, once per day an arcane trickster can declare one melee or ranged attack he makes to be a sneak attack (the target can be no more than 30 feet distant if the impromptu sneak attack is a ranged attack). The target of an impromptu sneak attack loses any Dexterity bonus to AC, but only against that attack. The power can be used against any target, but creatures that are not subject to critical hits take no extra damage (though they still lose any Dexterity bonus to AC against the attack). At 7th level, an arcane trickster can use this ability twice per day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 635,
+    "record_key": "Arcane Trickster ~ Impromptu Sneak Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

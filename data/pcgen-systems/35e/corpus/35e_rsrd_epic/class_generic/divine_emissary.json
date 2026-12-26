@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Divine Emissary",
+    "name": "Divine Emissary",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Die"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 37,
+        "head": "CLASS:Divine Emissary",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Weapon Focus,Great Smiting"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Religion)=10"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "23"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "CLASS:Divine Emissary",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Diplomacy|Disguise|Gather Information|Heal|Intimidate|Knowledge (Religion)|Search|Sense Motive|Spellcraft|Spot|TYPE=Craft|TYPE=Profession|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "DOMAIN|NUMBER|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DEDivineInspiration|ceil(CL/3)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Emissary ~ Divine Inspiration"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteGood|DESmite|PREABILITY:1,CATEGORY=Special Ability,Smite Good"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteEvil|DESmite|PREABILITY:1,CATEGORY=Special Ability,Smite Evil"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteAnyTimes|DESmite|PREABILITY:1,CATEGORY=Special Ability,Smite"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DESmite|((CL+1)/3)+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DESmite|0"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=(CL+7)/10|CASTERLEVEL=TL|Planar Ally (Greater),18+WIS"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "6:REPEATLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Divine Emissary Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DEDivineHand|floor((CL+1)/10)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Emissary ~ Divine Hand"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 35,
+    "record_key": "Divine Emissary"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

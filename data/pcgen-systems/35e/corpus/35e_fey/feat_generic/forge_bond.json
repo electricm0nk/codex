@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:23Z",
+  "data": {
+    "key": "Forge Bond",
+    "name": "Forge Bond",
+    "description": "You can use the Reverie to forge a mystical bond with an animal companion",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Reverie)=4,Diplomacy=4"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use the Reverie to forge a mystical bond with an animal companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_feats_35e.lst",
+        "line": 7,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Reverie)=4"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use the Reverie to forge a mystical bond with an animal companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Reverie)=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_feats.lst",
+    "sha256": "0125468e15f5e8e895c2c5226fc8bbfdc36482f959bcc5bb557b6913a190649f",
+    "line": 10,
+    "record_key": "Forge Bond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

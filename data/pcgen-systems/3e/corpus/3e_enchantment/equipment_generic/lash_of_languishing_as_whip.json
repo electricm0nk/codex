@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Lash of Languishing (as whip)",
+    "name": "Lash of Languishing (as whip)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Whip"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Exotic.Ranged.Slashing.Standard.Whip"
+      },
+      {
+        "key": "COST",
+        "value": "72000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d2"
+      },
+      {
+        "key": "RANGE",
+        "value": "15"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3"
+      },
+      {
+        "key": "SPROP",
+        "value": "Icy Burst Whip +3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_weap.lst",
+    "sha256": "795f4cd48972c8ab2b0ef485e646183d74aeb4f6eb98907c7f759c06f5652dca",
+    "line": 9,
+    "record_key": "Lash of Languishing (as whip)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

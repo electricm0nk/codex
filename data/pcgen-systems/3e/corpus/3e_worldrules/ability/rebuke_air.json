@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Rebuke Air",
+    "name": "Rebuke Air",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnAir"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckAir|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesAir|TurnLevelAir|TurnDiceAir|TurnDieSizeAir|TurnDamagePlusAir"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesAir|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelAir|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceAir|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeAir|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusAir|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckAir|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 412,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Air"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesAir"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelAir"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceAir|TurnDieSizeAir|TurnDamagePlusAir"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckAir"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Air creatures with total hit dice up to %1.|TurnLevelAir/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnAir"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckAir|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesAir|TurnLevelAir|TurnDiceAir|TurnDieSizeAir|TurnDamagePlusAir"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesAir|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelAir|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceAir|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeAir|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusAir|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckAir|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Air"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceAir|TurnDieSizeAir|TurnDamagePlusAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Air creatures with total hit dice up to %1.|TurnLevelAir/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 393,
+    "record_key": "Rebuke Air"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Sphere of Life",
+    "name": "Sphere of Life",
+    "description": "Sphere of Life - Creates a pleasant, fertile, oasis which lasts for years.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=16"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration|Evocation|Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Extreme (800 ft + 80 ft/Level)"
+      },
+      {
+        "key": "DURATION",
+        "value": "2d4 Years"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      },
+      {
+        "key": "DESC",
+        "value": "Sphere of Life - Creates a pleasant, fertile, oasis which lasts for years."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 169,
+    "record_key": "Sphere of Life"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

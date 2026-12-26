@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Priest",
+    "name": "Priest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Pri"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 70,
+        "head": "CLASS:Priest",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Concentration|TYPE=Craft|Diplomacy|Gather Information|Heal|Intimidate|Knowledge (geography)|Knowledge (history)|Knowledge (Law)|Knowledge (local)|Knowledge (Nature)|Knowledge (Nobility and Royalty)|Knowledge (religion)|Listen|TYPE=Perform|TYPE=Profession|Ride|Sense Motive|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|InspiringPresenceEffects|(CL+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EcclesiasticalPrivilegeTaken|CL/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PriestAC|((CL+1)*2)/5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SwashbucklingPointTotal|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|PriestDefense"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Swashbuckling Points"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Core Class"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Priest Ability|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_class.lst",
+    "sha256": "bfd383a53cb4f5208bd3697219c23c0be0cb8aaa78e24dd4960e5a739213bbd1",
+    "line": 68,
+    "record_key": "Priest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

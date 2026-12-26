@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Personal Haste",
+    "name": "Innate Enchantment / Personal Haste",
+    "description": "You move and attack more quickly than usual, gaining one extra attack at your full BAB when taking the full attack option and a +30 foot Enhancement bonus to all of your movement rates, although this may not more than double any one of them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Personal Haste"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Personal Haste"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "You move and attack more quickly than usual, gaining one extra attack at your full BAB when taking the full attack option and a +30 foot Enhancement bonus to all of your movement rates, although this may not more than double any one of them."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|30|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Fly|30|PREMOVE:1,Fly=1|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Burrow|30|PREMOVE:1,Burrow=1|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Swim|30|PREMOVE:1,Swim=1|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Glide|30|PREMOVE:1,Glide=1|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Climb|30|PREMOVE:1,Climb=1|TYPE=Enhancement"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|ATTACKS|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 126,
+    "record_key": "Innate Enchantment ~ L1 ~ Personal Haste"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

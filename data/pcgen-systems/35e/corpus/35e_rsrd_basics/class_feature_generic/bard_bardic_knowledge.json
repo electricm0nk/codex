@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Bard ~ Bardic Knowledge",
+    "name": "Bardic Knowledge",
+    "description": "A bard may make a special bardic knowledge check with a bonus +%1 [equal to his bard level + his Intelligence modifier] to see whether he knows some relevant information about local notable people, legendary items, or noteworthy places. (If the bard has 5 or more ranks in Knowledge (history), he gains a +2 bonus on this check.) A successful bardic knowledge check will not reveal the powers of a magic item but may give a hint as to its general function. A bard may not take 10 or take 20 on this check; this sort of knowledge is essentially random.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard ~ Bardic Knowledge"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Bard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardicKnowledge|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard may make a special bardic knowledge check with a bonus +%1 [equal to his bard level + his Intelligence modifier] to see whether he knows some relevant information about local notable people, legendary items, or noteworthy places. (If the bard has 5 or more ranks in Knowledge (history), he gains a +2 bonus on this check.) A successful bardic knowledge check will not reveal the powers of a magic item but may give a hint as to its general function. A bard may not take 10 or take 20 on this check; this sort of knowledge is essentially random.|BardicKnowledge"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicKnowledge|BardLVL+INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicKnowledge|2|PRESKILL:1,Knowledge (History)=5"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 139,
+    "record_key": "Bard ~ Bardic Knowledge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ Glamour",
+    "name": "Witchcraft / Glamour",
+    "description": "This projective telepathy works much like the Path of the Dragon ability of the same name. It grants a +6 bonus on relevant social skills (1 Power per 10 minutes), the sending of brief messages, emotional influence and hypnotic effects (approximate relevant L0 or L1 spells for 1 or 2 Power respectively). Glamour is at its best combined with Disguise skill and Shadoweave to alter how people see the user. It's often used with the Inner Eye, below, to allow rapid communications, teaching, and mental probes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ Glamour"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "This projective telepathy works much like the Path of the Dragon ability of the same name. It grants a +6 bonus on relevant social skills (1 Power per 10 minutes), the sending of brief messages, emotional influence and hypnotic effects (approximate relevant L0 or L1 spells for 1 or 2 Power respectively). Glamour is at its best combined with Disguise skill and Shadoweave to alter how people see the user. It's often used with the Inner Eye, below, to allow rapid communications, teaching, and mental probes."
+      },
+      {
+        "key": "DESC",
+        "value": "For +6 CP the user may expand his or her repertoire to level 2 (2 power) and 3 (4 power) hypnotic and emotion influencing effects (compare to the Sorcerer/Wizard list).|PREABILITY:1,CATEGORY=Special Ability,Witchcraft ~ Glamour ~ Advanced"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 586,
+    "record_key": "Witchcraft ~ Glamour"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

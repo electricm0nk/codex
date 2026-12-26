@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "PLUS3A",
+    "name": "+3 (Enhancement to Armor)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PLUS3A"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=+3"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Plus3"
+      },
+      {
+        "key": "REPLACES",
+        "value": "PLUS1A,PLUS2A,PLUS4A,PLUS5A"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1|TYPE=Enhancement.REPLACE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equipmods.lst",
+    "sha256": "a46a62da580014720dcd38320cc7c13f353485fe8be0dcd581046d7342a18ac1",
+    "line": 32,
+    "record_key": "PLUS3A"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

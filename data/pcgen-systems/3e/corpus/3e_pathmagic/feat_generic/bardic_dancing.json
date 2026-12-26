@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Bardic Dancing",
+    "name": "Bardic Dancing",
+    "description": "You are able to create a mystical performance using elaborate dance steps and body postures.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "BardicMusic,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to create a mystical performance using elaborate dance steps and body postures."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_feats.lst",
+    "sha256": "9a18e109446c0850ab413b9a6e58bceddd6582bdc78c0cdeea14071cc2b4b0c1",
+    "line": 15,
+    "record_key": "Bardic Dancing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

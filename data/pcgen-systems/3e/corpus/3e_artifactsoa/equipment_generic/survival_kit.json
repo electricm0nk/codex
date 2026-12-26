@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Survival Kit",
+    "name": "Survival Kit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.JunkItems.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "10|Total=8|Drug=5|SIZE.S.JunkItems=6|SIZE.S.JunkItems=6|FoodStuffs=30"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.54,56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequip.lst",
+    "sha256": "9e101b189352b81b93dc5097b4a9202430ac664ea3c33f25bcb4692c6e48abb8",
+    "line": 210,
+    "record_key": "Survival Kit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

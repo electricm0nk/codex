@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "True Awareness ~ Imperial Legionnaire",
+    "name": "True Awareness",
+    "description": "The Legionnaire gains a +2 bonus to all Reflex saving throws as long as he is within 100' of his leader (or 200' if the leader is a Primarch).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "True Awareness ~ Imperial Legionnaire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The Legionnaire gains a +2 bonus to all Reflex saving throws as long as he is within 100' of his leader (or 200' if the leader is a Primarch)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 29,
+    "record_key": "True Awareness ~ Imperial Legionnaire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

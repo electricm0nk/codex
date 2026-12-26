@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Steam Bike",
+    "name": "Steam Bike",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "50|Any"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip.lst",
+    "sha256": "17b18dd702b00b0c5f19c2c9adb3127bf5d76e61d5c553c3de9add165c62faea",
+    "line": 110,
+    "record_key": "Steam Bike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

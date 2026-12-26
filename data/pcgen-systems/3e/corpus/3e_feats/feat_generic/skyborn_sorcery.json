@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Skyborn Sorcery",
+    "name": "Skyborn Sorcery",
+    "description": "Your sorcerous powers are derived from a hereditary link with elemental air rather than the blood of dragons. Prohibitted school ~ Abjuration",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1,Sorcerer=1"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf%"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your sorcerous powers are derived from a hereditary link with elemental air rather than the blood of dragons. Prohibitted school ~ Abjuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;CLASS=Sorcerer|max(DEX-CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;CLASS=Bard|max(DEX-CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;CLASS=Bard|max(DEX-CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;CLASS=Sorcerer|max(DEX-CHA)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_background.lst",
+    "sha256": "dd1b3746aef9c1671cf10180be93f20c1f02214059f473691f3d6a37084973c9",
+    "line": 106,
+    "record_key": "Skyborn Sorcery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

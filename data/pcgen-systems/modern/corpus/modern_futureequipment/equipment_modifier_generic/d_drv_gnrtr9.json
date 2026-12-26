@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "D_DRV_GNRTR9",
+    "name": "D-Drive Generator (PL9)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "D_DRV_GNRTR9"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureTravelerScience"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mil(+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_travelerscience.lst",
+    "sha256": "f6bb1e0f4b7e47a48d4fb50e6f42f629dfc8097435fa51dc1e2fcae67c03de94",
+    "line": 18,
+    "record_key": "D_DRV_GNRTR9"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

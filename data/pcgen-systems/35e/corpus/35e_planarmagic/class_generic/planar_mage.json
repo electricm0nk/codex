@@ -1,0 +1,668 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Planar Mage",
+    "name": "Planar Mage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 10,
+        "head": "CLASS:Planar Mage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Decipher Script|TYPE=Knowledge|TYPE=Profession|Spellcraft|Survival"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "CLASS:Planar Mage",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Planar Mage|CL"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=0|Arcane Mark,Detect Magic,Ghost Sound,Mending,Prestidigitation,Read Magic"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=1|Comprehend Languages,Expeditious Retreat,Grease,Identify,Sleep,Summon Monster I,Unseen Servant"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=2|Alter Self,Detect Thoughts,Levitate,Magic Mouth,Mirror Image,Summon Monster II,Web"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=3|Arcane Sight,Deep Slumber,Dispel Magic,Haste,Slow,Summon Monster III,Tongues"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=4|Arcane Eye,Dimensional Anchor,Dimension Door,Globe of Invulnerability (Lesser),Summon Monster IV"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=5|Contact Other Plane,Dismissal,Planar Binding (Lesser),Summon Monster V,Teleport"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=6|Contingency,Dispel Magic (Greater),Globe of Invulnerability,Planar Binding,Summon Monster VI"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=7|Banishment,Instant Summons,Summon Monster VII,Teleport (Greater),Teleport Object"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=8|Binding,Dimensional Lock,Maze,Planar Binding (Greater),Summon Monster VIII"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Planar Mage=9|Astral Projection,Gate,Mage's Disjunction,Summon Monster IX,Teleportation Circle"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Basic Turning|Planar Turning"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnLevelBase|CL/2|TYPE=Level.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnDamagePlusBase|CL/2|TYPE=Level.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Well Learned ~ Planar Mage"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Skill Focus(Knowledge (The Planes))"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus Knowledge Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Mage Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus Knowledge Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Mage Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus Knowledge Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,2,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,2,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Mage Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,2,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Planar Attunement Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,2,2,2,2,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus Knowledge Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Elemental Air,Elemental Earth,Elemental Fire,Elemental Water,Ethereal,Negative Plane,Positive Plane,Plane of Shadow,Lower Planes,Planes of Discord,Planes of Order,Upper Planes|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_classes.lst",
+    "sha256": "6ae1eb0ea8a0567483d9d2bc91023460a8a3883cd5c3dbc3e7b18f00a7335aab",
+    "line": 8,
+    "record_key": "Planar Mage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

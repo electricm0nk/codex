@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Deception",
+    "name": "Deception",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Deception"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.CHA.Base.Eclipse.Deception"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Bluff and Disguise as well as setting up diversions, con artistry, phony accounting, and coming up with believable false rationales. At rank 10+ you may use up to (Cha Mod) levels worth of appropriate Enchantment/Charm spells of up to level three daily through your words alone (Save DC is Charisma-Based, Caster Level = User Level). At rank 20+ the limit increases to spell level five and (2x Cha Mod) spell levels. At rank 30+ the limit increases to spell level seven and (3x Cha Mod) spell levels - the maximum. Appropriate spells include things like Hideous Laughter, Taunt, Glibness, Mindless Rage, Rebuke, Suggestion, Daze and Daze Monster (briefly dazing people with outrageous insults), Crushing Despair, Shock and Awe, and so on."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 16,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Deception|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Deception),Full Skill Buy (Alt Rule Skill ~ Deception)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Deception"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.CHA.Base.Eclipse.Deception"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Bluff and Disguise as well as setting up diversions, con artistry, phony accounting, and coming up with believable false rationales. At rank 10+ you may use up to (Cha Mod) levels worth of appropriate Enchantment/Charm spells of up to level three daily through your words alone (Save DC is Charisma-Based, Caster Level = User Level). At rank 20+ the limit increases to spell level five and (2x Cha Mod) spell levels. At rank 30+ the limit increases to spell level seven and (3x Cha Mod) spell levels - the maximum. Appropriate spells include things like Hideous Laughter, Taunt, Glibness, Mindless Rage, Rebuke, Suggestion, Daze and Daze Monster (briefly dazing people with outrageous insults), Crushing Despair, Shock and Awe, and so on."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Deception|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Deception),Full Skill Buy (Alt Rule Skill ~ Deception)"
+      }
+    ],
+    "description": "Includes Bluff and Disguise as well as setting up diversions, con artistry, phony accounting, and coming up with believable false rationales. At rank 10+ you may use up to (Cha Mod) levels worth of appropriate Enchantment/Charm spells of up to level three daily through your words alone (Save DC is Charisma-Based, Caster Level = User Level). At rank 20+ the limit increases to spell level five and (2x Cha Mod) spell levels. At rank 30+ the limit increases to spell level seven and (3x Cha Mod) spell levels - the maximum. Appropriate spells include things like Hideous Laughter, Taunt, Glibness, Mindless Rage, Rebuke, Suggestion, Daze and Daze Monster (briefly dazing people with outrageous insults), Crushing Despair, Shock and Awe, and so on."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 11,
+    "record_key": "Alt Rule Skill ~ Deception"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

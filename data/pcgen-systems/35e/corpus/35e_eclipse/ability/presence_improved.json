@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Presence ~ Improved",
+    "name": "Presence / Improved",
+    "description": "(+6 CP) adds +4 to any social skill roll made with the backing of Presence. This means that characters with auras of holiness or purity gain the bonus when dealing with decent folk, while characters with auras of evil and corruption gain the bonus when bribing or intimidating others. Unlike the basic effect, such modifiers can affect anyone and everyone you interact with. Of course, this also marks you, and will doubtless draw a good deal of attention.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Presence ~ Improved"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Presence_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Presence / Improved"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Presence"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) adds +4 to any social skill roll made with the backing of Presence. This means that characters with auras of holiness or purity gain the bonus when dealing with decent folk, while characters with auras of evil and corruption gain the bonus when bribing or intimidating others. Unlike the basic effect, such modifiers can affect anyone and everyone you interact with. Of course, this also marks you, and will doubtless draw a good deal of attention."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 640,
+    "record_key": "Presence ~ Improved"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

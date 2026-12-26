@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Thieves' tools (masterwork)",
+    "name": "Thieves' tools (masterwork)",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Thieves' tools",
+      "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equip.lst",
+      "line": 139
+    },
+    "mods": [
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equip.lst",
+        "line": 141,
+        "raw_tokens": [
+          {
+            "key": "WT",
+            "value": "2"
+          },
+          {
+            "key": "EQMOD",
+            "value": "Masterwork"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Tools.Thief"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Masterwork"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equip.lst",
+    "sha256": "43bfd898f2148029550c3c0204500ab69efd843c3abcdaeb39451608736cce8d",
+    "line": 140,
+    "record_key": "Thieves' tools (masterwork)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

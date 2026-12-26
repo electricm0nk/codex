@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Mothfolk ~ Written",
+    "name": "Mothfolk",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mothfolk ~ Written"
+      },
+      {
+        "key": "TYPE",
+        "value": "Written.MothFolk"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_languages.lst",
+    "sha256": "e4c01bca566a5f245f75356e374dde901c0a9989668123d53457cd1b14a1a860",
+    "line": 11,
+    "record_key": "Mothfolk ~ Written"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "The Power of the Land V",
+    "name": "The Power of the Land V",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryPowerLand.LandwalkerLAPL5"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.LegendaryPowerLand"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Landwalker=5"
+      },
+      {
+        "key": "SAB",
+        "value": "The Power of the Land (10 spell levels/day)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_abilities_class.lst",
+    "sha256": "7ba047c3628967d1f1608b53898ac2e8dcc0c99e2e9f07ef22af0e9ffca8d203",
+    "line": 185,
+    "record_key": "The Power of the Land V"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "member_types": [
+      "ManAtArms"
+    ],
+    "key": "Improved Leverage",
+    "name": "Improved Leverage",
+    "description": "You are a master of leveraging yourself against opponents, giving you an advantage during unarmed maneuvers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Trip"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a master of leveraging yourself against opponents, giving you an advantage during unarmed maneuvers."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.GRAPPLE|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "ManAtArms"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Trip"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a master of leveraging yourself against opponents, giving you an advantage during unarmed maneuvers."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.GRAPPLE|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "TYPE",
+        "value": "ManAtArms"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats.lst",
+    "sha256": "2759d0eba0f0dee2b0af890c5b771d2ba66becc1b112f1e6ae3c139fcee23880",
+    "line": 18,
+    "record_key": "Improved Leverage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

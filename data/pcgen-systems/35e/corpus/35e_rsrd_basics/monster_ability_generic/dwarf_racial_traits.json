@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Dwarf Racial Traits",
+    "name": "Dwarf Racial Traits",
+    "description": "Dwarves can see in the dark up to %1 feet. Darkvision is black and white only, but it is otherwise like normal sight, and dwarves can function just fine with no light at all.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf Racial Traits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Dwarves can see in the dark up to %1 feet. Darkvision is black and white only, but it is otherwise like normal sight, and dwarves can function just fine with no light at all.|DarkvisionRange|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Darkvision"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Dwarves may treat dwarven waraxes and dwarven urgroshes as martial weapons, rather than exotic weapons.|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Weapon Familiarity"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Stonecunning: This ability grants a dwarf a +%1 racial bonus on Search checks to notice unusual stonework, such as sliding walls, stonework traps, new construction (even when built to match the old), unsafe stone surfaces, shaky stone ceilings, and the like. Something that isn't stone but that is disguised as stone also counts as unusual stonework. A dwarf who merely comes within 10 feet of unusual stonework can make a Search check as if he were actively searching, and a dwarf can use the Search skill to find stonework traps as a rogue can. A dwarf can also intuit depth, sensing his approximate depth underground as naturally as a human can sense which way is up.|StonecunningSearchBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Stonecunning"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Stability: +4 bonus on ability checks made to resist being bull rushed or tripped when standing on the ground (but not when climbing, flying, riding, or otherwise not standing firmly on the ground).|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Stability"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on saving throws against poison|DwarfPoisonSaveBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Poison Save Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on saving throws against spells and spell-like effects|DwarfSpellSaveBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Spell Save Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on attack rolls against orcs and goblinoids|DwarfRacialCombatBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Attack Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 Dodge bonus to Armor Class against monsters of the giant type|DwarfDodgeGiantBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Dodge Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on Appraise checks that are related to stone or metal items.|DwarfAppraiseSkillBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Appraise Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+%1 racial bonus on Craft checks that are related to stone or metal.|DwarfCraftSkillBonus|PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Craft Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 462,
+    "record_key": "Dwarf Racial Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

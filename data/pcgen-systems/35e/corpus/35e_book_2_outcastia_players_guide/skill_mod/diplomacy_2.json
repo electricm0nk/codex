@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Diplomacy",
+    "name": "Diplomacy",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Diplomacy",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy (Draconic Creatures)|SKILL.Diplomacy.MISC"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Diplomacy (Draconic Creatures)|skillinfo(\"TOTALRANK\", \"Diplomacy\")|TYPE=SkillGranted|PREVARNEQ:var(\"SKILL.Diplomacy (Draconic Creatures).MISC\"),SKILL.Diplomacy.MISC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_skills.lst",
+    "sha256": "ab8a72cab037db47c8c5ab72a7315676fa7e39b6b9d239b5976eb23a1763b6c5",
+    "line": 96,
+    "record_key": "Diplomacy.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

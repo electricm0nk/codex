@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Shaper (Psion)",
+    "name": "Shaper (Psion)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Shaper (Psion)|CL"
+      },
+      {
+        "key": "SPELLLIST",
+        "value": "2|Psion|Shaper"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 191,
+    "record_key": "Shaper (Psion)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

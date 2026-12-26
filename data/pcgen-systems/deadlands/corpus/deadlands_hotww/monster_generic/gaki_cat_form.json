@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Gaki (Cat-Form)",
+    "name": "Gaki (Cat-Form)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,65,Climb,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d8|Bite,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,1d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Rapid healing(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Shapechange(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Weaknesses(Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Shapechanger:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Shapechanger"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "13,24"
+      },
+      {
+        "key": "CR",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesg.lst",
+    "sha256": "e30de8470074a939c7387e9f2bf7182b018dbe478a8c41eca987240df1feb864",
+    "line": 8,
+    "record_key": "Gaki (Cat-Form)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

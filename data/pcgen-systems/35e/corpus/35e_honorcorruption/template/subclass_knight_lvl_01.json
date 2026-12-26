@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Subclass (Knight Lvl 01)",
+    "name": "Subclass (Knight Lvl 01)",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HonorScore|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Honor ~ Knight Subclass|Squire ~ Knight Subclass"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Barbarian ~ Indomitable Will"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_templates.lst",
+    "sha256": "0c3e0a02a64b30c8f48984d83c2c3db46f8fccad30c3276dcad71d4df3a1360a",
+    "line": 12,
+    "record_key": "Subclass (Knight Lvl 01)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

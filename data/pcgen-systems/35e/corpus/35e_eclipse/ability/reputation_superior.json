@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Reputation ~ Superior",
+    "name": "Reputation / Superior",
+    "description": "(+3 CP) increases the character's reputation score to (2xLevel)/3.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reputation ~ Superior"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Reputation / Superior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Reputation ~ Improved"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) increases the character's reputation score to (2xLevel)/3."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScoreLevel|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReputationScore|floor((TL*2/3)+(0.500001))|PREVAREQ:ReputationScoreLevel,3"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 654,
+    "record_key": "Reputation ~ Superior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

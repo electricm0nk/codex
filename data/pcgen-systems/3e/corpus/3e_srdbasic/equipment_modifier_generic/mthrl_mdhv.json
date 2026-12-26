@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "MTHRL_MDHV",
+    "name": "Mithral",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MTHRL_MDHV"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Mithral.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "STEEL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD SpecialMaterials"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETYPE:2,Armor,Heavy],[PRETYPE:2,Armor,Medium]"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Masterwork"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTDIV|2|TYPE=Enhancement.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|3|TYPE=Enhancement.REPLACE|PRETYPE:1,Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|MAXDEX|2|PRETYPE:1,Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|SPELLFAILURE|-10|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Armor.Light|4000"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Armor.Medium|9000"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Armor.TYPE.Armor.Heavy|9000"
+      },
+      {
+        "key": "SPROP",
+        "value": "40hp/inch and 20 hardness"
+      },
+      {
+        "key": "ARMORTYPE",
+        "value": "Medium|Light"
+      },
+      {
+        "key": "ARMORTYPE",
+        "value": "Heavy|Medium"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "NO"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 209,
+    "record_key": "MTHRL_MDHV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dragon Lore",
+    "name": "Dragon Lore",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Dragon Lore",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Dragon Handling|2|TYPE=Synergy|PRESKILL:1,Dragon Lore=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_skills.lst",
+    "sha256": "ab8a72cab037db47c8c5ab72a7315676fa7e39b6b9d239b5976eb23a1763b6c5",
+    "line": 71,
+    "record_key": "Dragon Lore.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

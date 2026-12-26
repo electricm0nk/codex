@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Air",
+    "name": "Air",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|Rebuke Air|Turn Earth"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "Turn or Destroy earth creatures as a good cleric turns undead.  Rebuke or command air creatures as an evil cleric rebukes undead. 3 + CHA modifier attempts per day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Air=1|Obscuring Mist|Air=2|Wind Wall|Air=3|Gaseous Form|Air=4|Air Walk|Air=5|Control Winds|Air=6|Chain Lightning|Air=7|Control Weather|Air=8|Whirlwind|Air=9|Elemental Swarm"
+      }
+    ],
+    "description": "Turn or Destroy earth creatures as a good cleric turns undead.  Rebuke or command air creatures as an evil cleric rebukes undead. 3 + CHA modifier attempts per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 6,
+    "record_key": "Air"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

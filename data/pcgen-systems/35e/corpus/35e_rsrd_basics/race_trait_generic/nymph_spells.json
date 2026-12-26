@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Nymph ~ Spells",
+    "name": "Spells",
+    "description": "A nymph casts divine spells as a 7th-level druid. &nl; Typical Druid Spells Prepared (6/5/4/3/1, save DC 13 + spell level): 0-cure minor wounds, detect magic, flare, guidance, light, resistance; 1st-calm animal, cure light wounds, entangle, longstrider, speak with animals; 2nd-barkskin, heat metal, lesser restoration, tree shape; 3rd- call lightning, cure moderate wounds, protection from energy; 4th-rusting grasp.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nymph ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NymphRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A nymph casts divine spells as a 7th-level druid."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Druid Spells Prepared (6/5/4/3/1, save DC 13 + spell level): 0-cure minor wounds, detect magic, flare, guidance, light, resistance; 1st-calm animal, cure light wounds, entangle, longstrider, speak with animals; 2nd-barkskin, heat metal, lesser restoration, tree shape; 3rd- call lightning, cure moderate wounds, protection from energy; 4th-rusting grasp."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2198,
+    "record_key": "Nymph ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

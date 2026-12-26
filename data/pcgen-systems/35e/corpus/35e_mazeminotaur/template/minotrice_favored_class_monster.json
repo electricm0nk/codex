@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:39Z",
+  "data": {
+    "key": "Minotrice Favored Class (Monster)",
+    "name": "Minotrice Favored Class (Monster)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREVARNEQ",
+        "value": "DoneMonsterProg,1"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Minotrice"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_templates.lst",
+    "sha256": "0c040577ff70c1f076842a7781546d4b616121fa796f23d5ffcccafe74f81b15",
+    "line": 41,
+    "record_key": "Minotrice Favored Class (Monster)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

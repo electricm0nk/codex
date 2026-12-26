@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Improved Multiple Strikes",
+    "name": "Improved Multiple Strikes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Critical"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "5,CATEGORY=FEAT,Cleave,Combat Reflexes,Improved Initiative,Multiple Strikes,Power Attack"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_feats.lst",
+    "sha256": "89241329dd1508f6ea3f76373805bae3b0b7a2cb8ecee4245d96eafabdbbb5c2",
+    "line": 27,
+    "record_key": "Improved Multiple Strikes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

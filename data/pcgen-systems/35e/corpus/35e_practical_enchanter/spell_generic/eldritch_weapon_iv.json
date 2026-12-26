@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Eldritch Weapon IV",
+    "name": "Eldritch Weapon IV",
+    "description": "Bestows a particular special weapon ability or combination thereof.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch, +1 level per additional range category"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One weapon or fifty identical projectiles"
+      },
+      {
+        "key": "DURATION",
+        "value": "Ten minutes per level, +1 level for one hour per level, +2 levels for one day"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (Harmless, Object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless, Object)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "2,01 - The Practical Enchanter Spell Access,01 - Allow Practical Enchanter Spell Templates"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "Bestows a particular special weapon ability or combination thereof."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 185,
+    "record_key": "Eldritch Weapon IV"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

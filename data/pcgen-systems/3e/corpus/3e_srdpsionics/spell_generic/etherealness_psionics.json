@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Etherealness (Psionics)",
+    "name": "Etherealness",
+    "description": "As ethereal jaunt except you can take other creatures with you",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Etherealness (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and (CASTERLEVEL/3) other touched creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "As ethereal jaunt except you can take other creatures with you|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 437,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester and other creatures joined by linked hands (along with their equipment) become ethereal. Besides him or herself, the manifester can bring one creature per three manifester levels to the Ethereal Plane. Once ethereal, the creatures need not stay together. When the power expires, all affected creatures in the Ethereal Plane return to material existence. Note: An ethereal creature is invisible, incorporeal, and capable of moving in any direction, even up or down (albeit at half normal speed). As an incorporeal creature, the character can move through solid objects, including living creatures. An ethereal creature can see and hear the Material Plane, but everything looks gray and insubstantial. Sight and hearing onto the Material Plane are limited to 60 feet. Force effects and magical abjurations affect the character normally. Their effects extend onto the Ethereal Plane from the Material Plane, but not vice versa. An ethereal creature can't attack material creatures, and powers manifest while ethereal affect only other ethereal things. Certain material creatures or objects have attacks or effects that work on the Ethereal Plane. By contrast, treat other ethereal creatures and ethereal objects as if they had become material. If the power ends and creatures become material while inside a material object, they are shunted off to the nearest open space and suffer 1d6 points of damage per 5 feet so traveled.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Etherealness (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and (CASTERLEVEL/3) other touched creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "As ethereal jaunt except you can take other creatures with you|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester and other creatures joined by linked hands (along with their equipment) become ethereal. Besides him or herself, the manifester can bring one creature per three manifester levels to the Ethereal Plane. Once ethereal, the creatures need not stay together. When the power expires, all affected creatures in the Ethereal Plane return to material existence. Note: An ethereal creature is invisible, incorporeal, and capable of moving in any direction, even up or down (albeit at half normal speed). As an incorporeal creature, the character can move through solid objects, including living creatures. An ethereal creature can see and hear the Material Plane, but everything looks gray and insubstantial. Sight and hearing onto the Material Plane are limited to 60 feet. Force effects and magical abjurations affect the character normally. Their effects extend onto the Ethereal Plane from the Material Plane, but not vice versa. An ethereal creature can't attack material creatures, and powers manifest while ethereal affect only other ethereal things. Certain material creatures or objects have attacks or effects that work on the Ethereal Plane. By contrast, treat other ethereal creatures and ethereal objects as if they had become material. If the power ends and creatures become material while inside a material object, they are shunted off to the nearest open space and suffer 1d6 points of damage per 5 feet so traveled.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 122,
+    "record_key": "Etherealness (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

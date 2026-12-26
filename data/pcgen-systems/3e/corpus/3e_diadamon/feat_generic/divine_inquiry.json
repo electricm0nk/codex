@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Divine Inquiry",
+    "name": "Divine Inquiry",
+    "description": "You are particularly skilled at gathering information from various sources.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Alertness"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Xo"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,CHA=13,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are particularly skilled at gathering information from various sources."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Gather Information,Decipher Script|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Gather Information|Decipher Script"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_feat_3e.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Read Lips|1"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Read Lips"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Alertness"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Xo"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,CHA=13,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are particularly skilled at gathering information from various sources."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Gather Information,Decipher Script|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Gather Information|Decipher Script"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Read Lips|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Read Lips"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "086c11e1ae14ba44b10713881ab285c150648eea1a5b1f0b6d02c898c6882b3b",
+    "line": 9,
+    "record_key": "Divine Inquiry"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

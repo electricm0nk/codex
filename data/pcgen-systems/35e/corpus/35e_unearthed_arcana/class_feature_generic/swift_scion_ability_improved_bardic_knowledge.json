@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Swift Scion Ability ~ Improved Bardic Knowledge",
+    "name": "Improved Bardic Knowledge",
+    "description": "A swift scion can choose to gain a +4 bonus on bardic knowledge checks. (If the character doesn't have the bardic knowledge class feature, this benefit has no effect.)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swift Scion Ability ~ Improved Bardic Knowledge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SwiftScionAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A swift scion can choose to gain a +4 bonus on bardic knowledge checks. (If the character doesn't have the bardic knowledge class feature, this benefit has no effect.)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 379,
+    "record_key": "Swift Scion Ability ~ Improved Bardic Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

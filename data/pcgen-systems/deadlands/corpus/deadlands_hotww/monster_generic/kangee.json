@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Kangee",
+    "name": "Kangee",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|5"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Apache|English|Siouan|Spanish"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*6,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal control(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Surveillance(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Vulnerability(Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:16"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "17,48"
+      },
+      {
+        "key": "CR",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesk.lst",
+    "sha256": "a7f50c441e25894ef66f5f09eba470f5d75b20f04b0f7a1693b791b34b18995e",
+    "line": 6,
+    "record_key": "Kangee"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

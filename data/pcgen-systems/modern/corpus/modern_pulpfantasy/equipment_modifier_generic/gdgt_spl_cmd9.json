@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "GDGT_SPL_CMD9",
+    "name": "|9th level Spell Effect (50 Uses/Gadget)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GDGT_SPL_CMD9"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gadget"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weird"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InventionLevel|9"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQBUILDER.SPELL|ANY|9|9"
+      },
+      {
+        "key": "CHARGES",
+        "value": "1|50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equipmods.lst",
+    "sha256": "920767d7fe35073e5281c79e1cd3c1e9f054f2025dfe25960818b51960ea6dc4",
+    "line": 25,
+    "record_key": "GDGT_SPL_CMD9"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

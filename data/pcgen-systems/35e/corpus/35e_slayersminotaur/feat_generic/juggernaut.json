@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:13Z",
+  "data": {
+    "key": "Juggernaut",
+    "name": "Juggernaut",
+    "description": "You cannot be stopped while you are moving.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Minotaur"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Improved Bull Rush,Run"
+      },
+      {
+        "key": "DESC",
+        "value": "You cannot be stopped while you are moving."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurfeats.lst",
+    "sha256": "79fc1d19848686fd48a4bcdb89273281113bc65b281e4bacf96a3ed7a23d227a",
+    "line": 6,
+    "record_key": "Juggernaut"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

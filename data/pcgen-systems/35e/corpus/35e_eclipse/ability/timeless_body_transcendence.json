@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Timeless Body ~ Transcendence",
+    "name": "Timeless Body / Transcendence",
+    "description": "(+6 CP, minimum level 10) transforms a character into some sort of magical being, without altering his or her basic form or abilities. Native Outsiders are the most common, but Plant creatures or other strange variants are possible. This generally includes DR 10/Magic, a change in type, and possibly some minor abilities that come with the template.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Timeless Body ~ Transcendence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Timeless Body_1b_Transcendence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Timeless Body ~ Base"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, minimum level 10) transforms a character into some sort of magical being, without altering his or her basic form or abilities. Native Outsiders are the most common, but Plant creatures or other strange variants are possible. This generally includes DR 10/Magic, a change in type, and possibly some minor abilities that come with the template."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 825,
+    "record_key": "Timeless Body ~ Transcendence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

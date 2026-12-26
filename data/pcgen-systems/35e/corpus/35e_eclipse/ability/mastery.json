@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mastery",
+    "name": "Mastery",
+    "description": "(6 CP). Characters with Mastery may \"Take 10\" under stress for a number of skills equal to 3 x their Intelligence Modifier (minimum 3). Optionally, Mastery may also be applied to Caster Level checks or other d20 checks, although this requires the consent of the Game Master and usually only covers one type of check.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Characters with Mastery may \"Take 10\" under stress for a number of skills equal to 3 x their Intelligence Modifier (minimum 3). Optionally, Mastery may also be applied to Caster Level checks or other d20 checks, although this requires the consent of the Game Master and usually only covers one type of check."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|CLASS"
+      },
+      {
+        "key": "SELECT",
+        "value": "min(3,INT*3)"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 572,
+    "record_key": "Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

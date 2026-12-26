@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inspiration ~ Competence",
+    "name": "Inspiration / Competence",
+    "description": "Competence is more like it. Now you can give someone a +2 morale bonus to any skill check, attack roll, saving throw, or AC while you use your art, albeit only one of these at a time. It only affects one character.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspiration ~ Competence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspiration Skill 06 ~ Competence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Inspiration"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InspirationSkillLvl,0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Competence is more like it. Now you can give someone a +2 morale bonus to any skill check, attack roll, saving throw, or AC while you use your art, albeit only one of these at a time. It only affects one character."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspirationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 337,
+    "record_key": "Inspiration ~ Competence"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Arcane Eye",
+    "name": "Arcane Eye",
+    "description": "You create an invisible magical sensor that sends you visual information. You can create the Arcane Eye at any point you can see, but it can then travel outside your line of sight without hindrance. An Arcane Eye travels at 30' per round (300' per minute) if viewing an area ahead as a human would (primarily looking at the floor) or 10' per round (100' per minute) if examining the ceiling and walls as well as the floor ahead. It sees exactly as you would see if you were there. The Eye can travel in any direction as long as the spell lasts. Solid barriers block its passage, but it can pass through a hole or space as small as 1\" in diameter. The Eye can't enter another plane of existence, even through a gate or similar magical portal. You must concentrate to use an Arcane Eye. If you do not concentrate, the Eye is inert until you again concentrate.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Unlimited"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "N/A"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You create an invisible magical sensor that sends you visual information. You can create the Arcane Eye at any point you can see, but it can then travel outside your line of sight without hindrance. An Arcane Eye travels at 30' per round (300' per minute) if viewing an area ahead as a human would (primarily looking at the floor) or 10' per round (100' per minute) if examining the ceiling and walls as well as the floor ahead. It sees exactly as you would see if you were there. The Eye can travel in any direction as long as the spell lasts. Solid barriers block its passage, but it can pass through a hole or space as small as 1\" in diameter. The Eye can't enter another plane of existence, even through a gate or similar magical portal. You must concentrate to use an Arcane Eye. If you do not concentrate, the Eye is inert until you again concentrate."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 10,
+    "record_key": "Arcane Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

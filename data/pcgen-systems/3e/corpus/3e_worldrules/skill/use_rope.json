@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Use Rope",
+    "name": "Use Rope",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdskillsii"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "A character with 5 or more ranks of Use Rope gets a +2 synergy bonus on Escape Artist checks when escaping from rope bonds. A character with 5 or more ranks in Use Rope gets a +2 synergy bonus on checks to climb a rope, a knotted rope, or a rope and wall combination"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Escape Artist,Climb|SynergyBonus|PRESKILL:1,Use Rope=5|TYPE=TempSynergy"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_skills_srd.lst",
+    "sha256": "39759428a03483f7bcec615bbc1955b09101be16d528a1fb705d28cb6f25c4f8",
+    "line": 90,
+    "record_key": "Use Rope"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

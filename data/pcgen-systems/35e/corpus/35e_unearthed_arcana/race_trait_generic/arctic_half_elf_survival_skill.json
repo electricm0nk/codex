@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Arctic Half-Elf ~ Survival Skill",
+    "name": "+2 racial bonus on Survival checks.",
+    "description": "+2 racial bonus on Survival checks: Arctic half-elves spend a great deal of time traveling between elf and human settlements, and are accustomed to surviving in the wilderness.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arctic Half-Elf ~ Survival Skill"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Survival checks: Arctic half-elves spend a great deal of time traveling between elf and human settlements, and are accustomed to surviving in the wilderness."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 88,
+    "record_key": "Arctic Half-Elf ~ Survival Skill"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

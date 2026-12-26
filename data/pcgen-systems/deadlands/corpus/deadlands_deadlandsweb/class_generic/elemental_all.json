@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:42Z",
+  "data": {
+    "key": "Elemental (All)",
+    "name": "Elemental (All)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEWEB",
+        "value": "http://www.peginc.com/WeirdWest/Support/Adventures/HotWW"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|1+floor(classlevel()/5)+floor((classlevel()+3)/5)"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Elemental (All)",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Elemental(All)"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Elemental (All)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonclasses.lst",
+    "sha256": "a5c1c6fc3aff6c4a033177ecfecab3585e89e874dcf45fcb226dee0d57fdea21",
+    "line": 5,
+    "record_key": "Elemental (All)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

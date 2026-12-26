@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:41Z",
+  "data": {
+    "key": "SPPRSS_SCH21",
+    "name": "SCH-21 Gorda Suppressor Barrel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPPRSS_SCH21"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Conversion Kit: SCH-21 Gorda Suppressor Barrel"
+      },
+      {
+        "key": "TYPE",
+        "value": "Longarm"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.136"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,SCH21"
+      },
+      {
+        "key": "SPROP",
+        "value": "Suppressor Puchase DC 15,Res(+2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equipmods.lst",
+    "sha256": "f50bb2c4dd76af4ffb9b123cc5ada354dbca27b63fbc37933261ae4a9558989a",
+    "line": 10,
+    "record_key": "SPPRSS_SCH21"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Special Draw",
+    "name": "Special Draw",
+    "description": "+2 to Initiative rolls made when using this feat in combat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Initiative"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 to Initiative rolls made when using this feat in combat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunfeats.lst",
+    "sha256": "eb499431cbf53aa9bc8620d43cb0287462d4a411564bf87adecb6297c70425ba",
+    "line": 12,
+    "record_key": "Special Draw"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

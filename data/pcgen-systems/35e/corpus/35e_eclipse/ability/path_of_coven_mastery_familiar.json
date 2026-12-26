@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Coven Mastery ~ Familiar",
+    "name": "Path of Coven Mastery / Familiar",
+    "description": "The Witch gains a Companion, usually a familiar or spirit guide. Aside from the normal Companion benefits, one gained from this feat adds 6 points to the Witch's Power pool. If a Witch already has this feat or a Companion, the bonus rises to 9 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Coven Mastery ~ Familiar"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The Witch gains a Companion, usually a familiar or spirit guide. Aside from the normal Companion benefits, one gained from this feat adds 6 points to the Witch's Power pool. If a Witch already has this feat or a Companion, the bonus rises to 9 Power."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Companion Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchcraftPowerPoints|6"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 654,
+    "record_key": "The Path of Coven Mastery ~ Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

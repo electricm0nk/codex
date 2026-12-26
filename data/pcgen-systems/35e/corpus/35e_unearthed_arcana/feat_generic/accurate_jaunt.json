@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Accurate Jaunt",
+    "name": "Accurate Jaunt",
+    "description": "[Not Implemented] You have an instinctive sense of interplanar travel.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to greater teleport, plane shift, teleport, or shadow walk spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You have an instinctive sense of interplanar travel."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "When you use teleport, you can roll the targeting roll twice, taking whichever result you prefer. When you use plane shift or shadow walk, you likewise make the roll to determine your destination twice, choosing the better (usually lower) result."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 21,
+    "record_key": "Accurate Jaunt"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

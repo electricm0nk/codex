@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:05Z",
+  "data": {
+    "key": "Devil",
+    "name": "Devil",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Devil=1|Hypnotism|Devil=2|Hold Person|Devil=3|Slow|Devil=4|Crushing Despair|Devil=5|Baleful Polymorph|Devil=6|Eyebite|Devil=7|Shadow Evocation|Devil=8|Demand|Devil=9|Imprisonment"
+      }
+    ],
+    "description": "See text"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_domains.lst",
+    "sha256": "0ff9c32de63040d354627697ca7cf88d10ec3166689c02e3b67f33287016218b",
+    "line": 8,
+    "record_key": "Devil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

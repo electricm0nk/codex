@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inspiration ~ Greatness",
+    "name": "Inspiration / Greatness",
+    "description": "The lucky target(s) of Greatness becomes inspired to new heights. Up to %1 (Level/3) (Current Level %2) targets gain a +1 Positive Level bonus (A Positive Level adds +1 to the user's BAB, saving throws, and AC, and adds 6 CP to the character, which he or she may spend on any desired feats or upgrades. With Mystic Artist, the artist selects the effects of the 6 CP ahead of time and it must be the same for each character affected. Positive Levels applied to Undead work like a level drain against a normal character.) and 1d10 temporary hit points.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspiration ~ Greatness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_1c"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspiration Skill 09 ~ Greatness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Inspiration"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InspirationSkillLvl,1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GreatnessTargets|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GreatnessTargetsTwo|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The lucky target(s) of Greatness becomes inspired to new heights. Up to %1 (Level/3) (Current Level %2) targets gain a +1 Positive Level bonus (A Positive Level adds +1 to the user's BAB, saving throws, and AC, and adds 6 CP to the character, which he or she may spend on any desired feats or upgrades. With Mystic Artist, the artist selects the effects of the 6 CP ahead of time and it must be the same for each character affected. Positive Levels applied to Undead work like a level drain against a normal character.) and 1d10 temporary hit points.|GreatnessTargets|GreatnessTargetsTwo"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GreatnessTargetsTwo|EclipseHD"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GreatnessTargets|floor((EclipseHD/3)+(0.500001))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspirationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 338,
+    "record_key": "Inspiration ~ Greatness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

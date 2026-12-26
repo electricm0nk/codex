@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Aura of Law",
+    "name": "Aura of Law",
+    "description": "Faint",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.SpecialQuality.Extraordinary.Aura"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AuraLawLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Faint|PREVAREQ:AuraLawLVL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Moderate|PREVARGTEQ:AuraLawLVL,2|PREVARLTEQ:AuraLawLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Strong|PREVARGTEQ:AuraLawLVL,5|PREVARLTEQ:AuraLawLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "Overwhelming|PREVARGTEQ:AuraLawLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AuraLawLVL|AlignmentAuraBase|!PREDOMAIN:1,Law"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 108,
+    "record_key": "Aura of Law"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

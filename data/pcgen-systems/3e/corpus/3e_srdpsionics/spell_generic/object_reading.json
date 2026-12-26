@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Object Reading",
+    "name": "Object Reading",
+    "description": "You know about an object's past",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You know about an object's past|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 531,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can learn details of an inanimate object's previous owner. The amount of information revealed depends on how long the manifester studies a particular object. 1st Round: Last owner's race. 2nd Round: Last owner's gender. 3rd Round: Last owner's age. 4th Round: Last owner's alignment. 5th Round: How last owner gained and lost the object. 6th+ Round: Previous-to-last owner's race, and so on. An object without any previous owners reveals no information. A manifester can continue to run down the list of previous owners and learn details about them as long as the power's duration lasts. If the manifester reads the same object again, he or she does not pick up where he or she left off in the list of previous owners.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You know about an object's past|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can learn details of an inanimate object's previous owner. The amount of information revealed depends on how long the manifester studies a particular object. 1st Round: Last owner's race. 2nd Round: Last owner's gender. 3rd Round: Last owner's age. 4th Round: Last owner's alignment. 5th Round: How last owner gained and lost the object. 6th+ Round: Previous-to-last owner's race, and so on. An object without any previous owners reveals no information. A manifester can continue to run down the list of previous owners and learn details about them as long as the power's duration lasts. If the manifester reads the same object again, he or she does not pick up where he or she left off in the list of previous owners.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 224,
+    "record_key": "Object Reading"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

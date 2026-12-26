@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Resist",
+    "name": "Resist",
+    "description": "(3 CP). This is the basic improved-savingthrow effect. Each level of Resist grants a +1 bonus in a saving throw category OR a +2 bonus on all saving throws against some specialized group of effects (poison, energy and ability drain, charm and mind control, etc.). You may take this ability multiple times, although the Game Master should question huge specialized bonuses.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). This is the basic improved-savingthrow effect. Each level of Resist grants a +1 bonus in a saving throw category OR a +2 bonus on all saving throws against some specialized group of effects (poison, energy and ability drain, charm and mind control, etc.). You may take this ability multiple times, although the Game Master should question huge specialized bonuses."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 658,
+    "record_key": "Resist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

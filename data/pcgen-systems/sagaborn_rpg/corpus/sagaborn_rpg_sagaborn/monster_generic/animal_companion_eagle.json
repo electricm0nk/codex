@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T20:46:42Z",
+  "data": {
+    "key": "Animal Companion ~ Eagle",
+    "name": "Animal Companion ~ Eagle",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Animal Companion",
+      "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_races.lst",
+      "line": 13
+    },
+    "mods": [
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_races.lst",
+        "line": 20,
+        "raw_tokens": [
+          {
+            "key": "OUTPUTNAME",
+            "value": "Eagle"
+          },
+          {
+            "key": "MOVE",
+            "value": "Walk,10,Fly,60"
+          },
+          {
+            "key": "LEGS",
+            "value": "2"
+          },
+          {
+            "key": "RACESUBTYPE",
+            "value": "Animal Companion"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "z_companion"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Animal Companion"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal Companion:2"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Eagle"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10,Fly,60"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Animal Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_races.lst",
+    "sha256": "7943b3f0b253590b2d506eb34ad6fa3283edd40cfd87336c1eb1e65b3aea561a",
+    "line": 16,
+    "record_key": "Animal Companion ~ Eagle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

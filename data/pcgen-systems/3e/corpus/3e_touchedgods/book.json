@@ -1,0 +1,128 @@
+{
+  "campaign": "Atlas Games - Penumbra - Touched by the Gods",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsclasses.lst",
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsdeities.lst",
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsdomains.lst",
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsfeats.lst",
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsskills.lst",
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsspells.lst",
+      "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsequipwondrousitems.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_touchedgods",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "deity": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "domain": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "skill": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "spell": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 92,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgods.pcc",
+  "rows": {
+    "mod_rows_as_records": 52,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "touchedgodsclasses.lst:13",
+        "touchedgodsclasses.lst:14",
+        "touchedgodsclasses.lst:15",
+        "touchedgodsclasses.lst:16",
+        "touchedgodsclasses.lst:17",
+        "touchedgodsclasses.lst:18",
+        "touchedgodsclasses.lst:19",
+        "touchedgodsclasses.lst:20",
+        "touchedgodsclasses.lst:21",
+        "touchedgodsclasses.lst:22",
+        "touchedgodsclasses.lst:25",
+        "touchedgodsclasses.lst:26",
+        "touchedgodsclasses.lst:27",
+        "touchedgodsclasses.lst:28",
+        "touchedgodsclasses.lst:29",
+        "touchedgodsclasses.lst:30",
+        "touchedgodsclasses.lst:31",
+        "touchedgodsclasses.lst:32",
+        "touchedgodsclasses.lst:33",
+        "touchedgodsclasses.lst:34"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "touchedgodsclasses.lst:11",
+        "touchedgodsclasses.lst:7",
+        "touchedgodsclasses.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 115
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/atlas_games/penumbra/touched_by_the_gods/touchedgods.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgods.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_touchedgods -path '*_mod/*.json' | wc -l",
+      "what": "52 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "touchedgodsspells.lst"
+    }
+  ]
+}

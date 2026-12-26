@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Mentalist Power Points",
+    "name": "Mentalist Power Points",
+    "description": "Mentalist Score %1, Mentalist PSP %2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistPowerPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistPowerPointsVariable|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistPSPScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistPowerPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MentalistPowerPointsVariable|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Mentalist Score %1, Mentalist PSP %2|MentalistPSPScore|MentalistPowerPoints"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistPSPScore|(INT+WIS+CON)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistPowerPointsVariable|MentalistAlternateScore+5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistPowerPoints|10+(MentalistPSPScore*2)|TYPE=LevelOne|PREVARGTEQ:MentalistPSPScore,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MentalistPowerPoints|10+(MentalistPSPScore)|TYPE=LevelOne|PREVARLTEQ:MentalistPSPScore,-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class.lst",
+    "sha256": "b185c3cf6682e6aa4642c89b146b9882f6c9860d1638b8ffafa0f047f7f4a3c2",
+    "line": 30,
+    "record_key": "Mentalist Power Points"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

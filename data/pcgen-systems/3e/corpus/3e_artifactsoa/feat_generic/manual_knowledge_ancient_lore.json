@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Manual (Knowledge Ancient Lore)",
+    "name": "Manual (Knowledge Ancient Lore)",
+    "description": "Internal for Manuals.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PREITEM",
+        "value": "1,Manual (Knowledge Ancient Lore)"
+      },
+      {
+        "key": "PRELANG",
+        "value": "1,Ancient"
+      },
+      {
+        "key": "DESC",
+        "value": "Internal for Manuals."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Ancient Lore)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.61-63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoafeats.lst",
+    "sha256": "bba1da0c95862e342dda0e42397563be63ab7eb80f9974a687e4d99ef74b85e5",
+    "line": 25,
+    "record_key": "Manual (Knowledge Ancient Lore)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

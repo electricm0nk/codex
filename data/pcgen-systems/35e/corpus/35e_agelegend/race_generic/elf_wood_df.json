@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Elf (Wood)(DF)",
+    "name": "Elf (Wood)(DF)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Elf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Shaman"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Common"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Shineblade,Wristblade,Wristbolt=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wood Elf Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wood Elf Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Search,Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Elven|Sylvan"
+      },
+      {
+        "key": "SAB",
+        "value": "Forest Senses."
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_races.lst",
+    "sha256": "a8d1947281a0858e939cfeb06ddf8de1c81bda45cb1444a4ab1bbf1be8fb1f35",
+    "line": 9,
+    "record_key": "Elf (Wood)(DF)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

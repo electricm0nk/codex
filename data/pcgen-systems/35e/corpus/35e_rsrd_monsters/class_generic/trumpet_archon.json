@@ -1,0 +1,214 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Trumpet Archon",
+    "name": "Trumpet Archon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "36"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersIntro-A"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 58,
+        "head": "CLASS:Trumpet Archon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Archon (Trumpet)"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Outsider"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "CLASS:Trumpet Archon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_classes_monsters_specific.lst",
+    "sha256": "20b8dfc1f80b59918109ceee4b2eb949cdaf735617357adb729692fc61988fb3",
+    "line": 56,
+    "record_key": "Trumpet Archon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

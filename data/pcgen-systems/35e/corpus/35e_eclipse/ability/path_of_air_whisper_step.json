@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Air ~ Whisper Step",
+    "name": "Path of Air / Whisper Step",
+    "description": "This technique employs subconscious telekinesis to aid movement. The Witch may use this ability to make great leaps, easily handle dangerous or shifting terrain, or walk across the surface of a thick snowdrift. Whisper Step's primary use is to grant a +5 bonus on any Balance, Tumble or Jump check for 1 Power ~ its use is a Free Action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Air ~ Whisper Step"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "This technique employs subconscious telekinesis to aid movement. The Witch may use this ability to make great leaps, easily handle dangerous or shifting terrain, or walk across the surface of a thick snowdrift. Whisper Step's primary use is to grant a +5 bonus on any Balance, Tumble or Jump check for 1 Power ~ its use is a Free Action."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 715,
+    "record_key": "The Path of Air ~ Whisper Step"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

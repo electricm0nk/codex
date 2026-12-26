@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Bullet (10 ga L CS)",
+    "name": "Bullet (10 ga L CS)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "10 gauge L CS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Metal.Bullet.Individual.CS"
+      },
+      {
+        "key": "COST",
+        "value": "12.00"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      },
+      {
+        "key": "SPROP",
+        "value": "Weapon damage 2d4 subdual,see text,weapon is Unreliable in automatics Fumble increases 5%"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_ammo.lst",
+    "sha256": "926f5f0e368946ae8f205b461c3983c644a0dbff65c94b5b16419a82f6bd401b",
+    "line": 1448,
+    "record_key": "Bullet (10 ga L CS)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

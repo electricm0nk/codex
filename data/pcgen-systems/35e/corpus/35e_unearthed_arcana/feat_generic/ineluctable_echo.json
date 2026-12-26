@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Ineluctable Echo",
+    "name": "Ineluctable Echo",
+    "description": "[Not Implemented] Those who use words of power around you hear the sound of their own voices.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to wail of the banshee or any power word spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] Those who use words of power around you hear the sound of their own voices."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "When you are targeted by a power word spell, whoever speaks the power word is also affected by it (as if he had cast it on himself). Likewise, when you're within the area of a wail of the banshee spell, the caster of the spell also hears the wail and must succeed on a Fortitude save (using his own save DC) or die. Possessing the Ineluctable Echo feat doesn't protect you against power word or wail of the banshee spells. You experience their effects normally."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 28,
+    "record_key": "Ineluctable Echo"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

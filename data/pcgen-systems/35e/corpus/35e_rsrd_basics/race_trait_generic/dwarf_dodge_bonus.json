@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Dwarf ~ Dodge Bonus",
+    "name": "Dodge Bonus",
+    "description": "+%1 Dodge bonus to Armor Class against monsters of the giant type",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf ~ Dodge Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SpecialQuality.ModifyAC"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfDodgeGiantBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 Dodge bonus to Armor Class against monsters of the giant type|DwarfDodgeGiantBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfDodgeGiantBonus|4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 Dodge bonus to Armor Class against monsters of the giant type|DwarfDodgeGiantBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 473,
+    "record_key": "Dwarf ~ Dodge Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Planetar ~ Spells",
+    "name": "Spells",
+    "description": "Planetars can cast divine spells as 17th-level clerics. A planetar has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based. Typical Cleric Spells Prepared (6/8/8/7/7/6/6/4/3/2; save DC 16 + spell level): 0-create water, detect magic, guidance, resistance (2), virtue; 1st-bless (2), cause fear, divine favor (2), entropic shield, inflict light wounds*, shield of faith; 2nd-aid*, align weapon, bear 's endurance, bull's strength (2), consecrate, eagle's splendor, hold person; 3rd-contagion*, daylight, invisibility purge, prayer (2), summon monster III, wind wall; 4th- death ward, dismissal, inflict critical wounds*, neutralize poison (2), summon monster IV; 5th- break enchantment, circle of doom*, dispel evil, mark of justice, plane shift, righteous might; 6th-banishment, greater dispel magic, harm*, heal, heroes' feast, mass cure moderate wounds; 7th- dictum, disintegrate*, holy word, regenerate; 8th-holy aura*, mass cure critical wounds, shield of law; 9th-implosion, summon monster IX (good)*. *Domain spell. Domains: Destruction and Good.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Planetar ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PlanetarRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Planetars can cast divine spells as 17th-level clerics. A planetar has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based. Typical Cleric Spells Prepared (6/8/8/7/7/6/6/4/3/2; save DC 16 + spell level): 0-create water, detect magic, guidance, resistance (2), virtue; 1st-bless (2), cause fear, divine favor (2), entropic shield, inflict light wounds*, shield of faith; 2nd-aid*, align weapon, bear 's endurance, bull's strength (2), consecrate, eagle's splendor, hold person; 3rd-contagion*, daylight, invisibility purge, prayer (2), summon monster III, wind wall; 4th- death ward, dismissal, inflict critical wounds*, neutralize poison (2), summon monster IV; 5th- break enchantment, circle of doom*, dispel evil, mark of justice, plane shift, righteous might; 6th-banishment, greater dispel magic, harm*, heal, heroes' feast, mass cure moderate wounds; 7th- dictum, disintegrate*, holy word, regenerate; 8th-holy aura*, mass cure critical wounds, shield of law; 9th-implosion, summon monster IX (good)*. *Domain spell. Domains: Destruction and Good."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|All Monster Domains|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1133,
+    "record_key": "Planetar ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Cloaking ~ Area",
+    "name": "Cloaking / Area",
+    "description": "(+6 CP) requires Contact and cloaks the entire area around the character, making it difficult to locate who, exactly, possesses the disguised aura.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cloaking ~ Area"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Cloaking_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Cloaking"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires Contact and cloaks the entire area around the character, making it difficult to locate who, exactly, possesses the disguised aura."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 162,
+    "record_key": "Cloaking ~ Area"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

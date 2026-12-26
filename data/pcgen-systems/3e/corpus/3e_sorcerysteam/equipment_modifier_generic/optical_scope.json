@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "OPTICAL_SCOPE",
+    "name": "Optical Scope",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "OPTICAL_SCOPE"
+      },
+      {
+        "key": "TYPE",
+        "value": "Musket"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|RANGEADD|10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equipmods_ranged.lst",
+    "sha256": "47b20a9cb173f22b55540cbe655e2dcbfefe096e50821c88b61e4e7aa94098a3",
+    "line": 7,
+    "record_key": "OPTICAL_SCOPE"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

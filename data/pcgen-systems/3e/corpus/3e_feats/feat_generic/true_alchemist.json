@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "True Alchemist",
+    "name": "True Alchemist",
+    "description": "Your study of alchemy is not for gain, but for understanding. You know things about the elements that would curl the hairs of even the bravest mages.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Craft (Alchemy)=4,Alchemy=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,INT=15,WIS=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your study of alchemy is not for gain, but for understanding. You know things about the elements that would curl the hairs of even the bravest mages."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 647,
+    "record_key": "True Alchemist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

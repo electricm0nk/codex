@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:14Z",
+  "data": {
+    "key": "PCGen_SMC_Powdered_Ruby_500",
+    "name": "Ruby (Powdered/500 gp)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PCGen_SMC_Powdered_Ruby_500"
+      },
+      {
+        "key": "TYPE",
+        "value": "MaterialComponent.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "SPROP",
+        "value": "Forcecage, Temporal Stasis"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/pcgen/fantasy/pcgen_ogc_equip_spells.lst",
+    "sha256": "f99178643cc8d0ec98b9e61aa6374664c7361a2df47685e8a8c6a7a2f45e2316",
+    "line": 68,
+    "record_key": "PCGen_SMC_Powdered_Ruby_500"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

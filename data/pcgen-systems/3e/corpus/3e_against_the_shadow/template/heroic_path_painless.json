@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Painless)",
+    "name": "Heroic Path (Painless)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Painless Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastGasp25Bonus|1|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncaringMindBonus|1|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KnockoutResistance|2|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastGasp50Bonus|1|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncaringMindBonus|1|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastGasp25Bonus|1|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KnockoutResistance|4|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DamageThreshold|-20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastStandLvl|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastStandTimes|1|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastGasp50Bonus|1|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncaringMindBonus|1|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KnockoutResistance|4|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DamageThreshold|-10|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastGasp25Bonus|1|PREPCLEVEL:MIN=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncaringMindBonus|1|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastStandTimes|1|PREPCLEVEL:MIN=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LastGasp50Bonus|1|PREPCLEVEL:MIN=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DamageThreshold|-10|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Painless|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Last Gasp 25|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uncaring Mind|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Knockout Resistance|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fight to the Death|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Last Gasp 50|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Increased Damage Threshold|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Last Stand|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Resistance To Fire|Resistance To Sonic|PREPCLEVEL:MIN=11"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 74,
+    "record_key": "Heroic Path (Painless)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

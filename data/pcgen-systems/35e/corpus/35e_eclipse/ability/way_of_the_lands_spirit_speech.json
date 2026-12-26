@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Lands ~ Spirit Speech",
+    "name": "Way of the Lands / Spirit Speech",
+    "description": "(+6 CP, requires Landrule). Spirit Speech allows you to communicate with natural beings who dwell within your realm. While it doesn't guarantee cooperation, few creatures attempt to eat or attack something talking to them, and if you keep the peace within your realm most Nature Spirits will assent to everyday requests. This doesn't allow you to contact Realm Spirits, such as the spirits of mighty rivers, storms, or whole forests unless you spend 5 DP to make contact and more to influence them. See page 168 for a description of Nature and Realm Spirits. Spirit Call (+6 CP, requires Spirit Speech). You may now contact all Nature Spirits, even Realm Spirits, as long as they are within your realm, no matter how far away you are. Realm Spirits will normally consider you a youthful peer.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Lands ~ Spirit Speech"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfTheLands"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Lands ~ Landrule"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Landrule). Spirit Speech allows you to communicate with natural beings who dwell within your realm. While it doesn't guarantee cooperation, few creatures attempt to eat or attack something talking to them, and if you keep the peace within your realm most Nature Spirits will assent to everyday requests. This doesn't allow you to contact Realm Spirits, such as the spirits of mighty rivers, storms, or whole forests unless you spend 5 DP to make contact and more to influence them. See page 168 for a description of Nature and Realm Spirits. Spirit Call (+6 CP, requires Spirit Speech). You may now contact all Nature Spirits, even Realm Spirits, as long as they are within your realm, no matter how far away you are. Realm Spirits will normally consider you a youthful peer."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 208,
+    "record_key": "Way of the Lands ~ Spirit Speech"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

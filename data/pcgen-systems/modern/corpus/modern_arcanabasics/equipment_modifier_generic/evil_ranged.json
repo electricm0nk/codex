@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "EVIL_RANGED",
+    "name": "Unholy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "EVIL_RANGED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weapon"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Enhancement,Ranged"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deals +2d6 points of damage against creatures with an allegiance to good."
+      },
+      {
+        "key": "SPROP",
+        "value": "Bestows one negative level on any creature with the good allegiance attempting to wield it (regained when the unholy weapon is no longer wielded)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 73,
+    "record_key": "EVIL_RANGED"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

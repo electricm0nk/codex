@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Faerie Claws",
+    "name": "Faerie Claws",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Faerie Claws,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates.lst",
+    "sha256": "7c8c31c506933e56f7e869923557e61cb3b9b26c83d838b84ac4801d969b4486",
+    "line": 7,
+    "record_key": "Faerie Claws"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

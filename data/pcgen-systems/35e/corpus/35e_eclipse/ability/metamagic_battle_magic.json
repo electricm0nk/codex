@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Battle Magic",
+    "name": "Metamagic / Battle Magic",
+    "description": "See text. (6 CP). Battle Magic, unique among metamagic, does not add levels to spells. It has other, more expensive, requirements. Note that if the spell does not include the ability to specifically target individuals it will affect every valid target in its area of effect. This includes the caster(s). Beware using attack magic with this, as it tends to destroy everything and everybody in range. Area spells, while especially dangerous, do not strike any one target multiple times, unless this is a normal feature of the spell or was added through metamagic. &nl; Battlefield allows a character with a dozen aides (usually minor spellcasters themselves), a trunk full of gear worth 1000 GP, and 20 rounds to cast a spell affecting a massive area (10x to 20x the normal scale, targeting units instead of individuals). This can also be used to enhance the effective Caster Level by up to +12 (+1 per available assistant) instead of expanding the scale. This is mostly used when creating static wards or for long-term projects. &nl; Epic allows a character with one month, a major power source (usually an artifact with abilities related to the spell to be cast) and 10,000 GP worth of gear to cast a spell affecting an entire state or region. &nl; Universal allows a character with a year or more to kill and a point of Godfire (see page 76) to craft a spell which affects an entire planet or similarly sized world. Only Gods normally have access to Godfire. Still, some spellcaster might have been granted a point as a boon, find one entrapped in an artifact, or be working with some minor deity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Battle Magic"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Battle Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "See text."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Battle Magic, unique among metamagic, does not add levels to spells. It has other, more expensive, requirements. Note that if the spell does not include the ability to specifically target individuals it will affect every valid target in its area of effect. This includes the caster(s). Beware using attack magic with this, as it tends to destroy everything and everybody in range. Area spells, while especially dangerous, do not strike any one target multiple times, unless this is a normal feature of the spell or was added through metamagic. &nl; Battlefield allows a character with a dozen aides (usually minor spellcasters themselves), a trunk full of gear worth 1000 GP, and 20 rounds to cast a spell affecting a massive area (10x to 20x the normal scale, targeting units instead of individuals). This can also be used to enhance the effective Caster Level by up to +12 (+1 per available assistant) instead of expanding the scale. This is mostly used when creating static wards or for long-term projects. &nl; Epic allows a character with one month, a major power source (usually an artifact with abilities related to the spell to be cast) and 10,000 GP worth of gear to cast a spell affecting an entire state or region. &nl; Universal allows a character with a year or more to kill and a point of Godfire (see page 76) to craft a spell which affects an entire planet or similarly sized world. Only Gods normally have access to Godfire. Still, some spellcaster might have been granted a point as a boon, find one entrapped in an artifact, or be working with some minor deity."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 21,
+    "record_key": "Metamagic ~ Battle Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

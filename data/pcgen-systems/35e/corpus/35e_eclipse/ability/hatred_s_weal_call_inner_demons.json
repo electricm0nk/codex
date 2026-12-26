@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hatred's Weal ~ Call Inner Demons",
+    "name": "Hatred's Weal / Call Inner Demons",
+    "description": "(6 CP). You may expend a Channeling attempt to project your own inner darkness as a physical entity - an Astral Construct of level (Intensity/2). While you can have only one such construct in existence at a time and suffer 3d6 damage if it's destroyed, whenever it kills someone you gain 1d6 temporary hit points (+30 max), one Mana point (+6 above normal maximum), and +1 effective Caster Level (+6 max). It can remain in existence for up to ten minutes, plus ten minutes per sentient being it kills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hatred's Weal ~ Call Inner Demons"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_2c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HatredsWeal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Negative,Hatred's Weal ~ Shadow Casting"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to project your own inner darkness as a physical entity - an Astral Construct of level (Intensity/2). While you can have only one such construct in existence at a time and suffer 3d6 damage if it's destroyed, whenever it kills someone you gain 1d6 temporary hit points (+30 max), one Mana point (+6 above normal maximum), and +1 effective Caster Level (+6 max). It can remain in existence for up to ten minutes, plus ten minutes per sentient being it kills."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 105,
+    "record_key": "Hatred's Weal ~ Call Inner Demons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

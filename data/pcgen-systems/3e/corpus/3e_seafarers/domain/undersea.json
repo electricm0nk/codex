@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Undersea",
+    "name": "Undersea",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Wilderness Lore"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|4|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "You are at home at sea"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Undersea=1|Buoyancy|Undersea=2|Ink Cloud|Undersea=3|Air Breathing|Undersea=4|Aquatic Form|Undersea=5|Sphere of Air|Undersea=6|Sink|Undersea=7|Acid Fog (Aquatic)|Undersea=8|Whirlpool|Undersea=9|Elemental Swarm"
+      }
+    ],
+    "description": "You are at home at sea"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_domains.lst",
+    "sha256": "33f4cbe8078925ba12fe5db6fbe83e3ef811b11af10c6afccd73ddb5dce4662e",
+    "line": 5,
+    "record_key": "Undersea"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

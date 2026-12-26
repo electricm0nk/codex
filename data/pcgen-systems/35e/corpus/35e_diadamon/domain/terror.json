@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Terror",
+    "name": "Terror",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DOMAIN.Terror|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast terror domain spells at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Terror=1|Cause Fear|Terror=2|Hold Person|Terror=3|Scare|Terror=4|Phantasmal Killer|Terror=5|Gnawing Pain|Terror=6|Nightmare|Terror=7|Insanity|Terror=8|Power Word (Stun)|Terror=9|Soul Bind"
+      }
+    ],
+    "description": "You cast terror domain spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 14,
+    "record_key": "Terror"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

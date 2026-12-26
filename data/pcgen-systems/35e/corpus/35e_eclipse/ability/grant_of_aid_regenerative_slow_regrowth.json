@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Grant of Aid ~ Regenerative ~ Slow Regrowth",
+    "name": "Grant of Aid / Regenerative / Slow Regrowth",
+    "description": "(+3 CP) allows the slow (1d4 weeks) regrowth of lost limbs and organs.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grant of Aid ~ Regenerative ~ Slow Regrowth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Grant of Aid_1c1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) allows the slow (1d4 weeks) regrowth of lost limbs and organs."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 282,
+    "record_key": "Grant of Aid ~ Regenerative ~ Slow Regrowth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

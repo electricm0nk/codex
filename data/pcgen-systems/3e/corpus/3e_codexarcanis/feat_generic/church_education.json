@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Church Education",
+    "name": "Church Education",
+    "description": "The Clergy of your Nation has educated you from a young age.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Coryani Empire,Altheria,Canceri,Milandir,Solanos Mor,Encali"
+      },
+      {
+        "key": "DESC",
+        "value": "The Clergy of your Nation has educated you from a young age."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Past Favored Cleric"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Religion)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.163"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 10,
+    "record_key": "Church Education"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

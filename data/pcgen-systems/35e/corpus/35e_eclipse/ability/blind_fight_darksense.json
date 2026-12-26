@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blind Fight ~ Darksense",
+    "name": "Blind Fight / Darksense",
+    "description": "extends a character's Blind-Fight senses out to a 10' radius. For the purposes of the bonuses and penalties of Blindfight this is the melee range. With ranged attacks the user takes no penalties due to lighting within this range.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blind Fight ~ Darksense"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Blind Fight_1b / Darksense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Blind Fight"
+      },
+      {
+        "key": "DESC",
+        "value": "extends a character's Blind-Fight senses out to a 10' radius. For the purposes of the bonuses and penalties of Blindfight this is the melee range. With ranged attacks the user takes no penalties due to lighting within this range."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 32,
+    "record_key": "Blind Fight ~ Darksense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

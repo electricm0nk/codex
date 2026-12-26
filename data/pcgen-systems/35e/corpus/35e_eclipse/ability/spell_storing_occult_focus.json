@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Occult Focus",
+    "name": "Spell Storing / Occult Focus",
+    "description": "(+3 CP). These items have a built-in version of Empowerment, allowing the user to power them with magical or psychic energies of his or her own. If the user pays the costs of the spell, no charges are expended. Applying this option divides the total number of charges in the item by three.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Occult Focus"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1p"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring.Focusing"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell Storing ~ Eclipse"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP). These items have a built-in version of Empowerment, allowing the user to power them with magical or psychic energies of his or her own. If the user pays the costs of the spell, no charges are expended. Applying this option divides the total number of charges in the item by three."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 537,
+    "record_key": "Spell Storing ~ Occult Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

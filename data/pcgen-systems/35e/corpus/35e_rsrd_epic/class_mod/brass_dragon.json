@@ -1,0 +1,125 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Brass Dragon",
+    "name": "Brass Dragon",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Brass Dragon",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 149,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=DragonCL|Endure Elements (Epic Radius),11+CHA|PREVARGTEQ:DragonAge,13"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/Epic"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "40:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "40:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MISC|CR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|2"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "40:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "40:REPEATLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "43:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "48:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_monsters_dragons_epic.lst",
+    "sha256": "5340ec641f165fb0b9352922c43fade54579f94a59946d096d8029a3d057d66f",
+    "line": 148,
+    "record_key": "CLASS:Brass Dragon.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

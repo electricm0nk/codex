@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Traveller",
+    "name": "Traveller",
+    "description": "You are adept at various modes of travel.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Ies lorn"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at various modes of travel."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Profession (Sailor),Ride,Swim|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Handle Animal|PROFESSION (SAILOR)|Ride|Swim"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "086c11e1ae14ba44b10713881ab285c150648eea1a5b1f0b6d02c898c6882b3b",
+    "line": 26,
+    "record_key": "Traveller"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

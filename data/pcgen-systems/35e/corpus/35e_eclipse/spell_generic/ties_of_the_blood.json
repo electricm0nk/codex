@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Ties of the Blood",
+    "name": "Ties of the Blood",
+    "description": "Ties of the Blood* - Transmits spells through sympathetic links.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=10"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination|Enchantment|Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M (the item used as a link)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Ritual"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute or 3 spells, whichever comes first"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      },
+      {
+        "key": "DESC",
+        "value": "Ties of the Blood* - Transmits spells through sympathetic links."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 73,
+    "record_key": "Ties of the Blood"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

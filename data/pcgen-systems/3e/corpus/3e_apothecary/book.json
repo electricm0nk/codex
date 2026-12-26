@@ -1,0 +1,59 @@
+{
+  "campaign": "Auran - Notes from the Apothercary",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/auran_d20/apothecary_notes/apothecaryequip.lst",
+      "3e/auran_d20/apothecary_notes/apothecaryequippotionspoisons.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_apothecary",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 2,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 4,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      1
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/auran_d20/apothecary_notes/apothecary.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 4
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/auran_d20/apothecary_notes/apothecary.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [1] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/auran_d20/apothecary_notes/apothecary.pcc"
+    }
+  ]
+}

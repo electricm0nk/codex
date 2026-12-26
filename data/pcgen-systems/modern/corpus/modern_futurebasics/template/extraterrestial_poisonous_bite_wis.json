@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Extraterrestial Poisonous Bite (Wis)",
+    "name": "Extraterrestial Poisonous Bite (Wis)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureXenobiology"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Extraterrestial"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Extraterrestial Poisonous Bite (Str),Extraterrestial Poisonous Bite (Dex),Extraterrestial Poisonous Bite (Con),Extraterrestial Poisonous Bite (Cha),Extraterrestial Poisonous Bite (paralysis)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ETCR|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extraterrestial Poisonous Bite ~ Wis"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_templates.lst",
+    "sha256": "76b238561ff247ea95a41db7f405ef2c8de262a538ca86748587812c4ebf6f31",
+    "line": 27,
+    "record_key": "Extraterrestial Poisonous Bite (Wis)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

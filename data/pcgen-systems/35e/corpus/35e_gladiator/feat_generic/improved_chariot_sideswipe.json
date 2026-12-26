@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:30Z",
+  "data": {
+    "key": "Improved Chariot Sideswipe",
+    "name": "Improved Chariot Sideswipe",
+    "description": "You have amazing ontrol in performing sideswipes with your chariot",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Chariot Control"
+      },
+      {
+        "key": "DESC",
+        "value": "You have amazing ontrol in performing sideswipes with your chariot"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/gladiator_sands_of_death/gladiatorfeats.lst",
+    "sha256": "afbcdb78897d92d4598268c7d969005c2582c96d783c08762d638846a7efacda",
+    "line": 17,
+    "record_key": "Improved Chariot Sideswipe"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

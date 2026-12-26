@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Energy Conversion",
+    "name": "Energy Conversion",
+    "description": "As Energy Barrier except you can discharge stored energy as ray-gain resistance 10, max (min(10*CASTERLEVEL,150)) points",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal and Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and one object or creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "As Energy Barrier except you can discharge stored energy as ray-gain resistance 10, max (min(10*CASTERLEVEL,150)) points|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 435,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester's body assimilates and converts energy attacks to a ray. The character gains resistance 10 to a specific energy attack. Once the power has prevented a total of 10 points of damage per manifester level (maximum 150 points) from specified energy attacks, it is discharged. Specified energy attacks include powers and spells that deal acid, cold, electricity, fire, and sonic damage. The character can discharge stored energy in a ray as a single ranged touch attack. This is a standard action. The ray is composed of the energy type absorbed. The character can choose to fire the ray prior to complete saturation of the energy barrier, though this ends the power. If the ray successfully strikes the target, the target takes a number of hit points equal to the total number of hit points successfully ignored by the energy barrier.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal and Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and one object or creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "As Energy Barrier except you can discharge stored energy as ray-gain resistance 10, max (min(10*CASTERLEVEL,150)) points|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester's body assimilates and converts energy attacks to a ray. The character gains resistance 10 to a specific energy attack. Once the power has prevented a total of 10 points of damage per manifester level (maximum 150 points) from specified energy attacks, it is discharged. Specified energy attacks include powers and spells that deal acid, cold, electricity, fire, and sonic damage. The character can discharge stored energy in a ray as a single ranged touch attack. This is a standard action. The ray is composed of the energy type absorbed. The character can choose to fire the ray prior to complete saturation of the energy barrier, though this ends the power. If the ray successfully strikes the target, the target takes a number of hit points equal to the total number of hit points successfully ignored by the energy barrier.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 120,
+    "record_key": "Energy Conversion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,140 @@
+{
+  "campaign": "3.5 RSRD Epic Psionics",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "rsrd_ability_categories_epic_psionic.lst",
+      "rsrd_companionmods_epic_psionic.lst"
+    ],
+    "not_ingested": {
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_ability_categories_epic_psionic.lst": {
+        "rows": 5,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_companionmods_epic_psionic.lst": {
+        "rows": 18,
+        "tag": "COMPANIONMOD"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_abilities_companions_psionic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_ability_categories_epic_psionic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_classes_psionic_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_classes_psionic_prestige_epic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_companionmods_epic_psionic.lst",
+      "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_skills_psionic_epic.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_rsrd_epic_psionics",
+  "kinds": {
+    "companion": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 59,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "3.5 RSRD Epic",
+      "path": "35e/wizards_of_the_coast/rsrd/epic/_rsrd_epic.pcc",
+      "status": "held:35e_rsrd_epic"
+    },
+    {
+      "campaign": "3.5 RSRD",
+      "path": "35e/wizards_of_the_coast/rsrd/_revised_system_reference_document.pcc",
+      "status": "campaign:35e_revised_system_reference_document"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Book I",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook1.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook1"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I and II",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook2.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook2"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I - III",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook3.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook3"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - No Psionics",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_no_psionics.pcc",
+      "status": "campaign:35e_rsrd_campaign_no_psionics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/wizards_of_the_coast/rsrd/epic_psionics/_rsrd_epic_psionics.pcc",
+  "rows": {
+    "mod_rows_as_records": 27,
+    "mod_rows_merged": 14,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "rsrd_classes_psionic_epic.lst:12",
+        "rsrd_classes_psionic_epic.lst:17",
+        "rsrd_classes_psionic_epic.lst:7",
+        "rsrd_classes_psionic_prestige_epic.lst:7",
+        "rsrd_classes_psionic_prestige_epic.lst:8",
+        "rsrd_classes_psionic_prestige_epic.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 39,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|EpicCerebremancer"
+      }
+    ],
+    "source_rows": 79
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_ability_categories_epic_psionic.lst\"",
+      "what": "5 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_ability_categories_epic_psionic.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_companionmods_epic_psionic.lst\"",
+      "what": "18 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_companionmods_epic_psionic.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_rsrd_epic_psionics -path '*_mod/*.json' | wc -l",
+      "what": "27 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "rsrd_classes_psionic_epic.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HIDETYPE):' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/epic_psionics/_rsrd_epic_psionics.pcc\"",
+      "what": "1 .pcc rule line(s) (HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/wizards_of_the_coast/rsrd/epic_psionics/_rsrd_epic_psionics.pcc"
+    }
+  ]
+}

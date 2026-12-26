@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft (Bowmaking)",
+    "name": "Craft (Bowmaking)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Craft (Bowmaking)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Art"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesskills.lst",
+    "sha256": "e6d805b4f4608689e0d09ffd27723be94bb69236828402e5ab6e25b53d8f1c24",
+    "line": 14,
+    "record_key": "Craft (Bowmaking).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

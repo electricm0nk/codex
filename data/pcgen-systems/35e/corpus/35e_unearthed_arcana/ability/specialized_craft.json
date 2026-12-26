@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Specialized (Craft)",
+    "name": "Specialized ~ Craft",
+    "description": "You have a knack for one kind of work or study, but other tasks are harder for you to accomplish.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Specialized (Craft)"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a knack for one kind of work or study, but other tasks are harder for you to accomplish."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Craft"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Choose one specific Craft skill. You gain a +1 bonus on checks using the specified skill. Drawback - You take a -2 penalty on all other checks using the same skill (Craft, Knowledge, or Profession, based on the skill chosen)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 306,
+    "record_key": "Trait ~ Specialized (Craft)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

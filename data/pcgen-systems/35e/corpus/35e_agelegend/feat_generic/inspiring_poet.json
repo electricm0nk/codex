@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Inspiring Poet",
+    "name": "Inspiring Poet",
+    "description": "The character is a poet in the Valhedrin tradition, and by reciting epics of heroes past, he can inspire his allies to greater heights of martial skill",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Perform=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Valhedar Dominion)"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is a poet in the Valhedrin tradition, and by reciting epics of heroes past, he can inspire his allies to greater heights of martial skill"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 119,
+    "record_key": "Inspiring Poet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

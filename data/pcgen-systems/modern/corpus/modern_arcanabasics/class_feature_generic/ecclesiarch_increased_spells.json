@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Ecclesiarch ~ Increased Spells",
+    "name": "Increased Spells",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ecclesiarch ~ Increased Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Increased Spells/Day (base number of divine spells increase by 1/2 round down)|PREVAREQ:IncreasedSpellsEcclesiarchProgression,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Increased Spells/Day (double base number of divine spells)|PREVAREQ:IncreasedSpellsEcclesiarchProgression,2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IncreasedSpellsEcclesiarchProgression|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 145,
+    "record_key": "Ecclesiarch ~ Increased Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

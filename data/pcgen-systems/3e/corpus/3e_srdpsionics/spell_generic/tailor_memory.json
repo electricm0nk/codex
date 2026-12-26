@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Tailor Memory",
+    "name": "Tailor Memory",
+    "description": "False memory implanted in subject",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Charm|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (See text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "False memory implanted in subject|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 579,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester inserts a memory of his or her own choosing in your subject's mind. A manifester can insert a memory of up to 1 round duration per four manifester levels. The manifester chooses when the fake event occurred any time within the last week. The manifester can't read the subject's memory with this power. Tailoring a memory is tricky, because if it is not done right, the subject's mind recognizes the \"memory\" as false. Dissonance occurs if the manifester inserts a memory that is out of context with the subject's past experience. The subject gains a bonus of +1 to +4 to his or her saving throw, depending on the magnitude of dissonance created by specifying an out-of-context memory, as determined by the DM.  Likewise, inserting a memory of the subject taking an action against his or her nature grants a +1 to +4 bonus, depending on the type of memory inserted. Inserting a memory that couldn't possibly be true causes the power to fail automatically.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Charm|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (See text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "False memory implanted in subject|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester inserts a memory of his or her own choosing in your subject's mind. A manifester can insert a memory of up to 1 round duration per four manifester levels. The manifester chooses when the fake event occurred any time within the last week. The manifester can't read the subject's memory with this power. Tailoring a memory is tricky, because if it is not done right, the subject's mind recognizes the \"memory\" as false. Dissonance occurs if the manifester inserts a memory that is out of context with the subject's past experience. The subject gains a bonus of +1 to +4 to his or her saving throw, depending on the magnitude of dissonance created by specifying an out-of-context memory, as determined by the DM.  Likewise, inserting a memory of the subject taking an action against his or her nature grants a +1 to +4 bonus, depending on the type of memory inserted. Inserting a memory that couldn't possibly be true causes the power to fail automatically.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 278,
+    "record_key": "Tailor Memory"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

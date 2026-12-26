@@ -1,0 +1,244 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Mechanist",
+    "name": "Mechanist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Mech"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 35,
+        "head": "CLASS:Mechanist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Concentration|TYPE=Craft|Cryptography|Demolitions|Disable Device|Freefall|TYPE=Knowledge|Open Lock|Pilot|TYPE=Profession|Repair|Research|Search|Use Device"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|HighTechSimple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (HighTechLight)"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Jury-rig"
+          },
+          {
+            "key": "SAB",
+            "value": "Guerilla Repair"
+          },
+          {
+            "key": "SAB",
+            "value": "Minor Upgrade"
+          },
+          {
+            "key": "SAB",
+            "value": "Traps"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mechanist Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sabotage"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mech Tech|1"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Moderate Upgrade"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mech Tech|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mechanist Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Major Upgrade"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mech Tech|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mechanist Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mech Tech|1"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Extraordinary Upgrade"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mechanist Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mech Tech|1"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Masterful Upgrade"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_base.lst",
+    "sha256": "570565d55b10a9ac593f92e3e93e939f0361b5a4550e718701874ee39c568b6d",
+    "line": 33,
+    "record_key": "Mechanist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

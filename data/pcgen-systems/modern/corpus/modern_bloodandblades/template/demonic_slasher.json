@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Demonic Slasher",
+    "name": "Demonic Slasher",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "SAB",
+        "value": "Constrict(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Frightful Presence(Ex) - DC %|10+HD/2+CHA"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Pounce(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunities(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Energy Resistance(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Flashbacks(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Regeneration(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Rejuvenation(Su)"
+      },
+      {
+        "key": "PRERACE",
+        "value": "2,RACETYPE=Humanoid,!RACESUBTYPE:Incorporeal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Great Fortitude|Improved Damage Threshold(+3)"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_templates.lst",
+    "sha256": "7d23b514f354272ded1837bbf5471f0fc92d1734899d0e5509cdd044d7e52521",
+    "line": 20,
+    "record_key": "Demonic Slasher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

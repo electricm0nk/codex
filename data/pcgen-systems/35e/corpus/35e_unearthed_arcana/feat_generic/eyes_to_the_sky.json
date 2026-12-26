@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Eyes to the Sky",
+    "name": "Eyes to the Sky",
+    "description": "[Not Implemented] You have an instinctive sense of when someone is magically watching you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to scrying or greater scrying spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You have an instinctive sense of when someone is magically watching you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You automatically spot the magical sensor created by a spell of the scrying subtype (arcane eye, clairaudience/clairvoyance, greater scrying, or scrying) if it's within 40 feet of you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 26,
+    "record_key": "Eyes to the Sky"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

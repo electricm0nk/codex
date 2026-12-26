@@ -1,0 +1,212 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Blight Bearer",
+    "name": "Blight Bearer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.167"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BlB"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 48,
+        "head": "CLASS:Blight Bearer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Spell Focus (Necromancy)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PREDEITY",
+            "value": "1,[redacted PI]"
+          },
+          {
+            "key": "PREDOMAIN",
+            "value": "1,Disease"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Religion)=5,Heal=5"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=3"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "CLASS:Blight Bearer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Heal|Knowledge (Arcana)|Knowledge (Religion)|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Scythe|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Touch of Disease I"
+          },
+          {
+            "key": "SAB",
+            "value": "Tainted Appearance %|TaintedAppearance"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Knowledge (Disease)|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TaintedAppearance|15"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TaintedAppearance|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Touch of Disease II"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TaintedAppearance|15"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Touch of Disease III"
+          },
+          {
+            "key": "SAB",
+            "value": "Improved Touch I"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TaintedAppearance|15"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Touch of Disease IV"
+          },
+          {
+            "key": "SAB",
+            "value": "Remove Disease 1/day"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TaintedAppearance|15"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 46,
+    "record_key": "Blight Bearer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

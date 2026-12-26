@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Infusion ~ Living Matrix ~ Negative_3",
+    "name": "Path of Infusion / Living Matrix Negative Upgrade I",
+    "description": "(+3 CP) you may expend two Channeling attempts to supply or drain up to six levels' worth of magical energy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Infusion ~ Living Matrix ~ Negative_3"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_6c2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.ChannelingOfInfusions"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Infusion ~ Living Matrix ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) you may expend two Channeling attempts to supply or drain up to six levels' worth of magical energy."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LivingMatrixNegLVL|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 146,
+    "record_key": "Path of Infusion ~ Living Matrix ~ Negative_3"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

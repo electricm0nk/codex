@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Surgery Kit",
+    "name": "Surgery Kit",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Surgery Kit",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Medical"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip.lst",
+    "sha256": "a8e9a64b84432fe33da1e221c8a95b9a580c5d7bc25a286767395b7bef019087",
+    "line": 71,
+    "record_key": "Surgery Kit.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

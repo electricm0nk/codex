@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Blasphemy",
+    "name": "Blasphemy",
+    "description": "Kills, paralyzes, weakens, or dazes nonevil subjects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Evil=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 ft."
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonevil creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsA-B"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, paralyzes, weakens, or dazes nonevil subjects.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 797,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Any nonevil creature within the area of a blasphemy spell suffers the following ill effects. &nl;HD Effect &nl;Equal to caster level = Dazed &nl;Up to caster level -1 =Weakened, dazed &nl;Up to caster level -5 =Paralyzed, weakened, dazed &nl;Up to caster level -10 =Killed, paralyzed, weakened, dazed &nl;The effects are cumulative and concurrent. &nl;No saving throw is allowed against these effects. &nl;Dazed: The creature can take no actions for 1 round, though it defends itself normally. &nl;Weakened: The creature's Strength score decreases by 2d6 points for 2d4 rounds. &nl;Paralyzed: The creature is paralyzed and helpless for 1d10 minutes. &nl;Killed: Living creatures die. Undead creatures are destroyed. &nl;Furthermore, if you are on your home plane when you cast this spell, nonevil extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the blasphemy. The banishment effect allows a Will save [at a -4 penalty] to negate. Creatures whose Hit Dice exceed your caster level are unaffected by blasphemy.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Evil=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Evil|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 ft."
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonevil creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsA-B"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, paralyzes, weakens, or dazes nonevil subjects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Any nonevil creature within the area of a blasphemy spell suffers the following ill effects. &nl;HD Effect &nl;Equal to caster level = Dazed &nl;Up to caster level -1 =Weakened, dazed &nl;Up to caster level -5 =Paralyzed, weakened, dazed &nl;Up to caster level -10 =Killed, paralyzed, weakened, dazed &nl;The effects are cumulative and concurrent. &nl;No saving throw is allowed against these effects. &nl;Dazed: The creature can take no actions for 1 round, though it defends itself normally. &nl;Weakened: The creature's Strength score decreases by 2d6 points for 2d4 rounds. &nl;Paralyzed: The creature is paralyzed and helpless for 1d10 minutes. &nl;Killed: Living creatures die. Undead creatures are destroyed. &nl;Furthermore, if you are on your home plane when you cast this spell, nonevil extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the blasphemy. The banishment effect allows a Will save [at a -4 penalty] to negate. Creatures whose Hit Dice exceed your caster level are unaffected by blasphemy.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 51,
+    "record_key": "Blasphemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

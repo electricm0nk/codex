@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:12Z",
+  "data": {
+    "key": "Poisonous Blood Damage",
+    "name": "Poisonous Blood Damage",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "If you go 24 hours without taking a dose of antitox you must make a successful Fortitude save (DC 15) or take 1d4 points of Constitution damage."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|-1*(%CHOICE)"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=4|TITLE=Roll 1d4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_templates.lst",
+    "sha256": "8412d0cab0bea61a60462423efe2ae228d01d300039ed74ea3575dbe540ec25c",
+    "line": 20,
+    "record_key": "Poisonous Blood Damage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

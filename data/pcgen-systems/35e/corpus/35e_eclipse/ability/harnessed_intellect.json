@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Harnessed Intellect",
+    "name": "Harnessed Intellect",
+    "description": "(6 CP). With this ability a character may sustain a spell or other power that normally requires concentration for (Int Mod + 1) rounds without concentrating, although he or she cannot control the effect exactly during this period. The effect continues doing whatever it was doing before. The user may take control again when time runs out. This ability may be employed once per minute",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). With this ability a character may sustain a spell or other power that normally requires concentration for (Int Mod + 1) rounds without concentrating, although he or she cannot control the effect exactly during this period. The effect continues doing whatever it was doing before. The user may take control again when time runs out. This ability may be employed once per minute"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 300,
+    "record_key": "Harnessed Intellect"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

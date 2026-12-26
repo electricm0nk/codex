@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Beard Burner",
+    "name": "Beard Burner",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "EleMage.EleVoidMage"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elemental Mage (Air),Elemental Mage (Earth),Elemental Mage (Fire),Elemental Mage (Water),Void Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Fire"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Elemental"
+      },
+      {
+        "key": "RANGE",
+        "value": "See book"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "CT",
+        "value": "27"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.108"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignspells.lst",
+    "sha256": "ccf00974dbf39432ecbc93e403d5d65f83f8bb371c353ee42eb5935023cf1f07",
+    "line": 8,
+    "record_key": "Beard Burner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

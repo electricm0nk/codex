@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Treewalking",
+    "name": "Treewalking",
+    "description": "You have extraordinary balance and agility when moving along tree branches.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Balance=6,Climb=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You have extraordinary balance and agility when moving along tree branches."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.160"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats.lst",
+    "sha256": "77d8f758d09848c497dbd50f909f28e651aed1e3dc3d4988d44cbab643a65cff",
+    "line": 32,
+    "record_key": "Treewalking"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

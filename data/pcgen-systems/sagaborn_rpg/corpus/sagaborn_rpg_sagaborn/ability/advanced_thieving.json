@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Rogue ~ Advanced Thieving",
+    "name": "Advanced Thieving",
+    "description": "A rogue is never distracted while using her thievery skill. A rogue also has a chance (a \"gut feeling\") of a trap up ahead before she even asks to search an area.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue ~ Advanced Thieving"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Rogue Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A rogue is never distracted while using her thievery skill. A rogue also has a chance (a \"gut feeling\") of a trap up ahead before she even asks to search an area."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 243,
+    "record_key": "Rogue ~ Advanced Thieving"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

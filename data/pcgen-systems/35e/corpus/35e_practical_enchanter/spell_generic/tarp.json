@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Tarp",
+    "name": "Tarp",
+    "description": "Tarp produces up to four hundred square feet of durable, watertight, canvas - either simply draping it across an area or stretching it over any suitable supporting framework. It can replace a small sail, keep the rain off a pile of equipment or other stockpile, erect a serviceable tent, briefly block a cloud of toxic gas, or help break a fall. It can also be dropped over an opponent or small group thereof, although those who succeed in a reflex save will generally simply duck out from underneath [and those will spell resistance are likely to rip right through]. Anyone entangled in a tarp must spend a move action to get free; until then, they will suffer a -2 circumstance penalty on their actions and will be unable to see.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Twelve Hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex Evades"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes."
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Tarp produces up to four hundred square feet of durable, watertight, canvas - either simply draping it across an area or stretching it over any suitable supporting framework. It can replace a small sail, keep the rain off a pile of equipment or other stockpile, erect a serviceable tent, briefly block a cloud of toxic gas, or help break a fall. It can also be dropped over an opponent or small group thereof, although those who succeed in a reflex save will generally simply duck out from underneath [and those will spell resistance are likely to rip right through]. Anyone entangled in a tarp must spend a move action to get free; until then, they will suffer a -2 circumstance penalty on their actions and will be unable to see."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 649,
+    "record_key": "Tarp"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

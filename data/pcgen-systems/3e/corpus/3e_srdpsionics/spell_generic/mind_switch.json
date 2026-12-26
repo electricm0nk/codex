@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mind Switch",
+    "name": "Mind Switch",
+    "description": "You switch minds with another",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and one other living Medium-size or smaller creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Until you return to your body"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You switch minds with another|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 520,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can attempt to take control of a nearby living creature, forcing its mind (and soul) into the manifester's body. The manifester may move his or her mind back into his or her own body whenever he or she desirse (which returns the subject's mind to its own body). The power ends when the manifester sends his or her mind back to his or her own body. Attempting to switch minds is a full-round action. It is blocked by protection from evil or a similar magical or psionic ward. The manifester possesses the body and forces the creature's mind into the manifester's body unless it succeeds at a Will save. If successful, the manifester's life force occupies the host body, and the host's life force takes over the manifester's. The manifester can call on rudimentary or instinctive knowledge of the subject creature, but not upon its real or acquired knowledge (as can it in the manifester's body). Each retains his or her own alignment, Intelligence, Wisdom, and Charisma scores, class, level, skills, base attack bonus, base saving throw bonuses, hit points (regardless of new Constitution score), power points (if any), and power resistance (if any). Each gains the new body's Strength, Constitution, and Dexterity scores (including modifiers based on these abilities), as well as natural (but not magical) armor. Neither gains the other's special abilities. As a standard action, the manifester can return to his or her own body, if within range (which ends the power). If the manifester's new body is slain, he or she returns to his or her own body, if within range, and the life force of the original body departs. If the new body is slain beyond the range of the power, the manifester dies, but the switched creature lives on in the manifester's body permanently. If the manifester's body is slain while inhabited by the power's subject, it dies, and the manifester continues to inhabit the new body permanently. Any life force with nowhere to go is treated as slain. A successful targeted negate psionics manifested on either switched body causes both minds to return to their original bodies, if within range. If they are out of range, negate psionics has no effect.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and one other living Medium-size or smaller creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Until you return to your body"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You switch minds with another|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can attempt to take control of a nearby living creature, forcing its mind (and soul) into the manifester's body. The manifester may move his or her mind back into his or her own body whenever he or she desirse (which returns the subject's mind to its own body). The power ends when the manifester sends his or her mind back to his or her own body. Attempting to switch minds is a full-round action. It is blocked by protection from evil or a similar magical or psionic ward. The manifester possesses the body and forces the creature's mind into the manifester's body unless it succeeds at a Will save. If successful, the manifester's life force occupies the host body, and the host's life force takes over the manifester's. The manifester can call on rudimentary or instinctive knowledge of the subject creature, but not upon its real or acquired knowledge (as can it in the manifester's body). Each retains his or her own alignment, Intelligence, Wisdom, and Charisma scores, class, level, skills, base attack bonus, base saving throw bonuses, hit points (regardless of new Constitution score), power points (if any), and power resistance (if any). Each gains the new body's Strength, Constitution, and Dexterity scores (including modifiers based on these abilities), as well as natural (but not magical) armor. Neither gains the other's special abilities. As a standard action, the manifester can return to his or her own body, if within range (which ends the power). If the manifester's new body is slain, he or she returns to his or her own body, if within range, and the life force of the original body departs. If the new body is slain beyond the range of the power, the manifester dies, but the switched creature lives on in the manifester's body permanently. If the manifester's body is slain while inhabited by the power's subject, it dies, and the manifester continues to inhabit the new body permanently. Any life force with nowhere to go is treated as slain. A successful targeted negate psionics manifested on either switched body causes both minds to return to their original bodies, if within range. If they are out of range, negate psionics has no effect.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 210,
+    "record_key": "Mind Switch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sorcerer",
+    "name": "Sorcerer",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Sorcerer",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "!PRERACE",
+        "value": "1,Human"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 194,
+    "record_key": "CLASS:Sorcerer.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

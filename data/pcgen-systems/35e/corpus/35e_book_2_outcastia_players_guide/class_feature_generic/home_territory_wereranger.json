@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Home Territory ~ Wereranger",
+    "name": "Home Territory",
+    "description": "+%1 bonus to Hide, Listen, Spot, and Survival skill checks within a 400-mile radius of your established home.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Home Territory ~ Wereranger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WererangerHomeTerritoryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 bonus to Hide, Listen, Spot, and Survival skill checks within a 400-mile radius of your established home."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.142"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 364,
+    "record_key": "Home Territory ~ Wereranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

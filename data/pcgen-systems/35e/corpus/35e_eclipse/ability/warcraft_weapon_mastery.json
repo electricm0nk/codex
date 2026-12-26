@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Warcraft ~ Specialized double corrupted ~ Choose Weapon Type",
+    "name": "Warcraft / Weapon Mastery",
+    "description": "When you select this feat, choose bludgeoning, piercing, or slashing, You must have Weapon Focus and Specialization in a weapon dealing that type of damage. The +2 to hit and damage, now extends to any melee weapon dealing that type of damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warcraft ~ Specialized double corrupted ~ Choose Weapon Type"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Combat.Base Attack Bonus.SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "When you select this feat, choose bludgeoning, piercing, or slashing, You must have Weapon Focus and Specialization in a weapon dealing that type of damage. The +2 to hit and damage, now extends to any melee weapon dealing that type of damage."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|MeleeBludgeoning|MeleePiercing|MeleeSlashing|RangedBludgeoning|RangedPiercing|RangedSlashing"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.%LIST|TOHIT|2|TYPE=WeaponFocus"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.%LIST|DAMAGE|2|TYPE=WpnMastery"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 181,
+    "record_key": "Warcraft ~ Specialized double corrupted ~ Choose Weapon Type"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

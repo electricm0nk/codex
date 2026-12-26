@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "SHTBRL_P",
+    "name": "Shortened Barrel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SHTBRL_P"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pistol"
+      },
+      {
+        "key": "COST",
+        "value": "3*BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "LNGBRL_P"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.147"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|-0.5"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 Equipment bonus to Fast Draw Initiative checks, -10 feet range increment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_equipmods.lst",
+    "sha256": "0f78490e7095a35f55d29c138752981edfbcfd251bc59dfade4642a664fab271",
+    "line": 11,
+    "record_key": "SHTBRL_P"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

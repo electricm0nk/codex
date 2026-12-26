@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Power Words",
+    "name": "Power Words",
+    "description": "(6 CP). Power Words enable the character to store up to (Con score/3) total spell levels and release them as Move-Equivalent Actions. A character may release one spell per round in this fashion. &nl;Store up to %1 total spell levels; %1/round [Move-Equivalent] release a spell.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Power Words_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Words"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PowerWordsSpellLevels|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PowerWordRounds|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PowerWordTier|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Power Words enable the character to store up to (Con score/3) total spell levels and release them as Move-Equivalent Actions. A character may release one spell per round in this fashion."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Store up to %1 total spell levels; %1/round [Move-Equivalent] release a spell.|PowerWordsSpellLevels|PowerWordRounds"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerWordsSpellLevels|CONSCORE/3|PREVAREQ:PowerWordTier,0"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 632,
+    "record_key": "Power Words"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "MA ~ Adamantine Fist ~ OC",
+    "name": "Adamantine Fist Occult Chooser",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA ~ Adamantine Fist ~ OC"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MA ~ Adamantine Fist"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "5,CATEGORY=Special Ability,MA ~ Adamantine Fist ~ AC,MA ~ Adamantine Fist ~ BC"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITY|Martial Arts|Focused Blow|Inner Strength|Ki Focus (STR)|Overburden"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MartialArtsDisplay(%LIST)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 30,
+    "record_key": "MA ~ Adamantine Fist ~ OC"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

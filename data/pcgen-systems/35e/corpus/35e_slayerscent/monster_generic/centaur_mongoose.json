@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:28:53Z",
+  "data": {
+    "key": "Centaur (Mongoose)",
+    "name": "Centaur (Mongoose)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Centaur"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Ranger"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Sylvan|Elven"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "SAB",
+        "value": "+3 Listen/Spot in woodland"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 Move Silently/Wilderness Lore in woodland"
+      },
+      {
+        "key": "SAB",
+        "value": "+6 hide in woodland"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Centaur:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/centaurs/slayerscentraces.lst",
+    "sha256": "613040d7a7cda4d4536d09c11dd63a72bbedc22123846682f1d618007e9dae63",
+    "line": 5,
+    "record_key": "Centaur (Mongoose)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

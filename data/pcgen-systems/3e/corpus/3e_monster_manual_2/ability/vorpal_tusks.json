@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:56Z",
+  "data": {
+    "key": "Vorpal Tusks ~ Razor Boar",
+    "name": "Vorpal Tusks",
+    "description": "On a successful critical hit against a creature of up to one size category larger than itself, the razor boar's gore attack severs the opponent's head (if it has one) from its body. Though some creatures, such as golems and undead other than vampires, are not affected by the loss of their heads, most creatures die when their heads are cut off.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vorpal Tusks ~ Razor Boar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RazorBoarRaceAbility.RaceAbility.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "On a successful critical hit against a creature of up to one size category larger than itself, the razor boar's gore attack severs the opponent's head (if it has one) from its body. Though some creatures, such as golems and undead other than vampires, are not affected by the loss of their heads, most creatures die when their heads are cut off."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.220"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/monster_manual_2/mm2_abilities.lst",
+    "sha256": "fc1c4a38227e3796e6e726683dbbfcf54a45fa773049de465cf17cd5b1242a76",
+    "line": 9,
+    "record_key": "Vorpal Tusks ~ Razor Boar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

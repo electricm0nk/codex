@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Disconnect",
+    "name": "Disconnect",
+    "description": "The spellcaster uses this spell to sever their ties to their body. They feel no pain or remorse, often focusing on the last thing they thought of before casting the spell. During this trance, the spellcaster has a much higher chance of connecting their consciousness to the Navirim. While affected by the Disconnect spell, the spellcaster's body can no longer be detected by Detect Thoughts.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Self"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "The spellcaster uses this spell to sever their ties to their body. They feel no pain or remorse, often focusing on the last thing they thought of before casting the spell. During this trance, the spellcaster has a much higher chance of connecting their consciousness to the Navirim. While affected by the Disconnect spell, the spellcaster's body can no longer be detected by Detect Thoughts."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 49,
+    "record_key": "Disconnect"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

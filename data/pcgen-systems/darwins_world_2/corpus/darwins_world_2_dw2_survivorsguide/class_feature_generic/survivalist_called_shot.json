@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Survivalist ~ Called Shot",
+    "name": "Called Shot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Survivalist ~ Called Shot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Survivalist Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CSdmg|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CSdie|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CSdmg|1+(SurvivalistLVL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CSdie|6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Called Shot (+%1d%2)|CSdmg|CSdie"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+    "sha256": "61759de7c7f3b1621ae1e8241cf187d918f3e3bf7547ba2aea58499cc5efce71",
+    "line": 164,
+    "record_key": "Survivalist ~ Called Shot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

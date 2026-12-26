@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Easy",
+    "name": "Metamagic / Easy",
+    "description": "You have learned to substitute raw power for some of the usual requirements of your spells. (6 CP).  Common applications of this technique include: &nl; Material (+1 SL) removes the need for most material components unless they're integral to the spell effect. If you have a spell which animates a sword to fight, you still need the sword. However, you won't need ruby dust to sprinkle it with. The classic Eschew Materials feat does not increase the spell level, but only works on materials and only for those costing 1 GP or less. If you want that version, it's bought as Easy, with the Streamline metamagical modifier, Specialized to materials costing 1 GP or less only, for a total of 6 CP. &nl; Verbal (+1 SL) removes the need for incantations. &nl; Somatic (+1 SL) removes the need for gestures and arcane spell failure chance. &nl; Temporal (+1 SL) allows the caster to use the spell as a Free Action. Unfortunately, since you can't take any time to speak, gesture, or get out components, you must also apply the Material, Verbal, and Somatic effects for a total of +4 spell levels. Using this effect on spells with lengthy casting times requires another +1 SL, +2 SL if the normal casting time is measured in hours or more. The classic Quicken feat states that \"you can cast a spell with a moment's thought.\" It isn't quite clear as to what this means or whether it effectively includes the Silent Spell and Still Spell feats; official and unofficial statements seem to go both ways. If you feel that the +4 level cost does not include one more of the earlier effects simply increase the spell level adjustment for Temporal by the number you do not include. &nl;Material (+1 SL) removes material components &nl; Verbal (+1 SL) removes Verbal Component. &nl; Somatic (+1 SL) removes the Somatic Component &nl; Temporal (+4 SL) Cast as Free Action, includes the preceeding.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Easy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Easy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to substitute raw power for some of the usual requirements of your spells."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  Common applications of this technique include: &nl; Material (+1 SL) removes the need for most material components unless they're integral to the spell effect. If you have a spell which animates a sword to fight, you still need the sword. However, you won't need ruby dust to sprinkle it with. The classic Eschew Materials feat does not increase the spell level, but only works on materials and only for those costing 1 GP or less. If you want that version, it's bought as Easy, with the Streamline metamagical modifier, Specialized to materials costing 1 GP or less only, for a total of 6 CP. &nl; Verbal (+1 SL) removes the need for incantations. &nl; Somatic (+1 SL) removes the need for gestures and arcane spell failure chance. &nl; Temporal (+1 SL) allows the caster to use the spell as a Free Action. Unfortunately, since you can't take any time to speak, gesture, or get out components, you must also apply the Material, Verbal, and Somatic effects for a total of +4 spell levels. Using this effect on spells with lengthy casting times requires another +1 SL, +2 SL if the normal casting time is measured in hours or more. The classic Quicken feat states that \"you can cast a spell with a moment's thought.\" It isn't quite clear as to what this means or whether it effectively includes the Silent Spell and Still Spell feats; official and unofficial statements seem to go both ways. If you feel that the +4 level cost does not include one more of the earlier effects simply increase the spell level adjustment for Temporal by the number you do not include."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Material (+1 SL) removes material components &nl; Verbal (+1 SL) removes Verbal Component. &nl; Somatic (+1 SL) removes the Somatic Component &nl; Temporal (+4 SL) Cast as Free Action, includes the preceeding."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 10,
+    "record_key": "Metamagic ~ Easy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

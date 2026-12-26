@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "HGE_MCH",
+    "name": "Huge Mecha",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HGE_MCH"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Huge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Large,Gargantuan,Colossal"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|m_hp|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Drive,Escape Artist,Hide,Move Silently,Pilot,Tumble|-4|!PREABILITY:1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SzMdfr|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Slots|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_hp|200"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BaseSpeed|40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FightingSpace|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Reach|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BasePurchaseDC|44"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MchArmrPnlt|2|PREABILITY:1,CATEGORY=FEAT,Advanced Mecha Operation (Huge)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Crush_Num|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Crush_Dice|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sweep_Num|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sweep_Dice|8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Crush_Num|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Crush_Dice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sweep_Num|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sweep_Dice|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Huge Mecha Slam Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 27,
+    "record_key": "HGE_MCH"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

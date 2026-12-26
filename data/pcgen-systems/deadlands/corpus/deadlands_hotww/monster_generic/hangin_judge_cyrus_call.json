@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Hangin' Judge (Cyrus Call)",
+    "name": "Hangin' Judge (Cyrus Call)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Gunslinger"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Ride,Spot,Use Rope|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Local),Sense Motive|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ridicule|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|5"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Shotgun"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Dead Eye|Point Blank Shot|Track|Weapon Specialization(Shotgun)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Arcane weapons(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Mob Justice(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Weaknesses(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:9"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesh.lst",
+    "sha256": "6e592a6bf5c27a497b098172f4212c9470877306c485635b8200ec61f4380218",
+    "line": 4,
+    "record_key": "Hangin' Judge (Cyrus Call)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

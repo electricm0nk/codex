@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Mind",
+    "name": "Mind",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Mind Will Save"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy,Sense Motive|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 Bonus on Bluff, Diplomacy and Sense Motive Checks as well as +2 saves vs. enchantment spells and effects."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Mind=1|Comprehend Languages|Mind=2|Detect Thoughts|Mind=3|Telepathic Bond (Lesser)|Mind=4|Discern Lies|Mind=5|Telepathic Bond|Mind=6|Probe Thoughts|Mind=7|Brain Spider|Mind=8|Mind Blank|Mind=9|Weird"
+      }
+    ],
+    "description": "+2 Bonus on Bluff, Diplomacy and Sense Motive Checks as well as +2 saves vs. enchantment spells and effects."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_domains.lst",
+    "sha256": "6b42db4425466580be67c791192aa898b46d9de1515836b9697a8137c51bec8a",
+    "line": 7,
+    "record_key": "Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

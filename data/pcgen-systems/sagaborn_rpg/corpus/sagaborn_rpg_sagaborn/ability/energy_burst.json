@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Luminar ~ Energy Burst",
+    "name": "Energy Burst",
+    "description": "The luminar fires a small orb of energy (caster's focus) at the target. He or she must succeed on a ranged touch attack to hit the target. The orb deals 1d4 +1 points of chosen energy damage (fire, ice, acid, stone, or air). This ability gains in power and adds 1d4 +1 damage for each 2 caster levels. Range 40 ft.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Luminar ~ Energy Burst"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Luminar Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "The luminar fires a small orb of energy (caster's focus) at the target. He or she must succeed on a ranged touch attack to hit the target. The orb deals 1d4 +1 points of chosen energy damage (fire, ice, acid, stone, or air). This ability gains in power and adds 1d4 +1 damage for each 2 caster levels. Range 40 ft."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 179,
+    "record_key": "Luminar ~ Energy Burst"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

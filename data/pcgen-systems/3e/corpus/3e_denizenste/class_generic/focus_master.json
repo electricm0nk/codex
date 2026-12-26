@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:33Z",
+  "data": {
+    "key": "Focus Master",
+    "name": "Focus Master",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTSKILLPTS",
+        "value": "2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Animal Empathy|Decipher Script|Heal|Knowledge (Ancient Lore)|Perform|Sense Motive|Speak Language"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Radiation Immunity"
+          },
+          {
+            "key": "SAB",
+            "value": "Willpower"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Manipulation"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Telekinetic Shield"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Minor Precognition"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|INITIATIVE|4|TYPE=Enhancement"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Focus Sword"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Major Precognition"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Listen,Spot|2|TYPE=Enhancement"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Free Neural Mutation"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/denizens/denizensteclasses.lst",
+    "sha256": "20af3820f6365181de7d75028140bfa293a3fa2c26badfbf7f45f62d357ae60b",
+    "line": 83,
+    "record_key": "Focus Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

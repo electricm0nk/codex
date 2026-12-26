@@ -1,0 +1,204 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Dragon (Force Great Wyrm)",
+    "name": "Dragon (Force Great Wyrm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Dragon (Force 12)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "P"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60,Fly,350"
+      },
+      {
+        "key": "FACE",
+        "value": "30"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|74|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|64"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|50"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|52"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|52"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|52"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsenseRange|60|TYPE=Base|"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|120|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponCone|80"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDice|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDamageDie|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushBonusDamage|48"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrightfulPresenceDC|73"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDice|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepDamageDie|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TailSweepBonusDamage|48"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EpicDragon|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Appraise|Bluff|Concentration|Craft (Alchemy)|Diplomacy|Escape Artist|Gather Information|Intimidate|Jump|Listen|Search|Sense Motive|Spellcraft|Spot|Use Magic Device|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blur|Breath Weapon ~ Cone of Force|Crush|Deflecting Force|Displacement|Epic Dragon ~ Empower Spell-Like Ability|Epic Dragon ~ Maximize Spell-Like Ability|Flight Maneuverability|Force Dragon ~ Greater Invisibility|Frightful Presence|Immunities|Immunity To Force|Immunity To Paralysis|Immunity To Sleep|Keen Senses|Tail Sweep"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,8d6|Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,4d8|Wing,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,4d6|Tail Slap,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,4d8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EpicDragon|0"
+      },
+      {
+        "key": "SR",
+        "value": "57"
+      },
+      {
+        "key": "DR",
+        "value": "25/Epic"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Force Dragon:75"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Force"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "*"
+      },
+      {
+        "key": "CR",
+        "value": "59"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMonsters(A-E)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=36|Forcecage,17+CHA|Maze,18+CHA|Resilient Sphere,14+CHA|Telekinetic Sphere,18+CHA|Wall of Force,15+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_dragons_epic.lst",
+    "sha256": "e03e5b79988e76e2f4b8c6881a440cb7ba104f9ba04c960a5368c36e140f2ed1",
+    "line": 22,
+    "record_key": "Dragon (Force Great Wyrm)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

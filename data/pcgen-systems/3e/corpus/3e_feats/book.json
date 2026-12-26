@@ -1,0 +1,162 @@
+{
+  "campaign": "AEG - Feats Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/alderac_entertainment_group/feats/aeg_feats_feats_background.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_feats_infernal.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_feats_magic.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_feats_quest.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_feats_appendix.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_template_hidden.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_skills.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_spells.lst",
+      "3e/alderac_entertainment_group/feats/aeg_feats_equipment_modifiers.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_feats",
+  "kinds": {
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 975,
+      "pcgen": 975
+    },
+    "skill": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "template": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    }
+  },
+  "license": {
+    "copyright_lines": 68,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 998,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      68
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/alderac_entertainment_group/feats/aeg_feats.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [
+      {
+        "line": 113,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:SKILL|Innuendo,Perform,Pick Pocket,Wilderness Lore,Survival"
+      }
+    ],
+    "source_rows": 998
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/alderac_entertainment_group/feats/aeg_feats.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/alderac_entertainment_group/feats/aeg_feats.pcc"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(FORWARDREF):' \"$PCGEN_CORPUS_ROOT/3e/alderac_entertainment_group/feats/aeg_feats.pcc\"",
+      "what": "1 .pcc rule line(s) (FORWARDREF) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "3e/alderac_entertainment_group/feats/aeg_feats.pcc"
+    }
+  ]
+}

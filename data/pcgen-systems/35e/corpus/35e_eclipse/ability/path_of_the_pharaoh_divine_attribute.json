@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Divine Attribute",
+    "name": "Path of the Pharaoh / Divine Attribute",
+    "description": "(+6 CP, requires Godfire). You can temporarily embody a Sphere of Influence you possess. This causes you to lose control of your character; the GM takes over, while you become a force of nature, freely wielding the powers of one of your Spheres of Influence. This often makes you unkillable (\"How can you kill the Sea?\") and grants a wide range of powers which need little game description: they either are appropriate to what needs to be done or they aren't. This may well result in you attacking or hindering the party, or even eliminating your own home, friends, or magic items. Be cautious.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Divine Attribute"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Godfire"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Godfire). You can temporarily embody a Sphere of Influence you possess. This causes you to lose control of your character; the GM takes over, while you become a force of nature, freely wielding the powers of one of your Spheres of Influence. This often makes you unkillable (\"How can you kill the Sea?\") and grants a wide range of powers which need little game description: they either are appropriate to what needs to be done or they aren't. This may well result in you attacking or hindering the party, or even eliminating your own home, friends, or magic items. Be cautious."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 234,
+    "record_key": "Path of the Pharaoh ~ Divine Attribute"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

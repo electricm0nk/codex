@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Microcosm",
+    "name": "Microcosm",
+    "description": "Subject explores imaginary world at the expense of the real one",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Charm|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature or one or more creatures within a 15-foot-radius sphere"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject explores imaginary world at the expense of the real one|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 514,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "When microcosm is manifested, it can target either a single creature or a group. Targeted: If microcosm targets a single creature, that creature's senses are pinched off from the real world if it has 100 or fewer hit points. The subject's senses are all completely fabricated from within its own mind, though it may not realize this. In reality, the subject sprawls limply and will eventually die of thirst and starvation without aid. However, the subject lives within its own made-up world until the time of its actual death. Area Effect: If microcosm is manifested as an area effect, it sends creatures in a 15-foot-radius sphere into their own (unlinked) catatonias. It affects only creatures that have 30 or fewer hit points, and only up to a total of 300 hit points of such creatures. The power affects creatures with the lowest hit point totals first until the next creature would put the total over the 300 hit point limit. (Creatures with negative hit points count as having 0 hit points.) Manifesting microcosm a second time on a subject can turn its sensory pathways outward once more. Otherwise, only very powerful psionic powers or similar effects (such as psychic chirurgery or the spell greater restoration) can undo the mental crosswiring that creates a private world.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Charm|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature or one or more creatures within a 15-foot-radius sphere"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject explores imaginary world at the expense of the real one|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "When microcosm is manifested, it can target either a single creature or a group. Targeted: If microcosm targets a single creature, that creature's senses are pinched off from the real world if it has 100 or fewer hit points. The subject's senses are all completely fabricated from within its own mind, though it may not realize this. In reality, the subject sprawls limply and will eventually die of thirst and starvation without aid. However, the subject lives within its own made-up world until the time of its actual death. Area Effect: If microcosm is manifested as an area effect, it sends creatures in a 15-foot-radius sphere into their own (unlinked) catatonias. It affects only creatures that have 30 or fewer hit points, and only up to a total of 300 hit points of such creatures. The power affects creatures with the lowest hit point totals first until the next creature would put the total over the 300 hit point limit. (Creatures with negative hit points count as having 0 hit points.) Manifesting microcosm a second time on a subject can turn its sensory pathways outward once more. Otherwise, only very powerful psionic powers or similar effects (such as psychic chirurgery or the spell greater restoration) can undo the mental crosswiring that creates a private world.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 205,
+    "record_key": "Microcosm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

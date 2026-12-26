@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Competence",
+    "name": "Competence",
+    "description": "The activator gives the touched recipient an elevated sense of competence in the chosen skill. This is equivalent to a 1st level spell.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Murmur=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": " V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": " 1 swift action"
+      },
+      {
+        "key": "RANGE",
+        "value": " Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": " +1 competence bonus/2 levels (max +10) to a chosen skill"
+      },
+      {
+        "key": "DURATION",
+        "value": "2 rounds + 1 round/level (plus long enough for one skill check)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": " None (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": " No (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      },
+      {
+        "key": "DESC",
+        "value": "The activator gives the touched recipient an elevated sense of competence in the chosen skill. This is equivalent to a 1st level spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 148,
+    "record_key": "Competence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

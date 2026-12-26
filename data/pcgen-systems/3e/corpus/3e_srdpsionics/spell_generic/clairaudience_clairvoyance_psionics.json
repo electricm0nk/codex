@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Clairaudience/Clairvoyance (Psionics)",
+    "name": "Clairaudience/Clairvoyance",
+    "description": "Concentrate upon some locale and hear or see almost as if you were there",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Clairaudience/Clairvoyance (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Psionic sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Concentrate upon some locale and hear or see almost as if you were there|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 374,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Clairaudience/clairvoyance enables the manifester to concentrate upon some locale and hear or see (manifester's choice) almost as if he or she were there. Distance is not a factor, but the locale must be known-a place familiar to the manifester or an obvious one. The power does not allow psionically enhanced senses to work through it. If the chosen locale is magically or psionically dark, the manifester sees nothing. If it is naturally pitch black, the manifester can see in a 10-foot radius around the center of the power's effect. Lead sheeting, magical protection or psionic protection blocks the power, and the manifester senses that the power is so blocked. The power creates an invisible sensor that can be dispelled or negated. The power functions only on the manifester's current plane of existence.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Clairaudience/Clairvoyance (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Psionic sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Concentrate upon some locale and hear or see almost as if you were there|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Clairaudience/clairvoyance enables the manifester to concentrate upon some locale and hear or see (manifester's choice) almost as if he or she were there. Distance is not a factor, but the locale must be known-a place familiar to the manifester or an obvious one. The power does not allow psionically enhanced senses to work through it. If the chosen locale is magically or psionically dark, the manifester sees nothing. If it is naturally pitch black, the manifester can see in a 10-foot radius around the center of the power's effect. Lead sheeting, magical protection or psionic protection blocks the power, and the manifester senses that the power is so blocked. The power creates an invisible sensor that can be dispelled or negated. The power functions only on the manifester's current plane of existence.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 57,
+    "record_key": "Clairaudience/Clairvoyance (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

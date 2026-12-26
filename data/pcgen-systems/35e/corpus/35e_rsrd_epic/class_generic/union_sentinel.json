@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Union Sentinel",
+    "name": "Union Sentinel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Sen"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 119,
+        "head": "CLASS:Union Sentinel",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Alertness,Improved Disarm,Armor Skin"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=8,Knowledge (Local)=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "21"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "CLASS:Union Sentinel",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Gather Information|Intimidate|Knowledge (Local)|Listen|Search|Sense Motive|Spot|TYPE=Profession"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=(ceil(var(\"CL=Union Sentinel\")/7))|CASTERLEVEL=15|Sending,15+CHA"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=(ceil(var(\"CL=Union Sentinel\")/3))|CASTERLEVEL=15|Shield of Law,18+CHA"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=((var(\"CL=Union Sentinel\")+4)/6)|CASTERLEVEL=18|Freedom,19+CHA"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=((var(\"CL=Union Sentinel\")+2)/4)|CASTERLEVEL=15|Knock,12+CHA"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=(var(\"CL=Union Sentinel\")/3)|CASTERLEVEL=15|Dimensional Anchor,14+CHA"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|USPortalGuardian|(CL+2)/6"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Union Sentinel ~ Portal Guardian"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=(var(\"CL=Union Sentinel\")/5)|CASTERLEVEL=20|Forcecage,17+CHA"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|USImprisonment|(CL-2)/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Union Sentinel ~ Imprisonment"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 117,
+    "record_key": "Union Sentinel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

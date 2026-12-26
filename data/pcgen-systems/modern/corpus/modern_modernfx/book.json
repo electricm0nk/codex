@@ -1,0 +1,266 @@
+{
+  "campaign": "Modern - FX",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "modernfx_ability_categories.lst",
+      "modernfx_companionmods.lst",
+      "modernfx_profs_shield.lst",
+      "modernfx_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_ability_categories.lst": {
+        "rows": 7,
+        "tag": "ABILITYCATEGORY"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_companionmods.lst": {
+        "rows": 23,
+        "tag": "COMPANIONMOD"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_profs_shield.lst": {
+        "rows": 1,
+        "tag": "SHIELDPROF"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_weaponprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_ability_categories.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_abilities_class.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_classes.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_companionmods.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equipmods.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_skills.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_powers.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_weaponprofs.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_profs_shield.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_modernfx",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 78,
+      "pcgen": 78
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "skill": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "spell": {
+      "excluded": {},
+      "held": 178,
+      "pcgen": 178
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 323,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Modern - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics.pcc",
+      "status": "held:modern_modernbasics"
+    },
+    {
+      "campaign": "MSRD - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/basics/msrd_basics.pcc",
+      "status": "campaign:modern_msrd_basics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 235,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "modernfx_classes.lst:100",
+        "modernfx_classes.lst:101",
+        "modernfx_classes.lst:102",
+        "modernfx_classes.lst:103",
+        "modernfx_classes.lst:104",
+        "modernfx_classes.lst:105",
+        "modernfx_classes.lst:106",
+        "modernfx_classes.lst:107",
+        "modernfx_classes.lst:108",
+        "modernfx_classes.lst:109",
+        "modernfx_classes.lst:11",
+        "modernfx_classes.lst:12",
+        "modernfx_classes.lst:120",
+        "modernfx_classes.lst:121",
+        "modernfx_classes.lst:122",
+        "modernfx_classes.lst:123",
+        "modernfx_classes.lst:124",
+        "modernfx_classes.lst:125",
+        "modernfx_classes.lst:126",
+        "modernfx_classes.lst:127",
+        "modernfx_classes.lst:128",
+        "modernfx_classes.lst:129",
+        "modernfx_classes.lst:13",
+        "modernfx_classes.lst:14",
+        "modernfx_classes.lst:146",
+        "modernfx_classes.lst:147",
+        "modernfx_classes.lst:148",
+        "modernfx_classes.lst:149",
+        "modernfx_classes.lst:15",
+        "modernfx_classes.lst:151",
+        "modernfx_classes.lst:152",
+        "modernfx_classes.lst:153",
+        "modernfx_classes.lst:154",
+        "modernfx_classes.lst:155",
+        "modernfx_classes.lst:156",
+        "modernfx_classes.lst:157",
+        "modernfx_classes.lst:158",
+        "modernfx_classes.lst:159",
+        "modernfx_classes.lst:16",
+        "modernfx_classes.lst:160",
+        "modernfx_classes.lst:17",
+        "modernfx_classes.lst:18",
+        "modernfx_classes.lst:19",
+        "modernfx_classes.lst:20",
+        "modernfx_classes.lst:30",
+        "modernfx_classes.lst:31",
+        "modernfx_classes.lst:32",
+        "modernfx_classes.lst:33",
+        "modernfx_classes.lst:34",
+        "modernfx_classes.lst:35",
+        "modernfx_classes.lst:36",
+        "modernfx_classes.lst:37",
+        "modernfx_classes.lst:38",
+        "modernfx_classes.lst:39",
+        "modernfx_classes.lst:55",
+        "modernfx_classes.lst:56",
+        "modernfx_classes.lst:57",
+        "modernfx_classes.lst:58",
+        "modernfx_classes.lst:59",
+        "modernfx_classes.lst:60",
+        "modernfx_classes.lst:61",
+        "modernfx_classes.lst:62",
+        "modernfx_classes.lst:64",
+        "modernfx_classes.lst:65",
+        "modernfx_classes.lst:66",
+        "modernfx_classes.lst:67",
+        "modernfx_classes.lst:68",
+        "modernfx_classes.lst:69",
+        "modernfx_classes.lst:70",
+        "modernfx_classes.lst:71",
+        "modernfx_classes.lst:72",
+        "modernfx_classes.lst:73",
+        "modernfx_classes.lst:84",
+        "modernfx_classes.lst:85",
+        "modernfx_classes.lst:86",
+        "modernfx_classes.lst:87",
+        "modernfx_classes.lst:88",
+        "modernfx_classes.lst:89",
+        "modernfx_classes.lst:90",
+        "modernfx_classes.lst:92",
+        "modernfx_classes.lst:93",
+        "modernfx_classes.lst:94",
+        "modernfx_classes.lst:95",
+        "modernfx_classes.lst:96",
+        "modernfx_classes.lst:97",
+        "modernfx_classes.lst:98"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "modernfx_classes.lst:134"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "modernfx_classes.lst:10",
+        "modernfx_classes.lst:115",
+        "modernfx_classes.lst:117",
+        "modernfx_classes.lst:119",
+        "modernfx_classes.lst:140",
+        "modernfx_classes.lst:142",
+        "modernfx_classes.lst:144",
+        "modernfx_classes.lst:25",
+        "modernfx_classes.lst:27",
+        "modernfx_classes.lst:29",
+        "modernfx_classes.lst:44",
+        "modernfx_classes.lst:46",
+        "modernfx_classes.lst:48",
+        "modernfx_classes.lst:78",
+        "modernfx_classes.lst:8",
+        "modernfx_classes.lst:80",
+        "modernfx_classes.lst:82"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 42,
+        "tag": "ALLOWDUPES",
+        "text": "ALLOWDUPES:SPELL"
+      }
+    ],
+    "source_rows": 662
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_ability_categories.lst\"",
+      "what": "7 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_companionmods.lst\"",
+      "what": "23 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_profs_shield.lst\"",
+      "what": "1 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_profs_shield.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_weaponprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_modernfx -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "modernfx_classes.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(ALLOWDUPES):' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx.pcc\"",
+      "what": "1 .pcc rule line(s) (ALLOWDUPES) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx.pcc"
+    }
+  ]
+}

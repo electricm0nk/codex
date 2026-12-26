@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Disadvantage Counter",
+    "name": "Disadvantage Counter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DisadvantagePoints|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Points|var(\"DisadvantagePoints\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DisadvantagePoints|3|PREABILITY:1,CATEGORY=Special Ability,TYPE.DisadvantageCounter"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DisadvantagePoints|3|PREABILITY:2,CATEGORY=Special Ability,TYPE.DisadvantageCounter"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DisadvantagePoints|4|PREABILITY:3,CATEGORY=Special Ability,TYPE.DisadvantageCounter"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPointsTotal|var(\"DisadvantagePoints\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_disadvantages.lst",
+    "sha256": "254b7bd386d34668500e4f8849b107df142bc20b838f9b2924357c66ed0d281b",
+    "line": 8,
+    "record_key": "Disadvantage Counter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

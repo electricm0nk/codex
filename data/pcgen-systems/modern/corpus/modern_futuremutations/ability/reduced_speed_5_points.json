@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:49Z",
+  "data": {
+    "key": "Reduced Speed (5 points)",
+    "name": "Reduced Speed (5 points)",
+    "description": "Reduced Speed -%1",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Reduced Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Drawback"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PREMOVE:1,Walk=10],[PREVARLT:SpeedReducement,5]],[PREMULT:2,[PREMOVE:1,Walk=15],[PREVARLT:SpeedReducement,10]],[PREMULT:2,[PREMOVE:1,Walk=20],[PREVARLT:SpeedReducement,15]],[PREMULT:2,[PREMOVE:1,Walk=25],[PREVARLT:SpeedReducement,20]],[PREMULT:2,[PREMOVE:1,Walk=30],[PREVARLT:SpeedReducement,25]],[PREMULT:2,[PREMOVE:1,Walk=35],[PREVARLT:SpeedReducement,30]],[PREMULT:2,[PREMOVE:1,Walk=40],[PREVARLT:SpeedReducement,35]],[PREMULT:2,[PREMOVE:1,Walk=45],[PREVARLT:SpeedReducement,40]],[PREMULT:2,[PREMOVE:1,Walk=50],[PREVARLT:SpeedReducement,45]],[PREMULT:2,[PREMOVE:1,Walk=55],[PREVARLT:SpeedReducement,50]],[PREMULT:2,[PREMOVE:1,Walk=60],[PREVARLT:SpeedReducement,55]]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpeedReducement|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Reduced Speed -%1|SpeedReducement"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mutations|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpeedReducement|5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_feats.lst",
+    "sha256": "da5ab48e408d9ad4467ccab8caea8a2c92b3aaaefb7572c0213ba9663b7e8e81",
+    "line": 84,
+    "record_key": "Reduced Speed (5 points)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

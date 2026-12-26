@@ -1,0 +1,131 @@
+{
+  "campaign": "Rocket Rangers - King of the Rocket Men",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_kits_defaultmonsters.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_races.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_a-i.lst",
+      "modern/wizards_of_the_coast/msrd/menaces/menaces_races_a-i.lst"
+    ],
+    "not_enumerated": [
+      "rocketrangers_kits_defaultmonsters.lst",
+      "rocketrangers_profs_armor.lst",
+      "rocketrangers_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_kits_defaultmonsters.lst": {
+        "rows": 21,
+        "tag": "KIT"
+      },
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_weaponprofs.lst": {
+        "rows": 2,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_kits_defaultmonsters.lst|(INCLUDE:Default Dinosaur (Deinonychus))",
+      "@/modern/wizards_of_the_coast/msrd/menaces/menaces_kits_defaultmonsters_a-i.lst|(INCLUDE:Default Dinosaur (Tyrannosaur))",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_races.lst|(INCLUDE:Dinosaur (Deinonychus))",
+      "@/modern/wizards_of_the_coast/msrd/menaces/menaces_races_a-i.lst|(INCLUDE:Dinosaur (Tyrannosaur))",
+      "@/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst|(INCLUDE:AAVEHICLE)"
+    ],
+    "own": [
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equip.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equip_armor.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equip_vehicles.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equip_weap_ranged.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equipmods.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_kits_defaultmonsters.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_races.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_weaponprofs.lst",
+      "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_profs_armor.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_rocketrangers",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "monster": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "race": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 5,
+    "pi_review": "not needed",
+    "records_processed": 40,
+    "records_redacted": 5,
+    "third_party_copyright_lines": [
+      4,
+      6
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 40
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_kits_defaultmonsters.lst\"",
+      "what": "21 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_kits_defaultmonsters.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_weaponprofs.lst\"",
+      "what": "2 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_rocketrangers -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "rocketrangers_equipmods.lst"
+    }
+  ]
+}

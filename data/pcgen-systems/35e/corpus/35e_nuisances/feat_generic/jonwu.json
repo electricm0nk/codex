@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Jonwu",
+    "name": "Jonwu",
+    "description": "By holding a bow or crossbow sideways (\"modified Jonwu\"), upside-down (\"full Jonwu\"), or in a variety of other peculiar ways, a practitioner of the ancient Orcish combat style of Jonwu can inflict more damage with a missile weapon than usual.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Weapon Focus],[PRERACE:1,Orc]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETOTALAB:2],[PRERACE:1,Orc]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Weapon Focus in weapon to be used with Jonwu"
+      },
+      {
+        "key": "DESC",
+        "value": "By holding a bow or crossbow sideways (\"modified Jonwu\"), upside-down (\"full Jonwu\"), or in a variety of other peculiar ways, a practitioner of the ancient Orcish combat style of Jonwu can inflict more damage with a missile weapon than usual."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 35,
+    "record_key": "Jonwu"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

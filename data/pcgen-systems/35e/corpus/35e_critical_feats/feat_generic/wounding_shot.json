@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Wounding Shot",
+    "name": "Wounding Shot",
+    "description": "Ref Save DC %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Critical.CriticalDC"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Deadly Precision,Point Blank Shot,Precise Shot"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=17"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseCriticalDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WoundingShotDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Ref Save DC %1|WoundingShotDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WoundingShotDC|BaseCriticalDC+15+DEX"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_feats.lst",
+    "sha256": "89241329dd1508f6ea3f76373805bae3b0b7a2cb8ecee4245d96eafabdbbb5c2",
+    "line": 49,
+    "record_key": "Wounding Shot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

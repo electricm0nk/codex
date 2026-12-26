@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Harley Davidson V-Rod (street bike)",
+    "name": "Harley Davidson V-Rod (street bike)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Civilian.Motorcycle"
+      },
+      {
+        "key": "COST",
+        "value": "27"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vm_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vacee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vm_speed|300"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vacee|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_vehicles.lst",
+    "sha256": "93a0551cc92a0f0e3b485273720d52b474f1595d60433f7e4a3386693719a477",
+    "line": 27,
+    "record_key": "Harley Davidson V-Rod (street bike)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

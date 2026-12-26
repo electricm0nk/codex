@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Contingency (Psionics)",
+    "name": "Contingency",
+    "description": "You place another power upon your person so that the latter power comes into effect under some condition you dictate",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Contingency (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "At least 10 mins"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You place another power upon your person so that the latter power comes into effect under some condition you dictate|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 385,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can place another power upon his or her person so that the latter power comes into effect under some condition the manifester dictates when manifesting contingency. The contingency power and the power it is to bring into effect are manifested at the same time. The 10-minute manifestation time is the minimum total for both manifestations; if the companion power has a manifestation time longer than 10 minutes, use that manifestation time instead. The power to be brought into effect by the contingency must be one that affects the manifester's person and be of a power level no higher than one-third the character's manifester level (rounded down, maximum 6th level). The conditions needed to bring the power into effect must be clear, although they can be general. The contingency immediately brings into effect the second power, the latter being \"manifested\" instantaneously when the prescribed circumstances occur. Note that if complicated or convoluted conditions are prescribed, the whole power complex (contingency and the companion power) may fail when called on. The companion power occurs based solely on the stated conditions, regardless of whether the character wants it to. Only one contingency power can be in use at a time; if a second is manifested, the first one (if still active) is negated.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Contingency (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "At least 10 mins"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You place another power upon your person so that the latter power comes into effect under some condition you dictate|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can place another power upon his or her person so that the latter power comes into effect under some condition the manifester dictates when manifesting contingency. The contingency power and the power it is to bring into effect are manifested at the same time. The 10-minute manifestation time is the minimum total for both manifestations; if the companion power has a manifestation time longer than 10 minutes, use that manifestation time instead. The power to be brought into effect by the contingency must be one that affects the manifester's person and be of a power level no higher than one-third the character's manifester level (rounded down, maximum 6th level). The conditions needed to bring the power into effect must be clear, although they can be general. The contingency immediately brings into effect the second power, the latter being \"manifested\" instantaneously when the prescribed circumstances occur. Note that if complicated or convoluted conditions are prescribed, the whole power complex (contingency and the companion power) may fail when called on. The companion power occurs based solely on the stated conditions, regardless of whether the character wants it to. Only one contingency power can be in use at a time; if a second is manifested, the first one (if still active) is negated.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 68,
+    "record_key": "Contingency (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:30Z",
+  "data": {
+    "key": "Enduring Ray",
+    "name": "Enduring Ray",
+    "description": "You have the ability to transform a Ray into a Jet spell of the same type.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the ability to transform a Ray into a Jet spell of the same type."
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/st_cooley_publishing/shaheens_scratchpad/arcane_arsenal/jetspells/jetspells_feats.lst",
+    "sha256": "9bbf3f10a9478b3abd88e53f20fc31812f94e93a85849d9176a300f9ca992404",
+    "line": 7,
+    "record_key": "Enduring Ray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

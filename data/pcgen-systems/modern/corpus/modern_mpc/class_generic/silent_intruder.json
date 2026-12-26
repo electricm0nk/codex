@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Silent Intruder",
+    "name": "Silent Intruder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SIntr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 344,
+        "head": "CLASS:Silent Intruder",
+        "raw_tokens": [
+          {
+            "key": "PRECHECK",
+            "value": "1,Reflex=8"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Hide=14,Move Silently=14,Sleight of Hand=14"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "ClassDefense,9"
+          }
+        ]
+      },
+      {
+        "line": 346,
+        "head": "CLASS:Silent Intruder",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Disguise|Disable Device|Escape Artist|Hide|Investigate|Jump|Knowledge (Art)|Knowledge (Business)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Listen|Move Silently|Profession|READ/WRITE LANGUAGE|Search|Sleight of Hand|SPEAK LANGUAGE|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 347,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Unnoticable"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Hide|CL|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 348,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Padded Feet"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Move Silently|CL|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 349,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sticky Fingers"
+          },
+          {
+            "key": "SAB",
+            "value": "Without A Trace"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sleight of Hand|CL|TYPE=Circumstance"
+          }
+        ]
+      },
+      {
+        "line": 350,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Skeleton Key"
+          }
+        ]
+      },
+      {
+        "line": 351,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hide in Plain Sight"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 342,
+    "record_key": "Silent Intruder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

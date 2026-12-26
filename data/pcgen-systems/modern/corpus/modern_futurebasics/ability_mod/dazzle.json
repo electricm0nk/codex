@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dazzle",
+    "name": "Dazzle",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Dazzle",
+      "category": "Talent"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CharismaticPlus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_talents_mod.lst",
+    "sha256": "7bfcdafdb75516844a2b1228f78e91a584a19606cf04d72d0cdc5a2ec4dd7256",
+    "line": 7,
+    "record_key": "CATEGORY=Talent|Dazzle.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

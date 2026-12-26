@@ -1,0 +1,4 @@
+# System lane fantasy_craft: books for a private repo (operator ruling R4, 2026-12-25)
+# Made by `python3 scripts/system_lane_status.py fantasy_craft`; never edited by hand. Rows: 1.
+id	pcgen_path	where	hold
+fantasy_craft_fantasycraft_free_demo	fantasy_craft/crafty_games/core_rulebook_demo/fantasycraft_free_demo.pcc	fantasy_craft/crafty_games/core_rulebook_demo/fantasycraft_free_demo.pcc:23 (ISLICENSED:YES)	own

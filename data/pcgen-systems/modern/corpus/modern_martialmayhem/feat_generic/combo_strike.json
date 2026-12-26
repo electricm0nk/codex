@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Combo Strike",
+    "name": "Combo Strike",
+    "description": "You chain your attacks together for higher results.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.MartialArtist"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Combat Martial Arts,Improved Combat Martial Arts,Advanced Combat Martial Arts"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "SAB",
+        "value": "Combo Strike (Unarmed Strike)|PREVAREQ:var(\"COUNT[FEATNAME=Combo Strike]\"),1"
+      },
+      {
+        "key": "SAB",
+        "value": "Combo Strike (Unarmed Strike and Melee Weapons)|PREVAREQ:var(\"COUNT[FEATNAME=Combo Strike]\"),2"
+      },
+      {
+        "key": "DESC",
+        "value": "You chain your attacks together for higher results."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=2|NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats.lst",
+    "sha256": "d5dad3722e99367f6957264cde59197f1b01e625ba492658c1f88eb004a7d040",
+    "line": 10,
+    "record_key": "Combo Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

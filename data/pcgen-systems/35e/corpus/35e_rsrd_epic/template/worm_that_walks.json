@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Worm that Walks",
+    "name": "Worm that Walks",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "8"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|20|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Listen,Move Silently,Survival|20|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FrightfulPresenceDC|10+(TL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|300|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Discorporate|Engulf|Frightful Presence|Immunity To Critical Hits|Immunity To Flanking"
+      },
+      {
+        "key": "SR",
+        "value": "TL+10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=20|Animal Growth,15+CHA|Animal Messenger,12+CHA|Animal Shapes,18+CHA|Animal Trance,12+CHA|Creeping Doom,17+CHA|Giant Vermin,14+CHA|Insect Plague,15+CHA|Summon Nature's Ally IX,19+CHA|Summon Swarm,12+CHA"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_templates_epic.lst",
+    "sha256": "1eb48feeba42c8c500972d474f775f4f2e85cbdfc0adf2b46e67b39ce0d4f59d",
+    "line": 9,
+    "record_key": "Worm that Walks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

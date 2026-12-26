@@ -1,0 +1,122 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Spellcraft",
+    "name": "Spellcraft",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Class.Default.Base"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "GUI"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Sight, Focusing, Ravaging, etc."
+      }
+    ],
+    "mods": [
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spellcraft (INT)|skillinfo(\"MISC\", \"Spellcraft\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Spellcraft (INT)|skillinfo(\"TOTALRANK\", \"Spellcraft\")"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+        "line": 16,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spellcraft (WIS)|skillinfo(\"MISC\", \"Spellcraft\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Spellcraft (WIS)|skillinfo(\"TOTALRANK\", \"Spellcraft\")"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+        "line": 17,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spellcraft (CHA)|skillinfo(\"MISC\", \"Spellcraft\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Spellcraft (CHA)|skillinfo(\"TOTALRANK\", \"Spellcraft\")"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Class.Default.Base"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "GUI"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Sight, Focusing, Ravaging, etc."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft (INT)|skillinfo(\"MISC\", \"Spellcraft\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Spellcraft (INT)|skillinfo(\"TOTALRANK\", \"Spellcraft\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft (WIS)|skillinfo(\"MISC\", \"Spellcraft\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Spellcraft (WIS)|skillinfo(\"TOTALRANK\", \"Spellcraft\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft (CHA)|skillinfo(\"MISC\", \"Spellcraft\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Spellcraft (CHA)|skillinfo(\"TOTALRANK\", \"Spellcraft\")"
+      }
+    ],
+    "description": "Spell Sight, Focusing, Ravaging, etc."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+    "sha256": "d4fd1f39ef266bff3ed72f0a21d4a15b25d921de1733f721967b3481136be709",
+    "line": 10,
+    "record_key": "Spellcraft"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

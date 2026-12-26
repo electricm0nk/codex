@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Banded Mail",
+    "name": "Banded Mail",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Banded Mail",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "DR_CONVERSION_ARCHAIC|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equip_armor.lst",
+    "sha256": "d74815ae70d417d0bf5007378da1d4d75abcd1da45f6de1969e080d0e38a358c",
+    "line": 36,
+    "record_key": "Banded Mail.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

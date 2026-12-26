@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Lock Picks (Long Stemmed)",
+    "name": "Lock Picks (Long Stemmed)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Thief.Resizable"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57-58"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|CircumstanceAdjustment|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|-4|TYPE=Circumstance"
+      },
+      {
+        "key": "SPROP",
+        "value": "Disable Device/Open Lock at 5 ft. distance, -4 circumstance penalty applies"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequip.lst",
+    "sha256": "d681e8539ee764ffbfe75a8e162e1844773cfd922396e675e85c32ad84f3acc9",
+    "line": 10,
+    "record_key": "Lock Picks (Long Stemmed)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

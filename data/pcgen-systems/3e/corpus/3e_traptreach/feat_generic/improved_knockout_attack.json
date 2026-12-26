@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Improved Knockout Attack",
+    "name": "Improved Knockout Attack",
+    "description": "You can make melee subdual sneak attacks without a -4 penalty",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Knockout Attack"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SneakAttackDice,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make melee subdual sneak attacks without a -4 penalty"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_feats.lst",
+    "sha256": "b88ef6292165d6536e4a09cdacfd925c4bcc2aa49eae9e5357d5ad79b06dfda3",
+    "line": 12,
+    "record_key": "Improved Knockout Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

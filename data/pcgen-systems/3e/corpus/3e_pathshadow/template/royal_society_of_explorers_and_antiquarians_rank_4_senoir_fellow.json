@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Royal Society of Explorers and Antiquarians - Rank 4 - Senoir Fellow",
+    "name": "Royal Society of Explorers and Antiquarians - Rank 4 - Senoir Fellow",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.166"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRESKILL:1,Knowledge (History)=9],[PRESKILL:1,Disable Device=9,Open Lock=9,Search=9]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Royal Society of Explorers and Antiquarians - Rank 3 - Junior Fellow"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_templates.lst",
+    "sha256": "be93a0083ae6040b61390afced1f1cdd8543252c60cf4f2fd974a08d51734350",
+    "line": 146,
+    "record_key": "Royal Society of Explorers and Antiquarians - Rank 4 - Senoir Fellow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

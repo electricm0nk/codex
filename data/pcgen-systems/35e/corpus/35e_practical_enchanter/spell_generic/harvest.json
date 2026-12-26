@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Harvest",
+    "name": "Harvest",
+    "description": "Harvest causes a crop to harvest itself; hay will gather itself into stacks, carrots will report to the root cellar, and fruit will climb into baskets store itself. The specifics are up to the caster; if he or she wants to harvest only the ripe fruit, or collect the eggs the hens are hiding but leave the ones being brooded, that's what he or she will get. The entire process requires some 10d6 minutes to complete, but is generally quiet and efficient. Complex situations or wild crops inhibit the spell; harvesting two acres of apples is easy, but the charm will barely suffice to harvest half an acre of wild truffles, and the process will require 1d6 hours rather than 10d6 minutes. Adventurers often use Harvest when a crop - or the situation it's in - is important and dangerous. If you need Telachian Venom-Fruit, and don't want to stir up the giant wasps which live in the grove, this is probably the spell to use. The wasps will probably come after you anyway, but at least you can set up your own position to meet them in.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to two acres"
+      },
+      {
+        "key": "DURATION",
+        "value": "10d6 Minutes."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Harvest causes a crop to harvest itself; hay will gather itself into stacks, carrots will report to the root cellar, and fruit will climb into baskets store itself. The specifics are up to the caster; if he or she wants to harvest only the ripe fruit, or collect the eggs the hens are hiding but leave the ones being brooded, that's what he or she will get. The entire process requires some 10d6 minutes to complete, but is generally quiet and efficient. Complex situations or wild crops inhibit the spell; harvesting two acres of apples is easy, but the charm will barely suffice to harvest half an acre of wild truffles, and the process will require 1d6 hours rather than 10d6 minutes. Adventurers often use Harvest when a crop - or the situation it's in - is important and dangerous. If you need Telachian Venom-Fruit, and don't want to stir up the giant wasps which live in the grove, this is probably the spell to use. The wasps will probably come after you anyway, but at least you can set up your own position to meet them in."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 673,
+    "record_key": "Harvest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

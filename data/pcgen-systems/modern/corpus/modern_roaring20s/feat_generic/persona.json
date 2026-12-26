@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "Persona",
+    "name": "Persona",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Persona|PREVARLT:Persona,5"
+      },
+      {
+        "key": "SAB",
+        "value": "Persona (2 alternate identities)|PREMULT:2,[PREVARGTEQ:Persona,5],[PREVARLT:Persona,10]"
+      },
+      {
+        "key": "SAB",
+        "value": "Persona (3 alternate identities)|PREVARGTEQ:Persona,10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Persona|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_feats_hidden.lst",
+    "sha256": "9e847582ff0788a15b5f345a26b3adc9654498f0cca216e86d545333f1c01327",
+    "line": 30,
+    "record_key": "Persona"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

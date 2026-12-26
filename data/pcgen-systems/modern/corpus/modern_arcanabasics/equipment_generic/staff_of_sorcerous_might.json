@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Staff of Sorcerous Might",
+    "name": "Staff of Sorcerous Might",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Artifact.Staff"
+      },
+      {
+        "key": "COST",
+        "value": "95"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "EQMOD",
+        "value": "CHARGED_ITEM_50|CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SR",
+        "value": "23"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=10|Cone of Cold,17|Detect Magical Aura,10|Dimension Door,16|Dispel Magic,14|Electromagnetic Pulse,15|Fireball,15|Hold Portal,11|Ice Storm,16|Invisibility,13|Knock,13|Light,10|Lightning Bolt,15|Mage Armor,11|Mage Hand,10|Passwall,17|Summon Vivilor IV,16"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=16|Telekinesis,17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Absorb, Retributive Strike"
+      },
+      {
+        "key": "SPROP",
+        "value": "For Free cast Detect Magical Aura, Mage Armor, Hold Portal, Mage Hand or Light."
+      },
+      {
+        "key": "SPROP",
+        "value": "For 1 charge cast Dimension Door, Dispel Magic, Electromagnetic Pulse, Fireball, Ice Storm, Invisibility, Knock, Lightning Bolt or Summon Vivilor IV"
+      },
+      {
+        "key": "SPROP",
+        "value": "For 2 charges cast Cone of Cold, Passwall or Telekinesis"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 125,
+    "record_key": "Staff of Sorcerous Might"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

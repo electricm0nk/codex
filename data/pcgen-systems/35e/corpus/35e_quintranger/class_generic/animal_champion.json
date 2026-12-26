@@ -1,0 +1,1612 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Animal Champion",
+    "name": "Animal Champion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Animal Champion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|AC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 11,
+        "head": "CLASS:Animal Champion",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Animal Affinity"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "TN,NG"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "CLASS:Animal Champion",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Handle Animal|Heal|Hide|Knowledge (Nature)|Jump|Listen|Move Silently|Ride|Search|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "SUBCLASS:Animal Champion ~ (Ape/Dire Ape)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ape's Agile Clamering"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ape's Mimicry"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ape's Muteness"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "SUBCLASS:Animal Champion ~ (Badger/Dire Badger)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Great Fortitude"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Badger's Fury"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Badger's Luck"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Badger's Tenacity"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "SUBCLASS:Animal Champion ~ (Dire Bat)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BlindsightRange|120"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blindsight"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Blindsight"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bat's Uncanny Travel"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "SUBCLASS:Animal Champion ~ (Bear any)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRESIZEGTEQ",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bearhug"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bearpaw's Nourishment"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bear's Loyalty"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "SUBCLASS:Animal Champion ~ (Bison)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Toughness"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bison's Rush"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bison's Sharp Ears"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bison Dance"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "SUBCLASS:Animal Champion ~ (Boar/Dire Boar)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Improved Overrun"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Boar's Ferocity"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Boar's Charge"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Boar's Cunning"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "SUBCLASS:Animal Champion ~ (Camel)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Endurance"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Camel's Wilful Fortitude"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Camel's Fortified Will"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Camel's Hardiness"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "SUBCLASS:Animal Champion ~ (Cheetah)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Run"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cheetah's Run"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cheetah's Sprint"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pounce"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "SUBCLASS:Animal Champion ~ (Croodile any)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Toughness"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Crocodile's Ambush"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Crocodile's Scales"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Crocodile Tears"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "SUBCLASS:Animal Champion ~ (Dinosaur any)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Power Attack,Improved Sunder"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dinosaur Sunder"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dinosaur Strength"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Terrible Lizard"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "SUBCLASS:Animal Champion ~ (Dog/Riding Dog)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog's Nose"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Doggedness"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dog Guardian"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "SUBCLASS:Animal Champion ~ (Eagle)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Alertness"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Eagle's Eyes"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Eagle Strike"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Eagle's Cry"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "SUBCLASS:Animal Champion ~ (Elephant)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Diplomacy)"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elephant's Nobility"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elephant's Memory"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elephant's Blessing"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "SUBCLASS:Animal Champion ~ (Fox)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Bluff)"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fox's Cunning"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Foxtongue"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Foxtail Flight"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "SUBCLASS:Animal Champion ~ (Hawk)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Hawkeye"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sunhawk"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sunhawk (Fire Shield)"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "SUBCLASS:Animal Champion ~ (Horse/Pony)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Ride)"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Horse's Surefootedness"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Born to the Saddle"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Horse and Hattock"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "SUBCLASS:Animal Champion ~ (Leopard/Wildcat/Dire Wildcat/Lynx/Caracal)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Stealthy"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ranger ~ Camouflage"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ranger ~ Hide in Plain Sight"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pounce"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "SUBCLASS:Animal Champion ~ (Lion/Dire Lion)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Skill Focus (Intimidate),Wild Empathy"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pounce"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lion's Roar"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lion's Regal Bearing"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "SUBCLASS:Animal Champion ~ (Giant Lizard)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lizard's Tongue"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lizard's Sunbeam"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lizard's Regeneration"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "SUBCLASS:Animal Champion ~ (Dire Mongoose)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Improved Initiative"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mongoose's Quickness"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mongoose's Stubbornness"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mongoose's Retaliation"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "SUBCLASS:Animal Champion ~ (Octopus/Giant Squid)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Water Breathing"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ranger ~ Camouflage"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Darkness"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "SUBCLASS:Animal Champion ~ (Owl)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Knowledge%)"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Owl's Insight"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Owl's Cry"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Owl's Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "SUBCLASS:Animal Champion ~ (Dire Rat)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Disarm Device),Skill Focus (Disable Device)"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TrapSenseBonus|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Trap Sense"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TrapSenseBonus|2"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Diseased Weapons"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "SUBCLASS:Animal Champion ~ (Rhinoceros)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Improved Overrun"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rhino's Charge"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rhino's Purifying Horn"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rhino's Healing Horn"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "SUBCLASS:Animal Champion ~ (Shark any)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Water Breathing"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shark's Skin"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shark's Tracking"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "SUBCLASS:Animal Champion ~ (Snake any)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Persuasive"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Snake's Forked Tongue"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Snake Eyes"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Snake's Healing Slough"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "SUBCLASS:Animal Champion ~ (Tiger/Dire Tiger)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Move Silently)"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pounce"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ranger ~ Camouflage"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tiger's Fearful Symmetry"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "SUBCLASS:Animal Champion ~ (Dire Weasel)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Skill Focus (Appraise),Skill Focus (Sleight of Hand)"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Weasel's Gaze"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Weasel's Sneakiness"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Weasel's Acumen"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "SUBCLASS:Animal Champion ~ (Whale)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Aquatic Adaptation"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Smooth Waters"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Whale's Archives"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "SUBCLASS:Animal Champion ~ (Wolf/Dire Wolf)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Improved Trip"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf Trip"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf Lope"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolf Growl"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "SUBCLASS:Animal Champion ~ (Wolverine any)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Iron Will,Skill Focus (Bluff)"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolverine's Steadfastness"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolverine's Tricks"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wolverine's Fearlessness"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalCompanionLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Champion Companion|Animal Friendship|Chosen Species"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Charm Animal"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerOfTheAnimalLVL|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Power of the Animal"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Form"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalGrowthTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Growth"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerOfTheAnimalLVL|1"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalFormTimes|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalGrowthTimes|2"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CompanionPackLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Companion Pack"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerOfTheAnimalLVL|1"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalFormTimes|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_classes_prestige.lst",
+    "sha256": "24162f533d5a0a688d544ab1cc5d636ab771c76f473340ec79bb1a3abd040ef4",
+    "line": 9,
+    "record_key": "Animal Champion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Blindsight",
+    "name": "Blindsight",
+    "description": "The creature has blindsight, the extraordinary ability to use a nonvisual sense (or a combination of such senses) to operate effectively without vision. Such sense may include sensitivity to vibrations, acute scent, keen hearing, or echolocation. This ability makes invisibility and concealment (even magical darkness) irrelevant to the creature (though it still can't see ethereal creatures and must have line of effect to a creature or object to discern that creature or object). This ability operates out to a range specified in the creature description. The creature usually does not need to make Spot or Listen checks to notice creatures within range of its blindsight ability. Unless noted otherwise, blindsight is continuous, and the creature need do nothing to use it. Some forms of blindsight, however, must be triggered as a free action. If so, this is noted in the creature's description. If a creature must trigger its blindsight ability, the creature gains the benefits of blindsight only during its turn.&nl;Blindsight never allows a creature to distinguish color or visual contrast. A creature cannot read with blindsight.&nl;Blindsight does not subject a creature to gaze attacks (even though darkvision does).&nl;Blinding attacks do not penalize creatures using blindsight.&nl;Deafening attacks thwart blindsight if it relies on hearing.&nl;Blindsight works underwater but not in a vacuum.&nl;Blindsight negates displacement and blur effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blindsight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Vision"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlindsightRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Range %1;|BlindsightRange|PREVARGTEQ:BlindsightRange,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature has blindsight, the extraordinary ability to use a nonvisual sense (or a combination of such senses) to operate effectively without vision. Such sense may include sensitivity to vibrations, acute scent, keen hearing, or echolocation. This ability makes invisibility and concealment (even magical darkness) irrelevant to the creature (though it still can't see ethereal creatures and must have line of effect to a creature or object to discern that creature or object). This ability operates out to a range specified in the creature description. The creature usually does not need to make Spot or Listen checks to notice creatures within range of its blindsight ability. Unless noted otherwise, blindsight is continuous, and the creature need do nothing to use it. Some forms of blindsight, however, must be triggered as a free action. If so, this is noted in the creature's description. If a creature must trigger its blindsight ability, the creature gains the benefits of blindsight only during its turn.&nl;Blindsight never allows a creature to distinguish color or visual contrast. A creature cannot read with blindsight.&nl;Blindsight does not subject a creature to gaze attacks (even though darkvision does).&nl;Blinding attacks do not penalize creatures using blindsight.&nl;Deafening attacks thwart blindsight if it relies on hearing.&nl;Blindsight works underwater but not in a vacuum.&nl;Blindsight negates displacement and blur effects.|BlindsightRange"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (BlindsightRange)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Vision|Blindsight %1'|BlindsightRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 10,
+    "record_key": "Blindsight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

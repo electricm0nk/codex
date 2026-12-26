@@ -1,0 +1,146 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Shout of Healing (Greater)",
+    "name": "Shout of Healing (Greater)",
+    "description": "This spell functions like Shout healing, lesser, except that it cures 3d8 points of damage +1 point per caster level (maximum +35).",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Shout of Healing, Greater"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will half (harmless) or Will half; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless) and Yes; see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.215"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like Shout healing, lesser, except that it cures 3d8 points of damage +1 point per caster level (maximum +35)."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 293,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=8"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Shout of Healing, Greater"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will half (harmless) or Will half; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless) and Yes; see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.215"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like Shout healing, lesser, except that it cures 3d8 points of damage +1 point per caster level (maximum +35)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 102,
+    "record_key": "Shout of Healing (Greater)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

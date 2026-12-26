@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Hearthfire",
+    "name": "Hearthfire",
+    "description": "Hearthfire conjures a cheerful crackling little fire, suitable for providing light, warmth, and a place to cook or even to perform light metalworking - although, sadly, it's neither large nor hot enough for serious ironworking. Given that there's no actual combustion going on, the fire burns without fuel, smoke, or other waste products for the duration and cannot be smothered - although a couple of buckets of water or similar measures will extinguish it readily enough. Hearthfire can be a lifesaver in a blizzard or arctic adventure, makes an excellent beacon or signal fire, and eliminates the need to find or carry fuel - but it also finds a good deal of use in powering steam engines and heating underground areas, where a clean source of heat and light that doesn't use up fuel or oxygen is of great assistance. Hearthfire can be moved around in any container and does 1d4 points of damage per round if someone is in direct contact with it.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "one 8 inch radius fire"
+      },
+      {
+        "key": "DURATION",
+        "value": "Twenty-four hours."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Hearthfire conjures a cheerful crackling little fire, suitable for providing light, warmth, and a place to cook or even to perform light metalworking - although, sadly, it's neither large nor hot enough for serious ironworking. Given that there's no actual combustion going on, the fire burns without fuel, smoke, or other waste products for the duration and cannot be smothered - although a couple of buckets of water or similar measures will extinguish it readily enough. Hearthfire can be a lifesaver in a blizzard or arctic adventure, makes an excellent beacon or signal fire, and eliminates the need to find or carry fuel - but it also finds a good deal of use in powering steam engines and heating underground areas, where a clean source of heat and light that doesn't use up fuel or oxygen is of great assistance. Hearthfire can be moved around in any container and does 1d4 points of damage per round if someone is in direct contact with it."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 670,
+    "record_key": "Hearthfire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

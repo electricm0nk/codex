@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Brawler",
+    "name": "Brawler",
+    "description": "You naturally move close to your opponents when fighting, instinctively grabbing and punching rather than striking with weapons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Brawler"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You naturally move close to your opponents when fighting, instinctively grabbing and punching rather than striking with weapons."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +1 bonus on unarmed attack rolls and grapple checks. Drawback - You take a -1 penalty on all other attack rolls. Special -  The bonus from this trait doesn't apply to natural weapons. A character with the Improved Unarmed Strike feat can't select this trait (if a character with this trait later gains that feat, he loses the trait)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 280,
+    "record_key": "Trait ~ Brawler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,378 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:39Z",
+  "data": {
+    "key": "Minotrice Maze Mage",
+    "name": "Minotrice Maze Mage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 134,
+        "head": "CLASS:Minotrice Maze Mage",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Minotrice Maze Mage"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "CLASS:Minotrice Maze Mage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "CLASS:Minotrice Maze Mage",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Minotrice Maze Mage|floor(CL+1/2)"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Druid"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ScentRange|((CL+2)/3)*10"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX|2"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Natural Cunning"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX|2"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Minotrice Maze Mage Favored Class"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|CL/2|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|2"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_classes.lst",
+    "sha256": "b5de922c5ad74937160633cbbfeb0fd130910b1c1f27a20efdf23d06175bd813",
+    "line": 132,
+    "record_key": "Minotrice Maze Mage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

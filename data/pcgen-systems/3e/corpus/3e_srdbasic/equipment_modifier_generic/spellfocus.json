@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "SPELLFOCUS",
+    "name": "Spell Focus Value",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPELLFOCUS"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellFocus"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicoverview"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,SpellFocus"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.SpellFocus|%CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=0|MAX=10000|TITLE=Spell Focus Value"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_mundane.lst",
+    "sha256": "f1ce8f01b4c21a5346a618c06f6fba11b8082ab620e2ed77952e63fad971477e",
+    "line": 48,
+    "record_key": "SPELLFOCUS"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

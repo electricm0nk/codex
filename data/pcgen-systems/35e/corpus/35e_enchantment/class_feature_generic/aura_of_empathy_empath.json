@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Aura of Empathy ~ Empath",
+    "name": "Aura of Empathy",
+    "description": "(%1 Targets)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aura of Empathy ~ Empath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AuraEmpathyTargets|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (%1 Targets)|AuraEmpathyTargets"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AuraEmpathyTargets|4+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilities_class.lst",
+    "sha256": "dbc54b21de8015bfddb5846d570f435789b2f07b2183ec21de2bfa044a7d69f9",
+    "line": 9,
+    "record_key": "Aura of Empathy ~ Empath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

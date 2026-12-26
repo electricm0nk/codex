@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Planar Fury",
+    "name": "Planar Fury",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility.Extraordinary"
+      },
+      {
+        "key": "SAB",
+        "value": "Planar Fury (Ex) %/day (% rounds)|PlanarFuryTimes|PlanarFuryDuration"
+      },
+      {
+        "key": "SAB",
+        "value": "Bonuses when enraged (STR +%, CON +%, Will +%, HP %)|FuryStrBonus|FuryConBonus|FuryMorale|(FuryConBonus/2)*(TL+HD)|PREVARNEQ:Furied,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlanarFuryDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FuryConBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FuryStrBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FuryMorale|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Furied|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FuryBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlanarFuryDuration|CON+3+(FuryConBonus/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FuryConBonus|FuryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FuryStrBonus|FuryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageACPenalty|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FuryMorale|FuryBonus/2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|FuryMorale|TYPE=Fury"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|FuryConBonus|TYPE=Fury"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|FuryStrBonus|TYPE=Fury"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|PlanarFuryDuration|-(FuryConBonus/2)|TYPE=Fury"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Furied|1|TYPE=Fury"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 242,
+    "record_key": "Planar Fury"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

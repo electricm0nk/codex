@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot (Liquid-State/Medium)",
+    "name": "Robot (Liquid-State/Medium)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0,Fly,0,Swim,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|var(\"CL=Robot\")-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|32"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Amorphous Form|Fire Vulnerability|Robot Fast Healing"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Appendage,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*2,1d6"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Robot:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct.Robot"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Robot|Medium Robot"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_races.lst",
+    "sha256": "0d95b5687e308c408d2c53d8743ab29671c27311fedebc86f889e5899268e55f",
+    "line": 60,
+    "record_key": "Robot (Liquid-State/Medium)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

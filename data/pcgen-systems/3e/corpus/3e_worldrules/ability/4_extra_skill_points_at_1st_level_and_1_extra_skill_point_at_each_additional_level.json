@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Human Skill Bonus",
+    "name": "4 extra skill points at 1st level and 1 extra skill point at each additional level.",
+    "description": "4 extra skill points at 1st level and 1 extra skill point at each additional level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Human Skill Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HumanRacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "4 extra skill points at 1st level and 1 extra skill point at each additional level."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOINTS|NUMBER|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 607,
+    "record_key": "Human Skill Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

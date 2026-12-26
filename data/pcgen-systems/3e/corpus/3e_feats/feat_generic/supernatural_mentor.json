@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Supernatural Mentor",
+    "name": "Supernatural Mentor",
+    "description": "You have impressed a great and terrible creature, and now it offers you its insight.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must make friendly contact with a powerful, aged creature of unusual intelligence (dragons certainly qualify, but so do celestials, demons, beholders, liches, and elemental lords). You must then do something that either impresses them unduly (i.e. a clever and novel method to overturn a centuries-old plan of a lich), or do them a great favor (i.e. freeing a djinni from a curse). Though not necessarily of your alignment, this creature favors you, and will treat you fairly and wisely."
+      },
+      {
+        "key": "DESC",
+        "value": "You have impressed a great and terrible creature, and now it offers you its insight."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 40,
+    "record_key": "Supernatural Mentor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

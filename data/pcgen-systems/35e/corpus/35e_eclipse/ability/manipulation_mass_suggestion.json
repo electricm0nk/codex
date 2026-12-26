@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Manipulation ~ Mass Suggestion",
+    "name": "Manipulation / Mass Suggestion",
+    "description": "With this ability, you may make a Suggestion (as per the spell) up to %1 (artist's level/2 + Cha Mod) targets. Unlike the Fascination-based ability, the art used may be as simple as whistling a few notes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manipulation ~ Mass Suggestion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_2f"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Manipulation Skill 24 ~ Mass Suggestion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Manipulation"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ManipulationSkillLvl,4"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,24"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MassSuggestionTargets|0"
+      },
+      {
+        "key": "DESC",
+        "value": "With this ability, you may make a Suggestion (as per the spell) up to %1 (artist's level/2 + Cha Mod) targets. Unlike the Fascination-based ability, the art used may be as simple as whistling a few notes.|MassSuggestionTargets"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MassSuggestionTargets|CHA+(floor((EclipseHD/2)+(0.500001)))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManipulationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 353,
+    "record_key": "Manipulation ~ Mass Suggestion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

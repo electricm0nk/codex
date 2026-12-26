@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "KILIGHT",
+    "name": "Ki Light",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "KILIGHT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cherry Blossom Flare 2 Ki; Sun Streamer 5 Ki; Lunar Radiance 5 Ki"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_equipmods.lst",
+    "sha256": "131b53a2ecd779cc4cdb67b105d569971b44bb06762368b3d759df0018471fd0",
+    "line": 9,
+    "record_key": "KILIGHT"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Skap ne",
+    "name": "Skap ne",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Skap'ne"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Destruction,Earth,Evil|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Lesser Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Triangular rack frame or a taloned hill enveloping a diamond arrow."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Beast of the Hills, Dark Scavenger, Headless Ghul, Lord of Envy, Smoldering Serpent, Stalking God."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Bandits, brigands, pirates, raiders, pillagers, rapists, grave robbers, camp followers, head hunters, and savages."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Shortbow"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ],
+    "description": "Lesser Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 44,
+    "record_key": "Skap ne"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

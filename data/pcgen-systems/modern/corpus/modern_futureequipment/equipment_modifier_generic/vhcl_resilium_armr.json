@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "VHCL_RESILIUM_ARMR",
+    "name": "Resilium Armor (PL6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "VHCL_RESILIUM_ARMR"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Resilium Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "VHCL_ALUMISTEEL_ARMR,VHCL_DURAPLASTC_ARMR,VHCL_DURALLOY_ARMR,VHCL_CRSTL_CRBN_ARMR,VHCL_NEOVULCANM_ARMR,VHCL_MEGATANIUM_ARMR,VHCL_REACTIVE_ARMR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureVehicles"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL6,PL7,PL8,PL9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|6|TYPE=Equipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Drive/Pilot Check Penalty: -2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_vehicles.lst",
+    "sha256": "4a23f0490317447893f1e9f44bc7ecc90a1233529d103611e03d5b54f60df951",
+    "line": 43,
+    "record_key": "VHCL_RESILIUM_ARMR"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
