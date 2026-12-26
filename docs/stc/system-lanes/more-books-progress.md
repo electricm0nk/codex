@@ -114,3 +114,10 @@ receipts, not for book folders.
 - books 35e_shadmar, darwins_world_2_dw2_terrors (P4): done. `python3 scripts/book_lane.py license --id <id>`; only
   LICENSE.json changed (35e_shadmar: the apostrophe and the `notice`, 2 names hidden by the marker, 0 flagged names
   left in it; the other: the apostrophe). Name guard over the diff: 0 hits.
+- P5 tool: done (before P2). The todo entries on the COPYRIGHT lines (third-party lines, Section 15 lines that hold a
+  flagged name) name the `.pcc` that supplies the licence (`system_lane.licence_source`, ruling M2) in `where` and
+  `command`. Test first: `LicenceFromTheNeedingBook.test_the_real_helper_is_written_with_the_needing_books_licence`
+  (red before: its own `.pcc` in the command; green after).
+- book 5e_universal_rules (P5): done. `python3 scripts/book_lane.py run --again --id 5e_universal_rules --pcgen-path
+  <its book.json pcgen_path>`; stamp-only files put back; committed: `book.json` only (1 todo entry, 2 lines). Check
+  yellow; name guard 0 hits.

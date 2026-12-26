@@ -73,9 +73,9 @@
   "system": "5e",
   "todo": [
     {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/5e/wizards_of_the_coast/universal_rules/_universal_rules.pcc\"",
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/5e/wizards_of_the_coast/srd5/_system_reference_document_5.0.pcc\"",
       "what": "third-party COPYRIGHT line(s) [1] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "5e/wizards_of_the_coast/universal_rules/_universal_rules.pcc"
+      "where": "5e/wizards_of_the_coast/srd5/_system_reference_document_5.0.pcc"
     },
     {
       "command": "find data/pcgen-systems/5e/corpus/5e_universal_rules -path '*_mod/*.json' | wc -l",
