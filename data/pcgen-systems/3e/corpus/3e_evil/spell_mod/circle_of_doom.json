@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Circle of Doom",
+    "name": "Circle of Doom",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Circle of Doom",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Destruction,Pain=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_spells.lst",
+    "sha256": "7631b556f51ea22cd1bf7c4c2a3ca3cc40fb85a76ed403e90d9e421ee1a35c25",
+    "line": 41,
+    "record_key": "Circle of Doom.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:59Z",
+  "data": {
+    "key": "Bargainer",
+    "name": "Bargainer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70-71"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/9"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2+(classlevel(\"APPLIEDAS=NONEPIC\")/9)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Bar"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 24,
+        "head": "CLASS:Bargainer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Infernal Pact,Iron Will"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRELANG",
+            "value": "1,Abyssal,Infernal"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Arcana)=6"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Religion)=4"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=8,Knowledge (Demonology)=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must know the true name of a Demon"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "CLASS:Bargainer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Bluff|TYPE=Craft|Decipher Script|Diplomacy|Gather Information|TYPE=Knowledge|TYPE=Profession|Spellcraft|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent of Evil ~ Bargainer"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Infernal Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Devil's Advocate ~ Bargainer"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Infernal Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Infernal Will ~ Bargainer"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Infernal Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Craft Wondrous Item"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Infernal Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wild Shape ~ Bargainer"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Infernal Choice|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_classes.lst",
+    "sha256": "2e80bd2444cae083384c45e7e93a6b02039034444e3f9326cd1437fe598a491f",
+    "line": 22,
+    "record_key": "Bargainer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
