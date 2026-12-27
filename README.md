@@ -227,6 +227,34 @@ Errors like `ld terminated with signal 7 [Bus error]` or "couldn't create a temp
 mean the disk is full or `CARGO_TARGET_DIR` is stale. Check `df -h` and `unset CARGO_TARGET_DIR`
 first.
 
+## Code signing policy
+
+The Windows installer is not signed yet. This section is the policy for signed builds.
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- **What is signed.** Only installers that the workflows of this repository build from this repository's source
+  (`.github/workflows/`). No file built on a personal machine is signed.
+- **Committers and reviewers.** The repository owner: [electricm0nk](https://github.com/electricm0nk).
+- **Approvers.** The repository owner approves each signing request.
+- **Source.** The code is under the MIT license (`LICENSE`). The app also ships game rules data under the Open Game
+  License; each book folder holds its own `LICENSE.json`.
+
+### Privacy
+
+This program does not transfer information to other networked systems, with these exceptions:
+
+- **Update check.** The app reads the release feed of this repository on GitHub. When you choose to install an
+  update, it downloads the installer from this repository's GitHub releases. No personal data is sent.
+- **Rule packs from GitHub.** If you add a GitHub repository as a pack source, the app asks GitHub for that
+  repository's latest release at each start and downloads the pack. A key for a private repository stays in the
+  system key store and goes only to GitHub.
+- **Reports.** If you choose "Send" in the report form, the app sends the kind, the title and the text that you
+  wrote to `https://campaign-codex.org/api/report`. Nothing is sent unless you send it.
+
+The app has no telemetry and no advertising. Your characters and campaigns stay in files on your machine.
+
 ## Long-lived infrastructure branches
 
 - `test` is the promotion gate (beta channel) for stable releases: only the `test` branch may merge into `main` per `.github/workflows/allow-only-test-into-main.yml`. The workflow automatically re-creates `test` at `main`'s current tip if deleted. **Never delete it** — operator ruling 2026-09-07.
