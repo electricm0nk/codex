@@ -98,6 +98,12 @@ Item 4 note (lead, 2026-12-27):
   (`grep -a '^SKILL:' <file> | grep -a -o 'RANKS:[0-9.]*' | awk -F: '{s+=$2} END{print s}'`).
 - The operator, 2026-12-27: the PCGen character was rebuilt from scratch after a corrupted file, and the levels
   never matched again. Ruling 2 follows from it.
+- **The second sample (Swashbuckler 10 / Gunslinger 1) also shows leftover skill points in Codex (operator,
+  2026-12-27).** The same commands on its file: 66 gained, 66 ranks bought, `SKILLSREMAINING` 1 (Swashbuckler 1) and
+  -1 (Swashbuckler 10), sum 0, positive values alone 1. So PCGen's total is 0 here too. One more field differs from
+  the first sample: its Gunslinger class line holds `SKILLPOOL:5` (`grep -a '^CLASS:' <file>`); both class lines of
+  the first sample hold `SKILLPOOL:0`. The number Codex shows tells the cause apart: 1 fits the positive-only
+  guess, 5 fits the `SKILLPOOL` field, 6 fits both. The number is **OPEN Q7**.
 - A guess, not looked up: Codex counts only the positive values, or counts the points per level and drops the
   overspent level. Either gives exactly 5.
 
@@ -109,6 +115,7 @@ Item 4 note (lead, 2026-12-27):
   printed sheet (CODEX-424, CODEX-150, CODEX-143, CODEX-135). The converter and tool cards wait for a later package.
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
+- **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
