@@ -1,0 +1,46 @@
+{
+  "channel": "alpha",
+  "eligibility": {
+    "appimage_install": true,
+    "deb_install": true,
+    "min_supported_version": "0.0.0",
+    "required_install_kind": "any"
+  },
+  "linux_appimage": {
+    "name": "Codex_0.50.206_amd64.AppImage",
+    "sha256": "6d8d1fa3eaa51338a9aca0ec5156427c4558a86d51cd1d9f9ed319aa5afa0e9a",
+    "size_bytes": 132819448,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.50.206-18ad48eb/Codex_0.50.206_amd64.AppImage"
+  },
+  "linux_deb": {
+    "name": "Codex_0.50.206_amd64.deb",
+    "sha256": "28ae47d1036fd79ff198883ddfbdb89365c334cfa94061b670164dbff4c8e98f",
+    "size_bytes": 66230886,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.50.206-18ad48eb/Codex_0.50.206_amd64.deb"
+  },
+  "macos_dmg": {
+    "name": "Codex_0.50.206_aarch64.dmg",
+    "sha256": "0d5ba0bd63a798113e93a30ab23e3ecc1fa94446cc3dcfb02b74e9d24fbe40da",
+    "size_bytes": 64089988,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.50.206-18ad48eb/Codex_0.50.206_aarch64.dmg"
+  },
+  "promotion_lineage": {
+    "promoted_at": "2026-12-27T06:42:31Z",
+    "source_branch": "develop",
+    "source_commit": "18ad48eb09766c78655a32c797903a020aab4b40"
+  },
+  "release_notes_hash": "6541c5ba48393e9767af2846afe68e59033054157de46539c6fb7685ea71dee0",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/18ad48eb09766c78655a32c797903a020aab4b40/docs/stc/stc-50-remaining-pf-books-in-lanes/release-notes.md",
+  "schema_version": "1.2.0",
+  "signature": null,
+  "source_branch": "develop",
+  "source_commit": "18ad48eb09766c78655a32c797903a020aab4b40",
+  "tag": "alpha/v0.50.206-18ad48eb",
+  "tranche_id": "codex-desktop",
+  "version": "0.50.206",
+  "workflow_provenance": {
+    "run_attempt": 1,
+    "run_id": "52044017810",
+    "workflow": ".github/workflows/publish-tester-release.yml"
+  }
+}
