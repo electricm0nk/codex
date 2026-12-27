@@ -15,6 +15,11 @@ built yet. Open questions are marked **OPEN**.
    *"I don't like the way other packs were treated differently from core in stc-49. We need them to all act as
    indistinguishable from each other."* Item 1 below is the first visible part. The package build lists every place
    where the code treats a pack apart from core (screens, engine, print path) before it sets the scope.
+   **Depth: level 1 for now (operator, 2026-12-27: "level 1 for now").** The lead offered three levels: (1) same
+   list and same actions; (2) also one save store and one set of commands; (3) also one build screen and one print
+   path. In STC-51 a pack character is in the one list and every action on that list works for it: load, delete,
+   preview and the others. Levels 2 and 3 are not in STC-51; they are candidates for a later package. The list of
+   places where the code treats a pack apart is still made at package build, so the later package starts from it.
 2. **An import is judged on totals (operator, 2026-12-27).** *"We should focus on totals with our imports."* The
    case: the operator rebuilt a corrupted PCGen character from scratch and the per-level skill points never matched
    again (item 4). The lead's reading: where a PCGen file is uneven inside (too many points at one level, too few at
@@ -104,10 +109,6 @@ Item 4 note (lead, 2026-12-27):
   printed sheet (CODEX-424, CODEX-150, CODEX-143, CODEX-135). The converter and tool cards wait for a later package.
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
-- **OPEN Q6. Ruling 1: how deep is "no difference" for packs?** (1) same list and same actions; (2) also one save
-  store and one set of commands; (3) also one build screen and one print path. Lead's pick: 2. First rough measure
-  (name searches, not a size): `find apps/desktop/src/packs -type f | grep -v -E 'test|fixture' | xargs wc -l | tail -1`
-  -> 1219 lines in 7 files; `wc -l apps/desktop/src-tauri/src/packs/character.rs` -> 1234.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
