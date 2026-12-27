@@ -29,14 +29,14 @@ The card that meets one of these handles it inside its own scope and says so in 
 | R-9 | A card's proof names a file that another card owns (E1.4 may need `character_hub.rs` or `CharacterSheet.tsx`) | The order of a shared file is the lead's (serial-files table, `epic-breakdown.md` §2). | lead |
 | R-10 | E1.3's first step finds that the engine does not apply a `gm_awards` pick to the ability score | The fix moves into an engine file E1.3 does not own. The card stops and names the file. | lead |
 | R-11 | A tab is still over the limit after E7.1 to E7.6 | A blocker for E7.7 (D-7), not a deferral. E7.7 names the tab, its split and what was tried. | lead, then operator |
-| R-13 | E8.3 is planned on haiku, and it holds the PR check watch and the build watch, which run for hours. A haiku agent has returned mid-run on a long wait before (lead's memory, not a repo record) | The tier is the card plan's; changing it is the lead's call | lead |
+| R-13 | E8.3 holds the PR check watch and the build watch, which run for hours. A haiku agent has returned mid-run on a long wait before (lead's memory, not a repo record) | Done: E8.3's tier is `sonnet` in `card-plan.json` (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));print([c['tier'] for e in d['epics'] for c in e['cards'] if c['id']=='E8.3'])"` prints `['sonnet']`) | lead |
 | R-12 | The operator samples change during the run | Every operator figure is measured on this host on the day; the receipt states the file time (`ls -la --time-style=long-iso $HOME/workspace/outbox/codex/samples`). | operator |
 
 ## 3. Open questions
 
 Q-1 to Q-7 are the card plan's `rulings_needed`, for the operator. The pick is the lead's proposal; the operator
-decides. Each question goes on its card as a comment with tag `needs-todd`. A card named here does not close before
-its answer; the other cards go on.
+decides. Each question goes on its card as a comment with tag `needs-todd`. A card named here is not dispatched
+before its answer, and neither is a card that waits on it (D-11); the other cards go on.
 
 | # | Question | Options | Pick | Cards |
 |---|---|---|---|---|
@@ -48,11 +48,8 @@ its answer; the other cards go on.
 | Q-6 | Ruling 2: the old lists beside your samples hold rows marked `codex-rule`, `oracle-departs` and `desktop-computes` (for example one Craft skill where PCGen has several; Not Carried lines). What happens to them? | (a) All count as open work until you rule on each. (b) You rule on the list now, before the first measured run. (c) They stand as explained. | (a) | E0.1, E0.3 |
 | Q-7 | Item 1: core characters on Load Character follow the rule set chosen on the landing. A rule pack is not a rule set. When do rule-pack characters show? | (a) Under every rule set, as today. (b) Only when their pack is chosen on the landing. | (a) | E3.1 |
 
-Q-8 is a gap in the card plan, for the lead:
-
-| # | Question | Options | Pick | Cards |
-|---|---|---|---|---|
-| Q-8 | No card sets the version surfaces to `0.51.0` or moves `docs/stc/current-release.json` to tranche 51 (D-9; `grep -c '0.51' docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json` prints 0). Which card does it? | (a) Add the version surfaces to E8.2's files (STC-49 did it in its closure card E7.4). (b) A new closure card before E8.1. (c) Leave the version at `0.50.x`. | (a): a change to the card plan, made by the lead in the JSON first | E8.2 |
+Q-8 (no card set the version to `0.51.0`) is closed: the lead took pick (a), and E8.2 now owns the version surfaces
+and `docs/stc/current-release.json` (D-9).
 
 ## 4. File-touch partitions
 

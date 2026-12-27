@@ -22,7 +22,7 @@ date: 2026-12-27
   (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count'])"`).
 - **Map:** `epic-breakdown.md` §1 (waits and tiers) and §2 (files with more than one owner, and their order).
 - **Version:** `0.51.<build>` (D-9). The newest alpha at package build is `alpha v0.50.207`
-  (`gh release list --limit 1`, 2026-12-27). No card sets the version yet: Q-8, for the lead.
+  (`gh release list --limit 1`, 2026-12-27). Card E8.2 moves the version surfaces to `0.51.0` (D-9).
 - **Limit on a run:** a `Workflow` run that would go past 7 days is re-planned before it starts.
 - **No graph card** (D-8).
 
@@ -41,7 +41,7 @@ Each line names its expected output. The lead writes the output in `progress.md`
 | 7 | `ls scripts/run_tests.sh scripts/affected_tests.py scripts/test_inventory.py scripts/merge_pr.sh apps/desktop/scripts/ui-smoke/run.mjs` | all five exist |
 | 8 | `command -v Xvfb xdotool node java` | four paths |
 | 9 | YouTrack `search_issues` query `subtask of: CODEX-439` | 32 cards, plus found cards in `youtrack.md` §7 |
-| 10 | YouTrack `search_issues` query `tag: needs-todd subtask of: CODEX-439 #Unresolved` | read every answer; at package build 6 cards wait: CODEX-440, CODEX-442, CODEX-449, CODEX-451, CODEX-457, CODEX-458 (Q-1 to Q-7) |
+| 10 | YouTrack `search_issues` query `tag: needs-todd subtask of: CODEX-439 #Unresolved` | read every answer; at package build 6 cards wait: CODEX-440, CODEX-442, CODEX-449, CODEX-451, CODEX-457, CODEX-458 (Q-1 to Q-7). A card with the tag is not dispatched (§2.3), and nor is a card that waits on it |
 | 11 | `progress.md` "Operator replies" | the operator's go |
 
 ## 2. Orchestration
@@ -49,10 +49,11 @@ Each line names its expected output. The lead writes the output in `progress.md`
 ### 2.1 Limits
 
 - **Lanes:** at most 3 card agents at once (lead's pick: it matches the cargo limit). One card per agent.
-- **Ready:** a card is dispatched only when every card in its `depends_on` is `Done` in YouTrack. The waits of the plan
+- **Ready:** a card is dispatched only when every card in its `depends_on` is `Done` in YouTrack and it carries no
+  tag `needs-todd` (§2.5). The waits of the plan
   already hold the order of each file with more than one owner (`epic-breakdown.md` §2), except the test inventory,
   `decisions.md` and `progress.md`, which go by landing order (§5).
-- **Models:** the tier column of `epic-breakdown.md` §1 (`opus`, `sonnet`, `haiku`). Every `agent()` call sets
+- **Models:** the tier column of `epic-breakdown.md` §1 (`opus`, `sonnet`). Every `agent()` call sets
   `model`; an omitted model inherits the lead's.
 - **Cargo:** at most 3 cargo processes on this host. The door enforces it
   (`grep -n 'MAX_CARGO=' scripts/run_tests.sh` gives `MAX_CARGO=${RUN_TESTS_MAX_CARGO:-3}`). **Exit 75 is a slot
@@ -63,8 +64,8 @@ Each line names its expected output. The lead writes the output in `progress.md`
 ```text
 STC-51, card <card id> = <CODEX-n>. Package: docs/stc/stc-51-ui-testing-fixes/. Read AGENTS.md first. Then read only:
 your card in YouTrack and in epic-breakdown.md §3, epic-breakdown.md §2, the decisions.md entries your card names,
-the files under "Reads" of your card, and workflow-instruction.md §5 to §8.
- 1. YouTrack start: get_issue <CODEX-n>. If it is Done, stop and tell the lead. Else set State = In Progress and
+the files under "Reads" of your card, and workflow-instruction.md §5 to §9.
+ 1. YouTrack start: get_issue <CODEX-n>. If it is Done, or carries tag needs-todd, stop and tell the lead. Else set State = In Progress and
     comment "Started. Worktree stc51-<key>. Base <short SHA of origin/tranche-51>." Never print the key.
  2. Own tree: git fetch origin && git worktree add .worktrees/stc51-<key> -b stc51/<key> origin/tranche-51
     (<key> = the card id in lower case with '-' for '.', e.g. e2-2). Check the base:
@@ -85,7 +86,9 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §8.
     (technical-requirements.md "Test lanes"). Never wait for a guest. A run that reads an operator sample is forced
     onto this host: RUN_TESTS_GUESTS= scripts/run_tests.sh -- ... No slow tier, no full set, no verify.sh --release,
     no verify.sh --quick in a card. Exit 3 of the picker names a file most tests read: tell the lead; the full set
-    then runs once with RUN_TESTS_WIDE_REASON set.
+    then runs once with RUN_TESTS_WIDE_REASON set. Exit 75 from the door = no test ran (cargo slot wait): run it
+    again, it is not a result. Exit 77 = the door refused a wide run: do not set RUN_TESTS_WIDE_REASON yourself;
+    tell the lead.
  8. A screen or print criterion is proven on the built app or the printed page (workflow-instruction.md §6), not by a
     unit test alone. apps/desktop/scripts/ui-smoke/spec.json is E8.1's: name the rows you break, do not edit it.
  9. The operator samples ($HOME/workspace/outbox/codex/samples) stay outside the repo: read them, never copy them or
@@ -120,7 +123,8 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §8.
 export const meta = { name: 'stc-51', description: 'STC-51 fixes and improvements from UI testing; cards in YouTrack',
   phases: [{title:'E0'},{title:'E1'},{title:'E2'},{title:'E3'},{title:'E4'},{title:'E5'},{title:'E6'},{title:'E7'},{title:'E8'}] }
 // cards = card-plan.json epics[].cards[] with {id, tier, depends_on}; yt = the CODEX-n of youtrack.md §2.
-// Loop: pick up to 3 cards whose depends_on are all Done and that are not Done; run each as
+// Loop: pick up to 3 cards whose depends_on are all Done, that are not Done, and that carry no tag needs-todd
+// (YouTrack: subtask of: CODEX-439 tag: -needs-todd); run each as
 //   agent(prefix(card) + cardText(card), { model: card.tier, label: card.id, phase: epicOf(card) })
 // in parallel() (each agent makes its own worktree, prefix step 2). After each result the lead does §2.4,
 // then picks again. E8.1, E8.2, E8.3 run one after the other.
@@ -135,7 +139,8 @@ that do not depend on it go on.
 1. `search_issues` `subtask of: CODEX-439` with State. Against the receipts under `artifacts/`:
    - receipt `complete`, card not `Done`: set the card, log a `correction` (`--verified-by` the two reads);
    - card `Done`, no receipt or a receipt not `complete`: reopen the card, comment, log a `rework`;
-   - card `In Progress` with no live agent: set it back to `Open` and dispatch it again.
+   - card `In Progress` with no live agent: set it back to `Open`, and dispatch it again only if it carries no tag
+     `needs-todd` (a card set back to `Open` by prefix step 18 waits for its answer).
 2. Check that the card's commits are on `origin/tranche-51`: `git fetch origin && git log --oneline origin/tranche-51 -5`.
 3. Every card of `subtask of: CODEX-439` is on the board; add a found card that is not (`youtrack.md` §5).
 4. `tag: needs-todd subtask of: CODEX-439 #Unresolved`: list them in `progress.md` "Open blockers".
@@ -146,8 +151,10 @@ that do not depend on it go on.
 
 ### 2.5 Ruling needed
 
-The agent's side is prefix step 18. The lead's side: the cards that depend on the waiting card wait; the others go
-on. When the operator answers (a comment on the card, or `progress.md` "Operator replies"), the lead removes the tag
+The agent's side is prefix step 18. The lead's side: a card with tag `needs-todd` is not dispatched, and the cards
+that depend on it wait; the others go on (D-11). At package build more than half the cards wait on one of the tagged
+cards, most of them on E0.1 alone (the list and the walk over `depends_on` are in `HANDOFF.md` "Open questions"), so
+the go asks the operator for Q-1 to Q-7 too. When the operator answers (a comment on the card, or `progress.md` "Operator replies"), the lead removes the tag
 `needs-todd`, copies the answer into `progress.md` with its date, and dispatches the card again. The seven rulings of
 `risks-and-open-questions.md` §3 (Q-1 to Q-7) were posted on their cards at package build (`youtrack.md` §1).
 
@@ -158,11 +165,17 @@ Real work outside a card's criterion: `create_issue` project `CODEX`, type `Task
 (`youtrack.md` §5); `link_issues` `relates to` the card; add it to `youtrack.md` §7 and `progress.md` "Discovered"
 (the lead does both at reconcile). If it blocks the Definition of Done it is a blocker (§9), never parked.
 
+The found cards E0.3 files for open rows that no card names are Definition-of-Done work (scope-draft.md DoD 2): the
+lead sets each one's `depends_on` (E0.3, plus the last plan card of every shared file it must write, by
+`epic-breakdown.md` §2), its owned files and its tier, writes them in its YouTrack description, and dispatches it like
+a plan card. E8.1 does not start while one is open (its scan in §11 counts every subtask of CODEX-439).
+
 ## 3. Per-card procedure (inside the dispatched agent)
 
 1. YouTrack start (prefix step 1).
 2. Own worktree, base check, clean status (prefix step 2).
-3. Audits on the empty diff (§7), so a leak from the base is seen before the card adds its own.
+3. Audits on the empty diff (§7). The develop-based run shows what the branch already holds; the run with
+   `BASE=origin/tranche-51` shows what this card adds, and is empty here.
 4. Read the card's "Reads" and prove the card's guessed cause first where the card says so. A proof that names a file
    outside "Owns" stops the card (prefix step 5).
 5. Test first: red for the stated reason, then green (prefix step 6).
@@ -217,8 +230,10 @@ git diff --unified=0 "$BASE"...HEAD -- crates src apps scripts | grep -nE '^\+.*
 git diff "$BASE"...HEAD | python3 scripts/name_term_guard.py --scan-stdin
 ```
 
-Then the four checks of `docs/governance/no-stub-mvp-doctrine.md` §"Per-cycle audit", run with `"$BASE"` in place of
-`develop`, output pasted. Write scope: `git diff --name-only origin/tranche-51...HEAD` names only the card's "Owns"
+The develop base checks the whole branch's leak, and so it also shows every earlier card's lines. Run audits 1 to 3 a
+second time with `BASE=origin/tranche-51` for this card's own lines; paste both runs in the receipt. Then the four
+checks of `docs/governance/no-stub-mvp-doctrine.md` §"Per-cycle audit", run with `"$BASE"` in place of `develop`,
+output pasted. Write scope: `git diff --name-only origin/tranche-51...HEAD` names only the card's "Owns"
 files, its receipt and its retro file.
 
 ## 8. Receipt
@@ -282,19 +297,20 @@ The lead, in the reconcile after the epic's last card:
 
 In order; each card waits for the one before.
 
-1. **E8.1 (CODEX-469):** the scan first: every work card `Done`
+1. **E8.1 (CODEX-469):** the scan first: every work card `Done`, found cards included
    (`search_issues` `subtask of: CODEX-439 State: -Done, -Verified` returns only the three closure cards). If it is
    short, the card stops and reports; it opens nothing. Then the screen-test rows for every changed screen, and the
    one long local run of the package: the whole screen-test set once, on the final code (AGENTS.md rule 10).
 2. **E8.2 (CODEX-470):** architecture docs, `progress.md`, `decisions.md`, `release-notes.md`, `HANDOFF.md`; the
    retrospective `docs/retro/stc-51-ui-testing-fixes-retrospective.md` from
    `python3 scripts/retro.py summary --since 2026-12-27`, with a section on how the YouTrack steps worked, cited from
-   `references/README.md` in the same commit. Docs only: no long run follows it.
+   `references/README.md` in the same commit; the version move of D-9 (`0.51.0`, `docs/stc/current-release.json`).
+   No long run follows it.
 3. **E8.3 (CODEX-471):** the board (every card `Done`; the board shows only `Done` and `Verified`); the sweep of local
    and remote branches and worktrees of the package (`stc51/*`, `.worktrees/stc51-*`): save every head id to a file
    first; a branch goes only when it is merged by content (its commits' changes are on `tranche-51` or `develop`), and
    each kept branch is named with its reason; the cross-reference audit of the package folder
-   (`grep -rn --exclude=workflow-instruction.md 'docs/release\|programs/codex/requirements' docs/stc/stc-51-ui-testing-fixes/`
+   (`grep -rn 'docs/[r]elease\|programs/codex/[r]equirements' docs/stc/stc-51-ui-testing-fixes/`
    prints nothing); the pull request `tranche-51 -> develop`; the lead merges it with `scripts/merge_pr.sh <n>` once
    `gh pr checks <n>` is green; the build watch (`gh run list -w publish-tester-release.yml -L 1`, then
    `gh run watch <id>`) to green; each served card's comment names the alpha that holds its fix

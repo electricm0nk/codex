@@ -30,23 +30,25 @@ Fix what the operator found in UI testing: 16 intake items (`awk '/^\| [0-9]+ \|
 1. Work in `.worktrees/tranche-51`, branch `tranche-51` (pushed).
 2. Load `stc-bundle-authoring`, then `stc-codex-overlay`.
 3. Read `README.md`, then `decisions.md`, `epic-breakdown.md` §1 and §2, `workflow-instruction.md`, `youtrack.md`.
-4. Run the preflight (`workflow-instruction.md` §1). Then dispatch the cards that wait for nothing: E0.1, E0.4, E2.2,
-   E3.3, E4.1, E5.1, E6.1, E6.3 (three at a time, §2.1).
+4. Ask the operator for the go and for the answers to Q-1 to Q-7 together (D-11): a card with tag `needs-todd` is not
+   dispatched, and more than half the cards wait on one ("Open questions" below gives the list and the walk).
+5. Run the preflight (`workflow-instruction.md` §1). Then dispatch the cards that wait for nothing and carry no tag
+   `needs-todd`: E0.4, E3.3, E4.1, E5.1, E6.1, E6.3 (three at a time, §2.1). E0.1 and E2.2 follow their answers.
 
 ## State (checked against the live source on 2026-12-27)
 
 | What | Where it stands | Checked by |
 |---|---|---|
 | Branch | `tranche-51` on origin, `origin/develop` (`95a0a22eb43`) inside it | `git fetch origin && git merge-base --is-ancestor origin/develop origin/tranche-51; echo $?` gives 0 |
-| Board | Epic CODEX-439, 32 work cards CODEX-440 to CODEX-471, all `Open`, on `Codex STC-51` (33 cards), swimlanes off | `youtrack.md` §4 |
+| Board | Epic CODEX-439, 32 cards (29 work, 3 closure) CODEX-440 to CODEX-471, all `Open`, on `Codex STC-51` (33 cards), swimlanes off | `youtrack.md` §4; `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"` |
 | Waiting cards | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 `Done`, linked to their work cards | `youtrack.md` §3 |
-| Rulings | Q-1 to Q-7 on CODEX-440, 442, 449, 451, 457, 458, tag `needs-todd`, no answer yet; Q-8 is the lead's | YouTrack `tag: needs-todd subtask of: CODEX-439 #Unresolved` |
+| Rulings | Q-1 to Q-7 on CODEX-440, 442, 449, 451, 457, 458, tag `needs-todd`, no answer yet; Q-8 closed (E8.2 moves the version, D-9) | YouTrack `tag: needs-todd subtask of: CODEX-439 #Unresolved` |
 | Environments | this host only: the door's guest list is empty and the door cannot lease from the test broker | `grep -n '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env` gives `RUN_TESTS_GUESTS=""` |
 | Operator samples | 2 `.pcg` files, outside the repo | `ls $HOME/workspace/outbox/codex/samples/*.pcg \| awk 'END{print NR}'` gives 2 |
 | Newest alpha | `alpha v0.50.207`, 2026-12-27 | `gh release list --limit 1` |
 | Open PRs | none for `tranche-51` | `gh pr list --head tranche-51 --state all` gives `[]` |
 | Card worktrees and branches | none yet | `git worktree list`; `git ls-remote --heads origin 'stc51/*'` gives nothing |
-| Work in other sessions | none on `tranche-51`. The intake tree `.worktrees/stc51-intake` (branch `docs/stc51-intake`) is clean and its head is on `origin/tranche-51`. A board `Codex STC-52` (agile `218-19`, 17 cards) exists for another package; it is not this one | `git -C .worktrees/stc51-intake status --porcelain`; `git branch -r --contains <its head>` |
+| Work in other sessions | none on `tranche-51`. The intake tree `.worktrees/stc51-intake` (branch `docs/stc51-intake`) is clean and its head is on `origin/tranche-51`. A board `Codex STC-52` (agile `218-19`, 17 cards) exists for another package; it is not this one | `git -C "$(git rev-parse --git-common-dir)/.."/.worktrees/stc51-intake status --porcelain`; `git branch -r --contains <its head>` |
 
 ## Operator rules
 
@@ -71,4 +73,8 @@ Fix what the operator found in UI testing: 16 intake items (`awk '/^\| [0-9]+ \|
 
 ## Open questions
 
-Q-1 to Q-8 in `risks-and-open-questions.md` §3. None stops the start: each pauses only its own card's close.
+Q-1 to Q-7 in `risks-and-open-questions.md` §3 (Q-8 is closed). They do stop part of the start. A card with tag
+`needs-todd` is not dispatched (D-11), and 17 of the 32 cards wait on one of the six tagged cards: E0.2, E0.3, E1.1,
+E1.2, E1.3, E1.4, E2.1, E2.3, E3.2, E5.4, E6.2, E7.5, E7.6, E7.7, E8.1, E8.2, E8.3. 15 of them wait on E0.1 (Q-6).
+The walk:
+`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};B={'E0.1','E0.3','E2.2','E3.1','E5.3','E5.4'};A=lambda i,s:[A(x,s.add(x) or s) for x in c[i]['depends_on'] if x not in s] and s or s;print(sorted(i for i in c if A(i,set())&B))"`.

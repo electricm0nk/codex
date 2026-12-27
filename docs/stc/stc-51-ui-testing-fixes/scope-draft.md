@@ -47,7 +47,8 @@ Each epic is a set of cards from the card plan. The count per epic comes from
 
 1. Every card of `epic-breakdown.md` is `Done` on the board `Codex STC-51`, with its receipt in `artifacts/`.
 2. **Totals.** The totals check reads every operator sample and fails on a difference that its open-work list does
-   not hold. After the E1 and E2 cards, each sample's open-work list holds no row marked `fixable`. A row that stands
+   not hold. After the E1 and E2 cards and the found cards E0.3 files for open rows no card names, each
+   sample's open-work list holds no row marked `fixable`. A row that stands
    is `ruled` with a section sign, or `codex-rule` naming a Codex rule in `decisions.md` (D-5). The committed
    difference count stays 0 (`cat tests/fixtures/pcg_characters/difference-count.txt`).
 3. **The named values** are PCGen's, from the intake notes of items 2, 4, 8 and 9 (for example

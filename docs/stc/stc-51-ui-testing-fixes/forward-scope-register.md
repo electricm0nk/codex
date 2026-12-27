@@ -43,8 +43,8 @@ The scope above cannot be met without these. No one named them as work.
   gets the rows of the core weapon table, without Estoc
   (`python3 -c "import json;d=json.load(open('data/rules_tables/crb/weapon_tables/WEAPON_TABLE.json'));print(len(d['rows']), any(r['key']=='Estoc' for r in d['rows']))"` prints `106 False`) (scout record `artifacts/cycle_0/scout/attack-lines.md`
   finding 10). Card E2.3.
-- **The version for tranche 51.** Overlay §12: the tranche digit is the middle number. See `decisions.md` D-9. The card
-  plan names no card for it; that is open question Q-8 in `risks-and-open-questions.md`.
+- **The version for tranche 51.** Overlay §12: the tranche digit is the middle number. See `decisions.md` D-9. Card E8.2
+  moves it (the former open question Q-8).
 
 ## Candidates: not in scope, for a later package
 

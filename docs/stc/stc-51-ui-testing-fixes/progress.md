@@ -65,13 +65,13 @@ None.
 | E7.7 | CODEX-468 | sonnet | `Open` | not started | — |
 | E8.1 | CODEX-469 | opus | `Open` | not started | — |
 | E8.2 | CODEX-470 | sonnet | `Open` | not started | — |
-| E8.3 | CODEX-471 | haiku | `Open` | not started | — |
+| E8.3 | CODEX-471 | sonnet | `Open` | not started | — |
 
 ## Open blockers
 
 None that stop the go. Rulings asked of the operator, posted on their cards with tag `needs-todd` on 2026-12-27
-(`risks-and-open-questions.md` §3). Each card named here does not close before its answer; the cards that do not wait
-on it go on.
+(`risks-and-open-questions.md` §3). A card named here is not dispatched before its answer, nor is a card that waits on it
+(D-11; the list is in `HANDOFF.md` "Open questions"); the cards that do not wait on it go on.
 
 | # | Question, short | Lead's pick | Card |
 |---|---|---|---|
@@ -83,8 +83,7 @@ on it go on.
 | Q-6 | Old rows marked `codex-rule`, `oracle-departs`, `desktop-computes` | all count as open work until ruled | E0.1 (CODEX-440), E0.3 (CODEX-442) |
 | Q-7 | Rule-pack characters under every rule set? | yes, as today | E3.1 (CODEX-451) |
 
-For the lead, not the operator: Q-8, no card sets the version to `0.51.0` (D-9). The lead's pick is to add the
-version surfaces to E8.2's files, in `card-plan.json` first.
+Q-8 (the version to `0.51.0`, D-9) is closed: E8.2 owns the version surfaces in `card-plan.json`.
 
 ## Operator replies
 

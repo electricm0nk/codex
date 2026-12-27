@@ -33,16 +33,17 @@ square brackets.
 
 ## D-2. The answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
 
-3. *"A tab switch on a loaded character takes under 1 second on the operator's machine. The measure is in the
-   package's check, so it cannot slip back (item 11)."*
-4. *"The operator tests the newest alpha from `develop` (`gh release list --limit 1`). Each fix is checked on the
-   alpha that holds it."*
-5. *"Waiting cards that join STC-51: those a user sees. CODEX-424 (labels show bare codes), CODEX-143 (gauntlet
-   weight), CODEX-135 (pack sheet marks). CODEX-150, CODEX-411 and CODEX-412 are in through item 11. The other waiting
-   cards (converter, tools, test time) stay out."*
-6. *"No graph refresh at the end of this package."*
+Each answer below is the lead's pick, in the intake's words, accepted by the operator ("yes to all"). They are the
+lead's words, not the operator's.
 
-The answers are the lead's words; the operator's word for all four is *"yes to all"*.
+3. Lead's pick, accepted by the operator: a tab switch on a loaded character takes under 1 second on the operator's
+   machine. The measure is in the package's check, so it cannot slip back (item 11).
+4. Lead's pick, accepted by the operator: the operator tests the newest alpha from `develop`
+   (`gh release list --limit 1`). Each fix is checked on the alpha that holds it.
+5. Lead's pick, accepted by the operator: waiting cards that join STC-51 are those a user sees. CODEX-424 (labels show
+   bare codes), CODEX-143 (gauntlet weight), CODEX-135 (pack sheet marks). CODEX-150, CODEX-411 and CODEX-412 are in
+   through item 11. The other waiting cards (converter, tools, test time) stay out.
+6. Lead's pick, accepted by the operator: no graph refresh at the end of this package.
 
 Closed by the lead, not by the operator: the two intake questions that asked for more numbers (what else differs on
 the first sample; the skill points left that Codex shows for the second sample). Card E0.3 reads both from the import
@@ -121,8 +122,10 @@ From answer 3. Lead, for how it is held:
 
 - The measure is from the tab click to the settled screen: the tab is selected, no command is pending, and no
   "Loading" text shows (card E0.4).
-- The limit is 1000 ms per row, on every sheet tab and every Abilities sub-tab, on a committed character and the
-  default character (card E7.7). The limit takes the best of N clicks; N is stated in the timing spec.
+- The limit is 1000 ms per row, on every sheet tab and every Abilities sub-tab, on a committed character, the default
+  character and a heavy committed multiclass character that E0.4 picks (card E7.7). Every one of N clicks after the
+  load must be under the limit: the worst click decides, not the best, because the operator's complaint is the switch
+  itself. N is stated in the timing spec.
 - The screen tests run a dev build at opt-level 2 (scout record `artifacts/cycle_0/scout/performance.md` finding 11),
   not the alpha. So the check guards that build. The acceptance of item 11 is the operator's reading on the alpha
   (answer 4).
@@ -141,8 +144,9 @@ read `0.50.0` today (`git grep -n '0\.50\.0' -- . ':!docs'`) and move to `0.51.0
 version. `docs/stc/current-release.json` moves to `"tranche": 51` and this package's release notes. If `origin/develop`
 already holds a higher version, the higher one stays.
 
-The card plan names no card for this (`grep -c '0.51' docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`
-prints 0). That is open question Q-8.
+Card E8.2 does it: its owned files hold the version surfaces and `docs/stc/current-release.json`
+(`grep -c '0.51' docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json` prints a count above 0). The model
+is the STC-50 move, `git show --stat 21a12009220`. This closes the former open question Q-8.
 
 ## D-10. Who merges
 
@@ -155,6 +159,12 @@ operator reviews the alpha. The operator alone gates `develop -> test` and `test
 
 The lead session that built this package runs it. It dispatches every card through `Workflow` runs and hands nothing
 over to another session.
+
+**Cards that wait for a ruling (lead, 2026-12-27).** A card with tag `needs-todd` is not dispatched, and neither is a
+card that waits on it; the other cards go on. The card is built after the operator's answer, to that answer, so no
+card is built to a pick the operator may overturn. At package build this holds back more than half the cards, most of
+them behind E0.1 (Q-6); the list and the walk that counts them are in `HANDOFF.md` "Open questions". So the lead asks the operator for
+Q-1 to Q-7 with the go.
 
 ## D-12. Package numbers and card ids stay out of code and test names
 

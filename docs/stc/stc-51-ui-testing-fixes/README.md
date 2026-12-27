@@ -29,7 +29,7 @@ testing."* Start at `HANDOFF.md`.
 | Epic / board | CODEX-439 / `Codex STC-51` (agile `218-22`, sprint `233-18`) |
 | Cards | 29 work cards and 3 closure cards in 9 epics, CODEX-440 to CODEX-471 (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count'])"`; `youtrack.md` §2) |
 | Waiting cards taken in | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412, closed `Done` into the work cards (`youtrack.md` §3) |
-| Rulings asked | Q-1 to Q-7 on 6 cards, tag `needs-todd` (YouTrack `tag: needs-todd subtask of: CODEX-439`); Q-8 for the lead (`risks-and-open-questions.md` §3) |
+| Rulings asked | Q-1 to Q-7 on 6 cards, tag `needs-todd` (YouTrack `tag: needs-todd subtask of: CODEX-439`); Q-8 closed: E8.2 moves the version (`risks-and-open-questions.md` §3) |
 | Version | `0.51.<build>` (D-9); the newest alpha at build is `alpha v0.50.207` (`gh release list --limit 1`) |
 | Dispatch | `Workflow` runs from this session (D-11), at most 3 cards at once (`workflow-instruction.md` §2.1) |
 | Status | built 2026-12-27; no card started; waits for the operator's go |
@@ -45,7 +45,7 @@ testing."* Start at `HANDOFF.md`.
 | `technical-design.md` | the totals check, the attack lines, the Load list, the speed work |
 | `technical-requirements.md` | prerequisites, test lanes, requirements R-1 to R-13 |
 | `epic-breakdown.md` | parallel and serial map with card ids, shared files and their order, the cards |
-| `risks-and-open-questions.md` | risks, rulings Q-1 to Q-8, file partitions |
+| `risks-and-open-questions.md` | risks, rulings Q-1 to Q-7 (Q-8 closed), file partitions |
 | `acceptance-and-verification.md` | per-card acceptance and the package gates |
 | `content-unit-inventory.md` | what the package counts, and the baselines |
 | `workflow-instruction.md` | preflight, dispatch prefix, per-card procedure, receipt, closure |

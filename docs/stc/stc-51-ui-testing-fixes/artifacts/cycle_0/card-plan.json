@@ -33,7 +33,7 @@
           ],
           "tests_first": "In pcg_import_parity.rs: a temp samples folder with two .pcg files and one parity/<stem>.txt; the selection returns both, names the one without an export as a failure, and an unlisted operator difference fails through verdict(). In pcg_import_parity_desktop.rs: an export with only WEAPON.0.TOTALHIT=+20/+15/+10 yields <line>.attack.0..2; a row marked fixable is counted open and does not explain its difference.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity -- --nocapture",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_operator_file -- --nocapture",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop -- --nocapture"
@@ -52,7 +52,7 @@
             "item 4",
             "item 5"
           ],
-          "criterion": "PCGen's export of each operator sample holds the skill points left and the language list. The desktop gate compares the skill points left with the number the Skills panel computes (available minus spent), and the root gate compares the language list with the imported bio languages. A field is compared only where the export holds its key, so the committed exports and values files are not re-made.",
+          "criterion": "PCGen's export of each operator sample holds the skill points left and the language list. The desktop gate compares the skill points left with Codex's total minus the saved ranks, from values the desktop crate already holds (skill_point_total in character_ledger.rs, minus the sum of the saved skill ranks), with no new field, and the root gate compares the language list with the imported bio languages. A field is compared only where the export holds its key, so the committed exports and values files are not re-made.",
           "owned_files": [
             "scripts/oracle_harness/pcg_import_parity/pcg-gear.txt.ftl",
             "crates/codex-ingest/tests/pcg_import_parity.rs",
@@ -61,11 +61,12 @@
           "read_files": [
             "scripts/oracle_harness/sheet-totals.txt.ftl",
             "scripts/oracle_harness/make_build_characters.py",
-            "apps/desktop/src/characterHub/skillsModel.ts"
+            "apps/desktop/src/characterHub/skillsModel.ts",
+            "apps/desktop/src-tauri/src/character_ledger.rs"
           ],
           "tests_first": "pcgen_view unit tests in both gate files that read `pcg.skillpoints.unused=` and `pcg.languages=` lines into fields, a compare test where the two sides differ, and one where an export without the keys makes no row.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop"
           ],
@@ -75,7 +76,7 @@
           "parallel": "yes-after-E0.1",
           "tier": "opus",
           "size": "medium",
-          "notes": "PCGen tokens (scout, proven by reading the pinned source): SKILLPOINTS.UNUSED and LANGUAGES. Not looked up: which engine value the desktop gate reads for the points left; the panel computes it in TypeScript (CharacterSheet.tsx:486-489, skillsModel.ts:235-277), so the first step is to find or add the one Rust value both read. Re-exporting the 55 committed characters is a long run and is not done (AGENTS.md rule 10)."
+          "notes": "PCGen tokens (scout, proven by reading the pinned source): SKILLPOINTS.UNUSED and LANGUAGES. The Skills panel computes the points left in TypeScript (CharacterSheet.tsx:486-489, skillsModel.ts:235-277); this card neither reads nor changes it. The gate reads the Rust total the level-up ledger already uses (`skill_point_total`, character_ledger.rs:648, crate-internal, so the desktop gate can call it) minus the saved ranks, and adds no DTO field. If that total and the panel's differ on a sample, that is a difference row for E1.4, not a change here. Re-exporting the 55 committed characters is a long run and is not done (AGENTS.md rule 10)."
         },
         {
           "id": "E0.3",
@@ -90,7 +91,7 @@
             "item 9",
             "answers 2026-12-27 (the two questions the lead closed)"
           ],
-          "criterion": "A receipt holds, for each operator sample, from a fresh PCGen export and a fresh Codex import on this host: Armor Class, hit points, Constitution, the three saves, skill points left (PCGen and Codex), every weapon's attack set and range, the language list, and every difference row with its mark; rows marked fixable are counted as open. It also holds the import log's three lists (kept as custom feats, eqmods kept as text, custom parts not applied), whether each imported weapon copy has combat.weapon_iterative_attack and combat.weapon_range_band rows, and the saved skillAllocations, custom grants and available/spent. Each figure carries its command. The open-row count per sample goes on the board.",
+          "criterion": "A receipt holds, for each operator sample, from a fresh PCGen export and a fresh Codex import on this host: Armor Class, hit points, Constitution, the three saves, skill points left (PCGen and Codex), every weapon's attack set and its range increment (Codex against the weapon's record: PCGen's export holds no range field, intake item 7 and 8 notes), the language list, and every difference row with its mark; rows marked fixable are counted as open. It also holds the import log's three lists (kept as custom feats, eqmods kept as text, custom parts not applied), whether each imported weapon copy has combat.weapon_iterative_attack and combat.weapon_range_band rows, and the saved skillAllocations, custom grants and available/spent. Each figure carries its command. The open-row count per sample goes on the board. Every open row that no card's criterion names gets a found card (workflow-instruction.md §2.6), one per group of rows with one cause, naming its rows and its sample; the receipt maps every open row to the card that closes it, so no open row is without an owner when E1 starts.",
           "owned_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md (new)"
           ],
@@ -126,7 +127,7 @@
             "CODEX-411",
             "CODEX-412"
           ],
-          "criterion": "A screen-test run prints, for each sheet tab and each Abilities sub-tab, on a committed character and the default character (and, on this host only, on both operator samples read from a path in an environment variable), the milliseconds from the tab click to the settled screen and the milliseconds of each backend command inside it. An ignored release-profile test prints the engine time of each tab's command on the same committed character. Both outputs are in a receipt with the commands that produced them. The receipt says which share is engine, which is command transport and which is screen.",
+          "criterion": "A screen-test run prints, for each sheet tab and each Abilities sub-tab, on a committed character, the default character and a heavy committed multiclass character (and, on this host only, on both operator samples read from a path in an environment variable), the milliseconds from the tab click to the settled screen and the milliseconds of each backend command inside it. An ignored release-profile test prints the engine time of each tab's command on the same committed character. Both outputs are in a receipt with the commands that produced them. The receipt says which share is engine, which is command transport and which is screen.",
           "owned_files": [
             "apps/desktop/src/testSupport/uiProbe.ts",
             "apps/desktop/scripts/ui-smoke/run.mjs",
@@ -149,9 +150,9 @@
           ],
           "tests_first": "lib/tabTiming.test.mjs: synthetic probe snapshots with command records check the settle rule (tab selected, no command pending, no Loading text) and the split (total, command time, remainder).",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "the node test command affected_tests.py prints for lib/tabTiming.test.mjs and uiSmokeSpecSchema.test.ts",
-            "node scripts/ui-smoke/run.mjs --spec tab-timing.json (from apps/desktop; the timing rows only)",
+            "RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e0-4 node scripts/ui-smoke/run.mjs --spec tab-timing.json --out $HOME/smoke-stc51-e0-4' (the timing rows only; RUN_TESTS_GUESTS= keeps the operator-sample rows on this host)",
             "scripts/run_tests.sh -- cargo test --release --locked --manifest-path apps/desktop/src-tauri/Cargo.toml tab_command_timing -- --ignored --nocapture",
             "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
           ],
@@ -159,7 +160,7 @@
           "parallel": "yes-always",
           "tier": "opus",
           "size": "medium",
-          "notes": "The timing rows live in their own spec file, so this card does not own spec.json; run.mjs gets a --spec argument (SPEC_PATH is fixed at run.mjs:66 today). The screen tests run a dev build at opt-level 2 (run.mjs:1085-1089) and the probe resolves about 150 ms, so the receipt states both and promises no number for the operator's alpha. The operator samples stay outside the repo: no committed row holds their path. main.rs gets one `mod` line."
+          "notes": "The timing rows live in their own spec file, so this card does not own spec.json; run.mjs gets a --spec argument (SPEC_PATH is fixed at run.mjs:66 today). The screen tests run a dev build at opt-level 2 (run.mjs:1085-1089) and the probe resolves about 150 ms, so the receipt states both and promises no number for the operator's alpha. The operator samples stay outside the repo: no committed row holds their path. main.rs gets one `mod` line. The heavy character is the slower to load of the rogue fixture (19 levels, 2 classes) and the oracle fixture (13 levels, 3 classes, a caster), by `for f in tests/fixtures/pcg_characters/*/*.pcg; do awk -F'|' -v f=\"$f\" '/^CLASS:/{for(i=1;i<=NF;i++) if($i ~ /^LEVEL:/){split($i,a,\":\"); s+=a[2]} c++} END{if(c>1) print s, c, f}' \"$f\"; done | sort -rn | head -4`; the receipt names it and E7.7 uses it."
         }
       ]
     },
@@ -187,7 +188,7 @@
           ],
           "tests_first": "In fixtures_tests.rs: a customised line whose CUSTOMIZATION repeats the record's own EQMOD list (`Material ~ Steel.Special Ability ~ +3 ~ Armor.Special Ability ~ Enhancement Cost&pipe;13100` on Celestial Armor) converts with empty applied modifiers and no eqmod note; the `+1 mithral chain shirt` case still holds its +1.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity -- --nocapture (operator-1 reads Armor Class 26; the row leaves its open-work list)"
           ],
           "depends_on": [
@@ -223,7 +224,7 @@
           ],
           "tests_first": "In the new pcg_import_stock_parts.rs, from inline .pcg text: a_template_line_with_a_package_record_or_a_bookkeeping_name_makes_no_record; a_trait_keyed_trait_tilde_name_is_the_selected_trait_with_its_skill_pick; a_favored_class_line_saves_the_choice_and_placeholders_make_no_record; a_charged_item_eqmod_is_a_property_line.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_stock_parts",
             "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_notes",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_operator_file -- --nocapture",
@@ -261,7 +262,7 @@
           ],
           "tests_first": "In pcg_import_stock_parts.rs: gm_award_lines_are_misc_picks_once_per_time_taken: `+1 CON Score Bonus|APPLIEDTO:,` gives two picks of the gm_awards pool and no custom feat, and the engine input reads Constitution +2; `+1 Skill Rank|APPLIEDTO:Diplomacy,Bluff` gives a rank each; `+1 Bonus Feat` gives one feat slot; `Add Language|APPLIEDTO:Elven` with Elven on the LANGUAGE line makes no record.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_stock_parts",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (operator-2: CON 18, HP 126, Fortitude 9)",
             "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
@@ -298,7 +299,7 @@
           ],
           "tests_first": "Written after the proof names the input that leaks: a test of that input in its own module (skillsModel.test.ts for the budget; pcg_import_stock_parts.rs for the rank list or a grant).",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture"
           ],
           "depends_on": [
@@ -339,7 +340,7 @@
           ],
           "tests_first": "In weaponsTabModel.test.ts: verifiesTheAttackCellHoldsEveryAttackOfTheFullAttack and verifiesEachBandPrintsItsDistanceAndItsOwnValue. In attackPanelModel.test.ts: the Melee tile reads the baseline iterative attack rows joined by '/'.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "the frontend test command affected_tests.py prints for weaponsTabModel.test.ts and attackPanelModel.test.ts",
             "npm run typecheck (apps/desktop)"
           ],
@@ -350,7 +351,7 @@
           "parallel": "yes-after-E7.2",
           "tier": "sonnet",
           "size": "medium",
-          "notes": "Proven: the engine computes every attack (iterative_attack_rows) and the tab already prints it as a small 'Full attack:' line; the Attack cell shows the first value only (weaponsTabModel.ts:213). A GUESS still open: whether an imported copy lacks its iterative rows. First step: read the E0.3 receipt; if the imported copies have no such rows the cause is in the hub or the import, outside these files, and the card stops and names it. Defaults the intake left to the package: a band carries the first attack's value; every band of the weapon is listed and the list wraps (a projectile weapon has 10). The screen-test row that expects the old words (sheet-weapons-rifle-attacks-and-range-bands) is changed by E8.1, which owns spec.json. Third in the CharacterSheet.tsx order."
+          "notes": "Proven: the engine computes every attack (iterative_attack_rows) and the tab already prints it as a small 'Full attack:' line; the Attack cell shows the first value only (weaponsTabModel.ts:213). A GUESS still open: whether an imported copy lacks its iterative rows. First step: read the E0.3 receipt; if the imported copies have no such rows the cause is in the hub or the import, outside these files, and the card stops and names it. Defaults the intake left to the package: a band carries the first attack's value; every band of the weapon is listed and the list wraps (a projectile weapon has 10). The screen-test row that expects the old words (sheet-weapons-rifle-attacks-and-range-bands) is changed by E8.1, which owns spec.json. Range is checked against the weapon record's range increment (E0.3), not against PCGen, whose export holds no range field. Third in the CharacterSheet.tsx order."
         },
         {
           "id": "E2.2",
@@ -364,7 +365,12 @@
             "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
             "src/rules_core/pilot_compute_corpus.rs",
             "src/rules_core/feat_effects.rs",
-            "docs/stc/stc-51-ui-testing-fixes/decisions.md (new at package build)"
+            "docs/stc/stc-51-ui-testing-fixes/decisions.md (new at package build)",
+            "crates/codex-ingest/tests/weapon_strength_damage_modifier.rs",
+            "crates/codex-ingest/tests/weapon_damage_golden_fixture.rs",
+            "crates/codex-ingest/tests/rules_core_damage_total_via_converter.rs",
+            "crates/codex-ingest/tests/fighter_level1_printed_sheet_end_to_end.rs",
+            "crates/codex-ingest/tests/weapon_critical_threat_range.rs"
           ],
           "read_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/scout/attack-lines.md",
@@ -375,15 +381,16 @@
           ],
           "tests_first": "In damage_total.rs tests: an_estoc_is_two_handed_without_the_exotic_pick_and_one_handed_with_it (TwoHanded and x1.5, then OneHanded and x1 with choice:exotic_weapon_proficiency_target = weapon:Estoc); slashing_grace_on_an_estoc_adds_dexterity_only_with_the_exotic_pick.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test rules_core_damage_total_via_converter",
-            "the damage_total and pilot_compute_corpus unit tests affected_tests.py prints"
+            "the damage_total and pilot_compute_corpus unit tests affected_tests.py prints",
+            "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test weapon_strength_damage_modifier --test weapon_damage_golden_fixture --test fighter_level1_printed_sheet_end_to_end --test weapon_critical_threat_range"
           ],
           "depends_on": [],
           "parallel": "yes-always",
           "tier": "opus",
           "size": "large",
-          "notes": "Proven: no engine code reads the wield-category chain, and the variable that switches the estoc has no contributions (PCGen sets it in an Internal line the corpus lacks). Likely: the same gap covers the bastard sword, katana and dwarven waraxe (18 records by the scout's hand count; recount with a walk of data/corpus/*/equipment for chains on *ExoticUse). Two rulings shape this card and are not decided here: whether the generic rule may move those other weapons, and whether Weapon Finesse and Swashbuckler Finesse leave an estoc held without the pick (Codex is too generous today; see rulings_needed). The Slashing Grace entry of the damage rules already matches by target name, so the Dexterity half may need no engine change, only its proof. The named Codex rule (Slashing Grace takes the estoc only with the exotic pick; operator, 2026-12-27) is written into the package decisions file by this card. resolve_str_damage_modifier takes no character today: its signature changes at its call sites. Owns its rules_core files alone until E7.5."
+          "notes": "Proven: no engine code reads the wield-category chain, and the variable that switches the estoc has no contributions (PCGen sets it in an Internal line the corpus lacks). Likely: the same gap covers the bastard sword, katana and dwarven waraxe (18 records by the scout's hand count; recount with a walk of data/corpus/*/equipment for chains on *ExoticUse). Two rulings shape this card and are not decided here: whether the generic rule may move those other weapons, and whether Weapon Finesse and Swashbuckler Finesse leave an estoc held without the pick (Codex is too generous today; see rulings_needed). The Slashing Grace entry of the damage rules already matches by target name, so the Dexterity half may need no engine change, only its proof. The named Codex rule (Slashing Grace takes the estoc only with the exotic pick; operator, 2026-12-27) is written into the package decisions file by this card. resolve_str_damage_modifier takes no character today: its signature changes at its call sites, which are damage_total.rs and the five codex-ingest test files owned here (`grep -rln resolve_str_damage_modifier --include=*.rs src crates apps` lists 6 files). Owns its rules_core files alone until E7.5."
         },
         {
           "id": "E2.3",
@@ -391,7 +398,7 @@
           "items": [
             "item 10"
           ],
-          "criterion": "Taking Exotic Weapon Proficiency on the sheet or at level-up forces a weapon pick from the exotic weapons of the loaded books, and Estoc is in the list. Slashing Grace's list holds Estoc only for a character with Exotic Weapon Proficiency (Estoc). The save refuses a chooser feat with no target, and a target that is not on that feat's list. On a character with both picks and an estoc in hand, the Weapons tab reads Dexterity on the estoc's damage.",
+          "criterion": "Taking Exotic Weapon Proficiency at character creation, on the sheet or at level-up forces a weapon pick from the exotic weapons of the loaded books, and Estoc is in the list. Slashing Grace's list holds Estoc only for a character with Exotic Weapon Proficiency (Estoc). The save refuses a chooser feat with no target, and a target that is not on that feat's list, on every path, creation included. On a character with both picks and an estoc in hand, the Weapons tab reads Dexterity on the estoc's damage.",
           "owned_files": [
             "apps/desktop/src-tauri/src/feat_catalog.rs",
             "apps/desktop/src-tauri/src/main.rs",
@@ -402,7 +409,10 @@
             "apps/desktop/src/characterHub/featTargetOptions.test.ts",
             "apps/desktop/src/characterHub/CharacterSheet.tsx",
             "docs/testing/test-inventory.tsv",
-            "docs/testing/test-inventory.md"
+            "docs/testing/test-inventory.md",
+            "apps/desktop/src/characterHub/CreateCharacterForm.tsx",
+            "apps/desktop/src/boundary/addFeatSelection.ts",
+            "apps/desktop/src/boundary/addFeatSelection.test.ts"
           ],
           "read_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/scout/attack-lines.md",
@@ -410,9 +420,9 @@
             "data/rules_tables/crb/weapon_tables/WEAPON_TABLE.json",
             "scripts/pcgen-oracle-pin.env"
           ],
-          "tests_first": "In feat_catalog.rs tests: the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon; the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick. In character_hub.rs tests: a_chooser_feat_with_no_target_is_refused.",
+          "tests_first": "In feat_catalog.rs tests: the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon; the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick. In character_hub.rs tests: a_chooser_feat_with_no_target_is_refused, and the same on the create path.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml feat_catalog",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml add_feat_selection",
             "the frontend test command affected_tests.py prints for featTargetOptions.test.ts",
@@ -427,7 +437,7 @@
           "parallel": "no",
           "tier": "opus",
           "size": "large",
-          "notes": "Proven: every weapon feat offers the same 106 core-table rows, Estoc is not among them, the level-up pick saves a chooser feat with no target, and the backend guard accepts it (feat_catalog.rs:1373; CharacterSheet.tsx:3045-3077; character_hub.rs:6104). So the intake's 'if it is in there already' does not hold. The list becomes per feat and per character: a command with arguments, registered in main.rs. Not looked up: where the per-feat list rule comes from (PCGen's CHOOSE lines are not in the Codex feat records); settle it first, re-read at conversion or a Codex table. Weapon Focus needs the same wider list (it is Slashing Grace's prerequisite). The import already carries APPLIEDTO into the pick. Last in the CharacterSheet.tsx order; second in the character_hub.rs order; fourth in the main.rs order."
+          "notes": "Proven: every weapon feat offers the same 106 core-table rows, Estoc is not among them, the level-up pick saves a chooser feat with no target, and the backend guard accepts it (feat_catalog.rs:1373; CharacterSheet.tsx:3045-3077; character_hub.rs:6104). So the intake's 'if it is in there already' does not hold. The list becomes per feat and per character: a command with arguments, registered in main.rs. Not looked up: where the per-feat list rule comes from (PCGen's CHOOSE lines are not in the Codex feat records); settle it first, re-read at conversion or a Codex table. Weapon Focus needs the same wider list (it is Slashing Grace's prerequisite). The import already carries APPLIEDTO into the pick. Creation saves every feat with no target today (CreateCharacterForm.tsx:886) and its help text sends weapon targets to the sheet (:1305): the create screen gets the same forced pick. The boundary doc of addFeatSelection.ts (lines 25-26) calls an untargeted chooser feat legitimate; it changes with the guard. Last in the CharacterSheet.tsx order; second in the character_hub.rs order; fourth in the main.rs order."
         }
       ]
     },
@@ -450,7 +460,9 @@
             "apps/desktop/src-tauri/src/packs/character.rs",
             "apps/desktop/src-tauri/src/main.rs",
             "apps/desktop/src/packs/build/packCharacterList.ts",
-            "apps/desktop/src/packs/build/packCharacterList.test.ts"
+            "apps/desktop/src/packs/build/packCharacterList.test.ts",
+            "docs/testing/test-inventory.tsv",
+            "docs/testing/test-inventory.md"
           ],
           "read_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/scout/pack-list-and-waiting-cards.md",
@@ -460,7 +472,7 @@
           ],
           "tests_first": "In packCharacterList.test.ts: one function merges core rows and pack rows into one newest-first list keyed by kind and id. In packs/character.rs tests: delete removes the character's file, the id no longer lists, and an id that is not a character id is refused.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml packs::character",
             "the frontend test command affected_tests.py prints for LoadCharacterScreen.test.ts and packCharacterList.test.ts",
             "npm run typecheck (apps/desktop)",
@@ -495,7 +507,7 @@
           ],
           "tests_first": "In packs/character.rs tests: clone makes a new id with the label '<label> (Copy)' and the same choices; export then import gives a fresh id with equal choices and rows; import of a core export file returns 'not a pack character', not an error.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml packs::character",
             "the frontend test command affected_tests.py prints for LoadCharacterScreen.test.ts",
             "npm run typecheck (apps/desktop)"
@@ -564,7 +576,7 @@
           ],
           "tests_first": "LanguagesField.test.ts (static render): a wrapping text area labelled Languages holds the whole list; no 'bonus language slot' text; CharacterSheet.tsx uses the field in the Skills panel and in the Biography branch.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "the frontend test command affected_tests.py prints for LanguagesField.test.ts and characterBio.test.ts",
             "npm run typecheck (apps/desktop)",
             "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
@@ -603,7 +615,7 @@
           ],
           "tests_first": "In print_pf_blocks.rs: print_pf_blocks_feats_print_text_when_the_rule_label_differs (a seed with 'Combat Expertise' and 'Point-Blank Shot' pushed into its feats; each row carries the feat's text). A new assertion in print_pf_blocks_skills_print_every_panel_row_in_one_column: the Skills block holds no 'Total'.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_pf_blocks_feats",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_pf_blocks_skills"
           ],
@@ -636,7 +648,7 @@
           ],
           "tests_first": "In print_pf_blocks.rs: a_base_attack_sixteen_character_prints_each_attack_set_inside_its_box (the look's metadata reports that the text fits; red today at 1.1 cm and 0.95 cm), and print_pf_blocks_weapons_print_each_band_as_distance_and_value.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_pf_blocks_weapons",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_golden"
           ],
@@ -673,7 +685,7 @@
           ],
           "tests_first": "In print_pf_blocks.rs: a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons (a carried dagger); rewrite print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed to the new split.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_pf_blocks",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_golden",
             "the frontend test command affected_tests.py prints for sheetLayout.test.ts"
@@ -711,7 +723,7 @@
           ],
           "tests_first": "In print_pf_blocks.rs: rewrite print_pf_blocks_languages_print_a_comma_list_and_write_in_lines and print_pf_blocks_seven_languages_print_whole_under_the_portrait to ask for the Bio box, assert the list on the Bio page and its absence from page 1 (red today: layout/pf1e.rs:27).",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_pf_blocks_languages",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_golden",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_proof"
@@ -759,7 +771,7 @@
           ],
           "tests_first": "In EquipmentCatalogScreen.test.ts, SpellCatalogScreen.test.ts and manageItems.test.ts: every code or variant the corpus serves has a label that differs from the code (replacing the 'defines exactly the served books' pins). In test_book_registry.py: the new label blocks render from the book's `campaign` field and --check flags a stale block.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "python3 scripts/book_registry.py --check",
             "the python test command affected_tests.py prints for scripts/tests/test_book_registry.py",
             "the frontend test command affected_tests.py prints for the three screen tests",
@@ -769,7 +781,7 @@
           "parallel": "yes-always",
           "tier": "sonnet",
           "size": "medium",
-          "notes": "Counts to re-derive at start (scout): `jq -r '.registry.equipment_catalog_book[]?.code' data/corpus/*/book.json | sort -u | wc -l` expected about 132; the same with spell_catalog_known_book about 88; rule_set_variant about 139. The card names 3 label surfaces and there are 5. The spell screen's filter buttons come from a 10-code list, so most served spell books cannot be filtered: the filter must come from the books served. Titles with an apostrophe need double-quoted strings. The generated file holds only data, so it adds no test file. No other card owns these files."
+          "notes": "Counts to re-derive at start (scout): `jq -r '.registry.equipment_catalog_book[]?.code' data/corpus/*/book.json | sort -u | wc -l` expected about 132; the same with spell_catalog_known_book about 88; rule_set_variant about 139, keyed on `.variant`, not `.code` (`jq -r '.registry.rule_set_variant[]?.variant' data/corpus/*/book.json | sort -u | wc -l`; with `.code` it prints 1). The card names 3 label surfaces and there are 5. The spell screen's filter buttons come from a 10-code list, so most served spell books cannot be filtered: the filter must come from the books served. Titles with an apostrophe need double-quoted strings. The generated file holds only data, so it adds no test file. No other card owns these files."
         },
         {
           "id": "E6.2",
@@ -791,7 +803,7 @@
           ],
           "tests_first": "In encumbrance.rs tests: a_gauntlet_beside_a_worn_magic_full_plate_weighs_nothing (the suit resolved as the fighter's import makes it). In pcg_import_parity.rs: over the fighter fixture, with the worn suit's state kept, the gauntlet weight reads 0, so the ruled row turns stale and is removed.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity",
             "the encumbrance unit tests affected_tests.py prints"
           ],
@@ -830,7 +842,7 @@
           ],
           "tests_first": "In packs/form.rs tests: fill_with_a_marks_entry_draws_that_many_marks_at_its_position_and_changes_no_field. In codex-pack tests: a_mark_off_the_page_and_a_mark_on_a_missing_page_are_refused.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked -p codex-pack",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml packs::form",
             "the python test command affected_tests.py prints for test_pack_example.py and test_pack_sheet_layout.py"
@@ -864,7 +876,7 @@
           ],
           "tests_first": "In rest.rs tests: the_rest_text_from_the_saved_file_equals_the_rest_text_from_a_full_load, for a wizard 5 / rogue 1 elf, a Starfinder character and one with a custom rest text.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print::blocks::rest"
           ],
           "depends_on": [
@@ -896,7 +908,7 @@
           ],
           "tests_first": "In characterSheetRefresh.test.ts: one pure helper builds the engine records from a loaded detail; the mount does not reload when the detail it was handed belongs to the same character and holds engine records; a gear write asks for one reload.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "the frontend test command affected_tests.py prints for characterSheetRefresh.test.ts",
             "npm run typecheck (apps/desktop)"
           ],
@@ -934,7 +946,7 @@
           ],
           "tests_first": "catalogOnce.test.ts: two calls with the same arguments resolve from one loader call; a rejected load is tried again on the next call; different arguments are separate entries.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "the frontend test command affected_tests.py prints for catalogOnce.test.ts, listSpells.test.ts and listFeats.test.ts",
             "npm run typecheck (apps/desktop)",
             "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
@@ -978,7 +990,7 @@
           ],
           "tests_first": "tests/commands_off_main_thread.rs: reads the named source files and fails naming each listed command that is not marked async (red today: the sheet load is sync at character_hub.rs:3047).",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --test commands_off_main_thread",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --test every_character_root_writer_mirrors",
             "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
@@ -1017,7 +1029,7 @@
           ],
           "tests_first": "In sheet_rule.rs tests: one_compute_builds_the_held_set_once (a test-only build counter on a multiclass caster seed; red today).",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "RUN_TESTS_WIDE_REASON='sheet_rule.rs is read by most engine tests' scripts/run_tests.sh (the full set once, if affected_tests.py says FULL)",
             "scripts/run_tests.sh -- cargo test --release --locked --manifest-path apps/desktop/src-tauri/Cargo.toml tab_command_timing -- --ignored --nocapture"
           ],
@@ -1057,8 +1069,8 @@
           ],
           "tests_first": "In sheet_compute_cache.rs tests: a_second_load_of_an_unchanged_character_runs_no_compute; a_write_makes_the_next_load_compute; an_outside_edit_of_the_save_makes_the_next_load_compute.",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
-            "node scripts/ui-smoke/run.mjs --spec tab-timing.json (from apps/desktop)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e7-6 node scripts/ui-smoke/run.mjs --spec tab-timing.json --out $HOME/smoke-stc51-e7-6' (the timing rows)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml sheet_compute_cache",
             "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
           ],
@@ -1082,7 +1094,7 @@
             "item 11",
             "answer 3"
           ],
-          "criterion": "The package's check runs the timing rows for every sheet tab and Abilities sub-tab on a committed character and the default character, each with a limit of 1000 ms from click to settled screen, and fails a row over the limit. The off-main-thread test and the load-once test run in the PR check. The receipt names the run, its numbers and the build it ran on, and states that the operator's reading on the alpha is the acceptance of item 11.",
+          "criterion": "The package's check runs the timing rows for every sheet tab and Abilities sub-tab on a committed character, the default character and E0.4's heavy committed multiclass character, with a limit of 1000 ms from click to settled screen that every one of N clicks after the load must meet (the worst click decides, not the best), and fails a row over the limit. The off-main-thread test and the load-once test run in the PR check. The receipt names the run, its numbers and the build it ran on, and states that the operator's reading on the alpha is the acceptance of item 11.",
           "owned_files": [
             "apps/desktop/scripts/ui-smoke/tab-timing.json",
             "apps/desktop/scripts/ui-smoke/run.mjs",
@@ -1096,11 +1108,11 @@
             "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/tab-switch-receipt.md",
             ".github/workflows/pr-tests.yml"
           ],
-          "tests_first": "In lib/tabTiming.test.mjs: a_row_over_its_limit_fails_and_a_row_under_it_passes (the limit takes the best of N clicks, N stated in the spec).",
+          "tests_first": "In lib/tabTiming.test.mjs: a_row_over_its_limit_fails_and_a_row_under_it_passes (the worst of N clicks decides, N stated in the spec: one slow click fails the row).",
           "tests_run": [
-            "python3 scripts/affected_tests.py --base tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "the node test command affected_tests.py prints for lib/tabTiming.test.mjs and uiSmokeSpecSchema.test.ts",
-            "node scripts/ui-smoke/run.mjs --spec tab-timing.json (from apps/desktop)"
+            "scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e7-7 node scripts/ui-smoke/run.mjs --spec tab-timing.json --out $HOME/smoke-stc51-e7-7' (the timing rows)"
           ],
           "depends_on": [
             "E7.1",
@@ -1145,7 +1157,7 @@
           ],
           "tests_first": "The new and changed rows, run alone with --only against the head before the fixes where a guest is free: each must fail there for its stated reason.",
           "tests_run": [
-            "node scripts/ui-smoke/run.mjs (from apps/desktop; the whole set once, on the final code state)",
+            "scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e8-1 node scripts/ui-smoke/run.mjs --out $HOME/smoke-stc51-e8-1' (the whole set once, on the final code state)",
             "the test command affected_tests.py prints for uiSmokeSpecSchema.test.ts"
           ],
           "depends_on": [
@@ -1173,23 +1185,39 @@
             "CODEX-135",
             "ruling 1"
           ],
-          "criterion": "docs/architecture/desktop-app.md, rule-packs.md and persistence.md describe the one Load list, the pack commands and the form marks as built; the package's progress, decisions and release notes are complete; each figure carries its command; brief_check reports no path that does not exist in the pages this card wrote.",
+          "criterion": "docs/architecture/desktop-app.md, rule-packs.md and persistence.md describe the one Load list, the pack commands and the form marks as built; the package's progress, decisions and release notes are complete; each figure carries its command; brief_check reports no path that does not exist in the pages this card wrote. The version surfaces read 0.51.0, the build workflow stamps 0.51.<run number>, and docs/stc/current-release.json reads tranche 51 and points at this package's release notes (D-9; the STC-50 move is the model: `git show --stat 21a12009220`). If origin/develop already holds a higher version, the higher one stays.",
           "owned_files": [
             "docs/architecture/desktop-app.md",
             "docs/architecture/rule-packs.md",
             "docs/architecture/persistence.md",
             "docs/stc/stc-51-ui-testing-fixes/progress.md (made at package build)",
             "docs/stc/stc-51-ui-testing-fixes/release-notes.md (made at package build)",
-            "docs/stc/stc-51-ui-testing-fixes/HANDOFF.md (made at package build)"
+            "docs/stc/stc-51-ui-testing-fixes/HANDOFF.md (made at package build)",
+            ".github/workflows/publish-tester-release.yml",
+            "apps/desktop/package.json",
+            "apps/desktop/package-lock.json",
+            "apps/desktop/src-tauri/Cargo.toml",
+            "apps/desktop/src-tauri/Cargo.lock",
+            "apps/desktop/src-tauri/tauri.conf.json",
+            "apps/desktop/src/release/buildVersionTriple.test.ts",
+            "apps/desktop/src/operatorTriage/buildOperatorTriageDraft.test.ts",
+            "apps/desktop/src/testSupport/makeSurface.ts",
+            "apps/desktop/src/testerWorkbench/feedback/bug/composeBugReport.test.ts",
+            "apps/desktop/src/testerWorkbench/feedback/enhancement/composeEnhancementRequest.test.ts",
+            "apps/desktop/src/testerWorkbench/feedback/evidence/captureFeedbackEvidence.test.ts",
+            "apps/desktop/src/testerWorkbench/loadTesterWorkbenchSurface.test.ts",
+            "apps/desktop/src/testerWorkbench/status/createWorkbenchStatus.test.ts",
+            "docs/stc/current-release.json"
           ],
           "read_files": [
             "docs/stc/stc-51-ui-testing-fixes/pack-differences.md",
             "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
             "docs/stc/stc-51-ui-testing-fixes/artifacts/E7/tab-switch-guard.md"
           ],
-          "tests_first": "No code test. The check: python3 scripts/brief_check.py on each page written.",
+          "tests_first": "For the version: buildVersionTriple.test.ts asserts the 0.51. prefix first and fails, then the version files move; the other owned test files change only their build label. For the docs: python3 scripts/brief_check.py on each page written.",
           "tests_run": [
-            "python3 scripts/brief_check.py <each page written>"
+            "python3 scripts/brief_check.py <each page written>",
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; Cargo.toml and Cargo.lock change only their version line, so an exit 3 goes to the lead, prefix step 7)"
           ],
           "depends_on": [
             "E8.1"
@@ -1197,7 +1225,7 @@
           "parallel": "yes-after-E8.1",
           "tier": "sonnet",
           "size": "small",
-          "notes": "Docs only: no long run follows it (AGENTS.md rule 10). docs/architecture/pcg-import.md is not here: the import cards change it with the code, because a test reads it."
+          "notes": "Docs, plus the version move of D-9: the picker's tests run for the version files; no long run follows it (AGENTS.md rule 10). docs/architecture/pcg-import.md is not here: the import cards change it with the code, because a test reads it."
         },
         {
           "id": "E8.3",
@@ -1233,7 +1261,7 @@
             "E8.2"
           ],
           "parallel": "no",
-          "tier": "haiku",
+          "tier": "sonnet",
           "size": "small",
           "notes": "No graph refresh (answer 6). No release check and no local full suite at closure (AGENTS.md rule 10): the PR check and the build are the gate. Never chain cleanup after a merge with `;`. Never commit on develop. A branch is deleted only when merged by content."
         }
