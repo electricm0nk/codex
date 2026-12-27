@@ -9,7 +9,12 @@ built yet. Open questions are marked **OPEN**.
 
 ## Rulings so far
 
-None yet.
+1. **All pack differences are fixed in STC-51 (operator, 2026-12-27: "2").** The lead asked: fix only what the
+   operator sees in testing (1), fix all pack differences in STC-51, also the parts not seen (2), or move all of it
+   to a later package (3). The operator picked 2. This agrees with STC-50 intake ruling 6 (operator, 2026-12-22):
+   *"I don't like the way other packs were treated differently from core in stc-49. We need them to all act as
+   indistinguishable from each other."* Item 1 below is the first visible part. The package build lists every place
+   where the code treats a pack apart from core (screens, engine, print path) before it sets the scope.
 
 ## Items found in UI testing
 
@@ -22,14 +27,10 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
-`apps/desktop/src/packs/build/PackBuildScreen.tsx`). This is one visible part of the STC-49 pack handling of **OPEN Q1**.
+`apps/desktop/src/packs/build/PackBuildScreen.tsx`). This is one visible part of the STC-49 pack handling (ruling 1).
 
 ## Open questions
 
-- **OPEN Q1. Is the STC-49 pack handling still STC-51 work?** STC-50 intake ruling 6 (operator, 2026-12-22): *"Do not
-  try to fix the stc-49 stuff right now - we will get to that in stc-51."* The STC-50 forward list repeats it
-  (`docs/stc/stc-50-remaining-pf-books-in-lanes/forward-scope-register.md`, Excluded). The goal above does not name it.
-  Lead's pick: it moves to a later package, and STC-51 stays a fix package. The operator decides.
 - **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
   (`gh release list --limit 3`). Each item then names the build it was seen on.
 - **OPEN Q3. Do the waiting cards below join STC-51?** Lead's pick: only those a user sees on a screen or on the
