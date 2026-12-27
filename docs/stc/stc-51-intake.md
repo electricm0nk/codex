@@ -43,6 +43,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 6 | Character sheet, Skills panel, Languages line | The languages are on one line and the line is too long to show in full. First sample: Common, Druidic, Giant, Gnome, Sylvan. | The whole list is readable (it wraps, or the field grows). | none yet |
 | 7 | Character sheet, attack lines | A ranged weapon's attack line does not show its range bands. Seen on the second sample's cane sword pistol; the operator names the first sample's ranged weapon too. | *"The attack should show the range bands. This is true of all ranged weapons."* | none yet |
 | 8 | Character sheet, attack lines, after a PCGen import | The second sample has several attacks by level. PCGen shows +20/+15/+10 for its named sword. Codex shows +20 only (operator, 2026-12-27). | *"We need to ensure that all the attack values are present."* Every attack of the full attack shows, with the same values as PCGen. | none yet |
+| 9 | Character sheet, hit points, after a PCGen import | The second sample has 115 hit points in Codex. | 126, as in PCGen. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -165,6 +166,25 @@ Item 7 and 8 notes (lead, 2026-12-27):
 - **Item 8, the first number matches.** Codex shows +20 and PCGen's first value is +20. So the attack total is
   right and the later attacks (+15, +10) are not shown. The same check is owed for the other weapons of both
   samples.
+
+Item 9 note (lead, 2026-12-27):
+
+- PCGen's export agrees with the operator: `grep -a -n -E '^(HP|STAT\.2\.)' ~/workspace/outbox/codex/samples/parity/<sample>.txt`
+  gives `HP=126` and Constitution 18 (modifier +4).
+- By hand count from the file: the hit point rolls of the 11 levels sum to 82
+  (`grep -a '^CLASSABILITIESLEVEL' <file> | grep -a -o 'HITPOINTS:[0-9]*' | awk -F: '{s+=$2} END{print s}'`).
+  82 + 11 levels x 4 = 126. 82 + 11 x 3 = 115. So Codex has every roll and a Constitution modifier of +3: a
+  Constitution of 16 where PCGen has 18.
+- **Where the 2 points of Constitution go is a guess, not looked up.** The file's own line is `STAT:CON|SCORE:14`.
+  It also holds `ABILITY:GM Awards ... KEY:+1 CON Score Bonus|APPLIEDTO:,`: a stock PCGen award, and the comma in
+  `APPLIEDTO:,` reads as taken twice, which is +2. If the import keeps that line as text (item 3), the 2 points are
+  lost. This would be the first proof that a line "kept as a custom feat" changes a number.
+- The same sample holds three more awards of that kind (`grep -a '^ABILITY:GM Awards' <file>`): a bonus feat, three
+  skill ranks (Diplomacy, Bluff, Knowledge (Planes)) and three languages. Each can move a total the same way.
+- This sample has a PCGen export, so the totals check did read it. Why a hit point difference of 11 passed that
+  check is owed: either the row is one of the accepted ones
+  (`grep -c . ~/workspace/outbox/codex/samples/parity/explained_desktop.tsv`), or the check does not compare hit
+  points. The package finds out which before it trusts the check for ruling 2.
 
 ## Open questions
 
