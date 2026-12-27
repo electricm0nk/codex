@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Barbarian ~ Primal Champion",
+    "name": "Primal Champion",
+    "description": "At 20th level, you embody the power of the wilds. Your Strength and Constitution scores increase by 4. Your maximum for those scores is now 24.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barbarian ~ Primal Champion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barbarian Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, you embody the power of the wilds. Your Strength and Constitution scores increase by 4. Your maximum for those scores is now 24."
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MaxStatCon|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MaxStatStr|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 99,
+    "record_key": "Barbarian ~ Primal Champion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

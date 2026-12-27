@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Life Domain ~ Supreme Healing",
+    "name": "Supreme Healing",
+    "description": "Starting at 17th level, when you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Life Domain ~ Supreme Healing"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 17th level, when you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 485,
+    "record_key": "Life Domain ~ Supreme Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

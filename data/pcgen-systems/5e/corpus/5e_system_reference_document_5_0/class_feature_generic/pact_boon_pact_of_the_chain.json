@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Pact Boon ~ Pact of the Chain",
+    "name": "Pact of the Chain",
+    "description": "You learn the find familiar spell and can cast it as a ritual. The spell doesn't count against your number of spells known. When you cast the spell, you can choose one of the normal forms for your familiar or one of the following special forms: imp, pseudodragon, quasit, or sprite. Additionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own. When you let your familiar attack, it does so with its reaction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact Boon ~ Pact of the Chain"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warlock Class Feature.Class Feature.SpecialQuality.Pact Boon"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Warlock|TIMES=ATWILL|Find Familiar(Pact of the Chain)"
+      },
+      {
+        "key": "DESC",
+        "value": "You learn the find familiar spell and can cast it as a ritual. The spell doesn't count against your number of spells known. When you cast the spell, you can choose one of the normal forms for your familiar or one of the following special forms: imp, pseudodragon, quasit, or sprite. Additionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own. When you let your familiar attack, it does so with its reaction."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 859,
+    "record_key": "Pact Boon ~ Pact of the Chain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

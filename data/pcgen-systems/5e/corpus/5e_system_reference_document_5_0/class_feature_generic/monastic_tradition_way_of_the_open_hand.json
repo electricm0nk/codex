@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Monastic Tradition ~ Way of the Open Hand",
+    "name": "Way of the Open Hand",
+    "description": "Monks of the Way of the Open Hand are the ultimate masters of martial arts combat, whether armed or unarmed. They learn techniques to push and trip their opponents, manipulate ki to heal damage to their bodies, and practice advanced meditation that can protect them from harm.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monastic Tradition ~ Way of the Open Hand"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.Class Feature.SpecialQuality.Monastic Tradition"
+      },
+      {
+        "key": "DESC",
+        "value": "Monks of the Way of the Open Hand are the ultimate masters of martial arts combat, whether armed or unarmed. They learn techniques to push and trip their opponents, manipulate ki to heal damage to their bodies, and practice advanced meditation that can protect them from harm."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Way of the Open Hand ~ Open Hand Technique|PRECLASS:1,Monk=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Way of the Open Hand ~ Wholeness of Body|PRECLASS:1,Monk=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Way of the Open Hand ~ Tranquility|PRECLASS:1,Monk=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Way of the Open Hand ~ Quivering Palm|PRECLASS:1,Monk=17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 609,
+    "record_key": "Monastic Tradition ~ Way of the Open Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

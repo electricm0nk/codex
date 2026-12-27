@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Clothes (Common/Dark)",
+    "name": "Clothes (Common/Dark)",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Clothes (Common)",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip.lst",
+      "line": 53
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip.lst",
+        "line": 189,
+        "raw_tokens": [
+          {
+            "key": "SPROP",
+            "value": "Includes hood"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Clothes (Common)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Clothing"
+      },
+      {
+        "key": "COST",
+        "value": "0.5"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SPROP",
+        "value": "Includes hood"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip.lst",
+    "sha256": "8bffdd15ff4865c42eb74d470499c8ec1fbf7b6d384f3e39721e3b6e59251b1a",
+    "line": 188,
+    "record_key": "Clothes (Common/Dark)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

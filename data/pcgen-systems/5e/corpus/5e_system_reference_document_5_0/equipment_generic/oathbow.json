@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Oathbow",
+    "name": "Oathbow",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Longbow",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 86
+    },
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Longbow"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Ranged.Manufactured.Weapon_Ranged.Piercing.Increment4.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow.Martial"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "150"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|4"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|150"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|600"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|150"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|600"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 25,
+    "record_key": "Oathbow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

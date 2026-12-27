@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Quasit",
+    "name": "Quasit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|120"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Racial Trait ~ Quasit"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Hit Die:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fiend"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Demon|Shapechanger"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "KIT",
+        "value": "2|CE|Default Creature ~ Quasit"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_races_monster.lst",
+    "sha256": "58e21a950ac097bc6529607f721b0fe00d35842ffdd7503bce2c5c94daf13883",
+    "line": 41,
+    "record_key": "Quasit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

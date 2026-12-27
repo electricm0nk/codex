@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Defender",
+    "name": "Defender",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Defender"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sword"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Defender|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Defender|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT,DAMAGE|3|TYPE=Bonus|PREABILITY:1,CATEGORY=Attunement,Defender"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT,DAMAGE|3|TYPE=Bonus|PREABILITY:1,CATEGORY=Attunement,Defender"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - You gain a +3 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the sword on each of your turns, you can transfer some or all of the sword's bonus to your Armor Class, instead of using the bonus on any attacks that turn. For example, you could reduce the bonus to your attack and damage rolls to +1 and gain a +2 bonus to AC. The adjusted bonuses remain in effect until the start of your next turn, although you must hold the sword to gain a bonus to AC from it.|PREABILITY:1,CATEGORY=Attunement,Defender"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Defender"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Defender|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equipmods.lst",
+    "sha256": "2d7d2524b871308ead098ee32ba490d05874dacb92f36a422d20d808a3ddd0c0",
+    "line": 38,
+    "record_key": "Defender"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

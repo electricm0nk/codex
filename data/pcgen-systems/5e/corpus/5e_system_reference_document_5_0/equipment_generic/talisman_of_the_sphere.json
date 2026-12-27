@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Talisman Of The Sphere",
+    "name": "Talisman Of The Sphere",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous Item.Legendary.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Talisman_Of_The_Sphere|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Talisman_Of_The_Sphere|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - When you make an Intelligence (Arcana) check to control a sphere of annihilation while you are holding this talisman, you double your proficiency bonus on the check. In addition, when you start your turn with control over a sphere of annihilation, you can use an action to levitate it 10 feet plus a number of additional feet equal to 10 x your Intelligence modifier.|PREABILITY:1,CATEGORY=Attunement,Talisman Of The Sphere"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Talisman Of The Sphere"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 315,
+    "record_key": "Talisman Of The Sphere"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

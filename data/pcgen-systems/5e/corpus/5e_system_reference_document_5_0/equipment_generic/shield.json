@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Shield",
+    "name": "Shield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHSHIELD:1,Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Shield|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+    "sha256": "5e348aa02d23b6c90c9a2149b7826bdb811ea1f04fe3eac62fcd640f946feb29",
+    "line": 23,
+    "record_key": "Shield"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

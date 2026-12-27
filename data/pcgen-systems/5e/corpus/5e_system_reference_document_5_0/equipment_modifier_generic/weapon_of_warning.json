@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Weapon Of Warning",
+    "name": "Weapon Of Warning",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Of Warning"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "P.213"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Weapon_Of_Warning|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Weapon_Of_Warning|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - This magic weapon warns you of danger. While the weapon is on your person, you have advantage on initiative rolls. In addition, you and any of your companions within 30 feet of you can't be surprised, except when incapacitated by something other than nonmagical sleep. The weapon magically awakens you and your companions within range if any of you are sleeping naturally when combat begins.|PREABILITY:1,CATEGORY=Attunement,Weapon Of Warning"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Weapon Of Warning"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Weapon_Of_Warning|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equipmods.lst",
+    "sha256": "2d7d2524b871308ead098ee32ba490d05874dacb92f36a422d20d808a3ddd0c0",
+    "line": 68,
+    "record_key": "Weapon Of Warning"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

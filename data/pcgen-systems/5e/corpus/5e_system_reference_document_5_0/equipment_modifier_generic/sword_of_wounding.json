@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Sword Of Wounding",
+    "name": "Sword Of Wounding",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sword Of Wounding"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sword"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Sword_Of_Wounding|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Sword_Of_Wounding|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item -  Hit points lost to this weapon's damage can be regained only through a short or long rest, rather than by regeneration, magic, or any other means. Once per turn, when you hit a creature with an attack using this magic weapon, you can wound the target. At the start of each of the wounded creature's turns, it takes 1d4 necrotic damage for each time you've wounded it, and it can then make a DC 15 Constitution saving throw, ending the effect of all such wounds on itself on a success. Alternatively, the wounded creature, or a creature within 5 feet of it, can use an action to make a DC 15 Wisdom (Medicine) check, ending the effect of such wounds on it on a success.|PREABILITY:1,CATEGORY=Attunement,Sword Of Wounding"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Sword Of Wounding"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Sword_Of_Wounding|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equipmods.lst",
+    "sha256": "2d7d2524b871308ead098ee32ba490d05874dacb92f36a422d20d808a3ddd0c0",
+    "line": 62,
+    "record_key": "Sword Of Wounding"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

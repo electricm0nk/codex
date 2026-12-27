@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Otherworldly Patron ~ The Fiend",
+    "name": "The Fiend",
+    "description": "You have made a pact with a fiend from the lower planes of existence, a being whose aims are evil, even if you strive against those aims. Such beings desire the corruption or destruction of all things, ultimately including you. Fiends powerful enough to forge a pact include demon lords such as Demogorgon, Orcus, Fraz'Urb-luu, and Baphomet; archdevils such as Asmodeus, Dispater, Mephistopheles, and Belial; pit fiends and balors that are especially mighty; and ultroloths and other lords of the yugoloths.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Otherworldly Patron ~ The Fiend"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warlock Class Feature.Class Feature.SpecialQuality.Otherworldly Patron"
+      },
+      {
+        "key": "DESC",
+        "value": "You have made a pact with a fiend from the lower planes of existence, a being whose aims are evil, even if you strive against those aims. Such beings desire the corruption or destruction of all things, ultimately including you. Fiends powerful enough to forge a pact include demon lords such as Demogorgon, Orcus, Fraz'Urb-luu, and Baphomet; archdevils such as Asmodeus, Dispater, Mephistopheles, and Belial; pit fiends and balors that are especially mighty; and ultroloths and other lords of the yugoloths."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Warlock Class Feature|AUTOMATIC|The Fiend ~ Expanded Spell List|PRECLASS:1,Warlock=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Warlock Class Feature|AUTOMATIC|The Fiend ~ Dark One's Blessing|PRECLASS:1,Warlock=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Warlock Class Feature|AUTOMATIC|The Fiend ~ Dark One's Own Luck|PRECLASS:1,Warlock=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Warlock Class Feature|AUTOMATIC|The Fiend ~ Fiendish Resilience|PRECLASS:1,Warlock=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Warlock Class Feature|AUTOMATIC|The Fiend ~ Hurl Through Hell|PRECLASS:1,Warlock=14"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 909,
+    "record_key": "Otherworldly Patron ~ The Fiend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

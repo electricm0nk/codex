@@ -1,0 +1,118 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Quarterstaff",
+    "name": "Quarterstaff",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Melee.Bludgeoning.Versatile.Monk.Simple.MonkWeaponSpecial"
+      },
+      {
+        "key": "COST",
+        "value": ".2"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "VERSATILE_D8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Quarterstaff"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Melee.Bludgeoning.Versatile.Monk.Simple.MonkWeaponSpecial"
+      },
+      {
+        "key": "COST",
+        "value": ".2"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "VERSATILE_D8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quarterstaff"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+    "sha256": "5e348aa02d23b6c90c9a2149b7826bdb811ea1f04fe3eac62fcd640f946feb29",
+    "line": 44,
+    "record_key": "Quarterstaff"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

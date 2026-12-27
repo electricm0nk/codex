@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Staff Of Charming",
+    "name": "Staff Of Charming",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Quarterstaff",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 44
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 358,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Staff.Rare.Attunement"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Attunement_Staff_Of_Charming|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Attunement_Staff_Of_Charming|1"
+          },
+          {
+            "key": "SPROP",
+            "value": "Attuned to Item - While holding this staff, you can use an action to expend 1 of its 10 charges to cast charm person, command, or comprehend languages from it using your spell save DC. The staff can also be used as a magic quarterstaff. If you are holding the staff and fail a saving throw against an enchantment spell that targets only you, you can turn your failed save into a successful one. You can't use this property of the staff again until the next dawn. If you succeed on a save against an enchantment spell that targets only you, with or without the staff's intervention, you can use your reaction to expend 1 charge from the staff and turn the spell back on its caster as if you had cast the spell. The staff regains 1d8 + 2 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff becomes a nonmagical quarterstaff.|PREABILITY:1,CATEGORY=Attunement,Staff Of Charming"
+          },
+          {
+            "key": "SPROP",
+            "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Staff Of Charming"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Melee.Bludgeoning.Versatile.Monk.Simple.MonkWeaponSpecial"
+      },
+      {
+        "key": "COST",
+        "value": ".2"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "VERSATILE_D8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "TYPE",
+        "value": "Staff.Rare.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Staff_Of_Charming|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Staff_Of_Charming|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - While holding this staff, you can use an action to expend 1 of its 10 charges to cast charm person, command, or comprehend languages from it using your spell save DC. The staff can also be used as a magic quarterstaff. If you are holding the staff and fail a saving throw against an enchantment spell that targets only you, you can turn your failed save into a successful one. You can't use this property of the staff again until the next dawn. If you succeed on a save against an enchantment spell that targets only you, with or without the staff's intervention, you can use your reaction to expend 1 charge from the staff and turn the spell back on its caster as if you had cast the spell. The staff regains 1d8 + 2 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff becomes a nonmagical quarterstaff.|PREABILITY:1,CATEGORY=Attunement,Staff Of Charming"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Staff Of Charming"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 39,
+    "record_key": "Staff Of Charming"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

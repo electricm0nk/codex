@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Stoppered bottles filled with colored liquid",
+    "name": "Stoppered bottles filled with colored liquid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Gear.ConArtist"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip.lst",
+    "sha256": "8bffdd15ff4865c42eb74d470499c8ec1fbf7b6d384f3e39721e3b6e59251b1a",
+    "line": 183,
+    "record_key": "Stoppered bottles filled with colored liquid"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

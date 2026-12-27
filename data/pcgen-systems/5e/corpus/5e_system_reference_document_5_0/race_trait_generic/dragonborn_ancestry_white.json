@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Dragonborn Ancestry ~ White",
+    "name": "White",
+    "description": "You have White Dragonborn Ancestry",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonborn Ancestry ~ White"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragonborn Ancestry"
+      },
+      {
+        "key": "DESC",
+        "value": "You have White Dragonborn Ancestry"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Subrace ~ White"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbornBreathWeaponConSave,DragonbornBreathWeaponCone,DragonbornBreathWeapon_Cold|1|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 98,
+    "record_key": "Dragonborn Ancestry ~ White"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

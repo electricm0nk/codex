@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Champion Archetype ~ Superior Critical",
+    "name": "Superior Critical",
+    "description": "Starting at 15th level, your weapon attacks score a critical hit on a roll of 18-20.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Champion Archetype ~ Superior Critical"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype Ability.Fighter Class Feature.Class Feature.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 15th level, your weapon attacks score a critical hit on a roll of 18-20."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Weapon|CRITRANGEADD|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 573,
+    "record_key": "Champion Archetype ~ Superior Critical"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

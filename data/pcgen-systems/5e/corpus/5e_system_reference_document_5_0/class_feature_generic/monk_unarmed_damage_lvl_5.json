@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Monk Unarmed Damage LVL 5",
+    "name": "Monk Unarmed Damage LVL 5",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "UDAM",
+        "value": "1d6"
+      },
+      {
+        "key": "UMULT",
+        "value": "2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkUnarmedDice|1|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkUnarmedDieSize|6|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 583,
+    "record_key": "Monk Unarmed Damage LVL 5"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

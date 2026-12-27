@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Halfling ~ Halfling Nimbleness",
+    "name": "Halfling Nimbleness",
+    "description": "You can move through the space of any creature that is of a size larger than yours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Halfling Nimbleness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Halfling Trait.Base Halfling Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "You can move through the space of any creature that is of a size larger than yours."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 60,
+    "record_key": "Halfling ~ Halfling Nimbleness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

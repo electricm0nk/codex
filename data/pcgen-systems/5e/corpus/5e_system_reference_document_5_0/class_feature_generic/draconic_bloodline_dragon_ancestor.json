@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Draconic Bloodline ~ Dragon Ancestor",
+    "name": "Dragon Ancestor",
+    "description": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later. You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Bloodline ~ Dragon Ancestor"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later."
+      },
+      {
+        "key": "DESC",
+        "value": " Black, Damage Type Acid.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Black"
+      },
+      {
+        "key": "DESC",
+        "value": " Blue, Damage Type Lightning.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Blue"
+      },
+      {
+        "key": "DESC",
+        "value": " Brass, Damage Type Fire.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Brass"
+      },
+      {
+        "key": "DESC",
+        "value": " Bronze, Damage Type Lightning.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Bronze"
+      },
+      {
+        "key": "DESC",
+        "value": " Copper, Damage Type Acid.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Copper"
+      },
+      {
+        "key": "DESC",
+        "value": " Gold, Damage Type Fire.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Gold"
+      },
+      {
+        "key": "DESC",
+        "value": " Green, Damage Type Poison.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Green"
+      },
+      {
+        "key": "DESC",
+        "value": " Red, Damage Type Fire.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Red"
+      },
+      {
+        "key": "DESC",
+        "value": " Silver, Damage Type Cold.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ Silver"
+      },
+      {
+        "key": "DESC",
+        "value": " White, Damage Type Cold.|PREABILITY:1,CATEGORY=Special Ability,Draconic Ancestry ~ White"
+      },
+      {
+        "key": "DESC",
+        "value": " You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 819,
+    "record_key": "Draconic Bloodline ~ Dragon Ancestor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

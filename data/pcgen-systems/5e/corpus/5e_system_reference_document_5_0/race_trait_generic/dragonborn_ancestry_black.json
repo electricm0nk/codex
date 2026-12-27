@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Dragonborn Ancestry ~ Black",
+    "name": "Black",
+    "description": "You have Black Dragonborn Ancestry",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonborn Ancestry ~ Black"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragonborn Ancestry"
+      },
+      {
+        "key": "DESC",
+        "value": "You have Black Dragonborn Ancestry"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Subrace ~ Black"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbornBreathWeaponDexSave,DragonbornBreathWeaponLine,DragonbornBreathWeapon_Acid|1|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 88,
+    "record_key": "Dragonborn Ancestry ~ Black"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

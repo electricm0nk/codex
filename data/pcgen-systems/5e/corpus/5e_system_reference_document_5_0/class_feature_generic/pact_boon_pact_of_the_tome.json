@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Pact Boon ~ Pact of the Tome",
+    "name": "Pact of the Tome",
+    "description": "Your patron gives you a grimoire called a Book of Shadows. When you gain this feature, choose three cantrips from any class's spell list. While the book is on your person, you can cast those cantrips at will. They don't count against your number of cantrips known. If you lose your Book of Shadows, you can perform a 1-hour ceremony to receive a replacement from your patron. This ceremony can be performed during a short or long rest, and it destroys the previous book. The book turns to ash when you die. The cantrips are considered warlock spells for you, and they needn't be from the same spell list.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact Boon ~ Pact of the Tome"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warlock Class Feature.Class Feature.SpecialQuality.Pact Boon"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Warlock_Pact_of_the_Tome_Cantrips|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your patron gives you a grimoire called a Book of Shadows. When you gain this feature, choose three cantrips from any class's spell list. While the book is on your person, you can cast those cantrips at will. They don't count against your number of cantrips known. If you lose your Book of Shadows, you can perform a 1-hour ceremony to receive a replacement from your patron. This ceremony can be performed during a short or long rest, and it destroys the previous book. The book turns to ash when you die. The cantrips are considered warlock spells for you, and they needn't be from the same spell list."
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Warlock Book of Shadows"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Warlock_Pact_of_the_Tome_Cantrips|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 861,
+    "record_key": "Pact Boon ~ Pact of the Tome"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

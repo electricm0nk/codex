@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Splint",
+    "name": "Splint",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Splint"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.HeavyArmor.Splint"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "WT",
+        "value": "60"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHARMOR:1,TYPE.HeavyArmor"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Skill Disadvantage ~ Stealth"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|-10|PREVARLT:STRSCORE,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Armor|7"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Stealth|Disadvantage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+    "sha256": "5e348aa02d23b6c90c9a2149b7826bdb811ea1f04fe3eac62fcd640f946feb29",
+    "line": 20,
+    "record_key": "Splint"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

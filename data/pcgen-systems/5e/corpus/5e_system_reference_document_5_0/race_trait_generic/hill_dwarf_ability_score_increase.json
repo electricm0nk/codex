@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Hill Dwarf ~ Ability Score Increase",
+    "name": "Ability Score Increase",
+    "description": "Your Wisdom score increases by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hill Dwarf ~ Ability Score Increase"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dwarf Trait.Hill Dwarf Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Your Wisdom score increases by 1."
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 30,
+    "record_key": "Hill Dwarf ~ Ability Score Increase"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Cleric ~ Spellcasting Ability",
+    "name": "Spellcasting Ability",
+    "description": "Spell Save DC %1, Spell Attack Modifier +%2. Number of spells to prepare %3",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cleric ~ Spellcasting Ability"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Features.Cleric Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClericSpellAttackModifier|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClericMaxSpellLevel|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell Save DC %1, Spell Attack Modifier +%2. Number of spells to prepare %3|ClericSpellDC|ClericSpellAttackModifier|max(1,WIS+ClericLVL)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=1|WIS|PREVAREQ:ClericMaxSpellLevel,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=2|WIS|PREVAREQ:ClericMaxSpellLevel,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=3|WIS|PREVAREQ:ClericMaxSpellLevel,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=4|WIS|PREVAREQ:ClericMaxSpellLevel,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=5|WIS|PREVAREQ:ClericMaxSpellLevel,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=6|WIS|PREVAREQ:ClericMaxSpellLevel,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=7|WIS|PREVAREQ:ClericMaxSpellLevel,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=8|WIS|PREVAREQ:ClericMaxSpellLevel,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|Class=Cleric;Level=9|WIS|PREVARGTEQ:ClericMaxSpellLevel,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClericSpellAttackModifier|WIS+Proficiency_Bonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClericMaxSpellLevel|(ClericLVL+1)/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 458,
+    "record_key": "Cleric ~ Spellcasting Ability"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

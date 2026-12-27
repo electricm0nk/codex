@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Acolyte Personality Trait ~ 6",
+    "name": "Acolyte Personality Trait ~ 6",
+    "description": "I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Background"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Acolyte Personality Trait.Personality Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Bypass Background Restrictions],[PREABILITY:1,CATEGORY=Special Ability,Background ~ Acolyte]"
+      },
+      {
+        "key": "DESC",
+        "value": "I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_PersonalityTrait|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 188,
+    "record_key": "Acolyte Personality Trait ~ 6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

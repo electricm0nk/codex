@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Draconic Bloodline ~ Elemental Affinity",
+    "name": "Elemental Affinity",
+    "description": "Starting at 6th level, when you cast a spell that deals damage of the type associated with your draconic ancestry, add %1 to that damage. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour.  The damage bonus applies to one damage roll of a spell, not multiple rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Bloodline ~ Elemental Affinity"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 6th level, when you cast a spell that deals damage of the type associated with your draconic ancestry, add %1 to that damage. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour.  The damage bonus applies to one damage roll of a spell, not multiple rolls.|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 833,
+    "record_key": "Draconic Bloodline ~ Elemental Affinity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

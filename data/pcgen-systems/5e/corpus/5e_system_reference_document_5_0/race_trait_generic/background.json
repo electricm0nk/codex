@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Background",
+    "name": "Background",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Background_PersonalityTrait|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Background_Ideal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Background_Bond|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Background_Flaw|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Background|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_PersonalityTrait|2|PREABILITY:1,CATEGORY=Special Ability,TYPE.Background Selection"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_Ideal|1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Background Selection"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_Bond|1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Background Selection"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_Flaw|1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Background Selection"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 167,
+    "record_key": "Background"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
