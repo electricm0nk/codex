@@ -391,9 +391,24 @@ pub fn resolve_str_damage_modifier(
     str_modifier: i16,
     hand: WeaponHandSlot,
 ) -> Option<DamageRollStrModifier> {
+    str_damage_modifier_held(None, weapon_item_id, corpus, str_modifier, hand)
+}
+
+/// [`resolve_str_damage_modifier`] at the wield category `character` holds the weapon at
+/// ([`held_wield_category`]); with no character, the record's own.
+fn str_damage_modifier_held(
+    character: Option<&CharacterInput>,
+    weapon_item_id: &str,
+    corpus: &SourcePackageContent,
+    str_modifier: i16,
+    hand: WeaponHandSlot,
+) -> Option<DamageRollStrModifier> {
     let (record, table_cell) =
         equipment_id_resolve(weapon_item_id, RuleSetId::Crb, corpus)?;
-    let wield_category = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category)?;
+    let wield_category = match character {
+        Some(character) => held_wield_category(character, record, corpus)?,
+        None => record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category)?,
+    };
     let weapon_record_key = record.identity.clone();
     let str_damage_modifier = str_damage_modifier_for(str_modifier, wield_category, hand);
 
@@ -420,6 +435,64 @@ fn str_damage_modifier_for(str_modifier: i16, wield: WieldCategory, hand: Weapon
         (_, WeaponHandSlot::OffHand) => str_modifier.div_euclid(2),
         (WieldCategory::Light, WeaponHandSlot::Primary)
         | (WieldCategory::OneHanded, WeaponHandSlot::Primary) => str_modifier,
+    }
+}
+
+/// The steps the weapon's own wield-category chain moves it by, from its sheet-rule record (else
+/// its base item's): a bonus to `weapon wieldcategory` gated on a rules variable at 1 or more. In
+/// the book data that variable is the weapon's exotic-use flag (`EstocExoticUse`), which the book
+/// sets from Exotic Weapon Proficiency in that weapon in a line the corpus does not hold. `None`
+/// for a weapon with no such chain; a chain gated on anything else (a feat, a score) is not read.
+fn exotic_wield_chain_steps(record: &CorpusEquipmentRecord) -> Option<i32> {
+    use crate::rules_core::sheet_rule::{Applies, BonusTarget, Cmp, Expr, SheetValue};
+    let package = crate::rules_core::corpus_loader::live_sheet_rules()?;
+    let chain_of = |key: &str| {
+        let id = package.find("equipment", &slug(key))?;
+        package.siblings_of(id).into_iter().filter_map(|id| package.rule(id)).find_map(|rule| {
+            let gated = matches!(&rule.applies, Applies::Compare { lhs: Expr::Var(_), op: Cmp::Gte, rhs: Expr::Const(1) });
+            match (&rule.target, &rule.value) {
+                (Some(BonusTarget::Other(target)), SheetValue::Number(Expr::Const(steps))) if gated && target == "weapon wieldcategory" => Some(*steps),
+                _ => None,
+            }
+        })
+    };
+    chain_of(&record.identity).or_else(|| chain_of(record.base_item.as_deref()?))
+}
+
+/// Whether the character's Exotic Weapon Proficiency names this weapon, or the weapon its
+/// proficiency names (`PROFICIENCY:WEAPON|Sword (Bastard)` on a bound blade).
+fn holds_exotic_proficiency_in(character: &CharacterInput, record: &CorpusEquipmentRecord) -> bool {
+    let feats = crate::rules_core::pilot_compute::effective_character_feats(character);
+    let names = weapon_and_proficiency_names(record);
+    crate::rules_core::feat_effects::exotic_weapon_proficiency_targets(&feats, &character.chosen.selected_choices)
+        .iter()
+        .any(|target| names.contains(&normalize_weapon_identity(target)))
+}
+
+/// Whether the weapon has an exotic wield chain the character does not meet: held at its record's
+/// heavier category, and so (the estoc's own words) without the finesse its record allows with the pick.
+pub fn exotic_wield_withheld(character: &CharacterInput, record: &CorpusEquipmentRecord) -> bool {
+    exotic_wield_chain_steps(record).is_some() && !holds_exotic_proficiency_in(character, record)
+}
+
+/// [`exotic_wield_withheld`] for a weapon in hand known by its item and its CRB table key.
+pub fn exotic_wield_withheld_in_hand(character: &CharacterInput, item_id: &str, table_key: Option<&str>) -> bool {
+    exotic_wield_withheld(character, &held_weapon_record(item_id, table_key))
+}
+
+/// The wield category this character holds the weapon at: its record's (else its base item's),
+/// moved by the record's own exotic wield chain when the character's Exotic Weapon Proficiency
+/// names the weapon (an estoc, a bastard sword, a katana, a dwarven waraxe: two-handed, one-handed
+/// with the pick). `None` when the record states no wield category.
+pub fn held_wield_category(character: &CharacterInput, record: &CorpusEquipmentRecord, corpus: &SourcePackageContent) -> Option<WieldCategory> {
+    let stated = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category)?;
+    let ladder = [WieldCategory::Light, WieldCategory::OneHanded, WieldCategory::TwoHanded];
+    match exotic_wield_chain_steps(record) {
+        Some(steps) if holds_exotic_proficiency_in(character, record) => {
+            let at = ladder.iter().position(|wield| *wield == stated)? as i32;
+            Some(ladder[(at + steps).clamp(0, 2) as usize])
+        }
+        _ => Some(stated),
     }
 }
 
@@ -615,7 +688,7 @@ pub fn threat_range_doubled_by(
     let improved = reaches(&crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices))
         || reaches(granted_targets);
     let keen = applied_modifiers.iter().chain(&record.eqmod_references).any(|modifier| is_keen(modifier, corpus));
-    let wield = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category);
+    let wield = held_wield_category(character, record, corpus);
     if improved {
         Some("Improved Critical")
     } else if swashbuckler_weapon_training_reaching(character, record, applied_modifiers, wield).is_some() {
@@ -1676,7 +1749,8 @@ fn piercing_melee(character: &CharacterInput, record: &CorpusEquipmentRecord, ap
     // With no wield category, the record's TYPE words (`Light`, `OneHanded`) say it.
     let light_or_one_handed = match wield {
         Some(wield) => matches!(wield, WieldCategory::Light | WieldCategory::OneHanded),
-        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded"),
+        // An exotic wield chain the character does not meet holds it at its heavier category.
+        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded") && !exotic_wield_withheld(character, record),
     };
     let one_handed_piercing_melee =
         light_or_one_handed && tags.iter().any(|tag| tag == "Melee") && tags.iter().any(|tag| tag == "Piercing");
@@ -2186,7 +2260,7 @@ fn weapon_rows(
             });
 
             let hand = if off_hand.contains(&key) { WeaponHandSlot::OffHand } else { WeaponHandSlot::Primary };
-            let strength = resolve_str_damage_modifier(weapon_item_id, corpus, str_modifier, hand);
+            let strength = str_damage_modifier_held(Some(character), weapon_item_id, corpus, str_modifier, hand);
             let mut feat_effects = feat_effects.clone();
             if let Some(record) = equipment_converted_resolve(weapon_item_id, corpus) {
                 let wield = strength.as_ref().map(|part| part.wield_category);
