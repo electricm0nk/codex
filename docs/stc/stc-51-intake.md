@@ -20,7 +20,8 @@ built yet. Open questions are marked **OPEN**.
    again (item 4). The lead's reading: where a PCGen file is uneven inside (too many points at one level, too few at
    another) and its total is right, Codex shows the total and raises no error and no leftover. The same rule for
    the check: the import check compares the totals a player reads (Armor Class, skill points left, saves, attack
-   lines), for every operator sample.
+   lines), for every operator sample. The operator confirmed this reading on 2026-12-27: *"your reading on ruling 2 is
+   correct."*
 
 ## Items found in UI testing
 
