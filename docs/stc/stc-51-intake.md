@@ -15,6 +15,12 @@ built yet. Open questions are marked **OPEN**.
    *"I don't like the way other packs were treated differently from core in stc-49. We need them to all act as
    indistinguishable from each other."* Item 1 below is the first visible part. The package build lists every place
    where the code treats a pack apart from core (screens, engine, print path) before it sets the scope.
+2. **An import is judged on totals (operator, 2026-12-27).** *"We should focus on totals with our imports."* The
+   case: the operator rebuilt a corrupted PCGen character from scratch and the per-level skill points never matched
+   again (item 4). The lead's reading: where a PCGen file is uneven inside (too many points at one level, too few at
+   another) and its total is right, Codex shows the total and raises no error and no leftover. The same rule for
+   the check: the import check compares the totals a player reads (Armor Class, skill points left, saves, attack
+   lines), for every operator sample.
 
 ## Items found in UI testing
 
@@ -56,6 +62,9 @@ Item 2, the Armor Class example (lead, 2026-12-27; the file stays out of the rep
   on an item whose base already holds the +3 (counted twice gives exactly 3); or the helmet's
   `Bonus AC / Enhancement +2` stacks where it must not, plus 1 from another cause. The package finds it with the
   engine's own explanation rows.
+- **Seen by the operator, 2026-12-27:** in Codex the gear list holds Celestial Armor and a separate line
+  "Celestial Armor enhancement". *"Feels like an import bug to me."* This fits the first guess: the item's own +3
+  and the `+3 ~ Armor` eqmod both count.
 - **What the package needs first:** a PCGen export for every operator sample, so the totals check reads each of
   them, not one.
 
@@ -79,6 +88,10 @@ Item 4 note (lead, 2026-12-27):
   are 0. The sum is 0; the positive values alone sum to 5
   (`grep -a '^CLASSABILITIESLEVEL' <file>`, then add the `SKILLSREMAINING:` fields). PCGen let the operator overspend
   at one level and underspend at two.
+- The total is even: 45 points gained (the `SKILLSGAINED:` fields added) and 45 ranks bought
+  (`grep -a '^SKILL:' <file> | grep -a -o 'RANKS:[0-9.]*' | awk -F: '{s+=$2} END{print s}'`).
+- The operator, 2026-12-27: the PCGen character was rebuilt from scratch after a corrupted file, and the levels
+  never matched again. Ruling 2 follows from it.
 - A guess, not looked up: Codex counts only the positive values, or counts the points per level and drops the
   overspent level. Either gives exactly 5.
 
