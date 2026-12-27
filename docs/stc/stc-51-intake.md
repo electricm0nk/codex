@@ -146,8 +146,10 @@ Item 7 and 8 notes (lead, 2026-12-27):
 
 - PCGen's export of the second sample agrees with the operator: `grep -a -A4 'WEAPON.0.NAME' ~/workspace/outbox/codex/samples/parity/<sample>.txt`
   gives the named sword with `TOTALHIT=+20/+15/+10`, and its pepperbox rifle with `+18/+13/+8`.
-- The export holds five fields per weapon (name, total hit, damage, crit, multiplier) and no range:
-  `grep -a -c -i 'RANGE' <the same file>` -> 0. So the totals check of ruling 2 cannot see a range today. Item 7
+- The export holds five fields per weapon (name, total hit, damage, crit, multiplier) and no range increment:
+  `grep -a -E '^WEAPON\.[0-9]+\.' <the same file> | sed 's/^WEAPON\.[0-9]*\.//; s/=.*//' | sort | uniq -c` lists
+  CRIT, DAMAGE, MULT, NAME, TOTALHIT. The only lines with "range" in them are the ranged attack total and its
+  misc part (`grep -a -n -i 'RANGE' <the same file>` -> 2 lines, `ATTACK.RANGED.*`). So the totals check of ruling 2 cannot see a range today. Item 7
   needs the range in the export too, or a check against the weapon's record.
 - The first sample's file holds a light crossbow as its ranged weapon (`grep -a -i -E '^EQUIPNAME:.*(Rifle|Crossbow)' <file>`);
   no rifle is in it. The pepperbox rifle is in the second sample.
