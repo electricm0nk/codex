@@ -181,10 +181,24 @@ Item 9 note (lead, 2026-12-27):
   lost. This would be the first proof that a line "kept as a custom feat" changes a number.
 - The same sample holds three more awards of that kind (`grep -a '^ABILITY:GM Awards' <file>`): a bonus feat, three
   skill ranks (Diplomacy, Bluff, Knowledge (Planes)) and three languages. Each can move a total the same way.
-- This sample has a PCGen export, so the totals check did read it. Why a hit point difference of 11 passed that
-  check is owed: either the row is one of the accepted ones
-  (`grep -c . ~/workspace/outbox/codex/samples/parity/explained_desktop.tsv`), or the check does not compare hit
-  points. The package finds out which before it trusts the check for ruling 2.
+- **The check knew, and passed.** This sample has a PCGen export, so the totals check reads it. Its list of
+  accepted rows for the operator's sample, kept beside the sample (outside the repo), holds the row
+  `hp 126 115 fixable` and `stat.CON 18 16 fixable`, with the reason "a worn item's enhancement the desktop does
+  not apply" (`grep -n -E 'hp|stat.CON' ~/workspace/outbox/codex/samples/parity/explained_desktop.tsv`). That reason
+  differs from the lead's guess above (the GM award); the package settles which is true.
+- **That list holds 20 rows marked `fixable` for this one sample**
+  (`awk -F'\t' '$5=="fixable"' ~/workspace/outbox/codex/samples/parity/explained_desktop.tsv | awk 'END{print NR}'`),
+  of 28 rows; the import-side list holds 2 of 12. Among them: Armor Class 24 against 19, Fortitude 9 against 8,
+  the pepperbox rifle's attack 18 against 13, Diplomacy 21 against 10, and 14 more skills. The file's date is
+  2026-11-19 (`ls -la --time-style=long-iso` on that folder), before STC-47 and STC-48, so some rows may be fixed
+  since; the package re-runs
+  the check first. `fixable` means "a known wrong value in Codex"; a row with that mark passes the check.
+- **What follows for ruling 2:** a difference marked `fixable` is an open bug, not an explained one. The package's
+  totals check must fail on it, or count it as open work on the board. The accepted rows of the committed
+  characters carry no such mark: all 52 and all 232 read `ruled`
+  (`awk -F'\t' 'NR>1&&NF{n[$5]++} END{for(k in n) print n[k], k}' scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv`,
+  and the same on `explained.tsv`). So the open-bug rows are in the operator's own samples, which is where the
+  operator tests.
 
 ## Open questions
 
