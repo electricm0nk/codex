@@ -34,7 +34,8 @@ writes `<S>-status.md` (one row per `.pcc`) and `<S>-private-repo.tsv`, and prin
 modern with `--branch system/more-books`, and by its part 2 for 35e, 3e, spycraft, 5e and darwins_world_2). "Left
 out" counts the books no hold rule holds that the lane keeps out, each with its reason in the status table's
 `left out` column (`system_lane_status.left_out`, read from `more-books-left-out.tsv`:
-`awk -F'\t' 'NR>1{print $1}' docs/stc/system-lanes/more-books-left-out.tsv | sort -u`); the status files made
+`awk -F'\t' 'NR>1 && $2!="-"{print $1}' docs/stc/system-lanes/more-books-left-out.tsv | sort -u`: none since
+2026-12-27; a row whose reason is `-` is a book written later, its column `written` says when); the status files made
 before part 2 have no such column, and that file lists no book of their systems. The all row: `for S in 35e 3e
 modern deadlands darwins_world_2 sidewinder gaslight sagaborn_rpg spycraft 5e fantasy_craft; do grep '^Totals'
 docs/stc/system-lanes/$S-status.md; done | awk '{for(i=1;i<=NF;i++){if($i=="pcc")p+=$(i+1); if($i=="branch")f+=$(i+1); if($i=="held")h+=$(i+1); if($i=="out")l+=$(i+1); if($i=="records")r+=$(i+1)}} END{print p,f,h,l,r}'`.
@@ -50,9 +51,9 @@ docs/stc/system-lanes/$S-status.md; done | awk '{for(i=1;i<=NF;i++){if($i=="pcc"
 | gaslight | 1 | 1 | 0 | 0 | 1907 |
 | sagaborn_rpg | 1 | 1 | 0 | 0 | 543 |
 | spycraft | 2 | 2 | 0 | 0 | 1640 |
-| 5e | 2 | 1 | 0 | 1 | 176 |
+| 5e | 2 | 2 | 0 | 0 | 3347 |
 | fantasy_craft | 1 | 0 | 1 | 0 | 0 |
-| **all** | 299 | 206 | 77 | 1 | 68552 |
+| **all** | 299 | 207 | 77 | 0 | 71723 |
 
 Every book folder's check is green or yellow, none red (the `check` column; the totals lines give `check red 0` on
 each system). A yellow book has todo lines in its `book.json` (rows no kind enumerates, `.MOD` rows of other books,
@@ -63,9 +64,18 @@ and the like); every unit is written or named.
 - **The name guard and the parked data (operator, 2026-12-26, option A).** The repo's name guard
   (`scripts/name_term_guard.py`) found guarded words on 130 added lines of the parked records, all as PCGen ships
   them (`combine-progress.md` C6). They stay as shipped. Those exact files are allowed by the SHA-256 of their path in
-  `scripts/name_term_allowed_path_hashes.txt` (78 files: `grep -c -v '^#' scripts/name_term_allowed_path_hashes.txt`);
+  `scripts/name_term_allowed_path_hashes.txt` (78 files under this ruling, 102 in all with the ruling of 2026-12-27 below:
+  `grep -c -v '^#' scripts/name_term_allowed_path_hashes.txt`);
   there is no folder rule and no pattern, and the guard stays on for every other file, under `data/pcgen-systems`
   too (`fix7-progress.md` G1).
+
+- **The fifth edition rules book's name guard hits (operator, 2026-12-27, option A; settles the former open
+  question 1).** Chosen: 5e_system_reference_document_5_0 comes in as shipped. Its exact files that hold guard hashes
+  8d239f1b or b751bfb6 (ordinary words of the rules, no product or company name) are allowed by the SHA-256 of their
+  path in `scripts/name_term_allowed_path_hashes.txt`, under a comment line with this ruling: 24 files, 22 of them
+  also by name (`awk '/^#.*2026-12-27/{f=1;next} /^#/{f=0} f' scripts/name_term_allowed_path_hashes.txt | wc -l`).
+  No folder rule and no pattern. The book gate gives 0 hits (`python3 scripts/book_lane.py gate --id
+  5e_system_reference_document_5_0`). Detail: `5e-rules-book-progress.md`.
 
 - **The 'by permission' sentence (operator, 2026-12-26).** Chosen: the sentence is the ordinary open licence
   statement, not a private deal. A `.pcc` line that says the book is printed under the open licences "by permission"
@@ -77,7 +87,7 @@ and the like); every unit is written or named.
 - **The 5e universal rules book (operator, 2026-12-26).** Chosen: open content under the licence of the book that
   needs it. A book on the one-entry list `system_lane.LICENCE_FROM_NEEDING_BOOK`, with no licence line, needed by an
   open book, takes that book's licence fields; its `LICENSE.json` `licence_from` says so. 5e_universal_rules is
-  written; 5e_system_reference_document_5_0 is no longer held but is left out at the gate (below).
+  written; 5e_system_reference_document_5_0 is no longer held and is written under the ruling of 2026-12-27 below.
 - **Books held only as `pi_review` (operator, 2026-12-26).** Chosen: in, with the flagged name hidden in its own
   record only (name, key, description, file name); a rules word of the system elsewhere stays. A marked name that is
   also a rules word no longer holds a book; `book.json` keeps `license.pi_review` `needed` and
@@ -95,17 +105,7 @@ and the like); every unit is written or named.
 
 ## Open operator questions
 
-1. **The fifth edition rules book's name guard hits (more books lane part 2, 2026-12-26).**
-   5e_system_reference_document_5_0 has no hold reason and no `ISLICENSED:YES`, but a run of it (into a scratch
-   repo, not committed) makes the repo's name guard hit: 2 guard hashes, 8d239f1b 121 uses and b751bfb6 2 uses
-   (`awk -F'\t' 'NR>1{n[$3]+=$5} END{for (h in n) print h, n[h]}' docs/stc/system-lanes/more-books-left-out.tsv`),
-   in record names, keys, descriptions, tokens and 22 file names; none in `book.json`, `LICENSE.json` or a licence
-   line. As far as the context shows, 8d239f1b is an ordinary English word, the rules name of a class feature of the
-   SRD, and b751bfb6 is two ordinary neighbouring words of one description that the guard joins; neither is a
-   product or company name. The lane adds no allow entry, so the book stays out (`more-books-left-out.tsv`, its
-   reason in `5e-status.md`). The question: may this book come in with those words as shipped (for example by the
-   path-hash allow list of the name guard ruling above), or does it stay out? Its helper book 5e_universal_rules is in.
-2. **The private-deal books and their lists.** A `.pcc` with `ISLICENSED:YES` or a permission or use-policy sentence,
+1. **The private-deal books and their lists.** A `.pcc` with `ISLICENSED:YES` or a permission or use-policy sentence,
    or one that needs such a book, is for a private repo (operator ruling R4); none of them is written here. The lists:
    `<S>-private-repo.tsv` (`for S in 35e 3e modern fantasy_craft; do awk 'NR>3' docs/stc/system-lanes/$S-private-repo.tsv | wc -l; done`):
    35e 49, 3e 9, modern 10, fantasy_craft 1, 69 rows; the 7 other systems 0 (35e_shadmar left the list by the
