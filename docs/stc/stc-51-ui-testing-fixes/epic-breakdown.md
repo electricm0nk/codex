@@ -14,7 +14,7 @@ This page does not add, drop or re-scope a card. A change to the set goes into t
 ## 1. Parallel and serial map
 
 A card starts when every card it waits for is `Done`. "yes-after-X" names the last gate; the full wait list is in the
-Notes column. Tier is the model set on the agent call (D-11, overlay §2). The YouTrack column is filled by the next
+Notes column. Tier is the model set on the agent call (overlay §2). The YouTrack column is filled by the next
 author.
 
 | Epic / Cycle | YouTrack | Parallel? | Tier | Notes |
