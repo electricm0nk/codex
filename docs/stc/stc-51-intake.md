@@ -252,16 +252,22 @@ Item 11 note (lead, 2026-12-27; nothing measured yet):
 
 ## Open questions
 
-- **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
-  (`gh release list --limit 3`). Each item then names the build it was seen on.
-- **OPEN Q3. Do the waiting cards below join STC-51?** Lead's pick: only those a user sees on a screen or on the
-  printed sheet (CODEX-424, CODEX-150, CODEX-143, CODEX-135). The converter and tool cards wait for a later package.
-- **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
-  values the operator saw, and the name of any other character the operator imported.
-- **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
-- **OPEN Q14. Item 11: what is fast enough for a tab switch on a loaded character?** Lead's pick: under 1 second on
-  the operator's machine, with the measure in the package's check so it cannot slip back.
-- **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
+None. The intake list is complete (operator, 2026-12-27: item 11 is "the last item I want to include").
+
+## Answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
+
+3. **A tab switch on a loaded character takes under 1 second on the operator's machine.** The measure is in the
+   package's check, so it cannot slip back (item 11).
+4. **The operator tests the newest alpha from `develop`** (`gh release list --limit 1`). Each fix is checked on the
+   alpha that holds it.
+5. **Waiting cards that join STC-51: those a user sees.** CODEX-424 (labels show bare codes), CODEX-143 (gauntlet
+   weight), CODEX-135 (pack sheet marks). CODEX-150, CODEX-411 and CODEX-412 are in through item 11. The other
+   waiting cards (converter, tools, test time) stay out.
+6. **No graph refresh at the end of this package.**
+
+Closed by the lead, not by the operator: the two questions that asked for more numbers (what else differs on the
+first sample; the leftover skill points Codex shows for the second sample). The package reads both from the import
+itself, in its first step: the totals check on every operator sample (ruling 2).
 
 ## Cards already waiting for a next package
 
