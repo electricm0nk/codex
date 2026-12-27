@@ -186,12 +186,13 @@ import { SHEET_LAYOUT, SHEET_REGION_STYLES, boxesInColumn, type SheetBoxId, type
 import { SheetFrame } from './SheetFrame';
 import { ensureClassRosterLoaded, useClassCatalog } from './classRoster';
 import { setSkillAllocations, type SkillAllocationEntryDto } from '../boundary/setSkillAllocations';
-import { loadCharacterBio, parseLanguages, updateCharacterBio } from '../boundary/characterBio';
+import { loadCharacterBio, updateCharacterBio } from '../boundary/characterBio';
 import { adjustCharacterMoney, copperToGp, gpToCopper, loadCharacterMoney, type CharacterMoneyDto } from '../boundary/characterMoney';
 import type { ActiveStateDto } from '../boundary/addEquipmentSelection';
 import type { CampaignMembershipDto } from '../boundary/setCharacterCampaigns';
 import { CampaignMembershipDialog } from './CampaignMembershipDialog';
 import { RestTextPanel } from './RestText';
+import { LanguagesField } from './LanguagesField';
 import { AbilitiesTab } from './AbilitiesTab';
 import { AbilityOverridesContext, AbilitySubTab, type AbilityOptionInfo } from './AbilitySubTab';
 import { activeCampaigns, campaignFieldText, standInCampaigns } from './campaignMembershipModel';
@@ -445,15 +446,6 @@ function IdentityPanel(props: { name: string; campaign: string; onEditCampaigns:
   );
 }
 
-/** The engine's known languages (`languages.known`), then a positive Int modifier's bonus language slots. */
-function spokenLanguages(known: readonly string[], intelligenceModifier: number): string[] {
-  const languages = [...known];
-  if (intelligenceModifier > 0) {
-    languages.push(`+${intelligenceModifier} bonus language slot${intelligenceModifier > 1 ? 's' : ''} (not yet selectable)`);
-  }
-  return languages;
-}
-
 function SkillsPanel(props: {
   abilities: AbilityScoresDto;
   heldClasses: HeldClass[];
@@ -480,9 +472,6 @@ function SkillsPanel(props: {
   onOpenDialog: () => void;
   custom: CharacterCustom;
 }) {
-  const shownLanguages = props.knownLanguages.join(', ');
-  const [languagesDraft, setLanguagesDraft] = useState(shownLanguages);
-  useEffect(() => setLanguagesDraft(shownLanguages), [shownLanguages]);
   const spent = skillPointsSpent(props.allocation);
   const budgetIntelligence = savedIntelligenceModifier(props.abilities.intelligence, props.explanations);
   const available = withFavoredSkillRanks(withCustomSkillPoints(totalSkillPointsAvailable(props.heldClasses, budgetIntelligence, props.isHuman), props.custom), props.explanations);
@@ -564,19 +553,9 @@ function SkillsPanel(props: {
         Languages
       </p>
       <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.8rem', margin: 0 }}>
-        {spokenLanguages(props.knownLanguages, budgetIntelligence).join(', ')}
+        {props.knownLanguages.join(', ')}
       </p>
-      <input
-        aria-label="Languages"
-        style={{ ...bioFieldInputStyle, marginTop: '0.3rem' }}
-        value={languagesDraft}
-        onChange={(event) => setLanguagesDraft(event.target.value)}
-        onBlur={() => {
-          if (languagesDraft !== shownLanguages) {
-            props.onLanguagesCommit(parseLanguages(languagesDraft));
-          }
-        }}
-      />
+      <LanguagesField known={props.knownLanguages} onCommit={props.onLanguagesCommit} />
     </StatBox>
   );
 }
@@ -3824,7 +3803,11 @@ export function CharacterSheet(props: {
     setBio(next);
     try {
       await updateCharacterBio(props.row.characterId, next);
-      props.onDetailRefreshed(await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+      await publishOneRead(
+        () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+        props.onDetailRefreshed,
+        (loaded) => void refreshEngineRecords(loaded),
+      );
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : 'Could not save the languages.');
     }
@@ -4563,6 +4546,10 @@ export function CharacterSheet(props: {
                 ) : name === 'Biography' ? (
                   <>
                     <FreeTextTab label="Biography" hint="Your character's story: who they are and the events of their life." value={bio.biography} onChange={(biography) => updateBio({ biography })} onBlur={() => void handleBioBlur()} />
+                    <div style={{ marginTop: '0.75rem' }}>
+                      <p style={bioFieldLabelStyle}>Languages</p>
+                      <LanguagesField known={engineRecords.knownLanguages} onCommit={(languages) => void handleLanguagesCommit(languages)} />
+                    </div>
                     <RestTextPanel characterId={props.row.characterId} overrideText={custom.restText} />
                   </>
                 ) : name === 'Notes' ? (
