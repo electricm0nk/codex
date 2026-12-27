@@ -234,7 +234,7 @@ Item 10 note (lead, 2026-12-27):
   name and the workaround feat are the operator's, by hand. The feat in the file and in the estoc's record is
   Exotic Weapon Proficiency (Estoc); the lead reads "specialization" as that feat.
 - **The feat asks which weapon (operator, 2026-12-27):** *"The exotic weapon specialization should force you to
-  choose which weapon. When the logic is fixed, Aonghus can choose Estoc."* So the item has three parts: (a) taking
+  choose which weapon. When the logic is fixed, [the second sample] can choose Estoc."* So the item has three parts: (a) taking
   the feat in Codex makes the player pick one exotic weapon; (b) Estoc is one of the picks; (c) the estoc's
   one-handed finesse rule reads that pick. The engine has a pick for this feat already
   (`choice:exotic_weapon_proficiency_target` in `src/rules_core/feat_effects.rs`). Not looked up: whether the
