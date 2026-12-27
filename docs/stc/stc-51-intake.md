@@ -132,8 +132,8 @@ Item 5 note (lead, 2026-12-27; this answers Q8 in part):
   the operator looked in the Biography, which shows none by design; (b) they are on neither. **Answered
   (operator, 2026-12-27): (a).** The Skills panel shows Common, Druidic, Giant, Gnome, Sylvan for the first sample,
   the same five as its `LANGUAGE:` line. The import of languages is right. The line is too long: item 6.
-- The operator expects them in the biography. Where they show (Skills panel, Biography, or both) is the
-  operator's choice: **OPEN Q10**.
+- **Ruled (operator, 2026-12-27): "skills panel and biography."** The languages show in both places, from the one
+  saved list (`CharacterBioDto.languages`). A change in one place shows in the other.
 
 Item 6 note (lead): the line also carries the text "+N bonus language slot (not yet selectable)" when the
 Intelligence modifier is positive (`spokenLanguages` in `apps/desktop/src/characterHub/CharacterSheet.tsx`). The first
@@ -149,8 +149,6 @@ languages picked already; whether that text belongs on its line is for the packa
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
-- **OPEN Q10. Item 5: where do languages show?** (1) Skills panel and Biography; (2) Biography only; (3) Skills
-  panel only, as today. Lead's pick: 1.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
