@@ -62,7 +62,7 @@ the command that runs it. Until then the measure is E0.4's receipt.
 | Gate | Accepted when | Evidence |
 |---|---|---|
 | Totals | each operator sample's open-work list holds no `fixable` row; the committed count stays 0 | the E0.1 gates on the final code; `cat tests/fixtures/pcg_characters/difference-count.txt` |
-| Board | every card of the Epic is `Done`; the board shows only `Done` and `Verified` | the YouTrack query in `youtrack.md` (written by the next author) |
+| Board | every card of the Epic is `Done`; the board shows only `Done` and `Verified` | `search_issues` `project: CODEX subtask of: CODEX-439 State: -Done, -Verified` returns nothing (`youtrack.md` §4) |
 | Test inventory | every new test file is a row | `python3 scripts/test_inventory.py check` |
 | No stubs | the four-check audit per code card | `docs/governance/no-stub-mvp-doctrine.md` §"Per-cycle audit", output in each receipt |
 | PR check | green on the `tranche-51 -> develop` pull request | `gh pr checks <n>` |

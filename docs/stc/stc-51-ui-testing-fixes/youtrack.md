@@ -8,7 +8,7 @@ date: 2026-12-27
 # STC-51 — YouTrack card map
 
 YouTrack holds the status; this file holds the map. Server `https://trantor.youtrack.cloud`, project `CODEX`
-(project id `0-2`). Made by REST on 2026-12-27 by the second package author; every step worked. The card set is
+(project id `0-2`). Made by REST on 2026-12-27 by the second package author; every step worked (two needed a workaround, §5). The card set is
 `artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`).
 
@@ -19,6 +19,7 @@ YouTrack holds the status; this file holds the map. Server `https://trantor.yout
 | Epic "STC-51: fixes and improvements from UI testing" | CODEX-439 | type `Epic`, state `Open` |
 | Work cards, one per card of the plan | CODEX-440 to CODEX-471 | type `Task`, state `Open`, subtask of CODEX-439; summary `<card id> <title>`; description = criterion, owned files, test first, depends on |
 | Board `Codex STC-51` | agile `218-22`, sprint `233-18` "STC-51" | columns Open, In Progress, Done, Verified (field State); swimlanes off; shared with `todd`, read and update |
+| Rulings Q-1 to Q-7 (`risks-and-open-questions.md` §3) | 8 comments on CODEX-440, CODEX-442, CODEX-449 (2), CODEX-451, CODEX-457 (2), CODEX-458 | each with its options and the lead's pick; those 6 cards tagged `needs-todd` (tag shared with `todd` before this package). Q-8 is the lead's and is not on a card |
 | Tag `STC-51-intake` | tag `10-23` | made at package build (intake "Not done at intake"); shared with `todd`, read and tag. No card carries it today: the operator filed no intake card |
 
 No intake card exists for STC-51: the intake is the file `docs/stc/stc-51-intake.md`. The waiting cards below take the

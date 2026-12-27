@@ -73,7 +73,7 @@ The other waiting cards (converter, tools, test time) stay out."* (the lead's pi
 2026-12-27).
 
 The one STC-50 retrospective habit that applies here is kept as a rule, not a card: agents log events as they happen
-(`workflow-instruction.md`, written by the next author).
+(`workflow-instruction.md`).
 
 ## Excluded
 

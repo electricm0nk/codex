@@ -96,5 +96,4 @@ cards that wait for it, not the package (`risks-and-open-questions.md`).
 - Test first in every code card. Tests run through the door `scripts/run_tests.sh`. Each card starts its test step
   with `python3 scripts/affected_tests.py --base tranche-51`.
 - One branch: `tranche-51`. Each card lands on it; the lead lands one card at a time.
-- The per-card procedure, the receipt form and the board steps are in `workflow-instruction.md` and `youtrack.md`
-  (written by the next author).
+- The per-card procedure, the receipt form and the board steps are in `workflow-instruction.md` and `youtrack.md`.

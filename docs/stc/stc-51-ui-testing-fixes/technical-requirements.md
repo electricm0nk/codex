@@ -20,7 +20,7 @@ Each is checked at go by the command beside it. A failed check stops the run.
 | Disk for a build: 24 G free per full build | `df -h $HOME` |
 | Cargo at most 3 at once; one `CARGO_TARGET_DIR` per tree, never under `/tmp` | `grep -n 'MAX_CARGO=' scripts/run_tests.sh` |
 | Screen tests can run here (E0.4, E7.6, E7.7, E8.1) | `command -v Xvfb xdotool node` |
-| The YouTrack board `Codex STC-51` holds the Epic and every card | `youtrack.md` (written by the next author) |
+| The YouTrack board `Codex STC-51` holds the Epic and every card | `youtrack.md` §4 (read-back of 2026-12-27) |
 
 ### Test lanes
 
