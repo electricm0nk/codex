@@ -85,6 +85,18 @@ Item 3 note (lead, 2026-12-27; counts are of the log the operator pasted):
   (`Gnome Knowledge Selection`, applied to Knowledge (Engineering)); a region; two traits (`TYPE:Trait...`).
 - The operator: *"this might all be related."* Possible link to item 2, not looked up: the worn armour is one of the
   three "kept as text" lines (`Enhancement Cost|13100`), so its eqmods take an unusual path.
+- **Languages (operator, 2026-12-27, on both samples):** *"I believe we decided to list languages in the biography.
+  They are instead added as custom feats."* The decision exists: STC-45 intake item on the second sample's import,
+  *"languages to the character's languages. None of them is a custom record"*
+  (`grep -n 'languages\*\* to the character' docs/stc/stc-45-abilities-feedback/intake.md`). The importer does it for
+  the file's `LANGUAGE:` line (`"LANGUAGE"` -> `bio.languages` in `crates/codex-ingest/src/pcg_import/map.rs`).
+  What lands as custom feats is another line: `TEMPLATESAPPLIED:[NAME:Race Bonus Language ~ <name>]`.
+- **Those template lines are not the languages the character knows.** The first sample's `LANGUAGE:` line holds
+  Common, Druidic, Giant, Gnome, Sylvan. Its six `Race Bonus Language ~` templates are Draconic, Dwarven, Elven,
+  Giant, Goblin, Orc: the race's offer list, of which the character knows one. So the fix is not "move them to the
+  languages": that would add five languages the character does not know. The fix: such a line makes no record at
+  all, and the languages come from the `LANGUAGE:` line only. Whether the biography shows those five today:
+  **OPEN Q8**.
 - Not looked up: whether a line kept as a custom feat changes a number (a trait bonus that is lost, a language that
   is missing from the language list) or only shows in the wrong place.
 
@@ -116,6 +128,8 @@ Item 4 note (lead, 2026-12-27):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
+- **OPEN Q8. Item 3: does the biography of each sample show the languages of its `LANGUAGE:` line?** For the first
+  sample: Common, Druidic, Giant, Gnome, Sylvan.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
