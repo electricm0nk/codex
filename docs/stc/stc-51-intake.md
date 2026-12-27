@@ -39,6 +39,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. First example (operator, 2026-12-27): the Skald 8 / Shifter 1 sample in `~/workspace/outbox/codex/samples/` has Armor Class 26 in PCGen and 29 in Codex. More characters and values: **OPEN Q5**. | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
 | 3 | PCGen import log, then the feats of the character | The import log of the same sample lists 22 lines under "Lines kept as custom feats": 17 `TEMPLATESAPPLIED` lines (6 race bonus languages, the race, class and gear templates) and 5 `ABILITY` lines (the favored class "Skald", the gnome knowledge choice, the region, 2 traits). Under "Eqmods kept as text": 3 lines. Under "Custom parts not applied": 1 line (a charged Disguise Kit). | *"The languages are not custom feats, they are selected during character generation. Skald ability is not a custom feat. Traits are not custom feats. Most of these are stock, not custom."* A stock PCGen part lands as what it is: a language, a trait, a favored class, a racial choice. Only a part the operator made by hand is custom. | none yet |
 | 4 | PCGen import, then the skills of the character | The same sample shows 5 unallocated skill points in Codex. PCGen shows 0. | 0, as in PCGen. | none yet |
+| 5 | Character sheet, Biography | *"Languages do not display at all in biography on codex"* (operator, 2026-12-27, both samples). | The languages the character knows are listed in the biography. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -95,8 +96,7 @@ Item 3 note (lead, 2026-12-27; counts are of the log the operator pasted):
   Common, Druidic, Giant, Gnome, Sylvan. Its six `Race Bonus Language ~` templates are Draconic, Dwarven, Elven,
   Giant, Goblin, Orc: the race's offer list, of which the character knows one. So the fix is not "move them to the
   languages": that would add five languages the character does not know. The fix: such a line makes no record at
-  all, and the languages come from the `LANGUAGE:` line only. Whether the biography shows those five today:
-  **OPEN Q8**.
+  all, and the languages come from the `LANGUAGE:` line only. Whether the app shows those five today: item 5.
 - Not looked up: whether a line kept as a custom feat changes a number (a trait bonus that is lost, a language that
   is missing from the language list) or only shows in the wrong place.
 
@@ -119,6 +119,19 @@ Item 4 note (lead, 2026-12-27):
 - A guess, not looked up: Codex counts only the positive values, or counts the points per level and drops the
   overspent level. Either gives exactly 5.
 
+Item 5 note (lead, 2026-12-27; this answers Q8 in part):
+
+- By the code, the languages are saved with the biography data (`CharacterBioDto.languages`, file `bio.json`) and
+  shown in another place: the **Languages** line of the Skills panel (`spokenLanguages` and the field with
+  `aria-label="Languages"` in `apps/desktop/src/characterHub/CharacterSheet.tsx`). The Biography screen has no
+  languages field (`grep -rn -i 'languages' apps/desktop/src --include='*.tsx' | grep -v -E 'test|fixture|packs/'`
+  names only `CharacterSheet.tsx`). That placement is STC-40 (`docs/stc/stc-40-pf-sheet-design/decisions.md`,
+  the amendment that puts `languages` on page 1).
+- So two things can be true and are not told apart yet: (a) the import's languages are on the Skills panel line and
+  the operator looked in the Biography, which shows none by design; (b) they are on neither. **OPEN Q9.**
+- The operator expects them in the biography. Where they show (Skills panel, Biography, or both) is the
+  operator's choice: **OPEN Q10**.
+
 ## Open questions
 
 - **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
@@ -128,8 +141,10 @@ Item 4 note (lead, 2026-12-27):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
-- **OPEN Q8. Item 3: does the biography of each sample show the languages of its `LANGUAGE:` line?** For the first
+- **OPEN Q9. Item 5: does the Languages line of the Skills panel show the imported languages?** For the first
   sample: Common, Druidic, Giant, Gnome, Sylvan.
+- **OPEN Q10. Item 5: where do languages show?** (1) Skills panel and Biography; (2) Biography only; (3) Skills
+  panel only, as today. Lead's pick: 1.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
