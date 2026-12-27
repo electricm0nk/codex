@@ -26,6 +26,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 1 | Load character (`apps/desktop/src/characterHub/LoadCharacterScreen.tsx`) | Rule-pack characters are below a line, apart from the default characters and the imported character. They have their own Open button. They cannot be selected for load, delete, preview or the other actions. | *"That is wrong. There should be no difference."* A rule-pack character is one row like every other character: same list, same selection, same actions. | none yet |
 | 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. First example (operator, 2026-12-27): the Skald 8 / Shifter 1 sample in `~/workspace/outbox/codex/samples/` has Armor Class 26 in PCGen and 29 in Codex. More characters and values: **OPEN Q5**. | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
 | 3 | PCGen import log, then the feats of the character | The import log of the same sample lists 22 lines under "Lines kept as custom feats": 17 `TEMPLATESAPPLIED` lines (6 race bonus languages, the race, class and gear templates) and 5 `ABILITY` lines (the favored class "Skald", the gnome knowledge choice, the region, 2 traits). Under "Eqmods kept as text": 3 lines. Under "Custom parts not applied": 1 line (a charged Disguise Kit). | *"The languages are not custom feats, they are selected during character generation. Skald ability is not a custom feat. Traits are not custom feats. Most of these are stock, not custom."* A stock PCGen part lands as what it is: a language, a trait, a favored class, a racial choice. Only a part the operator made by hand is custom. | none yet |
+| 4 | PCGen import, then the skills of the character | The same sample shows 5 unallocated skill points in Codex. PCGen shows 0. | 0, as in PCGen. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -71,6 +72,15 @@ Item 3 note (lead, 2026-12-27; counts are of the log the operator pasted):
   three "kept as text" lines (`Enhancement Cost|13100`), so its eqmods take an unusual path.
 - Not looked up: whether a line kept as a custom feat changes a number (a trait bonus that is lost, a language that
   is missing from the language list) or only shows in the wrong place.
+
+Item 4 note (lead, 2026-12-27):
+
+- The file's per-level lines hold `SKILLSREMAINING` values of -5 (Skald 4), 1 (Skald 7) and 4 (Skald 8); the others
+  are 0. The sum is 0; the positive values alone sum to 5
+  (`grep -a '^CLASSABILITIESLEVEL' <file>`, then add the `SKILLSREMAINING:` fields). PCGen let the operator overspend
+  at one level and underspend at two.
+- A guess, not looked up: Codex counts only the positive values, or counts the points per level and drops the
+  overspent level. Either gives exactly 5.
 
 ## Open questions
 
