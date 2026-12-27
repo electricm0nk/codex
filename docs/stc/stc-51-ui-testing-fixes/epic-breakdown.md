@@ -14,52 +14,52 @@ This page does not add, drop or re-scope a card. A change to the set goes into t
 ## 1. Parallel and serial map
 
 A card starts when every card it waits for is `Done`. "yes-after-X" names the last gate; the full wait list is in the
-Notes column. Tier is the model set on the agent call (overlay §2). The YouTrack column is filled by the next
-author.
+Notes column. Tier is the model set on the agent call (overlay §2). The YouTrack column holds each card's id
+(epic CODEX-439; `youtrack.md`).
 
 | Epic / Cycle | YouTrack | Parallel? | Tier | Notes |
 |---|---|---|---|---|
 | **E0: Measured truth: totals on every operator sample, and the tab-switch measure** | | | | |
-| E0.1 Totals check reads every operator sample and fails on a difference its open-work list does not hold | | yes-always | opus | medium; waits for nothing; ruling 2, item 2, item 8, item 9, item 10 |
-| E0.2 PCGen's export and the gates hold the skill points left and the languages | | yes-after-E0.1 | opus | medium; waits for E0.1; ruling 2, item 4, item 5 |
-| E0.3 Measured run: PCGen export and totals of every operator sample, written as the package's first receipt | | yes-after-E0.2 | opus | small; waits for E0.1, E0.2; ruling 2, item 2, item 3, item 4, item 7, item 8, item 9, answers 2026-12-27 (the two questions the lead closed) |
-| E0.4 Measure a tab switch: click to settled screen, split into command time and screen time | | yes-always | opus | medium; waits for nothing; item 11, answer 3, CODEX-150, CODEX-411, CODEX-412 |
+| E0.1 Totals check reads every operator sample and fails on a difference its open-work list does not hold | CODEX-440 | yes-always | opus | medium; waits for nothing; ruling 2, item 2, item 8, item 9, item 10 |
+| E0.2 PCGen's export and the gates hold the skill points left and the languages | CODEX-441 | yes-after-E0.1 | opus | medium; waits for E0.1; ruling 2, item 4, item 5 |
+| E0.3 Measured run: PCGen export and totals of every operator sample, written as the package's first receipt | CODEX-442 | yes-after-E0.2 | opus | small; waits for E0.1, E0.2; ruling 2, item 2, item 3, item 4, item 7, item 8, item 9, answers 2026-12-27 (the two questions the lead closed) |
+| E0.4 Measure a tab switch: click to settled screen, split into command time and screen time | CODEX-443 | yes-always | opus | medium; waits for nothing; item 11, answer 3, CODEX-150, CODEX-411, CODEX-412 |
 | **E1: The import: mapping and totals** | | | | |
-| E1.1 Import: an item's own eqmods are not attached a second time | | yes-after-E0.3 | opus | small; waits for E0.3; item 2, item 3 |
-| E1.2 Import: stock PCGen lines land as what they are: templates, traits, favored class, placeholders, region, charged item | | yes-after-E1.1 | opus | medium; waits for E1.1; item 3 |
-| E1.3 Import: GM award lines land as the Misc sub-tab's GM awards, once per time taken | | yes-after-E1.2 | opus | medium; waits for E1.2, E0.3; item 9, item 3 |
-| E1.4 Import: the skill points left match PCGen's total (0 on both samples) | | yes-after-E1.3 | opus | medium; waits for E1.3, E0.3; item 4, ruling 2 |
+| E1.1 Import: an item's own eqmods are not attached a second time | CODEX-444 | yes-after-E0.3 | opus | small; waits for E0.3; item 2, item 3 |
+| E1.2 Import: stock PCGen lines land as what they are: templates, traits, favored class, placeholders, region, charged item | CODEX-445 | yes-after-E1.1 | opus | medium; waits for E1.1; item 3 |
+| E1.3 Import: GM award lines land as the Misc sub-tab's GM awards, once per time taken | CODEX-446 | yes-after-E1.2 | opus | medium; waits for E1.2, E0.3; item 9, item 3 |
+| E1.4 Import: the skill points left match PCGen's total (0 on both samples) | CODEX-447 | yes-after-E1.3 | opus | medium; waits for E1.3, E0.3; item 4, ruling 2 |
 | **E2: The attack lines and the estoc** | | | | |
-| E2.1 Screen: every attack of a full attack on the attack lines; range bands as distance and value | | yes-after-E7.2 | sonnet | medium; waits for E0.3, E7.2; item 7, item 8 |
-| E2.2 Engine: Exotic Weapon Proficiency in a weapon makes it one-handed; the estoc then takes finesse and Slashing Grace | | yes-always | opus | large; waits for nothing; item 10 |
-| E2.3 Weapon feats pick from their own list, and the pick is forced: Estoc for Exotic Weapon Proficiency; Slashing Grace takes Estoc only with it | | no | opus | large; waits for E2.1, E2.2, E3.2, E7.4; item 10 |
+| E2.1 Screen: every attack of a full attack on the attack lines; range bands as distance and value | CODEX-448 | yes-after-E7.2 | sonnet | medium; waits for E0.3, E7.2; item 7, item 8 |
+| E2.2 Engine: Exotic Weapon Proficiency in a weapon makes it one-handed; the estoc then takes finesse and Slashing Grace | CODEX-449 | yes-always | opus | large; waits for nothing; item 10 |
+| E2.3 Weapon feats pick from their own list, and the pick is forced: Estoc for Exotic Weapon Proficiency; Slashing Grace takes Estoc only with it | CODEX-450 | no | opus | large; waits for E2.1, E2.2, E3.2, E7.4; item 10 |
 | **E3: The Load list: a rule-pack character is one row like every other** | | | | |
-| E3.1 Load list: a rule-pack character is one row of the one list, with select, preview, Load and Delete | | yes-after-E0.4 | opus | medium; waits for E0.4; item 1, ruling 1 |
-| E3.2 Load list: Clone, Export and Import for a rule-pack character | | yes-after-E3.1 | sonnet | medium; waits for E3.1; item 1, ruling 1 |
-| E3.3 The list of every place the code treats a rule pack apart from core | | yes-always | sonnet | small; waits for nothing; ruling 1 |
+| E3.1 Load list: a rule-pack character is one row of the one list, with select, preview, Load and Delete | CODEX-451 | yes-after-E0.4 | opus | medium; waits for E0.4; item 1, ruling 1 |
+| E3.2 Load list: Clone, Export and Import for a rule-pack character | CODEX-452 | yes-after-E3.1 | sonnet | medium; waits for E3.1; item 1, ruling 1 |
+| E3.3 The list of every place the code treats a rule pack apart from core | CODEX-453 | yes-always | sonnet | small; waits for nothing; ruling 1 |
 | **E4: Languages on the screen** | | | | |
-| E4.1 Screen: one Languages field, wrapping, in the Skills panel and the Biography tab | | yes-always | sonnet | medium; waits for nothing; item 5, item 6 |
+| E4.1 Screen: one Languages field, wrapping, in the Skills panel and the Biography tab | CODEX-454 | yes-always | sonnet | medium; waits for nothing; item 5, item 6 |
 | **E5: The print** | | | | |
-| E5.1 Print: every feat prints its rules text, matched by rule id; no 'Total' caption under the skills table | | yes-always | sonnet | medium; waits for nothing; item 16, item 13 |
-| E5.2 Print: weapon lines carry the full attack and the range bands; attack boxes hold four values on one line | | yes-after-E5.1 | opus | medium; waits for E5.1; item 15, item 7, item 8 |
-| E5.3 Print: page 1 lists the unarmed attack and the weapons in hand; page 2 lists every other weapon | | yes-after-E5.2 | sonnet | medium; waits for E5.2; item 12 |
-| E5.4 Print: the languages print in the Bio section, not on page 1 | | yes-after-E5.3 | sonnet | medium; waits for E5.3; item 14 |
+| E5.1 Print: every feat prints its rules text, matched by rule id; no 'Total' caption under the skills table | CODEX-455 | yes-always | sonnet | medium; waits for nothing; item 16, item 13 |
+| E5.2 Print: weapon lines carry the full attack and the range bands; attack boxes hold four values on one line | CODEX-456 | yes-after-E5.1 | opus | medium; waits for E5.1; item 15, item 7, item 8 |
+| E5.3 Print: page 1 lists the unarmed attack and the weapons in hand; page 2 lists every other weapon | CODEX-457 | yes-after-E5.2 | sonnet | medium; waits for E5.2; item 12 |
+| E5.4 Print: the languages print in the Bio section, not on page 1 | CODEX-458 | yes-after-E5.3 | sonnet | medium; waits for E5.3; item 14 |
 | **E6: Waiting cards a user sees** | | | | |
-| E6.1 Book labels on the equipment, spell, feat and intelligent-item screens come from the book data (CODEX-424) | | yes-always | sonnet | medium; waits for nothing; CODEX-424, answer 5 |
-| E6.2 Spiked gauntlet weight: the import check sees the worn suit, and the fighter row closes (CODEX-143) | | yes-after-E0.2 | opus | small; waits for E0.2; CODEX-143, answer 5 |
-| E6.3 Rule-pack sheet form: marks drawn at a page position (rules 1.2) (CODEX-135) | | yes-always | opus | large; waits for nothing; CODEX-135, answer 5 |
+| E6.1 Book labels on the equipment, spell, feat and intelligent-item screens come from the book data (CODEX-424) | CODEX-459 | yes-always | sonnet | medium; waits for nothing; CODEX-424, answer 5 |
+| E6.2 Spiked gauntlet weight: the import check sees the worn suit, and the fighter row closes (CODEX-143) | CODEX-460 | yes-after-E0.2 | opus | small; waits for E0.2; CODEX-143, answer 5 |
+| E6.3 Rule-pack sheet form: marks drawn at a page position (rules 1.2) (CODEX-135) | CODEX-461 | yes-always | opus | large; waits for nothing; CODEX-135, answer 5 |
 | **E7: Speed after a character is loaded** | | | | |
-| E7.1 Speed: the Biography tab reads its rest text from the saved file, with no sheet compute | | yes-after-E0.4 | sonnet | small; waits for E0.4; item 11 |
-| E7.2 Speed: opening a character computes the sheet once; a gear write recomputes once | | yes-after-E4.1 | sonnet | small; waits for E0.4, E4.1; item 11, CODEX-150 |
-| E7.3 Speed: the static catalogs load once per app run | | yes-after-E0.4 | sonnet | small; waits for E0.4; item 11 |
-| E7.4 Speed: the character and catalog commands run off the main thread | | yes-after-E7.1 | opus | medium; waits for E0.4, E7.1; item 11, CODEX-150 |
-| E7.5 Speed: the engine builds the held set once per compute and reads for every character only the rules that need it (CODEX-411, CODEX-412) | | no | opus | large; waits for E0.4, E2.2, E6.2; CODEX-411, CODEX-412, item 11, answer 5 |
-| E7.6 Speed: a character's tab answers come from one compute per saved state (only if the measure still needs it) | | no | opus | large; waits for E7.1, E7.2, E7.3, E7.4, E7.5, E2.3; item 11, answer 3, CODEX-150 |
-| E7.7 Speed: the tab-switch limit is in the package's check | | no | sonnet | small; waits for E7.1, E7.2, E7.3, E7.4, E7.5, E7.6; item 11, answer 3 |
+| E7.1 Speed: the Biography tab reads its rest text from the saved file, with no sheet compute | CODEX-462 | yes-after-E0.4 | sonnet | small; waits for E0.4; item 11 |
+| E7.2 Speed: opening a character computes the sheet once; a gear write recomputes once | CODEX-463 | yes-after-E4.1 | sonnet | small; waits for E0.4, E4.1; item 11, CODEX-150 |
+| E7.3 Speed: the static catalogs load once per app run | CODEX-464 | yes-after-E0.4 | sonnet | small; waits for E0.4; item 11 |
+| E7.4 Speed: the character and catalog commands run off the main thread | CODEX-465 | yes-after-E7.1 | opus | medium; waits for E0.4, E7.1; item 11, CODEX-150 |
+| E7.5 Speed: the engine builds the held set once per compute and reads for every character only the rules that need it (CODEX-411, CODEX-412) | CODEX-466 | no | opus | large; waits for E0.4, E2.2, E6.2; CODEX-411, CODEX-412, item 11, answer 5 |
+| E7.6 Speed: a character's tab answers come from one compute per saved state (only if the measure still needs it) | CODEX-467 | no | opus | large; waits for E7.1, E7.2, E7.3, E7.4, E7.5, E2.3; item 11, answer 3, CODEX-150 |
+| E7.7 Speed: the tab-switch limit is in the package's check | CODEX-468 | no | sonnet | small; waits for E7.1, E7.2, E7.3, E7.4, E7.5, E7.6; item 11, answer 3 |
 | **E8: Closure** | | | | |
-| E8.1 Closure: screen-test rows for every changed screen, run once | | no | opus | medium; waits for E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7; item 1, item 5, item 6, item 7, item 8, item 10, CODEX-150 |
-| E8.2 Closure: the architecture docs, the package docs and the release notes say what the code now does | | yes-after-E8.1 | sonnet | small; waits for E8.1; item 1, CODEX-135, ruling 1 |
-| E8.3 Closure: board, branch sweep, pull request into develop, build watch, and the alpha that holds each fix | | no | haiku | small; waits for E8.2; answer 4, answer 6, CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
+| E8.1 Closure: screen-test rows for every changed screen, run once | CODEX-469 | no | opus | medium; waits for E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7; item 1, item 5, item 6, item 7, item 8, item 10, CODEX-150 |
+| E8.2 Closure: the architecture docs, the package docs and the release notes say what the code now does | CODEX-470 | yes-after-E8.1 | sonnet | small; waits for E8.1; item 1, CODEX-135, ruling 1 |
+| E8.3 Closure: board, branch sweep, pull request into develop, build watch, and the alpha that holds each fix | CODEX-471 | no | haiku | small; waits for E8.2; answer 4, answer 6, CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
 
 Cards that wait for nothing start at once: E0.1, E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
 
@@ -102,13 +102,13 @@ not close before its answer; other cards go on.
 
 ## 3. Cards
 
-The criterion, files, tests, waits and tier of each card are copied from `artifacts/cycle_0/card-plan.json`, the source. The YouTrack id of each card is filled in by the next author. A figure in a criterion is a target value from the intake, where its command is given, or a count the card derives at start.
+The criterion, files, tests, waits and tier of each card are copied from `artifacts/cycle_0/card-plan.json`, the source. The YouTrack id of each card is its work card (`youtrack.md`). A figure in a criterion is a target value from the intake, where its command is given, or a count the card derives at start.
 
 ### E0: Measured truth: totals on every operator sample, and the tab-switch measure
 
 #### E0.1 Totals check reads every operator sample and fails on a difference its open-work list does not hold
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-440
 - **Intake parts:** ruling 2, item 2, item 8, item 9, item 10
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** On the operator's machine both import gates (root and desktop) and both held-list tests print one line per operator sample, labelled operator-1, operator-2 by sorted place (no name printed). A sample with no PCGen export fails (an absent samples folder, as in CI, still prints SKIPPED). An operator difference fails by name unless that sample's list in the outbox holds it as `ruled` with a section sign, or as `codex-rule` naming the Codex rule and its ruling; every other mark (fixable, oracle-departs, desktop-computes, an old codex-rule row with no named rule) counts as open work, is printed with a count per sample, and does not pass. A listed row no longer measured fails. `run.sh --operator` exports every sample. A weapon whose export holds only TOTALHIT=+20/+15/+10 is compared attack by attack.
@@ -120,7 +120,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E0.2 PCGen's export and the gates hold the skill points left and the languages
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-441
 - **Intake parts:** ruling 2, item 4, item 5
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E0.1. **Waits for:** E0.1.
 - **Criterion:** PCGen's export of each operator sample holds the skill points left and the language list. The desktop gate compares the skill points left with the number the Skills panel computes (available minus spent), and the root gate compares the language list with the imported bio languages. A field is compared only where the export holds its key, so the committed exports and values files are not re-made.
@@ -132,7 +132,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E0.3 Measured run: PCGen export and totals of every operator sample, written as the package's first receipt
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-442
 - **Intake parts:** ruling 2, item 2, item 3, item 4, item 7, item 8, item 9, answers 2026-12-27 (the two questions the lead closed)
 - **Tier:** opus. **Size:** small. **Parallel:** yes-after-E0.2. **Waits for:** E0.1, E0.2.
 - **Criterion:** A receipt holds, for each operator sample, from a fresh PCGen export and a fresh Codex import on this host: Armor Class, hit points, Constitution, the three saves, skill points left (PCGen and Codex), every weapon's attack set and range, the language list, and every difference row with its mark; rows marked fixable are counted as open. It also holds the import log's three lists (kept as custom feats, eqmods kept as text, custom parts not applied), whether each imported weapon copy has combat.weapon_iterative_attack and combat.weapon_range_band rows, and the saved skillAllocations, custom grants and available/spent. Each figure carries its command. The open-row count per sample goes on the board.
@@ -144,7 +144,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E0.4 Measure a tab switch: click to settled screen, split into command time and screen time
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-443
 - **Intake parts:** item 11, answer 3, CODEX-150, CODEX-411, CODEX-412
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** A screen-test run prints, for each sheet tab and each Abilities sub-tab, on a committed character and the default character (and, on this host only, on both operator samples read from a path in an environment variable), the milliseconds from the tab click to the settled screen and the milliseconds of each backend command inside it. An ignored release-profile test prints the engine time of each tab's command on the same committed character. Both outputs are in a receipt with the commands that produced them. The receipt says which share is engine, which is command transport and which is screen.
@@ -158,7 +158,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E1.1 Import: an item's own eqmods are not attached a second time
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-444
 - **Intake parts:** item 2, item 3
 - **Tier:** opus. **Size:** small. **Parallel:** yes-after-E0.3. **Waits for:** E0.3.
 - **Criterion:** After import, the first sample (Skald 8 / Shifter 1) reads Armor Class 26. Its gear list holds Celestial Armor with no separate enhancement row, and the import log keeps no `Enhancement Cost` eqmod as text for it. A plain base with an added +1 keeps its +1.
@@ -170,7 +170,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E1.2 Import: stock PCGen lines land as what they are: templates, traits, favored class, placeholders, region, charged item
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-445
 - **Intake parts:** item 3
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E1.1. **Waits for:** E1.1.
 - **Criterion:** After import of either operator sample: (1) no TEMPLATESAPPLIED line is under 'Lines kept as custom feats' when the package holds a record for it or it is PCGen bookkeeping (`Creature with Class Levels`, `Race Bonus Language ~ ...`), and an invented `TEMPLATE:Half-Shade` still becomes a custom feat; (2) a trait keyed `Trait ~ <name>` is the selected trait with its skill pick, so the first sample's Knowledge (nature) and (geography) and the second sample's Diplomacy carry their +1; (3) the first sample's Abilities tab shows Skald as the favored class; (4) `Human Ethnicity ~ None`, `Racial Subtype ~ None`, `Region ~ None` and `Add Swashbuckler Feat` make no record, and the first sample's region reads as a Region line in the biography; (5) the charged Disguise Kit has no 'Custom parts not applied' line and shows its charges as a property. The gnome knowledge choice, which no data holds, stays a custom record.
@@ -182,7 +182,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E1.3 Import: GM award lines land as the Misc sub-tab's GM awards, once per time taken
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-446
 - **Intake parts:** item 9, item 3
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E1.2. **Waits for:** E1.2, E0.3.
 - **Criterion:** After import, the second sample (Swashbuckler 10 / Gunslinger 1) shows Constitution 18, 126 hit points and Fortitude +9; Bluff and Knowledge (planes) are each 1 higher than before; the feat budget holds the award's one slot; none of the four `GM Awards` lines is a custom feat, and `+1 CON Score Bonus` is held twice. `Add Language` adds only a language the LANGUAGE line lacks. The hit point and Fortitude rows leave the open-work list.
@@ -194,7 +194,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E1.4 Import: the skill points left match PCGen's total (0 on both samples)
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-447
 - **Intake parts:** item 4, ruling 2
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E1.3. **Waits for:** E1.3, E0.3.
 - **Criterion:** After import both operator samples show 'fully allocated' on the Skills panel, as PCGen shows 0, and E0.2's gate row for the skill points left is gone from both open-work lists. Nothing reads the file's per-level SKILLSREMAINING split: the total decides.
@@ -208,7 +208,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E2.1 Screen: every attack of a full attack on the attack lines; range bands as distance and value
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-448
 - **Intake parts:** item 7, item 8
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-after-E7.2. **Waits for:** E0.3, E7.2.
 - **Criterion:** On the Weapons tab each weapon's Attack cell shows every attack of its full attack from the engine rows (the second sample (Swashbuckler 10 / Gunslinger 1): the named sword reads +20/+15/+10), and the Attack panel's Melee and Ranged tiles show their whole sets (+11/+6/+1). A ranged or thrown weapon lists each range band as its far distance and that band's value (the pistol: 20 ft. +18, 40 ft. +16, 60 ft. +14, and on), with the full attack shown once beside the bands. No number is computed in TypeScript.
@@ -220,7 +220,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E2.2 Engine: Exotic Weapon Proficiency in a weapon makes it one-handed; the estoc then takes finesse and Slashing Grace
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-449
 - **Intake parts:** item 10
 - **Tier:** opus. **Size:** large. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** A character with Exotic Weapon Proficiency picked on the Estoc wields the estoc in one hand on the line the player reads (Wield 'One Handed', Strength x1 on damage) and takes Weapon Finesse and Swashbuckler Finesse with it. With Slashing Grace also picked on the Estoc, Dexterity replaces Strength on its damage. Without the Exotic Weapon Proficiency pick the estoc stays two-handed at Strength x1.5 and Slashing Grace does nothing for it. The rule is generic: it reads the weapon record's own wield-category chain, not the weapon's name.
@@ -232,7 +232,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E2.3 Weapon feats pick from their own list, and the pick is forced: Estoc for Exotic Weapon Proficiency; Slashing Grace takes Estoc only with it
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-450
 - **Intake parts:** item 10
 - **Tier:** opus. **Size:** large. **Parallel:** no. **Waits for:** E2.1, E2.2, E3.2, E7.4.
 - **Criterion:** Taking Exotic Weapon Proficiency on the sheet or at level-up forces a weapon pick from the exotic weapons of the loaded books, and Estoc is in the list. Slashing Grace's list holds Estoc only for a character with Exotic Weapon Proficiency (Estoc). The save refuses a chooser feat with no target, and a target that is not on that feat's list. On a character with both picks and an estoc in hand, the Weapons tab reads Dexterity on the estoc's damage.
@@ -246,7 +246,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E3.1 Load list: a rule-pack character is one row of the one list, with select, preview, Load and Delete
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-451
 - **Intake parts:** item 1, ruling 1
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E0.4. **Waits for:** E0.4.
 - **Criterion:** On Load Character a saved rule-pack character is a row in the same list as every other character: no separate section, no Open button of its own, one sort order (newest first) and one date format. A click selects it and shows a preview with its pack's name and its engine rows. Load opens it on its pack's screen. Delete asks first, then removes it from the list and from disk, and the list is read again.
@@ -258,7 +258,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E3.2 Load list: Clone, Export and Import for a rule-pack character
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-452
 - **Intake parts:** item 1, ruling 1
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-after-E3.1. **Waits for:** E3.1.
 - **Criterion:** With a rule-pack character selected on Load Character, Clone adds '<name> (Copy)' to the list, Export writes a file through the save dialog, and Import of that file adds the character back; it opens on its pack's screen with the same rows. Importing a file whose pack is not stored shows the pack's warning lines, not a silent success.
@@ -270,7 +270,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E3.3 The list of every place the code treats a rule pack apart from core
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-453
 - **Intake parts:** ruling 1
 - **Tier:** sonnet. **Size:** small. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** The package folder holds one page that lists each place where the code treats a rule-pack character apart from a core character, each with its file and line, its level (1, 2, 3 or the engine) and whether STC-51 closes it. Every level-1 place names the card that closes it; the others are the later package's starting list.
@@ -284,7 +284,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E4.1 Screen: one Languages field, wrapping, in the Skills panel and the Biography tab
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-454
 - **Intake parts:** item 5, item 6
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** On a loaded character (both samples) the Skills panel and the Biography tab each show the whole saved language list, wrapped and readable. An edit in either place shows in the other on leaving the field, without reopening the character. The text '+N bonus language slot (not yet selectable)' is gone.
@@ -298,7 +298,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E5.1 Print: every feat prints its rules text, matched by rule id; no 'Total' caption under the skills table
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-455
 - **Intake parts:** item 16, item 13
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** On the printed Abilities and Feats page a character holding Combat Expertise and Slashing Grace prints each feat's text under its name, and every other held feat still prints its text. The printed Skills table ends with its last skill line: no word 'Total' under it. The card's receipt counts, with its command, the feat, class-line and spell records whose label differs from the saved name, before and after.
@@ -310,7 +310,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E5.2 Print: weapon lines carry the full attack and the range bands; attack boxes hold four values on one line
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-456
 - **Intake parts:** item 15, item 7, item 8
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E5.1. **Waits for:** E5.1.
 - **Criterion:** On the printed sheet each weapon line's Attack cell prints every attack of the full attack, a ranged or thrown weapon prints each band as distance and value, and the Melee, Ranged and weapon Attack boxes print a four-value set such as +20/+15/+10/+5 on one line inside the box. A fit check on a character with base attack +16 or more proves it.
@@ -322,7 +322,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E5.3 Print: page 1 lists the unarmed attack and the weapons in hand; page 2 lists every other weapon
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-457
 - **Intake parts:** item 12
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-after-E5.2. **Waits for:** E5.2.
 - **Criterion:** On the printed Pathfinder sheet page 1's Weapons block lists only the unarmed strike, natural and class-feature attacks and each weapon in hand (the second sample (Swashbuckler 10 / Gunslinger 1): the named sword and Unarmed). Every other weapon the character holds (its rifle, its cane sword pistol) prints with its numbers in an 'Other Weapons' block at the top of page 2. The frame's overflow to a 'continued' block still works.
@@ -334,7 +334,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E5.4 Print: the languages print in the Bio section, not on page 1
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-458
 - **Intake parts:** item 14
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-after-E5.3. **Waits for:** E5.3.
 - **Criterion:** On the printed page 1 no Languages block prints. With the Bio box ticked, the Bio section prints 'Languages' and the known languages as one comma list (seven names whole on Letter and A4).
@@ -348,7 +348,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E6.1 Book labels on the equipment, spell, feat and intelligent-item screens come from the book data (CODEX-424)
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-459
 - **Intake parts:** CODEX-424, answer 5
 - **Tier:** sonnet. **Size:** medium. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** On the equipment catalog, the spell catalog, the feat picker, the Manage dialog and the intelligent-item catalog every book shows by its title, with no bare code and no run-together variant name. The spell catalog offers a filter button for every book it serves.
@@ -360,7 +360,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E6.2 Spiked gauntlet weight: the import check sees the worn suit, and the fighter row closes (CODEX-143)
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-460
 - **Intake parts:** CODEX-143, answer 5
 - **Tier:** opus. **Size:** small. **Parallel:** yes-after-E0.2. **Waits for:** E0.2.
 - **Criterion:** The fighter fixture (full plate worn) reads its carried spiked gauntlet at 0 lb on the Gear tab and in the carried total. The four breastplate fixtures keep 1 lb, which is the book value. The import check holds no ruled row for the fighter's gauntlet weight.
@@ -372,7 +372,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E6.3 Rule-pack sheet form: marks drawn at a page position (rules 1.2) (CODEX-135)
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-461
 - **Intake parts:** CODEX-135, answer 5
 - **Tier:** opus. **Size:** large. **Parallel:** yes-always. **Waits for:** nothing.
 - **Criterion:** A rule pack whose form map holds a `marks` entry (page, x, y, mark shape, filled from an engine row or a track) prints a sheet with the app-drawn mark at that spot, as many marks as the row's value. A mark placed off the page, or on a page the form does not have, is refused when the pack is added, with a fix line. Packs of rules 1.0 and 1.1 still load.
@@ -386,7 +386,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.1 Speed: the Biography tab reads its rest text from the saved file, with no sheet compute
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-462
 - **Intake parts:** item 11
 - **Tier:** sonnet. **Size:** small. **Parallel:** yes-after-E0.4. **Waits for:** E0.4.
 - **Criterion:** Opening the Biography tab runs no engine sheet compute: the rest text is built from the saved file's class summary, race, game system and alternate-trait keys, and it equals the old result for a Pathfinder character, a Starfinder character and a character with an override text. E0.4's measure shows the Biography tab's command time before and after.
@@ -398,7 +398,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.2 Speed: opening a character computes the sheet once; a gear write recomputes once
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-463
 - **Intake parts:** item 11, CODEX-150
 - **Tier:** sonnet. **Size:** small. **Parallel:** yes-after-E4.1. **Waits for:** E0.4, E4.1.
 - **Criterion:** Opening a character runs the sheet load once, not twice. A gear move or a sale runs the write and one reload, not two. E0.4's measure shows the command count for an open and for a gear move before and after.
@@ -410,7 +410,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.3 Speed: the static catalogs load once per app run
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-464
 - **Intake parts:** item 11
 - **Tier:** sonnet. **Size:** small. **Parallel:** yes-after-E0.4. **Waits for:** E0.4.
 - **Criterion:** A second visit to Spells, Abilities (Feats, Traits) or Actions sends no new call for the spell list, the feat list, the trait list or the two class-feature description lists: E0.4's command record shows each once per app run. A failed load is not kept. Adding or removing a rule pack clears what it can change.
@@ -422,7 +422,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.4 Speed: the character and catalog commands run off the main thread
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-465
 - **Intake parts:** item 11, CODEX-150
 - **Tier:** opus. **Size:** medium. **Parallel:** yes-after-E7.1. **Waits for:** E0.4, E7.1.
 - **Criterion:** Every command a sheet tab or a sheet write calls is an async command, so the window repaints and takes a tab click while one runs. A test fails if one of the named commands goes back to sync. Two overlapping calls on one character cannot corrupt its save.
@@ -434,7 +434,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.5 Speed: the engine builds the held set once per compute and reads for every character only the rules that need it (CODEX-411, CODEX-412)
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-466
 - **Intake parts:** CODEX-411, CODEX-412, item 11, answer 5
 - **Tier:** opus. **Size:** large. **Parallel:** no. **Waits for:** E0.4, E2.2, E6.2.
 - **Criterion:** One sheet compute builds the held set once and hands it to every reader. The rules read for every character are only those that need it. E0.4's release-profile timing shows the engine time of the sheet load before and after on the same committed character, and the import check stays at a difference count of 0.
@@ -446,7 +446,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.6 Speed: a character's tab answers come from one compute per saved state (only if the measure still needs it)
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-467
 - **Intake parts:** item 11, answer 3, CODEX-150
 - **Tier:** opus. **Size:** large. **Parallel:** no. **Waits for:** E7.1, E7.2, E7.3, E7.4, E7.5, E2.3.
 - **Criterion:** Either the measure, run again after E7.1 to E7.5, shows every tab switch under the limit and this card closes with that receipt and no code; or, within one saved state of a character, the sheet load, the gear description, the progression ledger and the ability options reuse one engine compute, any write clears it, and a test shows a second load on an unchanged character runs no compute while a write or an outside edit of the save makes the next one compute again.
@@ -458,7 +458,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E7.7 Speed: the tab-switch limit is in the package's check
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-468
 - **Intake parts:** item 11, answer 3
 - **Tier:** sonnet. **Size:** small. **Parallel:** no. **Waits for:** E7.1, E7.2, E7.3, E7.4, E7.5, E7.6.
 - **Criterion:** The package's check runs the timing rows for every sheet tab and Abilities sub-tab on a committed character and the default character, each with a limit of 1000 ms from click to settled screen, and fails a row over the limit. The off-main-thread test and the load-once test run in the PR check. The receipt names the run, its numbers and the build it ran on, and states that the operator's reading on the alpha is the acceptance of item 11.
@@ -472,7 +472,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E8.1 Closure: screen-test rows for every changed screen, run once
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-469
 - **Intake parts:** item 1, item 5, item 6, item 7, item 8, item 10, CODEX-150
 - **Tier:** opus. **Size:** medium. **Parallel:** no. **Waits for:** E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7.
 - **Criterion:** spec.json holds a row for each changed screen behaviour: a pack row selected then loaded, deleted, cloned, exported and imported back; the Weapons tab's full attack and band words; the languages edit showing in the Biography tab without reopening; the forced weapon pick; the gear row's waits at the values CODEX-150 names. The inventory page agrees. One local screen-test run on the final code is green, and its results are in the receipt.
@@ -484,7 +484,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E8.2 Closure: the architecture docs, the package docs and the release notes say what the code now does
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-470
 - **Intake parts:** item 1, CODEX-135, ruling 1
 - **Tier:** sonnet. **Size:** small. **Parallel:** yes-after-E8.1. **Waits for:** E8.1.
 - **Criterion:** docs/architecture/desktop-app.md, rule-packs.md and persistence.md describe the one Load list, the pack commands and the form marks as built; the package's progress, decisions and release notes are complete; each figure carries its command; brief_check reports no path that does not exist in the pages this card wrote.
@@ -496,7 +496,7 @@ The criterion, files, tests, waits and tier of each card are copied from `artifa
 
 #### E8.3 Closure: board, branch sweep, pull request into develop, build watch, and the alpha that holds each fix
 
-- **YouTrack:** (next author)
+- **YouTrack:** CODEX-471
 - **Intake parts:** answer 4, answer 6, CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412
 - **Tier:** haiku. **Size:** small. **Parallel:** no. **Waits for:** E8.2.
 - **Criterion:** Every card of the package is Done on the board, with no open card; the six waiting cards are closed or carry what is left. Local and remote branches of the package that are merged by content are deleted. The pull request into develop is merged with scripts/merge_pr.sh after its check is green. The build after the merge is green, and each intake item's card names the alpha version that holds its fix, for the operator's check.
