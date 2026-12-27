@@ -11,9 +11,15 @@ and the more books lane: `more-books-progress.md`, `more-books-receipt.md`, `mor
 
 - **Parked data.** Each book is one `.pcc` of the pinned PCGen data (`scripts/pcgen-oracle-pin.env`), written as
   records by `python3 scripts/book_lane.py run --id <id> --pcgen-path <.pcc>` and kept at
-  `data/pcgen-systems/<S>/corpus/<id>/` (`system_lane.book_rel`). 206 book folders
+  `data/pcgen-systems/<S>/corpus/<id>/` (`system_lane.book_rel`). 207 book folders
   (`git ls-files data/pcgen-systems | awk -F/ '{print $3"/"$5}' | sort -u | wc -l`) in 10 systems
   (`git ls-tree -d --name-only HEAD data/pcgen-systems/ | wc -l`).
+
+- **Names the fifth edition rules book keeps.** The `OGL.txt` beside the source `.pcc` of
+  `5e_system_reference_document_5_0` holds a Product Identity designation. `LICENSE.json` of that book does not copy
+  that list, because the list is made of brand names (operator rule of 2026-12-05). The source data flags no name
+  (`NAMEISPI`, `DESCISPI`: none), so by operator ruling R1 the records stay as PCGen ships them. Read the list in the
+  pinned PCGen data (`scripts/pcgen-oracle-pin.env`).
 - **No rules engine.** Codex has a rules engine for Pathfinder and Starfinder only. No engine, sheet or rules code
   reads these records.
 - **Not in any build.** The books are not under `data/corpus`, the folder the app lists and bundles
