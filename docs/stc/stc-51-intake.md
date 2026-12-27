@@ -46,6 +46,9 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 9 | Character sheet, hit points, after a PCGen import | The second sample has 115 hit points in Codex, and a Fortitude save of +8. | 126 hit points and Fortitude +9, as in PCGen. | none yet |
 | 10 | Gear and attack lines: the estoc | The second sample's named sword is an estoc. In PCGen the operator built it as a custom masterwork longsword with 2d4 damage, because PCGen did not let it work as an estoc: one-handed with the exotic proficiency feat, with Dexterity on the attack. The operator also granted an extra feat in PCGen to work around it. | *"Next one is a bug in pcgen. Maybe you can fix it."* In Codex the sword is a real estoc: with Exotic Weapon Proficiency (Estoc) it is wielded in one hand and takes the Dexterity bonus. No workaround feat is needed. | none yet |
 | 11 | The whole app: speed after a character is loaded | *"Switching between tabs can take upwards of 10 seconds."* | *"I get it taking several seconds to load the character but there is no reason for that kind of sluggishness once the character is loaded."* A tab switch on a loaded character is fast: no new compute for a tab that only shows data already held. | none yet |
+| 12 | Printed sheet, weapons | Page 1 holds the weapons. | *"Let's have that set to unarmed and what is equipped. Page 2 should be every other weapon in the inventory."* Page 1: the unarmed attack and each equipped weapon. Page 2: every other weapon the character holds. | none yet |
+| 13 | Printed sheet, skills table | The skills table has a total at the bottom. | *"Skills doesn't need a total at the bottom of the table."* No total at the bottom. Each skill keeps its own total. | none yet |
+| 14 | Printed sheet, languages | The languages print on page 1. | *"Move languages on the printed page to the Bio section."* On paper the languages are in the Bio section, not on page 1. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -270,9 +273,22 @@ Item 11 note (lead, 2026-12-27; nothing measured yet):
   default character, on the build the operator tests, with the time split between the engine and the screen. The
   target: under 1 second (answer 3 of 2026-12-27).
 
+Items 12 to 14 notes (lead, 2026-12-27; the operator added these three after item 11, as "one more tweak"):
+
+- All three are in the print code under `apps/desktop/src-tauri/src/print/` (the skills table:
+  `apps/desktop/src-tauri/src/print/blocks/skills.rs`). Not looked up: which line of the skills table the operator
+  means by "a total at the bottom"; the package shows the printed page and names the line before it removes it.
+- Item 12 joins items 7 and 8: the weapon lines on both pages carry every attack of a full attack and, for a
+  ranged weapon, the range bands. "Equipped" as the lead reads it: in a hand slot, or a natural attack. A weapon
+  in a pack or on the mule is "other" and goes to page 2.
+- Item 14 changes the STC-40 placement on paper (`docs/stc/stc-40-pf-sheet-design/decisions.md`, the amendment that
+  puts `languages` on page 1). It does not change item 5: on the screen the languages show in the Skills panel and
+  in the Biography. On paper: the Bio section only.
+
 ## Open questions
 
-None. The intake list is complete (operator, 2026-12-27: item 11 is "the last item I want to include").
+None. The intake list is complete (operator, 2026-12-27: item 11 was named the last item; items 12 to 14 came
+after, as one more tweak).
 
 ## Answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
 
