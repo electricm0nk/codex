@@ -41,7 +41,7 @@ Each line names its expected output. The lead writes the output in `progress.md`
 | 7 | `ls scripts/run_tests.sh scripts/affected_tests.py scripts/test_inventory.py scripts/merge_pr.sh apps/desktop/scripts/ui-smoke/run.mjs` | all five exist |
 | 8 | `command -v Xvfb xdotool node java` | four paths |
 | 9 | YouTrack `search_issues` query `subtask of: CODEX-439` | 32 cards, plus found cards in `youtrack.md` §7 |
-| 10 | YouTrack `search_issues` query `tag: needs-todd subtask of: CODEX-439 #Unresolved` | read every answer; at package build 6 cards wait: CODEX-440, CODEX-442, CODEX-449, CODEX-451, CODEX-457, CODEX-458 (Q-1 to Q-7). A card with the tag is not dispatched (§2.3), and nor is a card that waits on it |
+| 10 | YouTrack `search_issues` query `tag: needs-todd subtask of: CODEX-439 #Unresolved` | nothing (Q-1 to Q-7 answered 2026-12-27, D-16; at package build it listed CODEX-440, CODEX-442, CODEX-449, CODEX-451, CODEX-457, CODEX-458). A card with the tag is not dispatched (§2.3), and nor is a card that waits on it |
 | 11 | `progress.md` "Operator replies" | the operator's go |
 
 ## 2. Orchestration
@@ -57,7 +57,8 @@ Each line names its expected output. The lead writes the output in `progress.md`
   `model`; an omitted model inherits the lead's.
 - **Cargo:** at most 3 cargo processes on this host. The door enforces it
   (`grep -n 'MAX_CARGO=' scripts/run_tests.sh` gives `MAX_CARGO=${RUN_TESTS_MAX_CARGO:-3}`). **Exit 75 is a slot
-  wait, not a result:** no test ran; run the step again. **Exit 77** is the door refusing a wide run: that is the rule.
+  wait, not a result:** no test ran; run the step again. (Exit 75 from the broker wrapper means no machine: run the
+  same command through the door here, prefix step 7.) **Exit 77** is the door refusing a wide run: that is the rule.
 
 ### 2.2 Dispatch prefix (every card agent's prompt starts with this)
 
@@ -80,15 +81,18 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §9.
  6. Test first: write or change the failing test of "Test first", see it fail for the stated reason, then the
     smallest change that makes it pass. The receipt shows red and green.
  7. Tests: start with python3 scripts/affected_tests.py --base tranche-51 and put its output in the receipt. Run what
-    it prints, plus what you know reads your change, and your card's "Runs" lines. Every test run goes through
-    scripts/run_tests.sh. The door tries the test guests in its config first and runs here when none is free; the
-    guest list is empty today, because the test broker owns the two test machines and the door cannot lease yet
-    (technical-requirements.md "Test lanes"). Never wait for a guest. A run that reads an operator sample is forced
-    onto this host: RUN_TESTS_GUESTS= scripts/run_tests.sh -- ... No slow tier, no full set, no verify.sh --release,
-    no verify.sh --quick in a card. Exit 3 of the picker names a file most tests read: tell the lead; the full set
-    then runs once with RUN_TESTS_WIDE_REASON set. Exit 75 from the door = no test ran (cargo slot wait): run it
-    again, it is not a result. Exit 77 = the door refused a wide run: do not set RUN_TESTS_WIDE_REASON yourself;
-    tell the lead.
+    it prints, plus what you know reads your change, and your card's "Runs" lines (D-14, D-18):
+    - A cargo run that reads no operator sample goes to the test broker first: commit, then
+      ~/.local/bin/stc50-lease <the cargo command> (LEASE_TARGET=desktop for the desktop crate; LEASE_WAIT is the
+      wait for a machine, default 600 s). It sends the HEAD commit only, and files written there are lost. Exit 75 =
+      no machine, nothing ran: run the same command at once through scripts/run_tests.sh on this host; never wait or
+      lease again for that step. Never print the broker token.
+    - A run that reads an operator sample stays on this host: RUN_TESTS_GUESTS= scripts/run_tests.sh -- ... (a leased
+      machine has no samples and would pass as SKIPPED). So does every screen-test run and every run that is not cargo.
+    No slow tier, no full set, no verify.sh --release, no verify.sh --quick in a card, on this host or leased. Exit 3 of
+    the picker names a file most tests read: tell the lead; the full set then runs once with RUN_TESTS_WIDE_REASON set.
+    Exit 75 from the door = no test ran (cargo slot wait): run it again, it is not a result. Exit 77 = the door refused
+    a wide run: do not set RUN_TESTS_WIDE_REASON yourself; tell the lead. The receipt names, for each run, where it ran.
  8. A screen or print criterion is proven on the built app or the printed page (workflow-instruction.md §6), not by a
     unit test alone. apps/desktop/scripts/ui-smoke/spec.json is E8.1's: name the rows you break, do not edit it.
  9. The operator samples ($HOME/workspace/outbox/codex/samples) stay outside the repo: read them, never copy them or
@@ -127,7 +131,8 @@ export const meta = { name: 'stc-51', description: 'STC-51 fixes and improvement
 // (YouTrack: subtask of: CODEX-439 tag: -needs-todd); run each as
 //   agent(prefix(card) + cardText(card), { model: card.tier, label: card.id, phase: epicOf(card) })
 // in parallel() (each agent makes its own worktree, prefix step 2). After each result the lead does §2.4,
-// then picks again. E8.1, E8.2, E8.3 run one after the other.
+// then picks again. Run 1 dispatches E0 to E7 and their found cards only (D-21). E8.1, E8.2, E8.3 start in a
+// later run, after the lead has read run 1 and dispatched E0.3's found cards, and run one after the other.
 ```
 
 The result of each call is checked against the receipt and the card in YouTrack (§2.4), never against the agent's
@@ -156,7 +161,8 @@ that depend on it wait; the others go on (D-11). At package build more than half
 cards, most of them on E0.1 alone (the list and the walk over `depends_on` are in `HANDOFF.md` "Open questions"), so
 the go asks the operator for Q-1 to Q-7 too. When the operator answers (a comment on the card, or `progress.md` "Operator replies"), the lead removes the tag
 `needs-todd`, copies the answer into `progress.md` with its date, and dispatches the card again. The seven rulings of
-`risks-and-open-questions.md` §3 (Q-1 to Q-7) were posted on their cards at package build (`youtrack.md` §1).
+`risks-and-open-questions.md` §3 (Q-1 to Q-7) were posted on their cards at package build (`youtrack.md` §1). The
+operator answered all seven on 2026-12-27 (D-16); the answers are on the cards and the tag is off all six.
 
 ### 2.6 Found work
 
@@ -188,10 +194,15 @@ a plan card. E8.1 does not start while one is open (its scan in §11 counts ever
 
 ## 4. Environment
 
-`technical-requirements.md` "Prerequisites" and "Test lanes". Node and Rust through the repo's toolchain. The test
-broker owns the two test machines; a lease by hand goes through the wrapper STC-50 used
-(`ls ~/.local/bin/stc50-lease`), for a cargo run that reads no operator sample. A leased machine gets the HEAD
-commit only and has no operator samples.
+`technical-requirements.md` "Prerequisites" and "Test lanes"; D-14 and D-18. Node and Rust through the repo's
+toolchain. The test broker owns the two test machines. A cargo run that reads no operator sample goes to the broker
+first through the wrapper STC-50 made (STC-50 D-17), `~/.local/bin/stc50-lease <command>`, with its token in
+`~/.config/codex/test-broker.token` (both checked on 2026-12-27:
+`ls -la ~/.local/bin/stc50-lease ~/.config/codex/test-broker.token`). Its header names `LEASE_WAIT` (seconds to wait
+for a machine, default 600), `LEASE_TARGET` (`root` or `desktop`, the warm build folder) and exit 75 (no machine,
+nothing ran). A leased machine gets the HEAD commit only and has no operator samples. On exit 75 the same command runs
+at once through `scripts/run_tests.sh` on this host, never waiting. Runs that read an operator sample, screen-test
+runs and runs that are not cargo stay on this host through the door.
 
 ## 5. Landing a card on `tranche-51`
 

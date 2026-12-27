@@ -7,7 +7,7 @@ date: 2026-12-27
 
 # STC-51 — progress
 
-**Status: built 2026-12-27; no card started; waits for the operator's go.** Only the lead writes this file during the
+**Status: built 2026-12-27; the operator's go and answers came on 2026-12-27; no card started yet; run 1 (E0 to E7, D-21) is next.** Only the lead writes this file during the
 run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack.md`); this file is the lead's log.
 
 ## Cycle log
@@ -15,12 +15,15 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-27 package built on `tranche-51`: core docs (first author), YouTrack cards CODEX-439 to CODEX-471 and board
   `Codex STC-51`, `youtrack.md`, `workflow-instruction.md`, this file, the indexes, `README.md`, `HANDOFF.md`
   (second author). No card started.
+- 2026-12-27 the operator's go and answers to Q-1 to Q-7 (D-16, D-17); lead rulings D-18 to D-21. Cards E0.1, E0.3,
+  E2.2, E2.3, E3.1, E5.3, E5.4 written to them in the card plan, `epic-breakdown.md` and YouTrack; tag `needs-todd`
+  off CODEX-440, 442, 449, 451, 457, 458. Preflight run, below. No card started.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing: E0.1, E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
+wait for nothing and carry no tag `needs-todd`: E0.1, E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
 
 ## DONE
 
@@ -69,22 +72,52 @@ None.
 
 ## Open blockers
 
-None that stop the go. Rulings asked of the operator, posted on their cards with tag `needs-todd` on 2026-12-27
-(`risks-and-open-questions.md` §3). A card named here is not dispatched before its answer, nor is a card that waits on it
-(D-11; the list is in `HANDOFF.md` "Open questions"); the cards that do not wait on it go on.
+None. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
+`tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing (read 2026-12-27).
 
-| # | Question, short | Lead's pick | Card |
+| # | Question, short | Answer (operator, 2026-12-27) | Card |
 |---|---|---|---|
-| Q-1 | Languages only in the Bio section: a default print then has none | languages print only when the Bio box is ticked | E5.4 (CODEX-458) |
-| Q-2 | A weapon on the mule on page 2? | by name only, marked not carried | E5.3 (CODEX-457) |
-| Q-3 | Where page 2's weapons print without the Abilities and Feats section | at the top of whichever page comes second | E5.3 (CODEX-457) |
-| Q-4 | One one-hand rule for the estoc, bastard sword, katana and dwarven waraxe | yes, one rule | E2.2 (CODEX-449) |
-| Q-5 | No finesse on an estoc held without the exotic feat | yes, by the record | E2.2 (CODEX-449) |
-| Q-6 | Old rows marked `codex-rule`, `oracle-departs`, `desktop-computes` | all count as open work until ruled | E0.1 (CODEX-440), E0.3 (CODEX-442) |
-| Q-7 | Rule-pack characters under every rule set? | yes, as today | E3.1 (CODEX-451) |
+| Q-1 | Languages only in the Bio section: a default print then has none | "Yes, only with Bio ticked" (a) | E5.4 (CODEX-458) |
+| Q-2 | A weapon on the mule on page 2? | "If it's equipped or in the pack.   Not items that are stashed" (lead's reading: equipped or in a pack prints on page 2; stashed does not) | E5.3 (CODEX-457) |
+| Q-3 | Where page 2's weapons print without the Abilities and Feats section | "A page of their own" (b) | E5.3 (CODEX-457) |
+| Q-4 | One one-hand rule for the estoc, bastard sword, katana and dwarven waraxe | "All four weapons" (a) | E2.2 (CODEX-449) |
+| Q-5 | No finesse on an estoc held without the exotic feat | "Yes, by the book" (a) | E2.2 (CODEX-449) |
+| Q-6 | Old rows marked `codex-rule`, `oracle-departs`, `desktop-computes` | "All are open work" (a) | E0.1 (CODEX-440), E0.3 (CODEX-442) |
+| Q-7 | Rule-pack characters under every rule set? | "Always, as today" (a) | E3.1 (CODEX-451) |
+| review | A portrait in a rule-pack character's preview at level 1 | "Later package" | E3.1 (CODEX-451); `later_package` |
 
 Q-8 (the version to `0.51.0`, D-9) is closed: E8.2 owns the version surfaces in `card-plan.json`.
 
 ## Operator replies
 
 The operator's go and answers go here, with their dates. A comment on a card counts too; the lead copies it here.
+
+### 2026-12-27: the answers (given in dialogs)
+
+- Q-6: "All are open work". Q-4: "All four weapons". Q-5: "Yes, by the book". Q-7: "Always, as today".
+  Q-1: "Yes, only with Bio ticked". Q-2: "If it's equipped or in the pack.   Not items that are stashed". Q-3: "A page
+  of their own". The review's portrait question: "Later package". Readings and picks: `decisions.md` D-16.
+
+### 2026-12-27: the go
+
+The operator, verbatim: "use the stc skill to generate a construct. then create a workflow using ultracode". The lead
+reads it as the go for this run (D-17). Run 1 covers E0 to E7 (D-21).
+
+#### Preflight at go (`workflow-instruction.md` §1), 2026-12-27, in `.worktrees/tranche-51`, head `6a5dac65a28`
+
+| # | Command | Output |
+|---|---|---|
+| 1 | `git status --porcelain`; `git fetch origin && git status -sb` | empty before the lead's first write of this step (`git pull --ff-only`: "Already up to date"); `## tranche-51...origin/tranche-51` (no ahead, no behind). A rerun after the card edits listed only the lead's own three edited files |
+| 2 | `git merge-base --is-ancestor origin/develop origin/tranche-51; echo $?` | `0` (`origin/develop` at `95a0a22eb43`) |
+| 3 | `git worktree list` | no `stc51-*` card worktree; `stc51-intake` (clean, its head `e08cf35be1c` is on `origin/tranche-51`), `tranche-51`, and older known trees of other packages (`release-check`, `stc45-main`, `stc47-mix`, `stc50-*`, `test-speed`, `tranche-45` to `tranche-49`) |
+| 4 | `df -h --output=avail $HOME \| tail -1` | `779G` |
+| 5 | `bash scripts/fetch-pcgen-oracle.sh` | exit 0; `pcgen-oracle: OK 7f818006e371188e5717fd18d74d18a420747fc6` (the pin) |
+| 6 | `ls $HOME/workspace/outbox/codex/samples/*.pcg \| awk 'END{print NR}'` | `2` |
+| 7 | `ls scripts/run_tests.sh scripts/affected_tests.py scripts/test_inventory.py scripts/merge_pr.sh apps/desktop/scripts/ui-smoke/run.mjs` | all five listed |
+| 8 | `command -v Xvfb xdotool node java` | four paths (`/usr/bin/Xvfb`, `/usr/bin/xdotool`, `/usr/bin/node`, java under `~/.sdkman`) |
+| 9 | YouTrack `search_issues` `subtask of: CODEX-439` | 32 cards (two result pages, 20 and 12), all `Open`, against `card_count.all` of the plan (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"` prints 32); no found cards (`youtrack.md` §7 is empty) |
+| 10 | YouTrack `search_issues` `tag: needs-todd subtask of: CODEX-439 #Unresolved` | nothing (the six tags removed 2026-12-27 after the answers) |
+| 11 | `progress.md` "Operator replies" | the go, above |
+
+Also checked for D-18: `ls -la ~/.local/bin/stc50-lease ~/.config/codex/test-broker.token` lists both (the token file
+mode `-rw-------`); no lease was run.

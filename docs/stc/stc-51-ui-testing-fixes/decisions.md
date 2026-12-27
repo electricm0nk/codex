@@ -59,7 +59,7 @@ itself, on every operator sample.
 - This changes the STC-40 page-1 placement on paper only
   (`grep -n -i 'languages' docs/stc/stc-40-pf-sheet-design/decisions.md`). The STC-40 record is closed and is not
   edited; this entry is the record of the change.
-- Not ruled yet: whether a default print, with the Bio box off, carries no languages. Open question Q-1.
+- Ruled 2026-12-27 (Q-1, D-16): a default print, with the Bio box off, carries no languages.
 
 ## D-4. Range bands: each band with its own value
 
@@ -106,8 +106,8 @@ piercing weapon (`TYPE:...Piercing` in the estoc's record). The source of CR-1 i
 totals check holds any difference that CR-1 causes as a `codex-rule` row that names CR-1 and this entry, not as a
 difference.
 
-Not decided here: open questions Q-4 (the same rule for the bastard sword, katana and dwarven waraxe) and Q-5 (an
-estoc held without the feat loses finesse). Card E2.2 appends its entry below when it lands.
+Ruled 2026-12-27 (D-16): Q-4, the same rule for the bastard sword, katana and dwarven waraxe ("All four weapons"), and
+Q-5, an estoc held without the feat loses finesse ("Yes, by the book"). Card E2.2 appends its entry below when it lands.
 
 ## D-6. The import stays true to the file
 
@@ -180,18 +180,95 @@ The two samples are in `$HOME/workspace/outbox/codex/samples` with their PCGen e
 
 ## D-14. Test lanes
 
-- **Local, through the door.** Every test run goes through `scripts/run_tests.sh`. The guest list in its config is
-  empty today (`grep -n '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env`), because the test broker owns the two
-  test machines and the door cannot lease (CODEX-345, out by answer 5;
-  `grep -c lab_lease scripts/run_tests.sh` prints 0). So the door runs here, under its cargo limit
-  (`grep -n 'MAX_CARGO=' scripts/run_tests.sh`).
+Changed 2026-12-27 by D-18 (the broker first).
+
+- **The broker first.** A cargo run that reads no operator sample goes first to the test broker, through the wrapper
+  outside the repo `~/.local/bin/stc50-lease <command>` (STC-50 D-17). Its header: `LEASE_WAIT` is the seconds it waits
+  for a machine (default 600), `LEASE_TARGET` is `root` (default) or `desktop` (the warm build folder it points
+  `CARGO_TARGET_DIR` at), and **exit 75 means no machine: nothing ran**. The wrapper sends the HEAD commit only, so the
+  agent commits before it leases; files written on the machine are lost. On exit 75 the agent runs the same command at
+  once through `scripts/run_tests.sh` on this host, and never waits or leases again for that step.
+- **This host, through the door.** A run that reads an operator sample (`RUN_TESTS_GUESTS=`, D-13), every screen-test
+  run, every run that is not cargo, and the fallback after exit 75 go through `scripts/run_tests.sh` here, under its
+  cargo limit (`grep -n 'MAX_CARGO=' scripts/run_tests.sh`). The door's own guest list is empty
+  (`grep -n '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env`) and the door cannot lease
+  (`grep -c lab_lease scripts/run_tests.sh` prints 0; CODEX-345, out by answer 5).
 - **The picker first.** Each card's test step starts with `python3 scripts/affected_tests.py --base tranche-51` and
   runs what it prints, plus what the agent knows reads the change.
 - **The wide check is GitHub.** The PR check (`.github/workflows/pr-tests.yml`) runs the full sets. No local full
-  suite, no slow tier and no `verify.sh --release` (AGENTS.md rule 10).
+  suite, no slow tier and no `verify.sh --release` (AGENTS.md rule 10), on this host or on a leased machine.
 - **The one long local run** is the screen tests, once on the final code (card E8.1): no workflow runs them.
 
 ## D-15. Entries the cards append
 
-Cards E2.2, E5.3 and E5.4 append their entries here, in landing order, below this line. Each entry names its card and
-its date.
+Cards E2.2, E5.3 and E5.4 append their entries at the end of this file, below the last entry, in landing order (D-20).
+Each entry names its card and its date.
+
+## D-16. The operator's answers to Q-1 to Q-7 (operator, 2026-12-27)
+
+Given in dialogs on 2026-12-27. The questions and options are `risks-and-open-questions.md` §3; the operator's words
+are quoted as he wrote them.
+
+- **Q-6** (the old "explained" rows beside the samples): *"All are open work"*. Pick (a): every row of the old lists
+  counts as open work until the operator rules on it. Cards E0.1, E0.3.
+- **Q-4** (the one-handed rule for the estoc, the bastard sword, the katana and the dwarven waraxe): *"All four
+  weapons"*. Pick (a): one generic rule for every such weapon; characters that hold the feat on them get new numbers.
+  Card E2.2.
+- **Q-5** (remove finesse from an estoc held without the feat): *"Yes, by the book"*. Pick (a): without Exotic Weapon
+  Proficiency (Estoc) the estoc takes neither Weapon Finesse nor Swashbuckler Finesse. Card E2.2.
+- **Q-7** (when rule-pack characters show on Load Character): *"Always, as today"*. Pick (a): under every rule set.
+  Card E3.1.
+- **Q-1** (languages print only when the Bio box is ticked): *"Yes, only with Bio ticked"*. Pick (a). Card E5.4.
+- **Q-2** (does a Not Carried weapon print on page 2): *"If it's equipped or in the pack.   Not items that are
+  stashed"*. Lead's reading: page 2 lists a weapon that is equipped or carried in a pack; a stashed weapon (Not
+  Carried, for example on the mule) does not print. This is not the lead's pick (a); it is close to (c) for stashed
+  weapons. Card E5.3.
+- **Q-3** (where the other weapons print when Abilities and Feats is not ticked): *"A page of their own"*. Pick (b),
+  not the lead's pick (a). Card E5.3.
+- **The review's question** (a portrait in a rule-pack character's preview at level 1): *"Later package"*. It stays in
+  `later_package` of `artifacts/cycle_0/card-plan.json`. Card E3.1 shows no portrait for a rule-pack row.
+
+The cards E0.1, E0.3, E2.2, E3.1, E5.3 and E5.4 are written to these answers in `card-plan.json`, `card-plan.md`,
+`epic-breakdown.md` §3 and their YouTrack descriptions (E5.3's title too). Each of CODEX-440, CODEX-442, CODEX-449,
+CODEX-451, CODEX-457 and CODEX-458 carries the answer as a comment, and none carries tag `needs-todd`.
+
+## D-17. The go (operator, 2026-12-27)
+
+The operator, 2026-12-27, verbatim: *"use the stc skill to generate a construct. then create a workflow using
+ultracode"*. The lead reads it as the go for this run: the package is built with the STC skills, and its cards run in
+a `Workflow` run as `workflow-instruction.md` says.
+
+## D-18. Test lanes: the test broker first (lead, 2026-12-27)
+
+Lead's ruling. The test lanes follow the operator's standing ruling STC-50 D-17
+(`docs/stc/stc-50-remaining-pf-books-in-lanes/decisions.md`): Operator: *"Remember to use our test-broker"*. That
+entry replaced "local only" for cargo test runs; it made the wrapper `~/.local/bin/stc50-lease` and kept local cargo
+as the fallback. So in STC-51 a cargo run that reads no operator sample goes to the test broker first, through that
+wrapper. Exit 75 (no machine) means nothing ran; the agent then runs the same command through `scripts/run_tests.sh`
+on this host, at once, never waiting. A run that reads an operator sample, and every screen-test run, stays on this
+host through the door. D-14, `technical-requirements.md` "Test lanes" and `workflow-instruction.md` §2.2 step 7 and §4
+say this. The wrapper and its token file were checked on 2026-12-27 (`ls -la ~/.local/bin/stc50-lease
+~/.config/codex/test-broker.token`); no lease was run to check it.
+
+## D-19. E2.3's scope: the weapon chooser feats only (lead, 2026-12-27)
+
+Lead's ruling. In card E2.3, "the save refuses a feat with no target" covers the weapon chooser feats the operator
+ruled on (Exotic Weapon Proficiency, Slashing Grace, and the weapon feats that share that one picker). It does not
+widen to skill or school chooser feats. It widens another feat's pick list only where the criterion of intake item 10
+needs it (Weapon Focus, Slashing Grace's prerequisite). Anything wider is in `later_package`.
+
+## D-20. Three files go by landing order, not by the waits (lead, 2026-12-27)
+
+Lead's ruling, the explicit exception to "one owner at a time, in the plan's order" (`epic-breakdown.md` §2). D-15
+says it only for this file; this entry says it for all three:
+
+- `docs/testing/test-inventory.tsv` and `docs/testing/test-inventory.md` (cards E0.4, E1.2, E1.3, E2.3, E3.1, E4.1,
+  E7.3, E7.4, E7.6): in landing order. Each card rebases, keeps both sides' rows, adds or changes its own, and
+  re-renders the `.md` with `python3 scripts/test_inventory.py render` (never merged by hand).
+- `decisions.md` (this file; cards E2.2, E5.3, E5.4): appended below the last entry, in landing order.
+- `progress.md`: the lead alone writes it during the run; E8.2 and E8.3 write it at closure, in that order.
+
+## D-21. Run 1 covers E0 to E7 (lead, 2026-12-27)
+
+Lead's ruling. The first `Workflow` run dispatches the cards of epics E0 to E7 and the found cards they file. E8
+(closure) starts in a later run, after the lead has read run 1 and dispatched the found cards of E0.3.

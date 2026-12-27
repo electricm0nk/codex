@@ -24,14 +24,16 @@ Each is checked at go by the command beside it. A failed check stops the run.
 
 ### Test lanes
 
-- **The door.** Every test run goes through `scripts/run_tests.sh`. It tries the test guests in its config first and
-  runs here when none is free. The guest list is empty today
-  (`grep -n '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env`): the test broker owns the two test machines, and
-  the door cannot lease from it (`grep -c lab_lease scripts/run_tests.sh` prints 0; CODEX-345, out by answer 5). So
-  the door runs every test on this host, under its cargo limit.
-- **The broker, by hand.** STC-50 D-17 used the broker's client through a wrapper outside the repo
-  (`ls ~/.local/bin/stc50-lease`). A leased machine gets only the HEAD commit and has no operator samples. A card may
-  use it for a cargo run that reads no operator sample; every operator run stays here (`RUN_TESTS_GUESTS=`, D-13).
+- **The broker first (D-14, D-18).** A cargo run that reads no operator sample goes first to the test broker through
+  the wrapper outside the repo, `~/.local/bin/stc50-lease <command>` (STC-50 D-17: operator, *"Remember to use our
+  test-broker"*). `LEASE_WAIT` is the seconds it waits for a machine (default 600); `LEASE_TARGET` is `root` (default)
+  or `desktop`; **exit 75 = no machine, nothing ran**. A leased machine gets only the HEAD commit (commit first) and has
+  no operator samples; files written there are lost. On exit 75 the same command runs at once through the door on this
+  host, never waiting.
+- **The door, on this host.** `scripts/run_tests.sh`, under its cargo limit, for every run that reads an operator sample
+  (`RUN_TESTS_GUESTS=`, D-13), every screen-test run, every run that is not cargo, and the fallback after exit 75. Its
+  own guest list is empty (`grep -n '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env`) and it cannot lease
+  (`grep -c lab_lease scripts/run_tests.sh` prints 0; CODEX-345, out by answer 5).
 - **The picker.** Each card starts its test step with `python3 scripts/affected_tests.py --base tranche-51`. It prints
   the tests for the changed files and runs nothing. Exit 3 names a file that most tests read: the full set then runs
   once with `RUN_TESTS_WIDE_REASON` set, and the receipt names the file.

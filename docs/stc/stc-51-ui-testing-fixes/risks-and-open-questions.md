@@ -34,19 +34,18 @@ The card that meets one of these handles it inside its own scope and says so in 
 
 ## 3. Open questions
 
-Q-1 to Q-7 are the card plan's `rulings_needed`, for the operator. The pick is the lead's proposal; the operator
-decides. Each question goes on its card as a comment with tag `needs-todd`. A card named here is not dispatched
-before its answer, and neither is a card that waits on it (D-11); the other cards go on.
+Q-1 to Q-7 are the card plan's `rulings_needed`. The operator answered all seven on 2026-12-27 (`decisions.md` D-16);
+the answer column quotes him. The tag `needs-todd` is off all six cards, and the cards are written to the answers.
 
-| # | Question | Options | Pick | Cards |
-|---|---|---|---|---|
-| Q-1 | Item 14: after the languages move to the Bio section, a default print has no languages, because the Bio box is off by default. Is that what you want? | (a) Yes: languages print only when the Bio box is ticked. (b) Tick the Bio box by default. (c) Keep languages on page 1 when the Bio box is not ticked. | (a), the ruling as given | E5.4 |
-| Q-2 | Item 12: a weapon that is Not Carried (on the mule) has no engine numbers today, and an earlier ruling keeps it off the Weapons block. Does it print on page 2? | (a) By name only, marked not carried. (b) With full numbers (new engine rows). (c) Not at all, as today. | (a) | E5.3 |
-| Q-3 | Item 12: where do the other weapons print when the Abilities and Feats section is not ticked? | (a) At the top of whichever page comes second. (b) On a page of their own. (c) At the end of page 1, flowing over. | (a) | E5.3 |
-| Q-4 | Item 10: the rule that makes the estoc one-handed is the same one for the bastard sword, the katana and the dwarven waraxe. May the fix cover all four? Characters that hold the feat on those weapons get new numbers. | (a) Yes: one rule for every such weapon. (b) Estoc only. | (a) | E2.2 |
-| Q-5 | Item 10: today Codex lets an estoc take Weapon Finesse and Swashbuckler Finesse without Exotic Weapon Proficiency (Estoc). Its record says finesse needs the feat. Remove finesse from an estoc held without the feat? | (a) Yes: by the record, finesse only with the feat. (b) No: leave it as today. | (a) | E2.2 |
-| Q-6 | Ruling 2: the old lists beside your samples hold rows marked `codex-rule`, `oracle-departs` and `desktop-computes` (for example one Craft skill where PCGen has several; Not Carried lines). What happens to them? | (a) All count as open work until you rule on each. (b) You rule on the list now, before the first measured run. (c) They stand as explained. | (a) | E0.1, E0.3 |
-| Q-7 | Item 1: core characters on Load Character follow the rule set chosen on the landing. A rule pack is not a rule set. When do rule-pack characters show? | (a) Under every rule set, as today. (b) Only when their pack is chosen on the landing. | (a) | E3.1 |
+| # | Question | Options | Pick | Cards | Answer (operator, 2026-12-27) |
+|---|---|---|---|---|---|
+| Q-1 | Item 14: after the languages move to the Bio section, a default print has no languages, because the Bio box is off by default. Is that what you want? | (a) Yes: languages print only when the Bio box is ticked. (b) Tick the Bio box by default. (c) Keep languages on page 1 when the Bio box is not ticked. | (a), the ruling as given | E5.4 | Answered: *"Yes, only with Bio ticked"*. (a). |
+| Q-2 | Item 12: a weapon that is Not Carried (on the mule) has no engine numbers today, and an earlier ruling keeps it off the Weapons block. Does it print on page 2? | (a) By name only, marked not carried. (b) With full numbers (new engine rows). (c) Not at all, as today. | (a) | E5.3 | Answered: *"If it's equipped or in the pack.   Not items that are stashed"*. Lead's reading: page 2 lists a weapon that is equipped or carried in a pack; a stashed weapon (Not Carried) does not print. Not the pick; close to (c) for stashed weapons. |
+| Q-3 | Item 12: where do the other weapons print when the Abilities and Feats section is not ticked? | (a) At the top of whichever page comes second. (b) On a page of their own. (c) At the end of page 1, flowing over. | (a) | E5.3 | Answered: *"A page of their own"*. (b), not the pick. |
+| Q-4 | Item 10: the rule that makes the estoc one-handed is the same one for the bastard sword, the katana and the dwarven waraxe. May the fix cover all four? Characters that hold the feat on those weapons get new numbers. | (a) Yes: one rule for every such weapon. (b) Estoc only. | (a) | E2.2 | Answered: *"All four weapons"*. (a). |
+| Q-5 | Item 10: today Codex lets an estoc take Weapon Finesse and Swashbuckler Finesse without Exotic Weapon Proficiency (Estoc). Its record says finesse needs the feat. Remove finesse from an estoc held without the feat? | (a) Yes: by the record, finesse only with the feat. (b) No: leave it as today. | (a) | E2.2 | Answered: *"Yes, by the book"*. (a). |
+| Q-6 | Ruling 2: the old lists beside your samples hold rows marked `codex-rule`, `oracle-departs` and `desktop-computes` (for example one Craft skill where PCGen has several; Not Carried lines). What happens to them? | (a) All count as open work until you rule on each. (b) You rule on the list now, before the first measured run. (c) They stand as explained. | (a) | E0.1, E0.3 | Answered: *"All are open work"*. (a). |
+| Q-7 | Item 1: core characters on Load Character follow the rule set chosen on the landing. A rule pack is not a rule set. When do rule-pack characters show? | (a) Under every rule set, as today. (b) Only when their pack is chosen on the landing. | (a) | E3.1 | Answered: *"Always, as today"*. (a). Portrait in a rule-pack preview: *"Later package"*. |
 
 Q-8 (no card set the version to `0.51.0`) is closed: the lead took pick (a), and E8.2 now owns the version surfaces
 and `docs/stc/current-release.json` (D-9).

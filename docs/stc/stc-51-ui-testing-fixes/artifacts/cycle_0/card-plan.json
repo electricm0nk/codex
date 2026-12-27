@@ -15,7 +15,7 @@
             "item 9",
             "item 10"
           ],
-          "criterion": "On the operator's machine both import gates (root and desktop) and both held-list tests print one line per operator sample, labelled operator-1, operator-2 by sorted place (no name printed). A sample with no PCGen export fails (an absent samples folder, as in CI, still prints SKIPPED). An operator difference fails by name unless that sample's list in the outbox holds it as `ruled` with a section sign, or as `codex-rule` naming the Codex rule and its ruling; every other mark (fixable, oracle-departs, desktop-computes, an old codex-rule row with no named rule) counts as open work, is printed with a count per sample, and does not pass. A listed row no longer measured fails. `run.sh --operator` exports every sample. A weapon whose export holds only TOTALHIT=+20/+15/+10 is compared attack by attack.",
+          "criterion": "On the operator's machine both import gates (root and desktop) and both held-list tests print one line per operator sample, labelled operator-1, operator-2 by sorted place (no name printed). A sample with no PCGen export fails (an absent samples folder, as in CI, still prints SKIPPED). An operator difference fails by name unless that sample's list in the outbox holds it as `ruled` with a section sign, or as `codex-rule` naming the Codex rule and its ruling; every other mark (fixable, oracle-departs, desktop-computes, an old codex-rule row with no named rule) counts as open work, is printed with a count per sample, and does not pass. Every row of the old lists beside the samples counts as open work, whatever its mark, until the operator rules on it (Q-6, operator 2026-12-27: \"All are open work\"; decisions.md D-16). A listed row no longer measured fails. `run.sh --operator` exports every sample. A weapon whose export holds only TOTALHIT=+20/+15/+10 is compared attack by attack.",
           "owned_files": [
             "crates/codex-ingest/tests/common/operator_samples.rs",
             "crates/codex-ingest/tests/pcg_import_parity.rs",
@@ -42,7 +42,7 @@
           "parallel": "yes-always",
           "tier": "opus",
           "size": "medium",
-          "notes": "Proven by the scout: operator_pcg() returns one file (operator_samples.rs:42-54); operator differences are only printed (pcg_import_parity.rs:958-962). Every operator run is forced onto this host with RUN_TESTS_GUESTS= (a guest has no samples and would pass as SKIPPED). The outbox lists key every row as build `operator`: re-key them outside the repo. The samples and their content never enter the repo. The codex-rule mark is the one item 10 needs for the Slashing Grace estoc rule. No new test file: the tests go in the two gate files."
+          "notes": "Proven by the scout: operator_pcg() returns one file (operator_samples.rs:42-54); operator differences are only printed (pcg_import_parity.rs:958-962). Every operator run is forced onto this host with RUN_TESTS_GUESTS= (a guest has no samples and would pass as SKIPPED). The outbox lists key every row as build `operator`: re-key them outside the repo. The samples and their content never enter the repo. The codex-rule mark is the one item 10 needs for the Slashing Grace estoc rule. No new test file: the tests go in the two gate files. Q-6 is answered (D-16): no old row passes on its old mark; a row passes only once the operator has ruled on it and its list names that ruling."
         },
         {
           "id": "E0.2",
@@ -91,7 +91,7 @@
             "item 9",
             "answers 2026-12-27 (the two questions the lead closed)"
           ],
-          "criterion": "A receipt holds, for each operator sample, from a fresh PCGen export and a fresh Codex import on this host: Armor Class, hit points, Constitution, the three saves, skill points left (PCGen and Codex), every weapon's attack set and its range increment (Codex against the weapon's record: PCGen's export holds no range field, intake item 7 and 8 notes), the language list, and every difference row with its mark; rows marked fixable are counted as open. It also holds the import log's three lists (kept as custom feats, eqmods kept as text, custom parts not applied), whether each imported weapon copy has combat.weapon_iterative_attack and combat.weapon_range_band rows, and the saved skillAllocations, custom grants and available/spent. Each figure carries its command. The open-row count per sample goes on the board. Every open row that no card's criterion names gets a found card (workflow-instruction.md §2.6), one per group of rows with one cause, naming its rows and its sample; the receipt maps every open row to the card that closes it, so no open row is without an owner when E1 starts.",
+          "criterion": "A receipt holds, for each operator sample, from a fresh PCGen export and a fresh Codex import on this host: Armor Class, hit points, Constitution, the three saves, skill points left (PCGen and Codex), every weapon's attack set and its range increment (Codex against the weapon's record: PCGen's export holds no range field, intake item 7 and 8 notes), the language list, and every difference row with its mark; rows marked fixable are counted as open, and so is every row of the old lists, whatever its mark, until the operator rules on it (Q-6, D-16). It also holds the import log's three lists (kept as custom feats, eqmods kept as text, custom parts not applied), whether each imported weapon copy has combat.weapon_iterative_attack and combat.weapon_range_band rows, and the saved skillAllocations, custom grants and available/spent. Each figure carries its command. The open-row count per sample goes on the board. Every open row that no card's criterion names gets a found card (workflow-instruction.md §2.6), one per group of rows with one cause, naming its rows and its sample; the receipt maps every open row to the card that closes it, so no open row is without an owner when E1 starts.",
           "owned_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md (new)"
           ],
@@ -115,7 +115,7 @@
           "parallel": "yes-after-E0.2",
           "tier": "opus",
           "size": "small",
-          "notes": "This is the card every guessed cause waits for. The export cost (about 45 s a file, by the script header) is an estimate, not measured. The exports and the open-work lists stay in the outbox; the receipt names the samples only as the first sample (Skald 8 / Shifter 1) and the second sample (Swashbuckler 10 / Gunslinger 1). The old outbox lists date from 2026-11-19, so some rows may be gone."
+          "notes": "This is the card every guessed cause waits for. The export cost (about 45 s a file, by the script header) is an estimate, not measured. The exports and the open-work lists stay in the outbox; the receipt names the samples only as the first sample (Skald 8 / Shifter 1) and the second sample (Swashbuckler 10 / Gunslinger 1). The old outbox lists date from 2026-11-19, so some rows may be gone. Q-6 is answered (operator, 2026-12-27: \"All are open work\"): the receipt counts every old row as open until the operator rules on it."
         },
         {
           "id": "E0.4",
@@ -359,7 +359,7 @@
           "items": [
             "item 10"
           ],
-          "criterion": "A character with Exotic Weapon Proficiency picked on the Estoc wields the estoc in one hand on the line the player reads (Wield 'One Handed', Strength x1 on damage) and takes Weapon Finesse and Swashbuckler Finesse with it. With Slashing Grace also picked on the Estoc, Dexterity replaces Strength on its damage. Without the Exotic Weapon Proficiency pick the estoc stays two-handed at Strength x1.5 and Slashing Grace does nothing for it. The rule is generic: it reads the weapon record's own wield-category chain, not the weapon's name.",
+          "criterion": "A character with Exotic Weapon Proficiency picked on the Estoc wields the estoc in one hand on the line the player reads (Wield 'One Handed', Strength x1 on damage) and takes Weapon Finesse and Swashbuckler Finesse with it. With Slashing Grace also picked on the Estoc, Dexterity replaces Strength on its damage. Without the Exotic Weapon Proficiency pick the estoc stays two-handed at Strength x1.5, takes neither Weapon Finesse nor Swashbuckler Finesse (Q-5), and Slashing Grace does nothing for it. The rule is generic: it reads the weapon record's own wield-category chain, not the weapon's name, and covers every weapon with that chain: the estoc, the bastard sword, the katana and the dwarven waraxe (Q-4).",
           "owned_files": [
             "src/rules_core/damage_total.rs",
             "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
@@ -379,7 +379,7 @@
             "data/corpus/melee_tactics_toolbox/equipment/estoc.json",
             "scripts/pcgen-oracle-pin.env"
           ],
-          "tests_first": "In damage_total.rs tests: an_estoc_is_two_handed_without_the_exotic_pick_and_one_handed_with_it (TwoHanded and x1.5, then OneHanded and x1 with choice:exotic_weapon_proficiency_target = weapon:Estoc); slashing_grace_on_an_estoc_adds_dexterity_only_with_the_exotic_pick.",
+          "tests_first": "In damage_total.rs tests: an_estoc_is_two_handed_without_the_exotic_pick_and_one_handed_with_it (TwoHanded and x1.5, then OneHanded and x1 with choice:exotic_weapon_proficiency_target = weapon:Estoc); slashing_grace_on_an_estoc_adds_dexterity_only_with_the_exotic_pick; an_estoc_without_the_exotic_pick_takes_no_finesse (Weapon Finesse and Swashbuckler Finesse); a_bastard_sword_is_one_handed_with_the_exotic_pick (the same rule on a second weapon).",
           "tests_run": [
             "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test rules_core_damage_total_via_converter",
@@ -390,7 +390,7 @@
           "parallel": "yes-always",
           "tier": "opus",
           "size": "large",
-          "notes": "Proven: no engine code reads the wield-category chain, and the variable that switches the estoc has no contributions (PCGen sets it in an Internal line the corpus lacks). Likely: the same gap covers the bastard sword, katana and dwarven waraxe (18 records by the scout's hand count; recount with a walk of data/corpus/*/equipment for chains on *ExoticUse). Two rulings shape this card and are not decided here: whether the generic rule may move those other weapons, and whether Weapon Finesse and Swashbuckler Finesse leave an estoc held without the pick (Codex is too generous today; see rulings_needed). The Slashing Grace entry of the damage rules already matches by target name, so the Dexterity half may need no engine change, only its proof. The named Codex rule (Slashing Grace takes the estoc only with the exotic pick; operator, 2026-12-27) is written into the package decisions file by this card. resolve_str_damage_modifier takes no character today: its signature changes at its call sites, which are damage_total.rs and the five codex-ingest test files owned here (`grep -rln resolve_str_damage_modifier --include=*.rs src crates apps` lists 6 files). Owns its rules_core files alone until E7.5."
+          "notes": "Proven: no engine code reads the wield-category chain, and the variable that switches the estoc has no contributions (PCGen sets it in an Internal line the corpus lacks). Likely: the same gap covers the bastard sword, katana and dwarven waraxe (18 records by the scout's hand count; recount with a walk of data/corpus/*/equipment for chains on *ExoticUse). The operator ruled both on 2026-12-27 (D-16): Q-4 \"All four weapons\" (the generic rule moves the bastard sword, the katana and the dwarven waraxe too, and characters that hold the feat on them get new numbers); Q-5 \"Yes, by the book\" (an estoc held without the pick takes neither Weapon Finesse nor Swashbuckler Finesse). Where the finesse facet is read was not looked up by the lead (candidates outside Owns: src/rules_core/pilot_compute/combat.rs, src/rules_core/pilot_compute/class_hunter_cavalier_swashbuckler.rs, src/rules_core/rules_catalog/crb/weapon_tables.rs); if the proof names one of them, the card stops and reports (R-9). The Slashing Grace entry of the damage rules already matches by target name, so the Dexterity half may need no engine change, only its proof. The named Codex rule (Slashing Grace takes the estoc only with the exotic pick; operator, 2026-12-27) is written into the package decisions file by this card. resolve_str_damage_modifier takes no character today: its signature changes at its call sites, which are damage_total.rs and the five codex-ingest test files owned here (`grep -rln resolve_str_damage_modifier --include=*.rs src crates apps` lists 6 files). Owns its rules_core files alone until E7.5."
         },
         {
           "id": "E2.3",
@@ -398,7 +398,7 @@
           "items": [
             "item 10"
           ],
-          "criterion": "Taking Exotic Weapon Proficiency at character creation, on the sheet or at level-up forces a weapon pick from the exotic weapons of the loaded books, and Estoc is in the list. Slashing Grace's list holds Estoc only for a character with Exotic Weapon Proficiency (Estoc). The save refuses a chooser feat with no target, and a target that is not on that feat's list, on every path, creation included. On a character with both picks and an estoc in hand, the Weapons tab reads Dexterity on the estoc's damage.",
+          "criterion": "Taking Exotic Weapon Proficiency at character creation, on the sheet or at level-up forces a weapon pick from the exotic weapons of the loaded books, and Estoc is in the list. Slashing Grace's list holds Estoc only for a character with Exotic Weapon Proficiency (Estoc). The save refuses a weapon chooser feat (Exotic Weapon Proficiency, Slashing Grace, and the weapon feats that share that one picker) with no target, and a target that is not on that feat's list, on every path, creation included; skill and school chooser feats are not changed (D-19). On a character with both picks and an estoc in hand, the Weapons tab reads Dexterity on the estoc's damage.",
           "owned_files": [
             "apps/desktop/src-tauri/src/feat_catalog.rs",
             "apps/desktop/src-tauri/src/main.rs",
@@ -420,7 +420,7 @@
             "data/rules_tables/crb/weapon_tables/WEAPON_TABLE.json",
             "scripts/pcgen-oracle-pin.env"
           ],
-          "tests_first": "In feat_catalog.rs tests: the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon; the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick. In character_hub.rs tests: a_chooser_feat_with_no_target_is_refused, and the same on the create path.",
+          "tests_first": "In feat_catalog.rs tests: the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon; the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick. In character_hub.rs tests: a_weapon_chooser_feat_with_no_target_is_refused, and the same on the create path; a_skill_chooser_feat_with_no_target_still_saves (the guard does not widen, D-19).",
           "tests_run": [
             "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml feat_catalog",
@@ -437,7 +437,7 @@
           "parallel": "no",
           "tier": "opus",
           "size": "large",
-          "notes": "Proven: every weapon feat offers the same 106 core-table rows, Estoc is not among them, the level-up pick saves a chooser feat with no target, and the backend guard accepts it (feat_catalog.rs:1373; CharacterSheet.tsx:3045-3077; character_hub.rs:6104). So the intake's 'if it is in there already' does not hold. The list becomes per feat and per character: a command with arguments, registered in main.rs. Not looked up: where the per-feat list rule comes from (PCGen's CHOOSE lines are not in the Codex feat records); settle it first, re-read at conversion or a Codex table. Weapon Focus needs the same wider list (it is Slashing Grace's prerequisite). The import already carries APPLIEDTO into the pick. Creation saves every feat with no target today (CreateCharacterForm.tsx:886) and its help text sends weapon targets to the sheet (:1305): the create screen gets the same forced pick. The boundary doc of addFeatSelection.ts (lines 25-26) calls an untargeted chooser feat legitimate; it changes with the guard. Last in the CharacterSheet.tsx order; second in the character_hub.rs order; fourth in the main.rs order."
+          "notes": "Proven: every weapon feat offers the same 106 core-table rows, Estoc is not among them, the level-up pick saves a chooser feat with no target, and the backend guard accepts it (feat_catalog.rs:1373; CharacterSheet.tsx:3045-3077; character_hub.rs:6104). So the intake's 'if it is in there already' does not hold. The list becomes per feat and per character: a command with arguments, registered in main.rs. Not looked up: where the per-feat list rule comes from (PCGen's CHOOSE lines are not in the Codex feat records); settle it first, re-read at conversion or a Codex table. Weapon Focus needs the same wider list (it is Slashing Grace's prerequisite). Scope (lead ruling, D-19): the guard covers the weapon chooser feats the operator ruled on and the weapon feats that share their one picker; it does not widen to skill or school chooser feats, and another feat's pick list widens only where item 10's criterion needs it. Anything wider is in later_package. The import already carries APPLIEDTO into the pick. Creation saves every feat with no target today (CreateCharacterForm.tsx:886) and its help text sends weapon targets to the sheet (:1305): the create screen gets the same forced pick. The boundary doc of addFeatSelection.ts (lines 25-26) calls an untargeted chooser feat legitimate; it changes with the guard. Last in the CharacterSheet.tsx order; second in the character_hub.rs order; fourth in the main.rs order."
         }
       ]
     },
@@ -452,7 +452,7 @@
             "item 1",
             "ruling 1"
           ],
-          "criterion": "On Load Character a saved rule-pack character is a row in the same list as every other character: no separate section, no Open button of its own, one sort order (newest first) and one date format. A click selects it and shows a preview with its pack's name and its engine rows. Load opens it on its pack's screen. Delete asks first, then removes it from the list and from disk, and the list is read again.",
+          "criterion": "On Load Character a saved rule-pack character is a row in the same list as every other character: no separate section, no Open button of its own, one sort order (newest first) and one date format. A click selects it and shows a preview with its pack's name and its engine rows. Load opens it on its pack's screen. Delete asks first, then removes it from the list and from disk, and the list is read again. The rule-pack rows show under every rule set chosen on the landing, as today (Q-7). The preview of a rule-pack row shows no portrait (later package).",
           "owned_files": [
             "apps/desktop/src/characterHub/LoadCharacterScreen.tsx",
             "apps/desktop/src/characterHub/LoadCharacterScreen.test.ts",
@@ -484,7 +484,7 @@
           "parallel": "yes-after-E0.4",
           "tier": "opus",
           "size": "medium",
-          "notes": "Hazard, proven: a pack id sent to the core delete returns ok:true for a missing folder (character_hub.rs:8955-8960), so the screen would say 'Deleted' and keep the file. A pack row gets its own delete command and never reaches the core one. The pack list is fetched once on mount and the hub's refresh re-lists core rows only, so the screen re-reads it itself. Rows are keyed by kind and id; the portrait read is skipped for a pack row. character_hub.rs is not written. Whether a pack row follows the landing's rule-set selection is a ruling (see rulings_needed); until it is given the rows show under every rule set, as today. The purpose row of packCharacterList.test.ts changes in the inventory. Waits for E0.4 only for main.rs (second in its order). The screen-test row pack-load-character-opens-pack-character is changed by E8.1."
+          "notes": "Hazard, proven: a pack id sent to the core delete returns ok:true for a missing folder (character_hub.rs:8955-8960), so the screen would say 'Deleted' and keep the file. A pack row gets its own delete command and never reaches the core one. The pack list is fetched once on mount and the hub's refresh re-lists core rows only, so the screen re-reads it itself. Rows are keyed by kind and id; the portrait read is skipped for a pack row. character_hub.rs is not written. The operator ruled 2026-12-27 (Q-7, \"Always, as today\"; D-16): the pack rows show under every rule set, as today. A portrait for a pack row stays in the later package (operator, 2026-12-27: \"Later package\"). The purpose row of packCharacterList.test.ts changes in the inventory. Waits for E0.4 only for main.rs (second in its order). The screen-test row pack-load-character-opens-pack-character is changed by E8.1."
         },
         {
           "id": "E3.2",
@@ -662,11 +662,11 @@
         },
         {
           "id": "E5.3",
-          "title": "Print: page 1 lists the unarmed attack and the weapons in hand; page 2 lists every other weapon",
+          "title": "Print: page 1 lists the unarmed attack and the weapons in hand; page 2 lists the other weapons that are equipped or in a pack",
           "items": [
             "item 12"
           ],
-          "criterion": "On the printed Pathfinder sheet page 1's Weapons block lists only the unarmed strike, natural and class-feature attacks and each weapon in hand (the second sample (Swashbuckler 10 / Gunslinger 1): the named sword and Unarmed). Every other weapon the character holds (its rifle, its cane sword pistol) prints with its numbers in an 'Other Weapons' block at the top of page 2. The frame's overflow to a 'continued' block still works.",
+          "criterion": "On the printed Pathfinder sheet page 1's Weapons block lists only the unarmed strike, natural and class-feature attacks and each weapon in hand (the second sample (Swashbuckler 10 / Gunslinger 1): the named sword and Unarmed). Every other weapon that is equipped or carried in a pack (its rifle, its cane sword pistol) prints with its numbers in an 'Other Weapons' block at the top of page 2. A stashed weapon (Not Carried, for example on the mule) does not print (Q-2). When the Abilities and Feats section is not ticked, the other weapons print on a page of their own (Q-3). The frame's overflow to a 'continued' block still works.",
           "owned_files": [
             "apps/desktop/src-tauri/src/print/blocks/gear.rs",
             "apps/desktop/src-tauri/src/print/blocks/mod.rs",
@@ -683,7 +683,7 @@
             "apps/desktop/src/characterHub/sheetLayout.test.ts",
             "docs/stc/stc-41-gear-and-equipment-sets/decisions.md"
           ],
-          "tests_first": "In print_pf_blocks.rs: a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons (a carried dagger); rewrite print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed to the new split.",
+          "tests_first": "In print_pf_blocks.rs: a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons (a carried dagger); rewrite print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed to the new split; a_stashed_weapon_does_not_print; without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own.",
           "tests_run": [
             "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; cargo goes through scripts/run_tests.sh)",
             "scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml print_pf_blocks",
@@ -696,7 +696,7 @@
           "parallel": "yes-after-E5.2",
           "tier": "sonnet",
           "size": "medium",
-          "notes": "'In hand' in the data is the weapon row's in_hand flag (equipped copies, Unarmed, natural and class-feature attacks). A weapon that is Not Carried (on the mule) has no engine row at all, and an earlier ruling keeps it off the Weapons block: whether it prints on page 2 is a ruling, and so is what 'page 2' means when the Abilities and Feats section is not ticked (see rulings_needed). The card builds the carried weapons' block first and waits for both answers before it closes. A print-only block id needs its entry in the screen's vocabulary file (sheetLayout.ts) or the vocabulary test fails."
+          "notes": "'In hand' in the data is the weapon row's in_hand flag (equipped copies, Unarmed, natural and class-feature attacks). A weapon that is Not Carried (on the mule) has no engine row at all, and an earlier ruling keeps it off the Weapons block: the operator ruled 2026-12-27 (D-16): Q-2 \"If it's equipped or in the pack.   Not items that are stashed\" (lead's reading: page 2 lists a weapon that is equipped or carried in a pack; a stashed weapon does not print); Q-3 \"A page of their own\" (when Abilities and Feats is not ticked, the other weapons print on a page of their own). A print-only block id needs its entry in the screen's vocabulary file (sheetLayout.ts) or the vocabulary test fails."
         },
         {
           "id": "E5.4",
@@ -704,7 +704,7 @@
           "items": [
             "item 14"
           ],
-          "criterion": "On the printed page 1 no Languages block prints. With the Bio box ticked, the Bio section prints 'Languages' and the known languages as one comma list (seven names whole on Letter and A4).",
+          "criterion": "On the printed page 1 no Languages block prints. With the Bio box ticked, the Bio section prints 'Languages' and the known languages as one comma list (seven names whole on Letter and A4). With the Bio box not ticked (the default) no languages print (Q-1).",
           "owned_files": [
             "apps/desktop/src-tauri/src/print/layout/pf1e.rs",
             "apps/desktop/src-tauri/src/print/blocks/core.rs",
@@ -734,7 +734,7 @@
           "parallel": "yes-after-E5.3",
           "tier": "sonnet",
           "size": "medium",
-          "notes": "The move is one placed line from the sheet list to the Bio list, plus its pins: the page-1 block list goes from 13 to 12 (print_golden.rs:236-250; recount), the golden headings, the proof case that prints seven languages. The Bio box is off by default (print/mod.rs:70-71), so after the move a default print carries no languages: that needs the operator's answer before this card lands (see rulings_needed). The move overrides the STC-40 page-1 placement: record it in the STC-51 decisions file, not in the closed STC-40 one. Removing the cell under the portrait may move page counts in the golden. Last in the print order because it waits on a ruling."
+          "notes": "The move is one placed line from the sheet list to the Bio list, plus its pins: the page-1 block list goes from 13 to 12 (print_golden.rs:236-250; recount), the golden headings, the proof case that prints seven languages. The Bio box is off by default (print/mod.rs:70-71), so after the move a default print carries no languages: the operator ruled so on 2026-12-27 (Q-1, \"Yes, only with Bio ticked\"; D-16). The move overrides the STC-40 page-1 placement: record it in the STC-51 decisions file, not in the closed STC-40 one. Removing the cell under the portrait may move page counts in the golden. Last in the print order."
         }
       ]
     },
@@ -1477,7 +1477,9 @@
       "pick": "Yes: languages print only when the Bio box is ticked (the ruling as given)",
       "cards": [
         "E5.4"
-      ]
+      ],
+      "answer": "Yes, only with Bio ticked",
+      "answered": "2026-12-27"
     },
     {
       "question": "Item 12: a weapon that is Not Carried (on the mule) has no engine numbers today, and an earlier ruling keeps it off the Weapons block. Does it print on page 2?",
@@ -1489,7 +1491,10 @@
       "pick": "By name only, marked not carried",
       "cards": [
         "E5.3"
-      ]
+      ],
+      "answer": "If it's equipped or in the pack.   Not items that are stashed",
+      "answered": "2026-12-27",
+      "answer_reading": "Lead's reading: page 2 lists a weapon that is equipped or carried in a pack; a stashed weapon (Not Carried, for example on the mule) does not print. Not the lead's pick; close to 'Not at all' for stashed weapons."
     },
     {
       "question": "Item 12: where do the other weapons print when the Abilities and Feats section is not ticked?",
@@ -1501,7 +1506,10 @@
       "pick": "At the top of whichever page comes second",
       "cards": [
         "E5.3"
-      ]
+      ],
+      "answer": "A page of their own",
+      "answered": "2026-12-27",
+      "answer_reading": "Option 'On a page of their own', not the lead's pick."
     },
     {
       "question": "Item 10: the rule that makes the estoc one-handed is the same one for the bastard sword, the katana and the dwarven waraxe. May the fix cover all four? Characters that hold the feat on those weapons get new numbers.",
@@ -1512,7 +1520,9 @@
       "pick": "Yes: one rule for every such weapon",
       "cards": [
         "E2.2"
-      ]
+      ],
+      "answer": "All four weapons",
+      "answered": "2026-12-27"
     },
     {
       "question": "Item 10: today Codex lets an estoc take Weapon Finesse and Swashbuckler Finesse without Exotic Weapon Proficiency (Estoc). Its record says finesse needs the feat. Remove finesse from an estoc held without the feat?",
@@ -1523,7 +1533,9 @@
       "pick": "Yes: by the record, finesse only with the feat",
       "cards": [
         "E2.2"
-      ]
+      ],
+      "answer": "Yes, by the book",
+      "answered": "2026-12-27"
     },
     {
       "question": "Ruling 2: the old lists beside your samples hold rows marked codex-rule, oracle-departs and desktop-computes (for example one Craft skill where PCGen has several; Not Carried lines). What happens to them?",
@@ -1536,7 +1548,9 @@
       "cards": [
         "E0.1",
         "E0.3"
-      ]
+      ],
+      "answer": "All are open work",
+      "answered": "2026-12-27"
     },
     {
       "question": "Item 1: core characters on Load Character follow the rule set chosen on the landing. A rule pack is not a rule set. When do rule-pack characters show?",
@@ -1547,19 +1561,22 @@
       "pick": "Under every rule set, as today",
       "cards": [
         "E3.1"
-      ]
+      ],
+      "answer": "Always, as today",
+      "answered": "2026-12-27"
     }
   ],
   "later_package": [
     "Ruling 1, level 2: one save store and one set of commands for core and rule-pack characters (places 5, 6, 7 and 13 of the scout's list).",
     "Ruling 1, level 3: one build screen, one sheet view and one print path (places 8 to 11).",
     "Ruling 1, the engine split (place 12): rule-pack characters are computed by another engine than core characters; none of the three offered levels covers it.",
-    "A portrait for a rule-pack character (core keeps one per character; the Load preview skips it at level 1).",
+    "A portrait for a rule-pack character (core keeps one per character; the Load preview skips it at level 1). Operator, 2026-12-27: \"Later package\".",
     "Moving the rest of the sync commands off the main thread (E7.4 moves only those a sheet tab or a sheet write calls).",
     "Re-exporting the committed characters with the new export keys (skill points left, languages); E0.2 compares them only where an export holds the key.",
     "A record for the gnome knowledge choice: neither Codex's data nor the pinned PCGen data holds it, so it stays a custom record.",
     "Whether the two other built-in rule systems count as 'packs' under ruling 1: they already share the core list and commands but each has its own sheet. Not asked by the operator.",
-    "CODEX-193, CODEX-101 and CODEX-178, and the other STC-50 todo cards (converter, tools, test time): out by answer 5."
+    "CODEX-193, CODEX-101 and CODEX-178, and the other STC-50 todo cards (converter, tools, test time): out by answer 5.",
+    "The save guard for skill and school chooser feats, and a wider pick list for any feat that item 10 does not need (lead ruling on E2.3, decisions.md D-19)."
   ],
   "items_without_card": [],
   "items_without_card_note": "Answer 6 (no graph refresh) orders no work; it is carried as a rule of E8.3. Answer 4 is carried by E8.3.",
