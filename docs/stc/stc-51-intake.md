@@ -45,6 +45,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 8 | Character sheet, attack lines, after a PCGen import | The second sample has several attacks by level. PCGen shows +20/+15/+10 for its named sword. Codex shows +20 only (operator, 2026-12-27). | *"We need to ensure that all the attack values are present."* Every attack of the full attack shows, with the same values as PCGen. | none yet |
 | 9 | Character sheet, hit points, after a PCGen import | The second sample has 115 hit points in Codex, and a Fortitude save of +8. | 126 hit points and Fortitude +9, as in PCGen. | none yet |
 | 10 | Gear and attack lines: the estoc | The second sample's named sword is an estoc. In PCGen the operator built it as a custom masterwork longsword with 2d4 damage, because PCGen did not let it work as an estoc: one-handed with the exotic proficiency feat, with Dexterity on the attack. The operator also granted an extra feat in PCGen to work around it. | *"Next one is a bug in pcgen. Maybe you can fix it."* In Codex the sword is a real estoc: with Exotic Weapon Proficiency (Estoc) it is wielded in one hand and takes the Dexterity bonus. No workaround feat is needed. | none yet |
+| 11 | The whole app: speed after a character is loaded | *"Switching between tabs can take upwards of 10 seconds."* | *"I get it taking several seconds to load the character but there is no reason for that kind of sluggishness once the character is loaded."* A tab switch on a loaded character is fast: no new compute for a tab that only shows data already held. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -234,6 +235,20 @@ Item 10 note (lead, 2026-12-27):
   (`choice:exotic_weapon_proficiency_target` in `src/rules_core/feat_effects.rs`). Not looked up: whether the
   screen forces the pick, whether Estoc is in the list, and whether the import carries the file's
   `APPLIEDTO:Estoc` into that pick.
+  **Ruled (operator, 2026-12-27):** *"The screen should force you to select from the list. If it's in there
+  already, that's fine."*
+
+Item 11 note (lead, 2026-12-27; nothing measured yet):
+
+- The operator calls this the last item of the intake.
+- Cards that name the same slowness: CODEX-150 (a gear move takes 4 to 20 s; the sheet reloads after each write and
+  the move runs on the main thread), CODEX-412 (1,371 fact-granted rules are read for every character) and
+  CODEX-411 (build the held set once per compute). All three join this item.
+- A likely cause, not measured: each tab asks the engine for the whole sheet again, and the compute got slower as
+  the book count grew in STC-50 (51 books to 179: `ls data/corpus | wc -l` at each head).
+- The package's first step is a measure, not a fix: the time of each tab switch on both operator samples and on a
+  default character, on the build the operator tests, with the time split between the engine and the screen. The
+  target is the operator's to set: **OPEN Q14**.
 
 ## Open questions
 
@@ -244,6 +259,8 @@ Item 10 note (lead, 2026-12-27):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
+- **OPEN Q14. Item 11: what is fast enough for a tab switch on a loaded character?** Lead's pick: under 1 second on
+  the operator's machine, with the measure in the package's check so it cannot slip back.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
