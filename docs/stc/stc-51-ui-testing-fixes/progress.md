@@ -23,26 +23,31 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   existing rows `sheet-languages-stored-aldric` and `sheet-biography-stored-aldric` can run now. The two-sample and
   cross-place rows need spec.json (E8.1). (2) Red not run. (3) Green not run through the door, and no exit codes.
   (4) The receipt lacks §8 fields. Card stays `In Progress`.
+- 2026-12-27 E0.1 (CODEX-440) attempt 1: checker verdict complete. Commits 126a75ac129, 987d0062efc on `tranche-51`;
+  receipt `artifacts/epic_0/E0.1_cycle_receipt.md`. Found cards: CODEX-472 (the second sample's PCGen export differs
+  between two runs), now on the board. Receipt prose swaps the two samples in the largest-QUANTITY note (the 84 are
+  the second sample's, operator-1). The picker's FULL set (the shared helper `operator_samples.rs`) is the lead's,
+  once. Card `Done`.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1, E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
 
 ## DONE
 
-None.
+E0.1 (CODEX-440).
 
 ## Discovered
 
-None.
+CODEX-472 (Found in E0.1).
 
 ## Status matrix
 
 | Card | YouTrack | Tier | State | Receipt | Commit |
 |---|---|---|---|---|---|
-| E0.1 | CODEX-440 | opus | `Open` | not started | — |
+| E0.1 | CODEX-440 | opus | `Done` | complete (attempt 1) | 126a75ac129, 987d0062efc |
 | E0.2 | CODEX-441 | opus | `Open` | not started | — |
 | E0.3 | CODEX-442 | opus | `Open` | not started | — |
 | E0.4 | CODEX-443 | opus | `Open` | not started | — |
