@@ -237,6 +237,16 @@ Item 10 note (lead, 2026-12-27):
   `APPLIEDTO:Estoc` into that pick.
   **Ruled (operator, 2026-12-27):** *"The screen should force you to select from the list. If it's in there
   already, that's fine."*
+- **The chain the operator expects (2026-12-27):** *"I believe it is the exotic specialization that gives the one
+  hand. And once it's one handed you can apply the slashing grace feat to it."* Step one agrees with the estoc's
+  record (one hand with Exotic Weapon Proficiency (Estoc)).
+- **Step two meets a rule text, OPEN Q15.** Slashing Grace, as the operator's own file prints it: "Choose one kind
+  of slashing weapon ... you can treat it as a one-handed piercing melee weapon ... and you can add your Dexterity
+  modifier instead of your Strength modifier to that weapon's damage" (`grep -a 'KEY:Slashing Grace' <file>`). The
+  estoc's record is a piercing weapon (`TYPE:...Piercing` in `data/corpus/melee_tactics_toolbox/equipment/estoc.json`).
+  By the text, an estoc is not a pick for Slashing Grace. By the text it also does not need the feat for the
+  swashbuckler's abilities: in one hand it is already a one-handed piercing weapon. What the feat would add is
+  Dexterity on damage.
 
 Item 11 note (lead, 2026-12-27; nothing measured yet):
 
@@ -252,7 +262,14 @@ Item 11 note (lead, 2026-12-27; nothing measured yet):
 
 ## Open questions
 
-None. The intake list is complete (operator, 2026-12-27: item 11 is "the last item I want to include").
+The intake list is complete (operator, 2026-12-27: item 11 is "the last item I want to include"). One question on
+item 10 is open:
+
+- **OPEN Q15. Item 10: does Slashing Grace take the estoc?** (1) By the book: no. The estoc in one hand works with
+  the swashbuckler's finesse and precise strike as a piercing weapon; Dexterity is on the attack, Strength on the
+  damage. (2) Table rule: Slashing Grace may pick the estoc, and Dexterity goes on the damage too; Codex needs a way
+  to hold a table rule. (3) By the book in the engine, and the operator sets the damage by hand on the sword.
+  Lead's pick: 1 or 3; 2 is a new feature (table rules), larger than this item.
 
 ## Answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
 
