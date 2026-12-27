@@ -18,6 +18,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-27 the operator's go and answers to Q-1 to Q-7 (D-16, D-17); lead rulings D-18 to D-21. Cards E0.1, E0.3,
   E2.2, E2.3, E3.1, E5.3, E5.4 written to them in the card plan, `epic-breakdown.md` and YouTrack; tag `needs-todd`
   off CODEX-440, 442, 449, 451, 457, 458. Preflight run, below. No card started.
+- 2026-12-27 E4.1 (CODEX-454) attempt 1: checker verdict partial. Commits 0e3fde66383, 248a83366ab on `tranche-51`;
+  receipt `artifacts/epic_4/E4.1_cycle_receipt.md`. Found cards: none. Remaining: (1) no screen-test run yet. The
+  existing rows `sheet-languages-stored-aldric` and `sheet-biography-stored-aldric` can run now. The two-sample and
+  cross-place rows need spec.json (E8.1). (2) Red not run. (3) Green not run through the door, and no exit codes.
+  (4) The receipt lacks §8 fields. Card stays `In Progress`.
 
 ## TODO
 
@@ -51,7 +56,7 @@ None.
 | E3.1 | CODEX-451 | opus | `Open` | not started | — |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Open` | not started | — |
-| E4.1 | CODEX-454 | sonnet | `Open` | not started | — |
+| E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 1) | 0e3fde66383, 248a83366ab |
 | E5.1 | CODEX-455 | sonnet | `Open` | not started | — |
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
