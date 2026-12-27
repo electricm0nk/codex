@@ -939,28 +939,41 @@ fn pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down() {
     assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
 }
 
-/// The operator's file (`decisions.md §10`): its export and its ledger stay under
-/// `$HOME/workspace/outbox/codex/samples/parity/`; the build is called `operator` so no name is
-/// printed. Its differences are counted, not listed: nothing of the file enters the repo.
+/// Every operator sample (`decisions.md §10`, `common/operator_samples.rs`), each labelled
+/// `operator-<n>` so no name is printed. Its export and its list (`parity/explained.tsv`) stay beside
+/// it: nothing of the files enters the repo, and the differences are not held to the committed number.
+/// A sample with no export fails; a difference fails unless its list holds it as ruled; an open-work
+/// row is counted and fails; a listed row no longer measured fails.
 fn operator_file(failures: &mut Vec<String>) {
-    // `$CODEX_OPERATOR_PCG`, else the one `.pcg` in the samples folder (`common/operator_samples.rs`):
-    // no name is written here, so the repo never carries it.
-    let input = operator_samples::operator_samples_dir();
-    let pcg = operator_samples::operator_pcg();
-    let Ok(bytes) = std::fs::read(&pcg) else {
-        println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", pcg.display());
+    let samples = operator_samples::operator_samples();
+    if samples.is_empty() {
+        println!("SKIPPED: no operator .pcg under {} (decisions.md §10)", operator_samples::operator_samples_dir().display());
         return;
-    };
-    let stem = pcg.file_stem().unwrap().to_string_lossy().into_owned();
-    let dir = input.join("parity");
-    let Ok(export) = std::fs::read_to_string(dir.join(format!("{stem}.txt"))) else {
-        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator; decisions.md §10)", dir.display());
-        return;
-    };
-    let rows: Vec<Explained> = ledger(&dir.join("explained.tsv"), false).into_iter().filter(|row| row.build == "operator").collect();
-    let result = gate("operator", &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
-    println!("operator: fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
-    failures.extend(result.failures);
+    }
+    failures.extend(operator_samples::missing_exports(&samples));
+    let list = samples[0].export.with_file_name("explained.tsv");
+    let rows = operator_samples::operator_list(&list);
+    failures.extend(operator_samples::rows_for_no_sample(&rows, &samples));
+    for sample in &samples {
+        let (Ok(bytes), Ok(export)) = (std::fs::read(&sample.pcg), std::fs::read_to_string(&sample.export)) else {
+            println!("{}: no PCGen export (fails)", sample.label);
+            continue;
+        };
+        let result = gate(&sample.label, &String::from_utf8_lossy(&bytes), sample.pcg.parent().unwrap_or(Path::new(".")), &export, &[]);
+        let verdict = operator_samples::operator_verdict(&sample.label, &result.differences, &rows);
+        println!(
+            "{}: fields compared {}, equal {}, differences {}, ruled {}, open work rows {}, failing {}",
+            sample.label,
+            result.fields,
+            result.equal,
+            result.differences.len(),
+            verdict.explained,
+            verdict.open,
+            result.differences.len() - verdict.explained
+        );
+        failures.extend(result.failures);
+        failures.extend(verdict.failures);
+    }
 }
 
 fn view(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
@@ -1057,6 +1070,49 @@ fn pcg_import_parity_names_a_difference_the_list_does_not_hold() {
     assert!(verdict(&fixed, &compared, &listed, 3, 5).iter().any(|f| f.contains("4 differences, below the committed 5")));
     // A build this run could not read keeps its rows.
     assert_eq!(verdict(&BTreeSet::new(), &BTreeSet::new(), &listed, 3, 5), Vec::<String>::new());
+}
+
+/// Every operator sample is read, labelled by its sorted place; one with no export fails; a difference
+/// its list does not hold fails by name, and one its list holds as open work fails too.
+#[test]
+fn pcg_import_parity_every_operator_sample_is_read_and_held_to_its_list() {
+    let dir = std::env::temp_dir().join(format!("codex-operator-samples-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("parity")).unwrap();
+    for name in ["b sample.pcg", "a sample.pcg", "notes.txt"] {
+        std::fs::write(dir.join(name), "").unwrap();
+    }
+    std::fs::write(dir.join("parity/b sample.txt"), "").unwrap();
+    let samples = operator_samples::operator_samples_in(&dir, None);
+    let missing = operator_samples::missing_exports(&samples);
+    let narrowed = operator_samples::operator_samples_in(&dir, Some(&dir.join("b sample.pcg")));
+    let _ = std::fs::remove_dir_all(&dir);
+    assert_eq!(samples.iter().map(|s| s.label.as_str()).collect::<Vec<_>>(), ["operator-1", "operator-2"], "both samples, by sorted place");
+    assert_eq!(samples[1].export, dir.join("parity/b sample.txt"));
+    assert_eq!(missing, ["operator-1: PCGen's export is absent under parity/ (run.sh --operator)"], "the sample with no export fails, by label");
+    assert_eq!(narrowed.iter().map(|s| s.label.as_str()).collect::<Vec<_>>(), ["operator-2"], "$CODEX_OPERATOR_PCG keeps the file's place");
+
+    let row = |field: &str, why: &str, decision: &str| operator_samples::ListRow { build: "operator-2".into(), field: field.into(), pcgen: "2".into(), codex: "1".into(), why: why.into(), decision: decision.into() };
+    let rows = [row("hp", "ruled", "§4 of the operator's ruling"), row("ac", "fixable", "a card will fix it"), row("money", "ruled", "§4")];
+    let verdict = operator_samples::operator_verdict("operator-2", ["operator-2\thp\t2\t1", "operator-2\tac\t2\t1", "operator-2\tstat.STR\t2\t1"], &rows);
+    assert_eq!((verdict.explained, verdict.open), (1, 1));
+    assert!(verdict.failures.iter().any(|f| f == "a difference operator-2's list does not hold: operator-2\tstat.STR\t2\t1"), "{:?}", verdict.failures);
+    assert!(verdict.failures.iter().any(|f| f.starts_with("open work (fixable)") && f.ends_with("operator-2\tac\t2\t1")), "{:?}", verdict.failures);
+    assert!(verdict.failures.iter().any(|f| f.starts_with("a listed row no longer measured") && f.contains("money")), "{:?}", verdict.failures);
+    assert_eq!(verdict.failures.len(), 3, "{:?}", verdict.failures);
+}
+
+/// A `codex-rule` row lets a difference stand only when it names the Codex rule and its ruling.
+#[test]
+fn pcg_import_parity_a_codex_rule_row_explains_only_when_it_names_the_rule_and_the_ruling() {
+    let row = |why: &str, decision: &str| operator_samples::ListRow { build: "operator-1".into(), field: "f".into(), pcgen: "1".into(), codex: "2".into(), why: why.into(), decision: decision.into() };
+    assert!(row("codex-rule", "CR-1, decisions.md D-5").explains());
+    assert!(row("codex-rule", "CR-12 (decisions.md §5)").explains());
+    assert!(!row("codex-rule", "codex-rule: Codex holds one Craft skill").explains(), "an old row with no named rule is open work");
+    assert!(!row("codex-rule", "CR-1 only").explains(), "a rule with no ruling is open work");
+    assert!(!row("ruled", "the operator said so").explains(), "a ruled row names its section");
+    for open in ["fixable", "oracle-departs", "desktop-computes"] {
+        assert!(!row(open, "§4, CR-1, D-5").explains(), "{open} is open work");
+    }
 }
 
 #[test]

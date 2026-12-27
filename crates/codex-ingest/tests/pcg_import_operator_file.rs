@@ -1,16 +1,18 @@
-//! The local proof run on the operator's own file (SD-42 `decisions.md §10`, E4.5; OPERATOR Q3, Q9).
+//! The local proof run on the operator's own files (SD-42 `decisions.md §10`; OPERATOR Q3, Q9).
 //!
-//! The file lives only on the operator's machine: `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
-//! `$HOME/workspace/outbox/codex/samples/` (`common/operator_samples.rs`). Absent, the test prints `SKIPPED: …` and passes
-//! (CI never has it). Present, it converts the file as the sidecar does and asserts, printing counts
-//! only (no line of the file is printed): every held line is in at least one stack and the pieces are
-//! conserved (`decisions.md §20`, E1.2: one stack per place a line is in), every custom `NAME=` is the
-//! name a held thing shows, every `SPROP` line's stack carries non-empty properties, the largest
-//! stack (the 84 trail rations) is one stack two containers deep, and no warning caps a quantity.
-//! The whole-character parity of the same file is `pcg_import_parity`'s `operator` row, gated there.
+//! The files live only on the operator's machine: every `.pcg` in `$HOME/workspace/outbox/codex/samples/`,
+//! or `$CODEX_OPERATOR_PCG` alone (`common/operator_samples.rs`), each labelled `operator-<n>`. None
+//! there, the test prints `SKIPPED: …` and passes (CI never has them). For each, it converts the file as
+//! the sidecar does and asserts, printing counts only, one line set per sample (no line of the file is
+//! printed): every held line is in at least one stack and the pieces are conserved (`decisions.md §20`,
+//! one stack per place a line is in), every custom `NAME=` is the name a held thing shows, every
+//! `SPROP` line's stack carries non-empty properties, each line of the largest QUANTITY is one stack
+//! (its depth in containers is printed), and no warning caps a quantity. Every sample is checked before the test fails.
+//! The whole-character parity of the same files is `pcg_import_parity`'s `operator-<n>` rows, gated there.
 //!
-//! **Does not cover:** any other operator file; the app's held list (the desktop's
-//! `import_operator_file` test); the screen and the print; PCGen's totals (`pcg_import_parity`).
+//! **Does not cover:** a `.pcg` below the samples folder's top level; the app's held list (the desktop's
+//! `import_operator_file` test); the screen and the print; PCGen's totals (`pcg_import_parity`); how many
+//! containers deep the largest stack sits (printed, not asserted: it is each file's own).
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -23,7 +25,7 @@ use codex_ingest::pcg_import::parse::parse;
 
 #[path = "common/operator_samples.rs"]
 mod operator_samples;
-use operator_samples::operator_pcg;
+use operator_samples::operator_samples;
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -50,11 +52,21 @@ fn item_id(map_key: &str) -> &str {
 
 #[test]
 fn pcg_import_operator_file_counts() {
-    let path = operator_pcg();
-    let Ok(bytes) = std::fs::read(&path) else {
-        println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", path.display());
+    let samples = operator_samples();
+    if samples.is_empty() {
+        println!("SKIPPED: no operator .pcg under {} (decisions.md §10)", operator_samples::operator_samples_dir().display());
         return;
-    };
+    }
+    let failures: Vec<String> = samples
+        .iter()
+        .filter_map(|sample| std::panic::catch_unwind(|| counts(&sample.label, &sample.pcg)).err().map(|_| format!("{}: failed (its line above)", sample.label)))
+        .collect();
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// One sample's counts and checks; a failed check panics.
+fn counts(label: &str, path: &Path) {
+    let bytes = std::fs::read(path).unwrap_or_else(|e| panic!("{label}: {e}"));
     let text = String::from_utf8_lossy(&bytes).into_owned();
     let catalog = Catalog::load(&repo_root()).expect("the checkout holds converted rules");
     let file = convert(&text, "operator.pcg", &catalog).expect("the operator's file converts");
@@ -72,7 +84,7 @@ fn pcg_import_operator_file_counts() {
         .iter()
         .map(|(key, facts)| u64::from(facts.quantity.expect("every stack states its pieces") / record_base_quantity(item_id(key))))
         .sum();
-    println!("operator: EQUIPNAME lines {}, zero {zero_lines}, held {held_lines}, stacks {}, pieces {pieces}, stacked {stacked}", equip.len(), sets.copies.len());
+    println!("{label}: EQUIPNAME lines {}, zero {zero_lines}, held {held_lines}, stacks {}, pieces {pieces}, stacked {stacked}", equip.len(), sets.copies.len());
     assert!(sets.copies.len() >= held_lines, "{} stacks for {held_lines} held lines", sets.copies.len());
 
     // Every custom name is shown: a stack's own name, a Create item's, or the record's. A `NAME`
@@ -112,7 +124,7 @@ fn pcg_import_operator_file_counts() {
         .collect();
     let sprop_carried = sprop_names.iter().filter(|name| carries(name)).count();
     println!(
-        "operator: customised lines {}, NAME fields {}, custom names {}, names shown {}, NAME = BASEITEM {} (held as their record {keyed_held}), SPROP lines {}, SPROP lines whose stack carries properties {sprop_carried}",
+        "{label}: customised lines {}, NAME fields {}, custom names {}, names shown {}, NAME = BASEITEM {} (held as their record {keyed_held}), SPROP lines {}, SPROP lines whose stack carries properties {sprop_carried}",
         customised.len(),
         named.len(),
         names.len(),
@@ -124,10 +136,11 @@ fn pcg_import_operator_file_counts() {
     assert_eq!(keyed_held, keyed.len(), "a NAME equal to its BASEITEM is held as that record or a Create item");
     assert_eq!(sprop_carried, sprop_names.len(), "every SPROP line's stack carries its properties");
 
-    // The largest stack: one stack, two containers deep.
+    // The largest QUANTITY: each line of it is one stack of it (its depth in containers is printed).
     let largest = equip.iter().map(quantity).max().unwrap_or(0);
+    let largest_lines = equip.iter().filter(|line| quantity(line) == largest).count();
     let big: Vec<(&String, u32)> = sets.copies.iter().filter_map(|(key, facts)| facts.quantity.map(|q| (key, q))).filter(|(_, q)| u64::from(*q) == largest).collect();
-    assert_eq!(big.len(), 1, "one stack holds the file's largest QUANTITY {largest}");
+    assert_eq!(big.len(), largest_lines, "each line of the file's largest QUANTITY {largest} is one stack");
     let copy: CopyKey = sets.active_set().locations.iter().map(|entry| entry.copy.clone()).find(|copy| &copy.map_key() == big[0].0).expect("the stack is placed");
     let depth = std::iter::successors(Some(location_of(sets.active_set(), &copy)), |location| match location {
         Location::Inside { container } => Some(location_of(sets.active_set(), container)),
@@ -135,10 +148,9 @@ fn pcg_import_operator_file_counts() {
     })
     .filter(|location| matches!(location, Location::Inside { .. }))
     .count();
-    println!("operator: largest stack {} pieces, Inside depth {depth}", big[0].1);
-    assert_eq!((big[0].1, depth), (84, 2), "the trail rations: 84 in one stack, two containers deep");
+    println!("{label}: largest stack {} pieces, Inside depth {depth}", big[0].1);
 
     let capped = file.report.warnings.iter().filter(|warning| warning.contains("MAX_COPIES") || warning.contains("capped")).count();
-    println!("operator: warnings {}, capped {capped}", file.report.warnings.len());
+    println!("{label}: warnings {}, capped {capped}", file.report.warnings.len());
     assert_eq!(capped, 0, "no quantity is capped");
 }

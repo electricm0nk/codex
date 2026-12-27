@@ -2,8 +2,9 @@
 # SD-42 E1.7 (decisions.md §9): PCGen's own export of each import-proof file, through the REAL PCGen
 # engine at the pinned oracle. Writes exports/<sample>.txt for PCGen's 7 sample characters, and PCGen's own
 # PDF sheet exports/<sample>.pdf for its 4 Pathfinder ones (STC-45 E1.1)
-# ($PCGEN_REPO_DIR/code/testsuite/PCGfiles); with --operator, the operator's file ($CODEX_OPERATOR_PCG)
-# to $HOME/workspace/outbox/codex/samples/parity/<stem>.txt, never into the repo (decisions.md §10).
+# ($PCGEN_REPO_DIR/code/testsuite/PCGfiles); with --operator, every top-level .pcg of the operator's
+# samples folder ($CODEX_OPERATOR_PCG alone when set) to $HOME/workspace/outbox/codex/samples/parity/<stem>.txt,
+# never into the repo (decisions.md §10).
 # The template is the game mode's totals template (sheet-totals.txt.ftl less its prose lines, or
 # sf_parity.txt.ftl) followed by pcg-gear.txt.ftl. A companion file (sf_mechanic_drone) is exported
 # alone; Codex refuses it by name (§21 Q-A), and the test reads only its class line.
@@ -43,13 +44,19 @@ export_one() { # <pcg> <out>
 }
 
 if [ "${1:-}" = --operator ]; then
-  # $CODEX_OPERATOR_PCG, else the one .pcg in the samples folder (no name is written here); the export
-  # stays beside it, where crates/codex-ingest/tests/common/operator_samples.rs reads it.
+  # $CODEX_OPERATOR_PCG, else every top-level .pcg in the samples folder (no name is written here); each
+  # export stays beside its file, where crates/codex-ingest/tests/common/operator_samples.rs reads it.
   samples="$HOME/workspace/outbox/codex/samples"
-  pcg="${CODEX_OPERATOR_PCG:-$(find "$samples" -maxdepth 1 -name '*.pcg' -print -quit 2>/dev/null)}"
-  [ -n "$pcg" ] && [ -f "$pcg" ] || { echo "SKIPPED: operator .pcg absent at ${pcg:-$samples/*.pcg} (decisions.md §10)"; exit 0; }
-  mkdir -p "$samples/parity"
-  export_one "$pcg" "$samples/parity/$(basename "$pcg" .pcg).txt"
+  if [ -n "${CODEX_OPERATOR_PCG:-}" ]; then
+    pcgs=("$CODEX_OPERATOR_PCG")
+  else
+    mapfile -d '' -t pcgs < <(find "$samples" -maxdepth 1 -type f -name '*.pcg' -print0 2>/dev/null | LC_ALL=C sort -z)
+  fi
+  [ ${#pcgs[@]} -gt 0 ] && [ -f "${pcgs[0]}" ] || { echo "SKIPPED: no operator .pcg at ${CODEX_OPERATOR_PCG:-$samples/*.pcg} (decisions.md §10)"; exit 0; }
+  for pcg in "${pcgs[@]}"; do
+    mkdir -p "$(dirname "$pcg")/parity"
+    export_one "$pcg" "$(dirname "$pcg")/parity/$(basename "$pcg" .pcg).txt"
+  done
   exit 0
 fi
 samples=("$@")

@@ -28,9 +28,11 @@
 //!
 //! **One reason lets a difference stand:** a row of `explained_desktop.tsv` (beside the sidecar's
 //! `explained.tsv`, in its shape) whose `why` is `ruled` and whose decision names the section (`§`) of
-//! the operator's ruling. A ruled row that covers no difference fails. The operator's rows stay in
-//! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv`; only
-//! counts are printed, and its differences are not held to the committed number.
+//! the operator's ruling. A ruled row that covers no difference fails. Each operator sample
+//! (`operator-<n>`) is held to its rows in `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv`
+//! (`operator_samples::operator_verdict`): a difference fails unless a row the operator ruled on holds it,
+//! an open-work row is counted and fails, and a listed row no longer measured fails; a sample with no
+//! export fails. Its differences are not held to the committed number.
 //!
 //! A special ability is read from a line of the sheet whose rule's pool is `special_ability`, by its
 //! folded label, and from a class feature's, race's or multiclass row whose id holds its name in one
@@ -51,7 +53,8 @@
 //! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line); a weapon
 //! PCGen prints plain and again as `<name> [<temporary bonus>]` as the bracketed line only (the plain one has no counterpart);
 //! feats, chosen spells, gear lines and money (the sidecar's gate compares them); Starfinder (the
-//! sidecar's gate); any `.pcg` but the 4 samples, the committed characters and the operator's file.
+//! sidecar's gate); any `.pcg` but the 4 samples, the committed characters and the operator's top-level
+//! `.pcg` files.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -282,8 +285,16 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
                     put(format!("spells.{}.{level}.{kind}", fold(get(&format!("SPELLLISTCLASS.{sc}")))), text);
                 }
             }
-            // `TOTALHIT` is the full attack; each of its attacks is its own `ATTACK.<n>` line.
-            ["WEAPON", _, "TOTALHIT"] => {}
+            // `TOTALHIT` is the full attack; each of its attacks is its own `ATTACK.<n>` line. An older
+            // export holds no `ATTACK.<n>` line: there each attack of `TOTALHIT` is `attack.<n>`.
+            ["WEAPON", i, "TOTALHIT"] => {
+                let own = format!("WEAPON.{i}.ATTACK.");
+                if let Some(line) = named.get(&("WEAPON", *i)).filter(|_| !kv.iter().any(|(key, _)| key.starts_with(&own))) {
+                    for (n, attack) in text.split('/').enumerate() {
+                        put(format!("{line}.attack.{n}"), attack);
+                    }
+                }
+            }
             ["WEAPON", i, "ATTACK", n] => {
                 if let Some(line) = named.get(&("WEAPON", *i)) {
                     put(format!("{line}.attack.{n}"), text);
@@ -1139,6 +1150,27 @@ fn pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails() {
     assert_eq!(failures, ["b: a difference", "c: a difference"]);
 }
 
+/// An old export holds a weapon's full attack only as `TOTALHIT`: each of its attacks is compared.
+#[test]
+fn pcg_import_parity_desktop_a_full_attack_with_no_attack_lines_is_read_attack_by_attack() {
+    let view = |pairs: &[(&str, &str)]| pairs.iter().map(|(field, value)| ((*field).to_owned(), (*value).to_owned())).collect::<BTreeMap<String, String>>();
+    let (pcgen, unread) = pcgen_view("WEAPON.0.NAME=Rapier\nWEAPON.0.TOTALHIT=+20/+15/+10\n");
+    assert!(unread.is_empty(), "{unread:?}");
+    assert_eq!(pcgen, view(&[("weapon.rapier.attack.0", "20"), ("weapon.rapier.attack.1", "15"), ("weapon.rapier.attack.2", "10")]));
+    // With its `ATTACK.<n>` lines, those are read and `TOTALHIT` is not.
+    let (pcgen, _) = pcgen_view("WEAPON.0.NAME=Rapier\nWEAPON.0.TOTALHIT=+20/+15\nWEAPON.0.ATTACK.0=+19\n");
+    assert_eq!(pcgen, view(&[("weapon.rapier.attack.0", "19")]));
+}
+
+/// An operator row marked `fixable` is open work: it is counted, and its difference still fails.
+#[test]
+fn pcg_import_parity_desktop_an_operator_row_marked_fixable_is_open_work() {
+    let rows = [super::operator_samples::ListRow { build: "operator-1".into(), field: "ac".into(), pcgen: "26".into(), codex: "29".into(), why: "fixable".into(), decision: "a card will fix it".into() }];
+    let verdict = super::operator_samples::operator_verdict("operator-1", ["operator-1\tac\t26\t29"], &rows);
+    assert_eq!((verdict.explained, verdict.open), (0, 1));
+    assert_eq!(verdict.failures, ["open work (fixable), not ruled: operator-1\tac\t26\t29"]);
+}
+
 #[test]
 #[should_panic(expected = "the one reason a difference may stand is `ruled`")]
 fn pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused() {
@@ -1151,30 +1183,48 @@ fn pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused
     }
 }
 
-/// The operator's file: `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
-/// `$HOME/workspace/outbox/codex/samples/`; its export and ledger stay in `parity/` there. Counts only:
-/// its differences are printed, not held to the committed number.
+/// Every operator sample: each `.pcg` in `$HOME/workspace/outbox/codex/samples/`, or
+/// `$CODEX_OPERATOR_PCG` alone, labelled `operator-<n>`; its export and list stay in `parity/` there.
+/// A sample with no export fails, and each difference is held to the sample's list
+/// (`operator_samples::operator_verdict`), not to the committed number. Every sample is compared
+/// before the test fails.
 #[test]
 #[ignore = "slow"]
 fn pcg_import_parity_desktop_operator_file() {
-    let input = super::operator_samples::operator_samples_dir();
-    let pcg = super::operator_samples::operator_pcg();
-    if !pcg.is_file() {
-        println!("SKIPPED: operator .pcg absent at {}", pcg.display());
+    use super::operator_samples::{missing_exports, operator_list, operator_samples, operator_samples_dir, operator_verdict, rows_for_no_sample};
+    let samples = operator_samples();
+    if samples.is_empty() {
+        println!("SKIPPED: no operator .pcg under {}", operator_samples_dir().display());
         return;
     }
-    let dir = input.join("parity");
-    let Ok(export) = std::fs::read_to_string(dir.join(format!("{}.txt", pcg.file_stem().unwrap().to_string_lossy()))) else {
-        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator)", dir.display());
-        return;
-    };
-    if export.lines().any(|line| line.starts_with("name=")) {
-        println!("SKIPPED: the operator's file is a Starfinder character (the sidecar's gate compares it)");
-        return;
+    let mut failures = missing_exports(&samples);
+    let rows = operator_list(&samples[0].export.with_file_name(LEDGER));
+    failures.extend(rows_for_no_sample(&rows, &samples));
+    for sample in &samples {
+        let Ok(export) = std::fs::read_to_string(&sample.export) else {
+            println!("{} (desktop): no PCGen export (fails)", sample.label);
+            continue;
+        };
+        if export.lines().any(|line| line.starts_with("name=")) {
+            println!("{} (desktop): SKIPPED, a Starfinder character (the sidecar's gate compares it)", sample.label);
+            continue;
+        }
+        let result = gate(&sample.label, &sample.pcg, &export, &[]);
+        let verdict = operator_verdict(&sample.label, &result.differences, &rows);
+        println!(
+            "{} (desktop): fields compared {}, equal {}, differences {}, ruled {}, open work rows {}, failing {}",
+            sample.label,
+            result.fields,
+            result.equal,
+            result.differences.len(),
+            verdict.explained,
+            verdict.open,
+            result.differences.len() - verdict.explained
+        );
+        failures.extend(result.failures);
+        failures.extend(verdict.failures);
     }
-    let result = gate("operator", &pcg, &export, &ledger(&dir.join(LEDGER), false));
-    println!("operator (desktop): fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
-    assert!(result.failures.is_empty(), "{} failures:\n{}", result.failures.len(), result.failures.join("\n"));
+    assert_no_failure(&failures);
 }
 
 /// PCGen's line for a weapon in each hand is its two-weapon attack (CRB Table 8-7), so the view reads
