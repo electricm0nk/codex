@@ -1,0 +1,182 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Charm Person",
+    "name": "Charm Person",
+    "description": "You attempt to charm a humanoid you can see within range. It must make a Wisdom saving throw, and does so with advantage if you or your companions are fighting it. If it fails the saving throw, it is charmed by you until the spell ends or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance. When the spell ends, the creature knows it was charmed by you. At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charm Person"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Wisdom"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.123"
+      },
+      {
+        "key": "DESC",
+        "value": "You attempt to charm a humanoid you can see within range. It must make a Wisdom saving throw, and does so with advantage if you or your companions are fighting it. If it fails the saving throw, it is charmed by you until the spell ends or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance. When the spell ends, the creature knows it was charmed by you. At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them."
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 349,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Bard=1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 571,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Druid=1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 761,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Sorcerer=1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 877,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Warlock=1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 948,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Wizard=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charm Person"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Wisdom"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.123"
+      },
+      {
+        "key": "DESC",
+        "value": "You attempt to charm a humanoid you can see within range. It must make a Wisdom saving throw, and does so with advantage if you or your companions are fighting it. If it fails the saving throw, it is charmed by you until the spell ends or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance. When the spell ends, the creature knows it was charmed by you. At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Warlock=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Wizard=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+    "sha256": "5f2292c78fa582faaa584f710044bd01dfa5f9ff2cde0848255744f5b2202d5f",
+    "line": 61,
+    "record_key": "Charm Person"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Phantom Steed",
+    "name": "Phantom Steed",
+    "description": "A Large quasi-real, horse like creature appears on the ground in an unoccupied space of your choice within range. You decide the creature's appearance, but it is equipped with a saddle, bit, and bridle. Any of the equipment created by the spell vanishes in a puff of smoke if it is carried more than 10 feet away from the steed. For the duration, you or a creature you choose can ride the steed. The creature uses the statistics for a riding horse, except it has a speed of 100 feet and can travel 10 miles in an hour, or 13 miles at a fast pace. When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount. The spell ends if you use an action to dismiss it or if the steed takes any damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Phantom Steed"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Ritual"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      },
+      {
+        "key": "DESC",
+        "value": "A Large quasi-real, horse like creature appears on the ground in an unoccupied space of your choice within range. You decide the creature's appearance, but it is equipped with a saddle, bit, and bridle. Any of the equipment created by the spell vanishes in a puff of smoke if it is carried more than 10 feet away from the steed. For the duration, you or a creature you choose can ride the steed. The creature uses the statistics for a riding horse, except it has a speed of 100 feet and can travel 10 miles in an hour, or 13 miles at a fast pace. When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount. The spell ends if you use an action to dismiss it or if the steed takes any damage."
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 1023,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Wizard=3"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 1167,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Warlock Book of Shadows=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Phantom Steed"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Ritual"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      },
+      {
+        "key": "DESC",
+        "value": "A Large quasi-real, horse like creature appears on the ground in an unoccupied space of your choice within range. You decide the creature's appearance, but it is equipped with a saddle, bit, and bridle. Any of the equipment created by the spell vanishes in a puff of smoke if it is carried more than 10 feet away from the steed. For the duration, you or a creature you choose can ride the steed. The creature uses the statistics for a riding horse, except it has a speed of 100 feet and can travel 10 miles in an hour, or 13 miles at a fast pace. When the spell ends, the steed gradually fades, giving the rider 1 minute to dismount. The spell ends if you use an action to dismiss it or if the steed takes any damage."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Wizard=3"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Warlock Book of Shadows=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+    "sha256": "5f2292c78fa582faaa584f710044bd01dfa5f9ff2cde0848255744f5b2202d5f",
+    "line": 230,
+    "record_key": "Phantom Steed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

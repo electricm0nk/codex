@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Celtic ~ Manannan mac Lir",
+    "name": "Manannan mac Lir",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "04_Celtic"
+      },
+      {
+        "key": "KEY",
+        "value": "Celtic ~ Manannan mac Lir"
+      },
+      {
+        "key": "DESC",
+        "value": "Nature, Tempest Wave of white water on green"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Manannan mac Lir, god of oceans and sea creatures"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Celtic"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LN"
+      }
+    ],
+    "description": "Nature, Tempest Wave of white water on green"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_deities.lst",
+    "sha256": "17cedf57f15caf2fdbd6b0211ec8e34248be85e9a8a2b6a6aafe60c64228dc01",
+    "line": 17,
+    "record_key": "Celtic ~ Manannan mac Lir"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

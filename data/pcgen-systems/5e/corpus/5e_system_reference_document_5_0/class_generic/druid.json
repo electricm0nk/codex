@@ -1,0 +1,432 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Druid",
+    "name": "Druid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidLVL|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Druidic"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DruidLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterTotalLVL|DruidLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterClassCount|1"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 140,
+        "head": "CLASS:Druid",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRETEMPLATE:1,First Level],[PREABILITY:1,CATEGORY=Internal,Multiclass Allowed ~ Druid],[PRECLASS:1,Druid=1]"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "CLASS:Druid",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "YES"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Druid|CL"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class|AUTOMATIC|Druid"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,2"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,3,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,3,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Druidic"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Cantrips"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Ritual Casting"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Spellcasting Focus"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Wild Shape"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Druid Circle"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Ability Score Improvement"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Beast Spells"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Druid Class Feature|AUTOMATIC|Druid ~ Archdruid"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_classes.lst",
+    "sha256": "b77e4d31afd6a5707174e80b8ff8059a02aa84ea39deee5b75dbccac265904e6",
+    "line": 138,
+    "record_key": "Druid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

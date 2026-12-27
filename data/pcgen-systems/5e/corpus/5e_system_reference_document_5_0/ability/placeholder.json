@@ -1,0 +1,4584 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Placeholder",
+    "name": "Placeholder",
+    "description": "For incomplete monsters.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "For incomplete monsters."
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 489,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ape Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 490,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Awakened Shrub Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 491,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Awakened Tree Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 492,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Axe Beak Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 493,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Baboon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 494,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Badger Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 495,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 496,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Black Bear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 497,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Blink Dog Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 498,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Brown Bear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 499,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Blood Hawk Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 500,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Boar Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 501,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Camel Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 502,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 503,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Constrictor Snake Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 504,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Crab Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 505,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Crocodile Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 506,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Death Dog Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 507,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Deer Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 508,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Dire Wolf Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 509,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Draft Horse Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 510,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Eagle Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 511,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Elephant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 512,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Elk Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 513,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Frog Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 514,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Ape Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 515,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Badger Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 516,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Bat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 517,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Boar Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 518,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Centipede Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 519,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Constrictor Snake Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 520,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Crab Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 521,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Crocodile Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 522,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Eagle Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 523,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Elk Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 524,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Fire Beetle Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 525,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Frog Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 526,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Goat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 527,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Hyena Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 528,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Lizard Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 529,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Octopus Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 530,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Owl Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 531,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Poisonous Snake Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 532,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Scorpion Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 533,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Rat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 534,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Sea Horse Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 535,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Shark Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 536,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Spider Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 537,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Toad Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 538,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Vulture Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 539,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Wasp Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 540,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Weasel Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 541,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bugbear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 542,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Giant Wolf Spider Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 543,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Goat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 544,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hawk Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 545,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hunter Shark Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 546,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hyena Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 547,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Jackal Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 548,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Killer Whale Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 549,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Lion Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 550,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Lizard Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 551,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mammoth Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 552,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mastiff Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 553,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mule Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 554,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Octopus Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 555,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Owl Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 556,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Panther Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 557,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cave Bear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 558,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Phase Spider Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 559,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Poisonous Snake Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 560,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Polar Bear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 561,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Pony Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 562,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Quipper Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 563,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 564,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Raven Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 565,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Reef Shark Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 566,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rhinoceros Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 567,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Riding Horse Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 568,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Saber-toothed Tiger Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 569,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Scorpion Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 570,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Sea Horse Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 571,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Spider Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 572,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Bats Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 573,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Beetles Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 574,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Centipedes Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 575,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Insects Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 576,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Poisonous Snakes Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 577,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Quippers Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 578,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Spiders Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 579,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Wasps Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 580,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Rats Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 581,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Swarm of Ravens Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 582,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Tiger Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 583,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Vulture Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 584,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Warhorse Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 585,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Weasel Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 586,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Winter Wolf Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 587,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Wolf Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 588,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Worg Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 594,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Acolyte Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 595,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Archmage Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 596,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Assassin Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 597,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bandit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 598,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bandit Captain Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 599,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Berserker Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 600,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Commoner Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 601,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cult Fanatic Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 602,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cultist Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 603,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Druid Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 604,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gladiator Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 605,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Guard Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 606,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Knight Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 607,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mage Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 608,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Noble Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 609,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Priest Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 610,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Scout Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 611,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Spy Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 612,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Thug Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 613,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Tribal Warrior Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 614,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Veteran Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 618,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bulette Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 619,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Centaur Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 620,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Chimera Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 621,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Chuul Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 622,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cloaker Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 623,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cockatrice Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 624,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Couatl Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 625,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Crawling Claw Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 626,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cyclops Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 627,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Darkmantle Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 629,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Balor Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 630,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Chasme Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 631,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Dretch Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 632,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Glabrezu Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 633,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hezrou Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 634,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Marilith  Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 635,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Nalfeshnee Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 636,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Quasit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 637,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Vrock Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 638,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Barbed Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 639,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bearded Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 640,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bone Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 641,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Chain Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 642,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Erinyes Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 643,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Horned Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 644,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "lee Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 645,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Imp Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 646,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Lemure Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 647,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Pit Fiend Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 648,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Spined Devil Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 649,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Plesiosaurus Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 650,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Triceratops Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 651,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Tyrannosaurus Rex Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 652,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Doppelganger Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 653,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Red Shadow Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 654,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Black Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 655,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Black Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 656,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Black Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 657,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Black Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 658,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Blue Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 659,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Blue Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 660,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Blue Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 661,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Blue Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 662,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Green Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 663,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Green Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 664,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Green Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 665,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Green Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 666,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Red Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 667,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Red Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 668,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Red Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 669,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Red Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 670,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Copper Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 671,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hill Giant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 672,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gold Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 673,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient White Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 674,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult White Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 675,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young White Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 676,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "White Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 677,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Brass Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 678,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Brass Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 679,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Brass Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 680,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Brass Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 681,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Bronze Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 682,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Bronze Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 683,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Bronze Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 684,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bronze Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 685,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Copper Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 686,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Copper Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 687,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Copper Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 688,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Gold Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 689,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Gold Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 690,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Gold Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 691,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ancient Silver Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 692,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Adult Silver Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 693,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Silver Dragon Wyrmling Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 694,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Young Silver Dragon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 695,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Dragon Turtle Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 696,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Drider Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 697,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Dryad Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 698,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Duergar Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 699,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Air Elemental Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 700,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Earth Elemental Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 701,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Fire Elemental Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 702,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Water Elemental Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 703,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Drow Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 704,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ettercap Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 705,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ettin Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 706,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Shrieker Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 707,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Violet Fungus Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 708,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Galeb Duhr Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 709,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gargoyle Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 710,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Djinni Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 711,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Efreeti Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 712,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ghost Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 713,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ghast Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 714,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ghoul Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 715,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cloud Giant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 716,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Fire Giant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 717,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Frost Giant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 718,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Stone Giant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 719,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Storm Giant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 720,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gibbering Mouther Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 721,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gnoll Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 722,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Deep Gnome (Svirfneblin) Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 723,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Goblin Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 724,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Clay Golem Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 725,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Flesh Golem Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 726,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Iron Golem Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 727,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Stone Golem Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 728,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gorgon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 729,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Grick Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 730,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Griffon Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 731,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Grimlock Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 732,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Green Hag Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 733,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Night Hag Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 734,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Sea Hag Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 735,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Half-Dragon (template) Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 736,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Half-Red Dragon Veteran Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 737,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Harpy Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 738,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hell Hound Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 739,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hippogriff Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 740,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hobgoblin Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 741,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Hydra Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 742,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Invisible Stalker Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 743,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Kobold Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 744,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Kraken Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 745,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Kuo-toa Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 746,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Manticore Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 747,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Merrow Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 748,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Lamia Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 749,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Lich Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 750,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Lizardfolk Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 751,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Werebear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 752,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Wereboar Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 753,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Wererat Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 754,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Weretiger Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 755,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Werewolf Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 756,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Magmin Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 757,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Medusa Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 758,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Dust Mephit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 759,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "lee Mephit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 760,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Magma Mephit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 761,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mud Mephit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 762,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Smoke Mephit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 763,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Steam Mephit Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 764,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Merfolk Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 765,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mimic Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 766,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Minotaur Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 767,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mummy Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 768,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Mummy Lord Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 769,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Guardian Naga Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 770,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Spirit Naga Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 771,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Nightmare Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 772,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ogre Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 773,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Oni Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 774,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Black Pudding Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 775,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gelatinous Cube Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 776,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gray Ooze Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 777,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ochre jelly Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 778,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ore Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 779,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Otyugh Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 780,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Owlbear Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 781,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Pegasus Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 782,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Peryton Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 783,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Piercer Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 784,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Pixie Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 785,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Purple Worm Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 786,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Quaggoth Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 787,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rakshasa Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 788,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Remorhaz Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 789,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Revenant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 790,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Roc Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 791,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Roper Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 792,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rust Monster Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 793,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Sahuagin Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 794,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Salamander Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 795,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Satyr Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 796,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Shadow Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 797,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Shambling Mound Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 798,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Shield Guardian Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 799,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Skeleton Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 800,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Minotaur Skeleton  Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 801,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Warhorse Skeleton Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 802,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Specter Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 803,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Androsphinx Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 804,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Gynosphinx Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 805,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Sprite Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 806,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Stirge Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 807,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Succubus Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 808,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Tarrasque Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 809,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Treant Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 810,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Troglodyte Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 811,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Troll Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 812,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Unicorn  Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 813,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Vampire Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 814,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Vampire Spawn Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 815,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Wight Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 816,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Will-o'-Wisp Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 817,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Wraith Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 818,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Wyvern  Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 819,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Xorn Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 820,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Zombie Race Trait"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+        "line": 821,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Ogre Zombie Race Trait"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "For incomplete monsters."
+      },
+      {
+        "key": "TYPE",
+        "value": "Ape Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Awakened Shrub Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Awakened Tree Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Axe Beak Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Baboon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Badger Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Black Bear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Blink Dog Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brown Bear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Blood Hawk Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Boar Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Camel Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Constrictor Snake Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Crab Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Crocodile Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Death Dog Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Deer Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dire Wolf Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Draft Horse Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Eagle Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elephant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elk Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Frog Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Ape Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Badger Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Bat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Boar Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Centipede Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Constrictor Snake Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Crab Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Crocodile Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Eagle Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Elk Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Fire Beetle Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Frog Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Goat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Hyena Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Lizard Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Octopus Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Owl Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Poisonous Snake Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Scorpion Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Rat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Sea Horse Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Shark Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Spider Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Toad Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Vulture Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Wasp Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Weasel Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bugbear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Giant Wolf Spider Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hawk Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Shark Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hyena Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Jackal Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Killer Whale Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lion Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lizard Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mammoth Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mastiff Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mule Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Octopus Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Owl Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Panther Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cave Bear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Phase Spider Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Poisonous Snake Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Polar Bear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pony Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quipper Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Raven Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Reef Shark Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rhinoceros Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Riding Horse Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Saber-toothed Tiger Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Scorpion Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sea Horse Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spider Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Bats Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Beetles Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Centipedes Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Insects Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Poisonous Snakes Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Quippers Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Spiders Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Wasps Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Rats Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swarm of Ravens Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tiger Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vulture Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warhorse Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weasel Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Winter Wolf Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wolf Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Worg Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Acolyte Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archmage Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Assassin Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bandit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bandit Captain Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Berserker Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Commoner Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cult Fanatic Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultist Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gladiator Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guard Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knight Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mage Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Noble Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Priest Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Scout Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spy Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Thug Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tribal Warrior Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Veteran Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bulette Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Centaur Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chimera Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chuul Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cloaker Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cockatrice Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Couatl Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Crawling Claw Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cyclops Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Darkmantle Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Balor Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chasme Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dretch Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Glabrezu Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hezrou Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Marilith  Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Nalfeshnee Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quasit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vrock Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barbed Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bearded Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bone Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chain Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Erinyes Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Horned Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "lee Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Imp Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lemure Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pit Fiend Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spined Devil Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Plesiosaurus Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Triceratops Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tyrannosaurus Rex Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Doppelganger Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Red Shadow Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Black Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Black Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Black Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Black Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Blue Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Blue Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Blue Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Blue Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Green Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Green Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Green Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Green Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Red Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Red Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Red Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Red Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Copper Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hill Giant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gold Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient White Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult White Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young White Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "White Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Brass Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Brass Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Brass Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brass Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Bronze Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Bronze Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Bronze Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bronze Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Copper Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Copper Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Copper Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Gold Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Gold Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Gold Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ancient Silver Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adult Silver Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Silver Dragon Wyrmling Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Young Silver Dragon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon Turtle Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Drider Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dryad Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Duergar Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Air Elemental Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Earth Elemental Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fire Elemental Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Water Elemental Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Drow Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ettercap Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ettin Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shrieker Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Violet Fungus Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Galeb Duhr Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gargoyle Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Djinni Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Efreeti Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghast Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghoul Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cloud Giant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fire Giant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Frost Giant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stone Giant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Storm Giant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gibbering Mouther Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gnoll Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Deep Gnome (Svirfneblin) Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goblin Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Clay Golem Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Flesh Golem Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Iron Golem Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stone Golem Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gorgon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Grick Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Griffon Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Grimlock Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Green Hag Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Night Hag Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sea Hag Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Dragon (template) Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Red Dragon Veteran Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Harpy Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hell Hound Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hippogriff Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hobgoblin Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hydra Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Invisible Stalker Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Kobold Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Kraken Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Kuo-toa Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Manticore Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Merrow Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lamia Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lich Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lizardfolk Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Werebear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wereboar Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wererat Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weretiger Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Werewolf Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magmin Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Medusa Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dust Mephit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "lee Mephit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magma Mephit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mud Mephit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Smoke Mephit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Steam Mephit Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Merfolk Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mimic Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Minotaur Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mummy Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mummy Lord Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Guardian Naga Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spirit Naga Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Nightmare Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ogre Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Oni Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Black Pudding Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gelatinous Cube Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gray Ooze Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ochre jelly Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ore Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Otyugh Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Owlbear Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pegasus Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Peryton Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Piercer Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Purple Worm Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quaggoth Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rakshasa Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Remorhaz Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Revenant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Roc Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Roper Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rust Monster Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sahuagin Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Salamander Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Satyr Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shadow Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shambling Mound Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield Guardian Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skeleton Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Minotaur Skeleton  Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warhorse Skeleton Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Specter Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Androsphinx Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gynosphinx Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sprite Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stirge Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Succubus Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tarrasque Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Treant Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Troglodyte Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Troll Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Unicorn  Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vampire Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vampire Spawn Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wight Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Will-o'-Wisp Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wraith Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wyvern  Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Xorn Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Zombie Race Trait"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ogre Zombie Race Trait"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+    "sha256": "0b2e1d6a9b6c72c19f0e2a5daf0f144761da2f6b2ff1f797479569369d8896d2",
+    "line": 11,
+    "record_key": "Placeholder"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

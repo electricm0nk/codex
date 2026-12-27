@@ -1,0 +1,98 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Dragonborn ~ Draconic Ancestry",
+    "name": "Draconic Ancestry",
+    "description": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonborn ~ Draconic Ancestry"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragonborn Trait.Base Dragonborn Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "You have draconic ancestry."
+      },
+      {
+        "key": "DESC",
+        "value": "Black. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Black"
+      },
+      {
+        "key": "DESC",
+        "value": "Blue. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Blue"
+      },
+      {
+        "key": "DESC",
+        "value": "Brass. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Brass"
+      },
+      {
+        "key": "DESC",
+        "value": "Bronze. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Bronze"
+      },
+      {
+        "key": "DESC",
+        "value": "Copper. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Copper"
+      },
+      {
+        "key": "DESC",
+        "value": "Gold. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Gold"
+      },
+      {
+        "key": "DESC",
+        "value": "Green. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Green"
+      },
+      {
+        "key": "DESC",
+        "value": "Red. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Red"
+      },
+      {
+        "key": "DESC",
+        "value": "Silver. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ Silver"
+      },
+      {
+        "key": "DESC",
+        "value": "White. |PREABILITY:1,CATEGORY=Special Ability,Dragonborn Ancestry ~ White"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragonborn Ancestry|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 100,
+    "record_key": "Dragonborn ~ Draconic Ancestry"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

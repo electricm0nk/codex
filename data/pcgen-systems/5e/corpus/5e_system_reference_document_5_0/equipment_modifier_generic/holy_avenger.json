@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Holy Avenger",
+    "name": "Holy Avenger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Avenger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sword"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Holy_Avenger|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - You gain a +3 bonus to attack and damage rolls made with this magic weapon. When you hit a fiend or an undead with it, that creature takes an extra 2d10 radiant damage. While you hold the drawn sword, it creates an aura in a 10-foot radius around you. You and all creatures friendly to you in the aura have advantage on saving throws against spells and other magical effects. If you have 17 or more levels in the paladin class, the radius of the aura increases to 30 feet.|PREABILITY:1,CATEGORY=Attunement,Holy Avenger"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Holy Avenger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equipmods.lst",
+    "sha256": "2d7d2524b871308ead098ee32ba490d05874dacb92f36a422d20d808a3ddd0c0",
+    "line": 43,
+    "record_key": "Holy Avenger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

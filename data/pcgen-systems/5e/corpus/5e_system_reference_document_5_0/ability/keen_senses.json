@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Pseudodragon ~ Keen Senses",
+    "name": "Keen Senses",
+    "description": "The pseudodragon has advantage on Wisdom (Perception) checks that rely on sight, hearing, or smell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pseudodragon ~ Keen Senses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pseudodragon Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The pseudodragon has advantage on Wisdom (Perception) checks that rely on sight, hearing, or smell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.254"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+    "sha256": "0b2e1d6a9b6c72c19f0e2a5daf0f144761da2f6b2ff1f797479569369d8896d2",
+    "line": 478,
+    "record_key": "Pseudodragon ~ Keen Senses"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

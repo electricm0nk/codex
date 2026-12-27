@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Longbow",
+    "name": "Longbow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Longbow"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Ranged.Manufactured.Weapon_Ranged.Piercing.Increment4.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow.Martial"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "150"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|4"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|150"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|600"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|150"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|600"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|4"
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+        "line": 129,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Longbow.Bow"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Longbow"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Ranged.Manufactured.Weapon_Ranged.Piercing.Increment4.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow.Martial"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "150"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|4"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|150"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|600"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|150"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|600"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Longbow.Bow"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+    "sha256": "5e348aa02d23b6c90c9a2149b7826bdb811ea1f04fe3eac62fcd640f946feb29",
+    "line": 86,
+    "record_key": "Longbow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

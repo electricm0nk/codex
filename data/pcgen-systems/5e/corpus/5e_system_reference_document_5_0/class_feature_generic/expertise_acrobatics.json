@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Expertise ~ Acrobatics",
+    "name": "Acrobatics",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Expertise ~ Acrobatics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Expertise"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Skill,Acrobatics"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillProf_Acrobatics|Proficiency_Bonus|TYPE=Expertise"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 739,
+    "record_key": "Expertise ~ Acrobatics"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

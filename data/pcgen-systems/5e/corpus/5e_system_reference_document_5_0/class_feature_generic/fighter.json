@@ -1,0 +1,202 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Fighter",
+    "name": "Fighter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "CLASS"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial|TYPE=ArmorProfMedium|TYPE=ShieldProf"
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 534,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Fighting Style|PREVARGTEQ:FighterLVL,1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 535,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Second Wind|PREVARGTEQ:FighterLVL,1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 536,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Action Surge|PREVARGTEQ:FighterLVL,2"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 537,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Martial Archetype|PREVARGTEQ:FighterLVL,3"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 538,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Ability Score Improvement|PREVARGTEQ:FighterLVL,4"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 539,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Extra Attack|PREVARGTEQ:FighterLVL,5"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 540,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Indomitable|PREVARGTEQ:FighterLVL,9"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 542,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Fighter;LEVEL=1|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,3"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 543,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Fighter;LEVEL=2|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,7"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 544,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Fighter;LEVEL=3|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,13"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 545,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Fighter;LEVEL=4|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,19"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "CLASS"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial|TYPE=ArmorProfMedium|TYPE=ShieldProf"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Fighting Style|PREVARGTEQ:FighterLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Second Wind|PREVARGTEQ:FighterLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Action Surge|PREVARGTEQ:FighterLVL,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Martial Archetype|PREVARGTEQ:FighterLVL,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Ability Score Improvement|PREVARGTEQ:FighterLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Extra Attack|PREVARGTEQ:FighterLVL,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Fighter ~ Indomitable|PREVARGTEQ:FighterLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Fighter;LEVEL=1|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Fighter;LEVEL=2|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Fighter;LEVEL=3|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Fighter;LEVEL=4|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Martial Archetype|PREVARGTEQ:FighterLVL,19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 41,
+    "record_key": "Fighter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

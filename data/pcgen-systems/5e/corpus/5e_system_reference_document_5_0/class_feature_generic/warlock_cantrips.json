@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Warlock ~ Cantrips",
+    "name": "Cantrips",
+    "description": "You know two cantrips of your choice from the warlock spell list. You learn additional warlock cantrips of your choice at higher levels, as shown in the Cantrips Known column of the Warlock table.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warlock ~ Cantrips"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warlock Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Warlock_Cantrip|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You know two cantrips of your choice from the warlock spell list. You learn additional warlock cantrips of your choice at higher levels, as shown in the Cantrips Known column of the Warlock table."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Warlock_Cantrip|2+(WarlockLVL>=4)+(WarlockLVL>=10)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 840,
+    "record_key": "Warlock ~ Cantrips"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

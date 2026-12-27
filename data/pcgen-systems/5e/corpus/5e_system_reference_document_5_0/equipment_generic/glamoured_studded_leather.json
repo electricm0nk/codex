@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Glamoured Studded Leather",
+    "name": "Glamoured Studded Leather",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Studded Leather",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 10
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 111,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rare"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "EQMOD",
+            "value": "PLUS1A"
+          },
+          {
+            "key": "SPROP",
+            "value": "While wearing this armor, you gain a +1 bonus to AC. You can also use a bonus action to speak the armor’s command word and cause the armor to assume the appearance of a normal set of clothing or some other kind of armor. You decide what it looks like, including color, style, and accessories, but the armor retains its normal bulk and weight. The illusory appearance lasts until you use this property again or remove the armor."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Studded Leather"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.LightArmor.Studded Leather"
+      },
+      {
+        "key": "COST",
+        "value": "45"
+      },
+      {
+        "key": "WT",
+        "value": "13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHARMOR:1,TYPE.LightArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Armor|2"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rare"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1A"
+      },
+      {
+        "key": "SPROP",
+        "value": "While wearing this armor, you gain a +1 bonus to AC. You can also use a bonus action to speak the armor’s command word and cause the armor to assume the appearance of a normal set of clothing or some other kind of armor. You decide what it looks like, including color, style, and accessories, but the armor retains its normal bulk and weight. The illusory appearance lasts until you use this property again or remove the armor."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 21,
+    "record_key": "Glamoured Studded Leather"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Dagger",
+    "name": "Dagger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dagger"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Finesse.Piercing.Finesse.Light.Thrown.Ranged.Increment3.Monk.Simple"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+        "line": 94,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Dagger"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dagger"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Finesse.Piercing.Finesse.Light.Thrown.Ranged.Increment3.Monk.Simple"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dagger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+    "sha256": "5e348aa02d23b6c90c9a2149b7826bdb811ea1f04fe3eac62fcd640f946feb29",
+    "line": 33,
+    "record_key": "Dagger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

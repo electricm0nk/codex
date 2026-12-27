@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Crossbow (hand)",
+    "name": "Crossbow (hand)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Crossbow (hand)"
+      },
+      {
+        "key": "PREWEAPONPROF",
+        "value": "1,Crossbow (hand)"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Crossbow (hand)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Martial Weapon.Martial Ranged Weapon"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_templates.lst",
+    "sha256": "a981f43afb3fb53e7736dc88b2ce5314de622dc34c069d928c733c480b89849e",
+    "line": 160,
+    "record_key": "Crossbow (hand)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

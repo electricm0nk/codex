@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Caster Spell Slots ~ Full",
+    "name": "Caster Spell Slots ~ Full",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL1|2+(SpellCasterTotalLVL>=2)+(SpellCasterTotalLVL>=3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL2|(SpellCasterTotalLVL>=3)+(SpellCasterTotalLVL>=3)+(SpellCasterTotalLVL>=4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL3|(SpellCasterTotalLVL>=5)+(SpellCasterTotalLVL>=5)+(SpellCasterTotalLVL>=6)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL4|(SpellCasterTotalLVL>=7)+(SpellCasterTotalLVL>=8)+(SpellCasterTotalLVL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL5|(SpellCasterTotalLVL>=9)+(SpellCasterTotalLVL>=10)+(SpellCasterTotalLVL>=18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL6|(SpellCasterTotalLVL>=11)+(SpellCasterTotalLVL>=19)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL7|(SpellCasterTotalLVL>=13)+(SpellCasterTotalLVL>=20)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL8|(SpellCasterTotalLVL>=15)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellSlotsLVL9|(SpellCasterTotalLVL>=17)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 99,
+    "record_key": "Caster Spell Slots ~ Full"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

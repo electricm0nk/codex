@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Racial Trait ~ Dragonborn",
+    "name": "Racial Trait ~ Dragonborn",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeaponLine|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeaponCone|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dragonborn Trait|AUTOMATIC|TYPE=Base Dragonborn Trait"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 81,
+    "record_key": "Racial Trait ~ Dragonborn"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

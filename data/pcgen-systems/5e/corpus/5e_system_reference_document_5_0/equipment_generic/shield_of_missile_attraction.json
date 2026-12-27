@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Shield Of Missile Attraction",
+    "name": "Shield Of Missile Attraction",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Shield",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 23
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 242,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rare.Attunement"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Attunement_Shield_Of_Missile_Attraction|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Attunement_Shield_Of_Missile_Attraction|1"
+          },
+          {
+            "key": "SPROP",
+            "value": "Attuned to Item - While holding this shield, you have resistance to damage from ranged weapon attacks. Curse: This shield is cursed. Attuning to it curses you until you are targeted by the remove curse spell or similar magic. Removing the shield fails to end the curse on you. Whenever a ranged weapon attack is made against a target within 10 feet of you, the curse causes you to become the target instead.|PREABILITY:1,CATEGORY=Attunement,Shield Of Missile Attraction"
+          },
+          {
+            "key": "SPROP",
+            "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Shield Of Missile Attraction"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHSHIELD:1,Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Shield|2"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rare.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Shield_Of_Missile_Attraction|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Shield_Of_Missile_Attraction|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - While holding this shield, you have resistance to damage from ranged weapon attacks. Curse: This shield is cursed. Attuning to it curses you until you are targeted by the remove curse spell or similar magic. Removing the shield fails to end the curse on you. Whenever a ranged weapon attack is made against a target within 10 feet of you, the curse causes you to become the target instead.|PREABILITY:1,CATEGORY=Attunement,Shield Of Missile Attraction"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Shield Of Missile Attraction"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 37,
+    "record_key": "Shield Of Missile Attraction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

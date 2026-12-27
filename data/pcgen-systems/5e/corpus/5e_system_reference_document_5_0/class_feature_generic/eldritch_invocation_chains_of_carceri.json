@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Eldritch Invocation ~ Chains of Carceri",
+    "name": "Chains of Carceri",
+    "description": "You can cast hold monster at will-targeting a celestial, fiend, or elemental-without expending a spell slot or material components. You must finish a long rest before you can use this invocation on the same creature again.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Invocation ~ Chains of Carceri"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Eldritch Invocation.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Pact Boon ~ Pact of the Chain"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRECLASS:1,Warlock=15]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: 15th level, Pact of the Chain feature"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Warlock|TIMES=ATWILL|Hold Monster(Chains of Carceri)"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast hold monster at will-targeting a celestial, fiend, or elemental-without expending a spell slot or material components. You must finish a long rest before you can use this invocation on the same creature again."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 926,
+    "record_key": "Eldritch Invocation ~ Chains of Carceri"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

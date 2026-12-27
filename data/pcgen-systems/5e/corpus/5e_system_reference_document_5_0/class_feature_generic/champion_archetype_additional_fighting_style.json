@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Champion Archetype ~ Additional Fighting Style",
+    "name": "Additional Fighting Style",
+    "description": "At 10th level, you can choose a second option from the Fighting Style class feature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Champion Archetype ~ Additional Fighting Style"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype Ability.Fighter Class Feature.Class Feature.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, you can choose a second option from the Fighting Style class feature."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fighting Style|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 572,
+    "record_key": "Champion Archetype ~ Additional Fighting Style"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

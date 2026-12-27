@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Bes",
+    "name": "Bes",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "05_Egyptian"
+      },
+      {
+        "key": "KEY",
+        "value": "Bes"
+      },
+      {
+        "key": "DESC",
+        "value": "Trickery Image of the misshapen deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Bes, god of luck and music"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Egyptian"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      }
+    ],
+    "description": "Trickery Image of the misshapen deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_deities.lst",
+    "sha256": "17cedf57f15caf2fdbd6b0211ec8e34248be85e9a8a2b6a6aafe60c64228dc01",
+    "line": 52,
+    "record_key": "Bes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

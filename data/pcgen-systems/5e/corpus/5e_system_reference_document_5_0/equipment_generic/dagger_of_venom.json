@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Dagger of Venom",
+    "name": "Dagger of Venom",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Dagger",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 33
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 76,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Rare"
+          },
+          {
+            "key": "EQMOD",
+            "value": "PLUS1W"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "SPROP",
+            "value": "Use an action to poison the blade for 1 minute, or creature struck. DC 15 Constitution or take 2d10 poison damage (Creature poisoned for 1 minute). Recharges at dawn."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dagger"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Finesse.Piercing.Finesse.Light.Thrown.Ranged.Increment3.Monk.Simple"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rare"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1W"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "SPROP",
+        "value": "Use an action to poison the blade for 1 minute, or creature struck. DC 15 Constitution or take 2d10 poison damage (Creature poisoned for 1 minute). Recharges at dawn."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 30,
+    "record_key": "Dagger of Venom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

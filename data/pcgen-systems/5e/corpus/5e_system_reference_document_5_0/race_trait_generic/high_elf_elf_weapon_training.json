@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "High Elf ~ Elf Weapon Training",
+    "name": "Elf Weapon Training",
+    "description": "You have proficiency with the longsword, shortsword, shortbow, and longbow.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "High Elf ~ Elf Weapon Training"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elf Trait.High Elf Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "You have proficiency with the longsword, shortsword, shortbow, and longbow."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Weapon|AUTOMATIC|Longsword|Shortsword|Shortbow|Longbow"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 50,
+    "record_key": "High Elf ~ Elf Weapon Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
