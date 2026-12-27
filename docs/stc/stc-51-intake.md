@@ -221,8 +221,12 @@ Item 10 note (lead, 2026-12-27):
   (`grep -rn -a '^Estoc' "$PCGEN_REPO_DIR/data/pathfinder/paizo/player_companion/melee_tactics_toolbox/"`), and the
   operator's file loads that book (`CAMPAIGN:Melee Tactics Toolbox`). So the fault the operator met is in how PCGen
   6.08 handles it, not a missing record. PCGen itself is not ours to change; the fix is in Codex.
-- **How the sword becomes an estoc in Codex is open: OPEN Q13.** The import cannot know that a custom longsword
-  "is" an estoc, except from the operator's own note text.
+- **Ruled (operator, 2026-12-27):** *"I will swap it by hand. We just need to make sure that the estoc gives the
+  bonuses of a one-handed finesse weapon because of the exotic weapon specialization. I can handle the rest."* The
+  import stays true to the file. The scope of this item is the engine only: an Estoc on a character with the feat
+  counts as a one-handed weapon that takes Weapon Finesse, on the attack line the player reads. The swap, the
+  name and the workaround feat are the operator's, by hand. The feat in the file and in the estoc's record is
+  Exotic Weapon Proficiency (Estoc); the lead reads "specialization" as that feat.
 
 ## Open questions
 
@@ -233,11 +237,6 @@ Item 10 note (lead, 2026-12-27):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
-- **OPEN Q13. Item 10: how does the imported sword become an estoc?** (1) The import stays true to the file (a
-  custom longsword). The operator swaps it for an Estoc in the Codex gear screen and removes the workaround feat;
-  the package makes sure the estoc then computes right and keeps the sword's name. (2) The import offers the swap
-  itself when a custom weapon's note names a weapon Codex holds ("(Estoc)"). Lead's pick: 1; 2 is a guess on free
-  text.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
