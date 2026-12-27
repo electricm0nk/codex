@@ -41,6 +41,8 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 4 | PCGen import, then the skills of the character | The same sample shows 5 unallocated skill points in Codex. PCGen shows 0. | 0, as in PCGen. | none yet |
 | 5 | Character sheet, Biography | *"Languages do not display at all in biography on codex"* (operator, 2026-12-27, both samples). | The languages the character knows are listed in the biography. | none yet |
 | 6 | Character sheet, Skills panel, Languages line | The languages are on one line and the line is too long to show in full. First sample: Common, Druidic, Giant, Gnome, Sylvan. | The whole list is readable (it wraps, or the field grows). | none yet |
+| 7 | Character sheet, attack lines | A ranged weapon's attack line does not show its range bands. Seen on the second sample's cane sword pistol; the operator names the first sample's ranged weapon too. | *"The attack should show the range bands. This is true of all ranged weapons."* | none yet |
+| 8 | Character sheet, attack lines, after a PCGen import | The second sample has several attacks by level. PCGen shows +20/+15/+10 for its named sword. What Codex shows: **OPEN Q11**. | *"We need to ensure that all the attack values are present."* Every attack of the full attack shows, with the same values as PCGen. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -140,6 +142,18 @@ Intelligence modifier is positive (`spokenLanguages` in `apps/desktop/src/charac
 sample has Intelligence 12, so that text is on its line and adds to the length. An imported character has its
 languages picked already; whether that text belongs on its line is for the package to settle.
 
+Item 7 and 8 notes (lead, 2026-12-27):
+
+- PCGen's export of the second sample agrees with the operator: `grep -a -A4 'WEAPON.0.NAME' ~/workspace/outbox/codex/samples/parity/<sample>.txt`
+  gives the named sword with `TOTALHIT=+20/+15/+10`, and its pepperbox rifle with `+18/+13/+8`.
+- The export holds five fields per weapon (name, total hit, damage, crit, multiplier) and no range:
+  `grep -a -c -i 'RANGE' <the same file>` -> 0. So the totals check of ruling 2 cannot see a range today. Item 7
+  needs the range in the export too, or a check against the weapon's record.
+- The first sample's file holds a light crossbow as its ranged weapon (`grep -a -i -E '^EQUIPNAME:.*(Rifle|Crossbow)' <file>`);
+  no rifle is in it. The pepperbox rifle is in the second sample.
+- "Range bands" as the lead reads it: the range increment and the attack penalty per band (in Pathfinder, -2 for
+  each full increment past the first, up to the weapon's maximum). **OPEN Q12** for the form on the line.
+
 ## Open questions
 
 - **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
@@ -149,6 +163,11 @@ languages picked already; whether that text belongs on its line is for the packa
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
+- **OPEN Q11. Item 8: what does Codex show for the named sword's attack on the second sample?** One value, or all
+  three, and which numbers.
+- **OPEN Q12. Item 7: the form of the range bands.** (1) each band with its attack value, as far as the line has
+  room (for example five bands); (2) the increment only ("range 20 ft."), the player counts the -2 per band;
+  (3) the increment and the maximum range. Lead's pick: 1, since the sheet is paper and prints the worked number.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
