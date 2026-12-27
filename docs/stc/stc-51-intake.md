@@ -24,10 +24,21 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | # | Screen | What was seen | What is expected | Card |
 |---|---|---|---|---|
 | 1 | Load character (`apps/desktop/src/characterHub/LoadCharacterScreen.tsx`) | Rule-pack characters are below a line, apart from the default characters and the imported character. They have their own Open button. They cannot be selected for load, delete, preview or the other actions. | *"That is wrong. There should be no difference."* A rule-pack character is one row like every other character: same list, same selection, same actions. | none yet |
+| 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. Which characters and which values: **OPEN Q5**. | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
 `apps/desktop/src/packs/build/PackBuildScreen.tsx`). This is one visible part of the STC-49 pack handling (ruling 1).
+
+Item 2 note (lead), looked up on 2026-12-27 on `develop` at `95a0a22eb43`:
+
+- The import work was STC-47 (`docs/stc/stc-47-pcgen-import/`) and its rest went to STC-48, not STC-49.
+- The repo's own check reports no open difference: `cat tests/fixtures/pcg_characters/difference-count.txt` -> 0,
+  over the committed characters (`ls tests/fixtures/pcg_characters/*/*.pcg | awk 'END{print NR}'` -> 55).
+- What that check does not cover: (a) any character not in that set, such as the operator's own; (b) the
+  differences the check accepts as explained: `awk 'NR>1&&NF' scripts/oracle_harness/pcg_import_parity/explained.tsv | awk 'END{print NR}'`
+  -> 52 and the same on `explained_desktop.tsv` -> 232. A difference the operator sees can be a new one or an
+  accepted one. The package must find out which, per character.
 
 ## Open questions
 
@@ -35,6 +46,12 @@ Item 1 note (lead): the split is in the code, not only on the screen. A pack cha
   (`gh release list --limit 3`). Each item then names the build it was seen on.
 - **OPEN Q3. Do the waiting cards below join STC-51?** Lead's pick: only those a user sees on a screen or on the
   printed sheet (CODEX-424, CODEX-150, CODEX-143, CODEX-135). The converter and tool cards wait for a later package.
+- **OPEN Q5. Item 2: which characters, and what differs?** The lead needs the `.pcg` files the operator imported
+  (and their PCGen output sheet, if at hand) and one or two examples of a wrong value.
+- **OPEN Q6. Ruling 1: how deep is "no difference" for packs?** (1) same list and same actions; (2) also one save
+  store and one set of commands; (3) also one build screen and one print path. Lead's pick: 2. First rough measure
+  (name searches, not a size): `find apps/desktop/src/packs -type f | grep -v -E 'test|fixture' | xargs wc -l | tail -1`
+  -> 1219 lines in 7 files; `wc -l apps/desktop/src-tauri/src/packs/character.rs` -> 1234.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
