@@ -50,6 +50,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 13 | Printed sheet, skills table | The skills table has a total at the bottom. | *"Skills doesn't need a total at the bottom of the table."* No total at the bottom. Each skill keeps its own total. | none yet |
 | 14 | Printed sheet, languages | The languages print on page 1. | *"Move languages on the printed page to the Bio section."* On paper the languages are in the Bio section, not on page 1. | none yet |
 | 15 | Printed sheet, attack boxes | A box with several attack values is too small. The melee box shows +11/+6/+1; the text wraps and goes outside the box. | *"You need more room in the boxes to support upwards of 3 figures."* The full set of values prints on one line inside its box. | none yet |
+| 16 | Printed sheet, feats | On the second sample's printed page the descriptions of Combat Expertise and Slashing Grace are missing. | Each feat prints with its description. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -287,13 +288,21 @@ Items 12 to 14 notes (lead, 2026-12-27; the operator added these three after ite
   four values (for example +20/+15/+10/+5), so each box that holds an attack set is sized for four values of two
   digits, and the check prints such a character. This holds for the melee and ranged boxes, the combat manoeuvre
   box if it lists a set, and every weapon line of items 8 and 12.
+- Item 16 (operator, 2026-12-27, after item 15): Codex holds a description for both feats
+  (`data/corpus/core_rulebook/feat/combat_expertise.json` and `data/corpus/advanced_class_guide/feat/slashing_grace.json`,
+  field `data.description`), and the operator's file carries one for each too (`DESC:` on the `ABILITY:FEAT` lines). So
+  the text exists and the print drops it. The file holds 8 feats (`grep -a -c '^ABILITY:FEAT' <file>`); the other
+  six print their text, as the lead reads the report. Guesses, not looked up: Combat Expertise has two records in
+  that book (`find data/corpus/core_rulebook/feat -name 'combat_expertise*'`), and Slashing Grace carries a pick
+  ("Longsword"); a lookup by name that meets two records, or a name with its pick added, can miss. The package
+  finds the cause and then checks every feat of both samples, not these two only.
 - Item 14 changes the STC-40 placement on paper (`docs/stc/stc-40-pf-sheet-design/decisions.md`, the amendment that
   puts `languages` on page 1). It does not change item 5: on the screen the languages show in the Skills panel and
   in the Biography. On paper: the Bio section only.
 
 ## Open questions
 
-None. The intake list is complete (operator, 2026-12-27: item 11 was named the last item; items 12 to 15 came
+None. The intake list is complete (operator, 2026-12-27: item 11 was named the last item; items 12 to 16 came
 after, as tweaks to the print).
 
 ## Answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
