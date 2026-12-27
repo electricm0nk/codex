@@ -36,7 +36,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | # | Screen | What was seen | What is expected | Card |
 |---|---|---|---|---|
 | 1 | Load character (`apps/desktop/src/characterHub/LoadCharacterScreen.tsx`) | Rule-pack characters are below a line, apart from the default characters and the imported character. They have their own Open button. They cannot be selected for load, delete, preview or the other actions. | *"That is wrong. There should be no difference."* A rule-pack character is one row like every other character: same list, same selection, same actions. | none yet |
-| 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. First example (operator, 2026-12-27): the Skald 8 / Shifter 1 sample in `~/workspace/outbox/codex/samples/` has Armor Class 26 in PCGen and 29 in Codex. More characters and values: **OPEN Q5**. | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
+| 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. First example (operator, 2026-12-27): the Skald 8 / Shifter 1 sample in `~/workspace/outbox/codex/samples/` has Armor Class 26 in PCGen and 29 in Codex. More values: the package reads them from the import (answers of 2026-12-27). | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
 | 3 | PCGen import log, then the feats of the character | The import log of the same sample lists 22 lines under "Lines kept as custom feats": 17 `TEMPLATESAPPLIED` lines (6 race bonus languages, the race, class and gear templates) and 5 `ABILITY` lines (the favored class "Skald", the gnome knowledge choice, the region, 2 traits). Under "Eqmods kept as text": 3 lines. Under "Custom parts not applied": 1 line (a charged Disguise Kit). | *"The languages are not custom feats, they are selected during character generation. Skald ability is not a custom feat. Traits are not custom feats. Most of these are stock, not custom."* A stock PCGen part lands as what it is: a language, a trait, a favored class, a racial choice. Only a part the operator made by hand is custom. | none yet |
 | 4 | PCGen import, then the skills of the character | The same sample shows 5 unallocated skill points in Codex. PCGen shows 0. | 0, as in PCGen. | none yet |
 | 5 | Character sheet, Biography | *"Languages do not display at all in biography on codex"* (operator, 2026-12-27, both samples). | The languages the character knows are listed in the biography. | none yet |
@@ -121,7 +121,7 @@ Item 4 note (lead, 2026-12-27):
   -1 (Swashbuckler 10), sum 0, positive values alone 1. So PCGen's total is 0 here too. One more field differs from
   the first sample: its Gunslinger class line holds `SKILLPOOL:5` (`grep -a '^CLASS:' <file>`); both class lines of
   the first sample hold `SKILLPOOL:0`. The number Codex shows tells the cause apart: 1 fits the positive-only
-  guess, 5 fits the `SKILLPOOL` field, 6 fits both. The number is **OPEN Q7**.
+  guess, 5 fits the `SKILLPOOL` field, 6 fits both. The number: read by the package (answers of 2026-12-27).
   The operator, 2026-12-27: PCGen shows 0 remaining for this sample; *"He has a -1 and +1 in his history probably
   causing some problems with the import."* That is the same cause as the first sample. The number Codex shows is
   still not given, so the `SKILLPOOL:5` cause is not ruled out. The package reads the number from the import itself.
@@ -248,7 +248,7 @@ Item 11 note (lead, 2026-12-27; nothing measured yet):
   the book count grew in STC-50 (51 books to 179: `ls data/corpus | wc -l` at each head).
 - The package's first step is a measure, not a fix: the time of each tab switch on both operator samples and on a
   default character, on the build the operator tests, with the time split between the engine and the screen. The
-  target is the operator's to set: **OPEN Q14**.
+  target: under 1 second (answer 3 of 2026-12-27).
 
 ## Open questions
 
