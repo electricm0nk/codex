@@ -40,6 +40,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 3 | PCGen import log, then the feats of the character | The import log of the same sample lists 22 lines under "Lines kept as custom feats": 17 `TEMPLATESAPPLIED` lines (6 race bonus languages, the race, class and gear templates) and 5 `ABILITY` lines (the favored class "Skald", the gnome knowledge choice, the region, 2 traits). Under "Eqmods kept as text": 3 lines. Under "Custom parts not applied": 1 line (a charged Disguise Kit). | *"The languages are not custom feats, they are selected during character generation. Skald ability is not a custom feat. Traits are not custom feats. Most of these are stock, not custom."* A stock PCGen part lands as what it is: a language, a trait, a favored class, a racial choice. Only a part the operator made by hand is custom. | none yet |
 | 4 | PCGen import, then the skills of the character | The same sample shows 5 unallocated skill points in Codex. PCGen shows 0. | 0, as in PCGen. | none yet |
 | 5 | Character sheet, Biography | *"Languages do not display at all in biography on codex"* (operator, 2026-12-27, both samples). | The languages the character knows are listed in the biography. | none yet |
+| 6 | Character sheet, Skills panel, Languages line | The languages are on one line and the line is too long to show in full. First sample: Common, Druidic, Giant, Gnome, Sylvan. | The whole list is readable (it wraps, or the field grows). | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -128,9 +129,16 @@ Item 5 note (lead, 2026-12-27; this answers Q8 in part):
   names only `CharacterSheet.tsx`). That placement is STC-40 (`docs/stc/stc-40-pf-sheet-design/decisions.md`,
   the amendment that puts `languages` on page 1).
 - So two things can be true and are not told apart yet: (a) the import's languages are on the Skills panel line and
-  the operator looked in the Biography, which shows none by design; (b) they are on neither. **OPEN Q9.**
+  the operator looked in the Biography, which shows none by design; (b) they are on neither. **Answered
+  (operator, 2026-12-27): (a).** The Skills panel shows Common, Druidic, Giant, Gnome, Sylvan for the first sample,
+  the same five as its `LANGUAGE:` line. The import of languages is right. The line is too long: item 6.
 - The operator expects them in the biography. Where they show (Skills panel, Biography, or both) is the
   operator's choice: **OPEN Q10**.
+
+Item 6 note (lead): the line also carries the text "+N bonus language slot (not yet selectable)" when the
+Intelligence modifier is positive (`spokenLanguages` in `apps/desktop/src/characterHub/CharacterSheet.tsx`). The first
+sample has Intelligence 12, so that text is on its line and adds to the length. An imported character has its
+languages picked already; whether that text belongs on its line is for the package to settle.
 
 ## Open questions
 
@@ -141,8 +149,6 @@ Item 5 note (lead, 2026-12-27; this answers Q8 in part):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
-- **OPEN Q9. Item 5: does the Languages line of the Skills panel show the imported languages?** For the first
-  sample: Common, Druidic, Giant, Gnome, Sylvan.
 - **OPEN Q10. Item 5: where do languages show?** (1) Skills panel and Biography; (2) Biography only; (3) Skills
   panel only, as today. Lead's pick: 1.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
