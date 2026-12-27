@@ -119,6 +119,9 @@ Item 4 note (lead, 2026-12-27):
   the first sample: its Gunslinger class line holds `SKILLPOOL:5` (`grep -a '^CLASS:' <file>`); both class lines of
   the first sample hold `SKILLPOOL:0`. The number Codex shows tells the cause apart: 1 fits the positive-only
   guess, 5 fits the `SKILLPOOL` field, 6 fits both. The number is **OPEN Q7**.
+  The operator, 2026-12-27: PCGen shows 0 remaining for this sample; *"He has a -1 and +1 in his history probably
+  causing some problems with the import."* That is the same cause as the first sample. The number Codex shows is
+  still not given, so the `SKILLPOOL:5` cause is not ruled out. The package reads the number from the import itself.
 - A guess, not looked up: Codex counts only the positive values, or counts the points per level and drops the
   overspent level. Either gives exactly 5.
 
