@@ -327,28 +327,64 @@ const COMMAND_LOG_MAX = 300;
 const commandLog: UiProbeCommandRecord[] = [];
 let lastMutationAt = 0;
 
+/** The command a Tauri IPC request goes to (`ipc://localhost/<cmd>`, `http://ipc.localhost/<cmd>` on Windows); null for any other fetch. */
+export function ipcCommandOf(input: unknown): string | null {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input as { url?: unknown } | null)?.url;
+  const match = typeof url === 'string' ? /^(?:ipc:\/\/localhost|https?:\/\/ipc\.localhost)\/([^?#]+)/.exec(url) : null;
+  return match ? decodeURIComponent(match[1]!) : null;
+}
+
+type FetchLike = (input: never, init?: never) => Promise<Response>;
+
 /**
- * Wraps the one call every `invoke` goes through (`window.__TAURI_INTERNALS__.invoke`, which
- * `@tauri-apps/api/core`'s `invoke` calls) to record each command's start and end, and to report when
- * one ends (a command can end without changing the DOM, and a pending one blocks a timed tab's settle).
+ * `fetchImpl` with each Tauri command it posts recorded in `log`: its start when sent, its end when its
+ * answer's body has been read (or the request failed), then `onEnd`. The probe's own commands and any
+ * other fetch pass through unrecorded.
  */
-function recordCommands(onEnd: () => void): void {
-  const internals = (window as unknown as { __TAURI_INTERNALS__?: { invoke?: (cmd: string, ...rest: unknown[]) => Promise<unknown> } }).__TAURI_INTERNALS__;
-  const original = internals?.invoke;
-  if (!internals || typeof original !== 'function') return;
-  internals.invoke = (cmd: string, ...rest: unknown[]) => {
-    if (PROBE_COMMANDS.has(cmd)) return original.call(internals, cmd, ...rest);
+export function recordingFetch<F extends FetchLike>(fetchImpl: F, log: UiProbeCommandRecord[], onEnd: () => void): F {
+  return ((input: never, init?: never) => {
+    const cmd = ipcCommandOf(input);
+    if (cmd === null || PROBE_COMMANDS.has(cmd)) return fetchImpl(input, init);
     const record: UiProbeCommandRecord = { cmd, start: Date.now() };
-    commandLog.push(record);
-    if (commandLog.length > COMMAND_LOG_MAX) commandLog.splice(0, commandLog.length - COMMAND_LOG_MAX);
+    log.push(record);
+    if (log.length > COMMAND_LOG_MAX) log.splice(0, log.length - COMMAND_LOG_MAX);
     const done = () => {
+      if (record.end != null) return;
       record.end = Date.now();
       onEnd();
     };
-    const answer = original.call(internals, cmd, ...rest);
-    answer.then(done, done);
-    return answer;
-  };
+    return fetchImpl(input, init).then(
+      (response) => {
+        // Tauri reads the answer with one of these; the command ends when that read does.
+        for (const read of ['json', 'text', 'arrayBuffer'] as const) {
+          const original = response[read].bind(response) as () => Promise<unknown>;
+          Object.defineProperty(response, read, { value: () => original().finally(done) });
+        }
+        return response;
+      },
+      (error: unknown) => {
+        done();
+        throw error;
+      },
+    );
+  }) as F;
+}
+
+/**
+ * Records each backend command's start and end, and reports when one ends (a command can end without
+ * changing the DOM, and a pending one blocks a timed tab's settle). Tauri defines
+ * `window.__TAURI_INTERNALS__.invoke` read-only, so the probe wraps the `fetch` that invoke's custom-protocol
+ * IPC posts each command with.
+ * shortcut: a command sent by Tauri's postMessage fallback (after a custom-protocol failure) is not recorded;
+ * record it there too if a screen run ever shows that fallback in its log.
+ */
+function recordCommands(onEnd: () => void): void {
+  try {
+    window.fetch = recordingFetch(window.fetch.bind(window), commandLog, onEnd);
+  } catch (error) {
+    // The probe must never crash the app it observes: without the records a timed tab fails, nothing else does.
+    console.warn('ui probe: backend commands are not recorded', error);
+  }
 }
 
 function buildSnapshot(root: Element): UiProbeSnapshot {

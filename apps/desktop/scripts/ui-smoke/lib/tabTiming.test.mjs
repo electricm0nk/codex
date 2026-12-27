@@ -1,12 +1,13 @@
-// Self-executing, DOM-free test for tabTiming.mjs. Run directly:
-// `node tabTiming.test.mjs` (exits non-zero on the first failed assertion).
-// Synthetic probe snapshots (uiProbe.ts's shape: selectedTabs, commands, mutatedAt, lastCommand.at) check
-// the settle rule and the split of a tab switch into command time and screen time.
+// Self-executing, DOM-free test for tabTiming.mjs and uiProbe.ts's command records. Run through tsx (it
+// imports uiProbe.ts): `npm test -- tabTiming.test.mjs` in apps/desktop (exits non-zero on the first
+// failed assertion). Synthetic probe snapshots (uiProbe.ts's shape: selectedTabs, commands, mutatedAt,
+// lastCommand.at) check the settle rule and the split of a tab switch into command time and screen time.
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expandSamples, formatTiming, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
+import { ipcCommandOf, recordingFetch } from '../../../src/testSupport/uiProbe.ts';
 
 const CLICK = 1000;
 const settledSnapshot = {
@@ -103,5 +104,46 @@ assert.equal(
 }
 assert.equal(samplesIn(undefined), null, 'the variable unset: no samples');
 assert.equal(samplesIn(''), null, 'the variable empty: no samples');
+
+// --- the command records: uiProbe.ts wraps the fetch every Tauri invoke posts --------------------
+// Tauri defines window.__TAURI_INTERNALS__.invoke read-only, so the probe cannot replace it (the first
+// screen run threw "Attempted to assign to readonly property" and the probe never reported).
+{
+  assert.equal(ipcCommandOf('ipc://localhost/list_spells'), 'list_spells', 'Linux and macOS: ipc://localhost/<cmd>');
+  assert.equal(ipcCommandOf('http://ipc.localhost/plugin%3Adialog%7Copen'), 'plugin:dialog|open', 'Windows: http://ipc.localhost/<cmd>, decoded');
+  assert.equal(ipcCommandOf(new URL('ipc://localhost/load_saved_character')), 'load_saved_character', 'a URL object');
+  assert.equal(ipcCommandOf('http://localhost:14261/src/main.tsx'), null, 'any other fetch is not a command');
+
+  const log = [];
+  let ends = 0;
+  const answers = [];
+  const fakeFetch = (input) => new Promise((resolve) => answers.push({ input, resolve }));
+  const fetchWithRecords = recordingFetch(fakeFetch, log, () => { ends += 1; });
+
+  const asked = fetchWithRecords('ipc://localhost/list_spells', { method: 'POST' });
+  assert.equal(log.length, 1, 'a command is recorded when it is sent');
+  assert.equal(log[0].cmd, 'list_spells');
+  assert.equal(log[0].end, undefined, 'no end while the answer is pending');
+  answers[0].resolve(new Response('[1,2,3]', { headers: { 'content-type': 'application/json' } }));
+  const response = await asked;
+  assert.equal(log[0].end, undefined, 'the headers alone do not end it: the body is still on its way');
+  assert.deepEqual(await response.json(), [1, 2, 3], 'the answer reaches the caller unchanged');
+  assert.ok(log[0].end >= log[0].start, 'it ends when its body is read');
+  assert.equal(ends, 1, 'the end is reported once');
+
+  const probeOwn = fetchWithRecords('ipc://localhost/record_ui_probe');
+  answers[1].resolve(new Response('null'));
+  await (await probeOwn).text();
+  assert.equal(log.length, 1, "the probe's own commands are not recorded");
+
+  const page = fetchWithRecords('http://localhost:14261/x.js');
+  answers[2].resolve(new Response(''));
+  await page;
+  assert.equal(log.length, 1, 'a fetch that is not a command is not recorded');
+
+  const failing = recordingFetch(() => Promise.reject(new Error('protocol refused')), log, () => { ends += 1; });
+  await assert.rejects(failing('ipc://localhost/list_feats_for_character'), /protocol refused/, 'a failed request still fails for its caller');
+  assert.ok(log[1].end != null && ends === 2, 'a failed request ends its record, so it never stays pending');
+}
 
 console.log('tabTiming.test.mjs: ok');
