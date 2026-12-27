@@ -24,7 +24,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | # | Screen | What was seen | What is expected | Card |
 |---|---|---|---|---|
 | 1 | Load character (`apps/desktop/src/characterHub/LoadCharacterScreen.tsx`) | Rule-pack characters are below a line, apart from the default characters and the imported character. They have their own Open button. They cannot be selected for load, delete, preview or the other actions. | *"That is wrong. There should be no difference."* A rule-pack character is one row like every other character: same list, same selection, same actions. | none yet |
-| 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. Which characters and which values: **OPEN Q5**. | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
+| 2 | PCGen import, then the character in Codex | The operator imported "a couple" of characters and sees "obvious differences" from PCGen. First example (operator, 2026-12-27): the Skald 8 / Shifter 1 sample in `~/workspace/outbox/codex/samples/` has Armor Class 26 in PCGen and 29 in Codex. More characters and values: **OPEN Q5**. | *"After the import they look the same in codex unless there is an obvious bug in the pcgen code."* | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -40,14 +40,31 @@ Item 2 note (lead), looked up on 2026-12-27 on `develop` at `95a0a22eb43`:
   -> 52 and the same on `explained_desktop.tsv` -> 232. A difference the operator sees can be a new one or an
   accepted one. The package must find out which, per character.
 
+Item 2, the Armor Class example (lead, 2026-12-27; the file stays out of the repo, STC-45 Q-5.3):
+
+- **This character was never compared with PCGen's totals.** The check on the operator's file takes, of several
+  `.pcg` files in that folder, the one that has a PCGen export beside it (`operator_pcg` in
+  `crates/codex-ingest/tests/common/operator_samples.rs`). `ls ~/workspace/outbox/codex/samples/parity/*.txt` shows one
+  export, and it is for the other sample. So the totals check ran on the other sample only. For this character the
+  tests cover the import counts and the held list, not the numbers.
+- **26 is right by hand count from the file** (`grep -a -E '^(STAT|EQUIPSET|EQUIPNAME)' <file>`): 10, +1 size (Gnome),
+  +1 Dexterity (13), +2 deflection (Ring of Protection +2), +3 shield (light steel shield +2), +9 armour (Celestial
+  Armor: chainmail 6 with +3). Sum 26.
+- **Where the extra 3 comes from is a guess, not looked up:** the worn armour carries `Special Ability ~ +3 ~ Armor`
+  on an item whose base already holds the +3 (counted twice gives exactly 3); or the helmet's
+  `Bonus AC / Enhancement +2` stacks where it must not, plus 1 from another cause. The package finds it with the
+  engine's own explanation rows.
+- **What the package needs first:** a PCGen export for every operator sample, so the totals check reads each of
+  them, not one.
+
 ## Open questions
 
 - **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
   (`gh release list --limit 3`). Each item then names the build it was seen on.
 - **OPEN Q3. Do the waiting cards below join STC-51?** Lead's pick: only those a user sees on a screen or on the
   printed sheet (CODEX-424, CODEX-150, CODEX-143, CODEX-135). The converter and tool cards wait for a later package.
-- **OPEN Q5. Item 2: which characters, and what differs?** The lead needs the `.pcg` files the operator imported
-  (and their PCGen output sheet, if at hand) and one or two examples of a wrong value.
+- **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
+  values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q6. Ruling 1: how deep is "no difference" for packs?** (1) same list and same actions; (2) also one save
   store and one set of commands; (3) also one build screen and one print path. Lead's pick: 2. First rough measure
   (name searches, not a size): `find apps/desktop/src/packs -type f | grep -v -E 'test|fixture' | xargs wc -l | tail -1`
