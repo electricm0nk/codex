@@ -1,0 +1,187 @@
+---
+title: STC-51 — decisions
+artifact_type: decisions
+bundle_id: STC-51
+date: 2026-12-27
+---
+
+# STC-51 — decisions
+
+Source: `docs/stc/stc-51-intake.md`. Operator words are quoted from it as they stand. "Lead" marks the lead's reading
+or pick; the operator may overturn it. The intake numbers its two rulings and its four answers as one list, 1 to 6;
+D-1 and D-2 keep that numbering.
+
+In repo text the operator's two samples are "the first sample (Skald 8 / Shifter 1)" and "the second sample
+(Swashbuckler 10 / Gunslinger 1)". Where an operator quote names a character, the name is replaced by that label in
+square brackets.
+
+## D-1. The intake rulings (operator, 2026-12-27)
+
+1. **All pack differences are fixed in STC-51.** The lead offered three options; the operator answered *"2"*: fix all
+   pack differences in STC-51, also the parts not seen. It agrees with STC-50 intake ruling 6 (operator,
+   2026-12-22): *"I don't like the way other packs were treated differently from core in stc-49. We need them to all
+   act as indistinguishable from each other."*
+   **Depth:** *"level 1 for now"*. In STC-51 a pack character is in the one list and every action on that list works
+   for it: load, delete, preview and the others. Levels 2 (one save store and one set of commands) and 3 (one build
+   screen and one print path) are not in STC-51. The list of places where the code treats a pack apart is still made
+   in this package (card E3.3), so a later package starts from it.
+2. **An import is judged on totals.** *"We should focus on totals with our imports."* The lead's reading: where a
+   PCGen file is uneven inside (too many points at one level, too few at another) and its total is right, Codex shows
+   the total and raises no error and no leftover. The import check compares the totals a player reads (Armor Class,
+   skill points left, saves, attack lines), for every operator sample. The operator confirmed it: *"your reading on
+   ruling 2 is correct."*
+
+## D-2. The answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
+
+3. *"A tab switch on a loaded character takes under 1 second on the operator's machine. The measure is in the
+   package's check, so it cannot slip back (item 11)."*
+4. *"The operator tests the newest alpha from `develop` (`gh release list --limit 1`). Each fix is checked on the
+   alpha that holds it."*
+5. *"Waiting cards that join STC-51: those a user sees. CODEX-424 (labels show bare codes), CODEX-143 (gauntlet
+   weight), CODEX-135 (pack sheet marks). CODEX-150, CODEX-411 and CODEX-412 are in through item 11. The other waiting
+   cards (converter, tools, test time) stay out."*
+6. *"No graph refresh at the end of this package."*
+
+The answers are the lead's words; the operator's word for all four is *"yes to all"*.
+
+Closed by the lead, not by the operator: the two intake questions that asked for more numbers (what else differs on
+the first sample; the skill points left that Codex shows for the second sample). Card E0.3 reads both from the import
+itself, on every operator sample.
+
+## D-3. Languages: both places on the screen, the Bio section only on paper
+
+- **Screen** (operator, 2026-12-27, item 5): *"skills panel and biography."* The languages show in the Skills panel and
+  in the Biography tab, from the one saved list (`CharacterBioDto.languages`). A change in one place shows in the
+  other. Card E4.1. The lead reads "biography" as the Biography tab.
+- **Paper** (operator, 2026-12-27, item 14): *"Move languages on the printed page to the Bio section."* On paper the
+  languages print in the Bio section, not on page 1. Card E5.4.
+- This changes the STC-40 page-1 placement on paper only
+  (`grep -n -i 'languages' docs/stc/stc-40-pf-sheet-design/decisions.md`). The STC-40 record is closed and is not
+  edited; this entry is the record of the change.
+- Not ruled yet: whether a default print, with the Bio box off, carries no languages. Open question Q-1.
+
+## D-4. Range bands: each band with its own value
+
+Operator, 2026-12-27 (item 7, as the intake records it): each band with its own value. The attack line of a ranged
+weapon lists each range band with the attack value at that band, for example 20 ft. +18, 40 ft. +16, 60 ft. +14.
+And item 8: *"We need to ensure that all the attack values are present."*
+
+Package defaults on what the intake left open (lead; cards E2.1 and E5.2 use them):
+
+- A band carries the first attack's value. The full attack shows once beside the bands.
+- Every band of the weapon is listed and the list wraps. (A projectile weapon has 10 bands, by reading
+  `grep -n -i 'projectile' src/rules_core/damage_total.rs`; scout record `artifacts/cycle_0/scout/attack-lines.md` finding 5.)
+- On the screen and on paper the words are the same.
+
+## D-5. The estoc chain, and Codex rule CR-1 (Slashing Grace takes the estoc)
+
+The operator's words (all 2026-12-27, item 10):
+
+- *"I will swap it by hand. We just need to make sure that the estoc gives the bonuses of a one-handed finesse weapon
+  because of the exotic weapon specialization. I can handle the rest."*
+- *"The exotic weapon specialization should force you to choose which weapon. When the logic is fixed, [the second
+  sample] can choose Estoc."*
+- *"The screen should force you to select from the list. If it's in there already, that's fine."*
+- *"I believe it is the exotic specialization that gives the one hand. And once it's one handed you can apply the
+  slashing grace feat to it."*
+- *"Slashing Grace should take the estoc IF you have exotic weapon specialization on it."*
+
+The lead reads "exotic weapon specialization" as the feat Exotic Weapon Proficiency (Estoc). That is the feat in the
+operator's file and in the estoc's record (`data/corpus/melee_tactics_toolbox/equipment/estoc.json`).
+
+The chain, in three parts:
+
+1. Taking Exotic Weapon Proficiency forces a weapon pick from a list, and Estoc is in it (card E2.3). The scout found
+   that Estoc is not in today's list, so "if it's in there already" does not hold.
+2. With Estoc picked, the estoc is a one-handed weapon that takes Weapon Finesse (card E2.2). This is the estoc's own
+   record text: "Wieldable one-handed with Exotic Weapon Proficiency (Estoc), can be used with Weapon Finesse if also
+   have Exotic Weapon Proficiency (Estoc)".
+3. **Codex rule CR-1.** Slashing Grace's pick list holds Estoc for a character with Exotic Weapon Proficiency (Estoc),
+   and for no other character. With that pick and the estoc in one hand, Dexterity goes on the estoc's damage in
+   place of Strength (cards E2.2 and E2.3).
+
+CR-1 departs from the feat's printed text: Slashing Grace takes "one kind of slashing weapon", and the estoc is a
+piercing weapon (`TYPE:...Piercing` in the estoc's record). The source of CR-1 is the operator's ruling above. The
+totals check holds any difference that CR-1 causes as a `codex-rule` row that names CR-1 and this entry, not as a
+difference.
+
+Not decided here: open questions Q-4 (the same rule for the bastard sword, katana and dwarven waraxe) and Q-5 (an
+estoc held without the feat loses finesse). Card E2.2 appends its entry below when it lands.
+
+## D-6. The import stays true to the file
+
+From the item-10 ruling (*"I will swap it by hand ... I can handle the rest."*): the importer does not rewrite the
+operator's custom masterwork longsword into an estoc, and does not drop the workaround feat. The swap, the name and the
+workaround feat are the operator's, by hand. The import fixes of E1 change how a stock PCGen line lands (as what it is:
+a template, a trait, a favored class, a GM award), not what the file says.
+
+## D-7. A tab switch takes under 1 second
+
+From answer 3. Lead, for how it is held:
+
+- The measure is from the tab click to the settled screen: the tab is selected, no command is pending, and no
+  "Loading" text shows (card E0.4).
+- The limit is 1000 ms per row, on every sheet tab and every Abilities sub-tab, on a committed character and the
+  default character (card E7.7). The limit takes the best of N clicks; N is stated in the timing spec.
+- The screen tests run a dev build at opt-level 2 (scout record `artifacts/cycle_0/scout/performance.md` finding 11),
+  not the alpha. So the check guards that build. The acceptance of item 11 is the operator's reading on the alpha
+  (answer 4).
+- If a tab is still over the limit after E7.1 to E7.6, that is a blocker for E7.7, not a deferral.
+
+## D-8. No graph refresh
+
+Answer 6 (overlay §16). The package has no graph card. `epic-breakdown.md`, `youtrack.md` and the closure epic name
+none.
+
+## D-9. Build version for tranche 51: `0.51.<build>`
+
+Overlay §12: `<major>.<tranche-base>.<build>`. Major stays 0. The tranche base is 51. The build number goes on from
+the last alpha and never resets (the last alpha at package build: `gh release list --limit 1`). The version surfaces
+read `0.50.0` today (`git grep -n '0\.50\.0' -- . ':!docs'`) and move to `0.51.0`, test first where a test pins the
+version. `docs/stc/current-release.json` moves to `"tranche": 51` and this package's release notes. If `origin/develop`
+already holds a higher version, the higher one stays.
+
+The card plan names no card for this (`grep -c '0.51' docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`
+prints 0). That is open question Q-8.
+
+## D-10. Who merges
+
+Overlay §8 (operator ruling 2026-11-20). The lead opens the `tranche-51 -> develop` pull request at closure and merges
+it with `scripts/merge_pr.sh <n>` once its check is green. The lead watches the build after the merge
+(`publish-tester-release.yml`) to green; a red build is a blocker. No operator gate card comes before `develop`; the
+operator reviews the alpha. The operator alone gates `develop -> test` and `test -> main`. No one commits on `develop`.
+
+## D-11. This session runs the package
+
+The lead session that built this package runs it. It dispatches every card through `Workflow` runs and hands nothing
+over to another session.
+
+## D-12. Package numbers and card ids stay out of code and test names
+
+No code identifier, test name or test file name holds `STC-51`, `stc51`, `CODEX-<n>` or a card id such as `E2.2`.
+Tests are named by what they check. Package numbers and card ids belong in receipts, commit messages and these docs.
+
+## D-13. The operator samples stay outside the repo
+
+The two samples are in `$HOME/workspace/outbox/codex/samples` with their PCGen exports and their open-work lists under
+`parity/`. They, their exports and their content never enter the repo. A gate labels them `operator-1` and
+`operator-2` by sorted place and prints no name. Every run that reads them is forced onto this host with
+`RUN_TESTS_GUESTS=` (a guest has no samples and would pass as SKIPPED).
+
+## D-14. Test lanes
+
+- **Local, through the door.** Every test run goes through `scripts/run_tests.sh`. The guest list in its config is
+  empty today (`grep -n '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env`), because the test broker owns the two
+  test machines and the door cannot lease (CODEX-345, out by answer 5;
+  `grep -c lab_lease scripts/run_tests.sh` prints 0). So the door runs here, under its cargo limit
+  (`grep -n 'MAX_CARGO=' scripts/run_tests.sh`).
+- **The picker first.** Each card's test step starts with `python3 scripts/affected_tests.py --base tranche-51` and
+  runs what it prints, plus what the agent knows reads the change.
+- **The wide check is GitHub.** The PR check (`.github/workflows/pr-tests.yml`) runs the full sets. No local full
+  suite, no slow tier and no `verify.sh --release` (AGENTS.md rule 10).
+- **The one long local run** is the screen tests, once on the final code (card E8.1): no workflow runs them.
+
+## D-15. Entries the cards append
+
+Cards E2.2, E5.3 and E5.4 append their entries here, in landing order, below this line. Each entry names its card and
+its date.
