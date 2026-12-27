@@ -42,7 +42,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 5 | Character sheet, Biography | *"Languages do not display at all in biography on codex"* (operator, 2026-12-27, both samples). | The languages the character knows are listed in the biography. | none yet |
 | 6 | Character sheet, Skills panel, Languages line | The languages are on one line and the line is too long to show in full. First sample: Common, Druidic, Giant, Gnome, Sylvan. | The whole list is readable (it wraps, or the field grows). | none yet |
 | 7 | Character sheet, attack lines | A ranged weapon's attack line does not show its range bands. Seen on the second sample's cane sword pistol; the operator names the first sample's ranged weapon too. | *"The attack should show the range bands. This is true of all ranged weapons."* | none yet |
-| 8 | Character sheet, attack lines, after a PCGen import | The second sample has several attacks by level. PCGen shows +20/+15/+10 for its named sword. What Codex shows: **OPEN Q11**. | *"We need to ensure that all the attack values are present."* Every attack of the full attack shows, with the same values as PCGen. | none yet |
+| 8 | Character sheet, attack lines, after a PCGen import | The second sample has several attacks by level. PCGen shows +20/+15/+10 for its named sword. Codex shows +20 only (operator, 2026-12-27). | *"We need to ensure that all the attack values are present."* Every attack of the full attack shows, with the same values as PCGen. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -154,7 +154,14 @@ Item 7 and 8 notes (lead, 2026-12-27):
 - The first sample's file holds a light crossbow as its ranged weapon (`grep -a -i -E '^EQUIPNAME:.*(Rifle|Crossbow)' <file>`);
   no rifle is in it. The pepperbox rifle is in the second sample.
 - "Range bands" as the lead reads it: the range increment and the attack penalty per band (in Pathfinder, -2 for
-  each full increment past the first, up to the weapon's maximum). **OPEN Q12** for the form on the line.
+  each full increment past the first, up to the weapon's maximum).
+- **Ruled (operator, 2026-12-27): each band with its own value.** The attack line of a ranged weapon lists each
+  range band with the attack value at that band, for example 20 ft. +18, 40 ft. +16, 60 ft. +14. Not ruled, for the
+  package: how a weapon with several attacks by level shows its bands (the lead's default: the bands carry the
+  first attack's value, and the full attack shows once beside them), and how many bands fit on the line.
+- **Item 8, the first number matches.** Codex shows +20 and PCGen's first value is +20. So the attack total is
+  right and the later attacks (+15, +10) are not shown. The same check is owed for the other weapons of both
+  samples.
 
 ## Open questions
 
@@ -165,11 +172,6 @@ Item 7 and 8 notes (lead, 2026-12-27):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
-- **OPEN Q11. Item 8: what does Codex show for the named sword's attack on the second sample?** One value, or all
-  three, and which numbers.
-- **OPEN Q12. Item 7: the form of the range bands.** (1) each band with its attack value, as far as the line has
-  room (for example five bands); (2) the increment only ("range 20 ft."), the player counts the -2 per band;
-  (3) the increment and the maximum range. Lead's pick: 1, since the sheet is paper and prints the worked number.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
