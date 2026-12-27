@@ -1,0 +1,57 @@
+# STC-51 intake
+
+Items for the requirements intake of the STC-51 package. The operator opened the intake on 2026-12-27. Nothing here is
+built yet. Open questions are marked **OPEN**.
+
+## Goal (operator, 2026-12-27)
+
+*"The focus will be assorted improvements and bug fixes as found through ui testing."*
+
+## Rulings so far
+
+None yet.
+
+## Items found in UI testing
+
+The operator adds items here, or files a YouTrack card (project `CODEX`, type `Feature` or `Bug`) with the tag
+`STC-51-intake`. One row per item: what the operator saw, where (screen, character, book), and what is expected.
+
+| # | Screen | What was seen | What is expected | Card |
+|---|---|---|---|---|
+| | | | | |
+
+## Open questions
+
+- **OPEN Q1. Is the STC-49 pack handling still STC-51 work?** STC-50 intake ruling 6 (operator, 2026-12-22): *"Do not
+  try to fix the stc-49 stuff right now - we will get to that in stc-51."* The STC-50 forward list repeats it
+  (`docs/stc/stc-50-remaining-pf-books-in-lanes/forward-scope-register.md`, Excluded). The goal above does not name it.
+  Lead's pick: it moves to a later package, and STC-51 stays a fix package. The operator decides.
+- **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
+  (`gh release list --limit 3`). Each item then names the build it was seen on.
+- **OPEN Q3. Do the waiting cards below join STC-51?** Lead's pick: only those a user sees on a screen or on the
+  printed sheet (CODEX-424, CODEX-150, CODEX-143, CODEX-135). The converter and tool cards wait for a later package.
+- **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
+
+## Cards already waiting for a next package
+
+Looked up on 2026-12-27. The package build reads the tags again; this list is not the source.
+
+| Card | What | Tag |
+|---|---|---|
+| CODEX-424 | Equipment, spell and feat screen labels show bare codes | `STC-50-todo` |
+| CODEX-150 | A gear move on a fresh app takes 4 to 20 s; the move runs on the main thread | `next-package-intake` |
+| CODEX-143 | A spiked gauntlet worn with medium or heavy armour counts 1 lb in the load, not 0 lb | none |
+| CODEX-135 | Pack sheet form: marks drawn where the form has no field | `next-package-intake` |
+| CODEX-193 | 22 frozen-book class features are `.MOD` rescues of their own book's Internal rows | `next-package-intake` |
+| CODEX-101 | Monster, kit and racial-hit-dice classes past the first three | `next-package-intake` |
+| CODEX-178 | The Python script tests run in no gate | `STC-49-intake`, `todd-review` |
+
+The other open STC-50 todo cards (converter, import speed, test time, tools): YouTrack query
+`project: CODEX tag: STC-50-todo #Unresolved`. The cards marked `todd-review` wait for the operator's read
+(`project: CODEX tag: todd-review #Unresolved`).
+
+## Not done at intake
+
+- The tag `STC-51-intake` does not exist yet (`project: CODEX tag: STC-51-intake` returns "isn't used"). The lead
+  makes it and shares it with `todd` when the operator files the first card, or at package build.
+- The package folder `docs/stc/stc-51-<description>/` and the branch `tranche-51` are made at package build.
