@@ -6,7 +6,10 @@
 //
 // Usage:
 //   RUN_DESKTOP_AGENT=<unique> node scripts/ui-smoke/run.mjs [--only <id>[,<id>...]]
-//     [--from <id>] [--out <dir>] [--keep] [--keep-data]
+//     [--from <id>] [--out <dir>] [--keep] [--keep-data] [--spec <file>]
+//
+// `--spec` names the row file, relative to this folder or absolute (default spec.json); tab-timing.json
+// holds the timed tab rows (`op: 'timeTab'`, lib/tabTiming.mjs).
 //
 // The app ALWAYS runs against an isolated, per-run app-data root (SD-36 F6d):
 // a fresh mkdtemp dir under os.tmpdir() handed to driver.sh as
@@ -59,11 +62,12 @@ import {
 } from './lib/probe.mjs';
 import { applyResult, buildResumeState, buildSkeleton, hasNotRun, summaryLine } from './lib/resultsSkeleton.mjs';
 import { selectRows } from './lib/rowSelection.mjs';
+import { expandSamples, formatTiming, SAMPLE_DIR_VAR, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // A stray folder is removed only when everything in it is newer than this (lib/folderPickGuard.mjs).
 const RUN_START_MS = Date.now();
-const SPEC_PATH = join(HERE, 'spec.json');
+let SPEC_PATH = join(HERE, 'spec.json');
 
 // Applied to EVERY row on top of its own `forbid` list (spec.json's own
 // top-level "$comment" documents this same list so it doesn't drift silently
@@ -94,7 +98,7 @@ const LANDING_TARGET_NAMES = ['New\nCharacter', 'Load\nCharacter'];
 const LANDING_MARKER_PREFIX = 'Browse ';
 
 function parseArgs(argv) {
-  const args = { only: null, from: null, out: null, keep: false, keepData: false, xdotool: false, resume: false };
+  const args = { only: null, from: null, out: null, keep: false, keepData: false, xdotool: false, resume: false, spec: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--only') {
@@ -103,6 +107,8 @@ function parseArgs(argv) {
       args.from = argv[++i];
     } else if (arg === '--out') {
       args.out = argv[++i];
+    } else if (arg === '--spec') {
+      args.spec = argv[++i];
     } else if (arg === '--keep') {
       args.keep = true;
     } else if (arg === '--keep-data') {
@@ -656,13 +662,63 @@ function restoreWindowSize() {
   sleepMs(1500);
 }
 
+// The operator's samples, by place, from the folder $CODEX_TAB_TIMING_SAMPLE_DIR names (lib/tabTiming.mjs);
+// null when it is unset, and a row naming {SAMPLE_<n>} is then recorded 'manual' with a SKIPPED reason.
+const SAMPLES = samplesIn(process.env[SAMPLE_DIR_VAR]);
+
+// A timed tab: how long the screen may take to settle after the click, and how long it must stay settled
+// (no new command, still no 'Loading') before the time is read, so a command a render starts late is counted.
+const TAB_SETTLE_WAIT_MS = 180000;
+const TAB_QUIET_MS = 1000;
+// The current row's id and its timed tabs, attached to its results.json entry (`timings`).
+let currentRowId = '';
+let rowTimings = [];
+
+/**
+ * `op: 'timeTab'`: clicks the tab `target` (through the command channel, like `click`), waits until the
+ * screen has settled (lib/tabTiming.mjs's tabSettled: the tab selected -- `tab`, else `target` -- no command
+ * pending, no 'Loading'), and prints the click-to-settled time split into command time and screen time,
+ * under `label` (else the tab).
+ * Not settled within the wait: the row fails, naming what did not hold.
+ */
+function timeTab(step) {
+  const tab = step.tab ?? step.target;
+  const ack = sendUntilOk(cmdPath, probePath, { op: 'click', target: step.target, ...(step.index === undefined ? {} : { index: step.index }), ...(step.by ? { by: step.by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: CLICK_TARGET_WAIT_MS });
+  if (!ack.ok) {
+    throw new TargetNotFoundError(`${step.target}${ack.error ? ` (${ack.error})` : ''}`);
+  }
+  const deadline = Date.now() + (step.settleMs ?? TAB_SETTLE_WAIT_MS);
+  let why = [];
+  for (;;) {
+    const { snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 500 });
+    const state = tabSettled(snapshot, { tab, clickId: ack.id });
+    if (state.settled) {
+      sleepMs(TAB_QUIET_MS);
+      const later = latestSnapshot({ requireFresh: false, timeoutMs: 500 }).snapshot;
+      if (tabSettled(later, { tab, clickId: ack.id }).settled) {
+        const split = splitTabTiming(later, later.lastCommand.at);
+        const label = step.label ?? tab;
+        rowTimings.push({ tab: label, ...split });
+        console.log(formatTiming(currentRowId, label, split));
+        return;
+      }
+    } else {
+      why = state.why;
+    }
+    if (Date.now() >= deadline) {
+      throw new Error(`timeTab '${tab}': not settled ${step.settleMs ?? TAB_SETTLE_WAIT_MS} ms after the click: ${why.join('; ')}`);
+    }
+    sleepMs(100);
+  }
+}
+
 function runStep(step) {
   switch (step.op) {
     case 'resize':
       resizeWindow(step.w, step.h);
       break;
     case 'nativeFile':
-      if (chooseInNativeFileDialog(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR)).startsWith('Create the campaign folder')) {
+      if (chooseInNativeFileDialog(expandSamples(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR), SAMPLES)).startsWith('Create the campaign folder')) {
         checkCampaignFolderPick();
       }
       break;
@@ -670,8 +726,11 @@ function runStep(step) {
       if (step.offset) {
         clickAtOffset(step.target, step.offset);
       } else {
-        clickByName(step.target, step.index, step.by);
+        clickByName(expandSamples(step.target, SAMPLES), step.index, step.by);
       }
+      break;
+    case 'timeTab':
+      timeTab(step);
       break;
     case 'type':
       typeText(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR), step.keys === true);
@@ -993,6 +1052,13 @@ function runRow(row, spec, outDir) {
     return { id: row.id, status: 'manual', screenshot: null, rendered_excerpt: null, reason: oracleSkip };
   }
 
+  // A row naming an operator sample skips loudly without the folder, as an oracle row does without PCGen.
+  if (!SAMPLES && [row, ...(row.setup ?? []).map((id) => spec.byId.get(id))].some((r) => /\{SAMPLE_\d+/.test(JSON.stringify(r ?? {})))) {
+    const reason = `SKIPPED: ${SAMPLE_DIR_VAR} is not set (the operator's samples stay on this host)`;
+    console.warn(`${row.id}: ${reason}`);
+    return { id: row.id, status: 'manual', screenshot: null, rendered_excerpt: null, reason };
+  }
+
   const landed = resetToLanding();
   if (!landed) {
     // What the reset was stuck on: the screen, its dialogs and the click targets it could see.
@@ -1069,6 +1135,9 @@ function runRow(row, spec, outDir) {
 // --------------------------------------------------------------------- main
 function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.spec) {
+    SPEC_PATH = resolve(HERE, args.spec);
+  }
 
   const agent = process.env.RUN_DESKTOP_AGENT;
   if (!agent || agent === 'default') {
@@ -1270,6 +1339,8 @@ function main() {
   // with the app-data root it ran against.
   function executeRow(row) {
     const before = characterIds(isolatedAppDataDir);
+    currentRowId = row.id;
+    rowTimings = [];
     let result;
     try {
       result = runRow(row, spec, outDir);
@@ -1303,7 +1374,7 @@ function main() {
     if (cleanup.leftover.length > 0) {
       console.warn(`WARN  ${row.id}: cleanup left ${cleanup.leftover.join(', ')} in ${isolatedAppDataDir} (${JSON.stringify(cleanup.errors)})`);
     }
-    return { ...result, app_data_root: isolatedAppDataDir, cleanup };
+    return { ...result, ...(rowTimings.length > 0 ? { timings: rowTimings } : {}), app_data_root: isolatedAppDataDir, cleanup };
   }
 
   // Auto-recover: a "command-channel stall" is a row that never actually

@@ -26,10 +26,26 @@ interface SpecRow {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SPEC_PATH = join(HERE, '..', '..', 'scripts', 'ui-smoke', 'spec.json');
+// The timed tab rows, run with `run.mjs --spec tab-timing.json`: the same row shape, plus `op: 'timeTab'`.
+const TAB_TIMING_PATH = join(HERE, '..', '..', 'scripts', 'ui-smoke', 'tab-timing.json');
 
-function loadRows(): SpecRow[] {
-  const parsed = JSON.parse(readFileSync(SPEC_PATH, 'utf8')) as { rows: SpecRow[] };
+function loadRows(path = SPEC_PATH): SpecRow[] {
+  const parsed = JSON.parse(readFileSync(path, 'utf8')) as { rows: SpecRow[] };
   return parsed.rows;
+}
+
+// Every tab-timing row times something; each timeTab step names its tab; an operator sample is named only by
+// place ({SAMPLE_<n>}), so no row holds a path into the operator's folder.
+function verifiesTabTimingRows(rows: SpecRow[]) {
+  for (const row of rows) {
+    const steps = row.steps as Array<{ op?: string; target?: unknown; settleMs?: unknown }>;
+    assert(steps.some((step) => step.op === 'timeTab'), `tab-timing row '${row.id}' has no timeTab step`);
+    for (const step of steps.filter((s) => s.op === 'timeTab')) {
+      assert(typeof step.target === 'string' && step.target.length > 0, `tab-timing row '${row.id}' has a timeTab step without a target`);
+      assert(step.settleMs === undefined || (Number.isInteger(step.settleMs) && (step.settleMs as number) > 0), `tab-timing row '${row.id}' has a timeTab settleMs that is not whole positive ms`);
+    }
+    assert(!JSON.stringify(row).includes('outbox'), `tab-timing row '${row.id}' names the operator's folder; name a sample as {SAMPLE_<n>}`);
+  }
 }
 
 function verifiesIdsAreUnique(rows: SpecRow[]) {
@@ -111,6 +127,15 @@ function main() {
   verifiesEverySetupRefExists(rows);
   verifiesEveryAutomatedRowHasSomethingToAssert(rows);
   verifiesNoDuplicateStepOrderIsMalformed(rows);
+
+  const timingRows = loadRows(TAB_TIMING_PATH);
+  assert(timingRows.length > 0, 'tab-timing.json must declare at least one row');
+  verifiesIdsAreUnique(timingRows);
+  verifiesEverySetupRefExists(timingRows);
+  verifiesEveryAutomatedRowHasSomethingToAssert(timingRows);
+  verifiesNoDuplicateStepOrderIsMalformed(timingRows);
+  verifiesLayoutKeysAreWellFormed(timingRows);
+  verifiesTabTimingRows(timingRows);
 }
 
 main();

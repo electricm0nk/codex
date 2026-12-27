@@ -63,6 +63,15 @@ export interface UiProbeLastCommand {
   ok: boolean;
   error?: string;
   matchedName?: string;
+  /** When the webview executed it (Date.now()): a timed tab click's start (scripts/ui-smoke/lib/tabTiming.mjs). */
+  at?: number;
+}
+
+/** One backend command the app sent: its name, and when it was sent and answered (Date.now()); no `end` while pending. */
+export interface UiProbeCommandRecord {
+  cmd: string;
+  start: number;
+  end?: number;
 }
 
 export interface UiProbeSnapshot {
@@ -84,6 +93,12 @@ export interface UiProbeSnapshot {
   boxes: Array<{ id: string; fullyVisible: boolean }>;
   /** Each box whose content is taller than it and scrolls (its data-testid, else its first class, else its tag). */
   scrolling: string[];
+  /** The selected tab of each tab bar: an `aria-selected="true"` element, or the one bold button of a row of buttons. */
+  selectedTabs: string[];
+  /** The last backend commands the app sent (the probe's own two left out), oldest first. */
+  commands: UiProbeCommandRecord[];
+  /** When the observer last saw a DOM mutation (Date.now()), before the report debounce. */
+  mutatedAt: number;
   lastCommand?: UiProbeLastCommand;
 }
 
@@ -293,6 +308,49 @@ function collectScrolling(root: Element): string[] {
   return names;
 }
 
+function collectSelectedTabs(root: Element): string[] {
+  const names = Array.from(root.querySelectorAll('[aria-selected="true"]'), nameOf);
+  // shortcut: the sheet's top tab bar marks its tab by font weight only (no aria-selected), so a row of 3+
+  // buttons with exactly one bold is read as a tab bar; drop this once that bar carries aria-selected.
+  root.querySelectorAll('div:not([role="tablist"])').forEach((bar) => {
+    const kids = Array.from(bar.children);
+    if (kids.length < 3 || !kids.every((kid) => kid instanceof HTMLButtonElement)) return;
+    const bold = kids.filter((kid) => Number(window.getComputedStyle(kid).fontWeight) >= 700);
+    if (bold.length === 1) names.push(nameOf(bold[0]!));
+  });
+  return names;
+}
+
+// The probe's own commands; every other command is recorded (a timed tab's command time).
+const PROBE_COMMANDS = new Set(['record_ui_probe', 'poll_ui_probe_command']);
+const COMMAND_LOG_MAX = 300;
+const commandLog: UiProbeCommandRecord[] = [];
+let lastMutationAt = 0;
+
+/**
+ * Wraps the one call every `invoke` goes through (`window.__TAURI_INTERNALS__.invoke`, which
+ * `@tauri-apps/api/core`'s `invoke` calls) to record each command's start and end, and to report when
+ * one ends (a command can end without changing the DOM, and a pending one blocks a timed tab's settle).
+ */
+function recordCommands(onEnd: () => void): void {
+  const internals = (window as unknown as { __TAURI_INTERNALS__?: { invoke?: (cmd: string, ...rest: unknown[]) => Promise<unknown> } }).__TAURI_INTERNALS__;
+  const original = internals?.invoke;
+  if (!internals || typeof original !== 'function') return;
+  internals.invoke = (cmd: string, ...rest: unknown[]) => {
+    if (PROBE_COMMANDS.has(cmd)) return original.call(internals, cmd, ...rest);
+    const record: UiProbeCommandRecord = { cmd, start: Date.now() };
+    commandLog.push(record);
+    if (commandLog.length > COMMAND_LOG_MAX) commandLog.splice(0, commandLog.length - COMMAND_LOG_MAX);
+    const done = () => {
+      record.end = Date.now();
+      onEnd();
+    };
+    const answer = original.call(internals, cmd, ...rest);
+    answer.then(done, done);
+    return answer;
+  };
+}
+
 function buildSnapshot(root: Element): UiProbeSnapshot {
   const headings = collectHeadings(root);
   return {
@@ -307,6 +365,9 @@ function buildSnapshot(root: Element): UiProbeSnapshot {
     fieldValues: Array.from(root.querySelectorAll('textarea'), (el) => el.value),
     boxes: collectBoxes(root),
     scrolling: collectScrolling(root),
+    selectedTabs: collectSelectedTabs(root),
+    commands: commandLog.map((record) => ({ ...record })),
+    mutatedAt: lastMutationAt,
   };
 }
 
@@ -424,8 +485,9 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable || (cmd.by === 'testid' && (el as HTMLElement).tabIndex >= 0)) {
           (el as HTMLElement).focus();
         }
+        const at = Date.now();
         (el as HTMLElement).click();
-        return { id: cmd.id, ok: true, matchedName };
+        return { id: cmd.id, ok: true, matchedName, at };
       }
       case 'type': {
         // No `target`: types into whatever currently has focus, matching
@@ -582,7 +644,11 @@ export function installUiProbe(): void {
     debounceHandle = setTimeout(report, 150);
   };
 
-  const observer = new MutationObserver(scheduleReport);
+  recordCommands(scheduleReport);
+  const observer = new MutationObserver(() => {
+    lastMutationAt = Date.now();
+    scheduleReport();
+  });
   observer.observe(observedRoot, { attributes: true, characterData: true, childList: true, subtree: true });
   // A window resize moves boxes without a DOM mutation; the rows' `fullyVisible` / `noScroll` read them after one.
   window.addEventListener('resize', scheduleReport);

@@ -40,6 +40,9 @@ mod authoring_workbench;
 mod corpus_bundle_parity_test;
 #[cfg(test)]
 mod pf_catalog_dump_hash;
+/// The engine time of each sheet tab's commands (an ignored measure, run in the release profile).
+#[cfg(test)]
+mod tab_command_timing;
 /// The local samples check, app half: every `.pcg` under `$CODEX_SAMPLE_DIR` imported and saved.
 #[cfg(test)]
 #[path = "pcg_sample_dir_import.rs"]

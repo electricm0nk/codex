@@ -1,0 +1,696 @@
+{
+  "$comment": "Timed tab rows, run with `node scripts/ui-smoke/run.mjs --spec tab-timing.json`. Rows have spec.json's shape (see its $comment) plus `op: 'timeTab'` (target, index?, by?, tab? -- the tab that must read selected, default target -- label?, settleMs?): click, wait until the tab is selected, no backend command is pending and no 'Loading' shows (lib/tabTiming.mjs), and print 'TAB-TIMING <row> | <label> | total = commands + screen | each command'. results.json carries each row's `timings`. `{SAMPLE_<n>}` / `{SAMPLE_<n>_NAME}` are the nth .pcg right in $CODEX_TAB_TIMING_SAMPLE_DIR and its CHARACTERNAME, so no path or name of a sample is written here; a row naming one is SKIPPED without the variable.",
+  "rows": [
+    {
+      "id": "tab-timing-default-character",
+      "screen": "sheet",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Load\nCharacter"
+        },
+        {
+          "op": "click",
+          "target": "Aldric IronhandHuman"
+        },
+        {
+          "op": "timeTab",
+          "target": "Load",
+          "tab": "Weapons",
+          "label": "open (Load)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Defense"
+        },
+        {
+          "op": "timeTab",
+          "target": "Gear"
+        },
+        {
+          "op": "timeTab",
+          "target": "Spells"
+        },
+        {
+          "op": "timeTab",
+          "target": "Pets"
+        },
+        {
+          "op": "timeTab",
+          "target": "Abilities",
+          "label": "Abilities (opens on Feats)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Racial Abilities",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Traits",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Archetype",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Background",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Class Features",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Misc",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Feats",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Actions"
+        },
+        {
+          "op": "timeTab",
+          "target": "Custom"
+        },
+        {
+          "op": "timeTab",
+          "target": "Biography"
+        },
+        {
+          "op": "timeTab",
+          "target": "Notes"
+        },
+        {
+          "op": "timeTab",
+          "target": "Weapons"
+        }
+      ],
+      "marker": "Market",
+      "expect": [
+        "Market"
+      ],
+      "notes": "The default character (the seeded starter): the open, then every sheet tab and every Abilities sub-tab, each timed."
+    },
+    {
+      "id": "tab-timing-committed-character",
+      "screen": "sheet",
+      "sidecar": true,
+      "steps": [
+        {
+          "op": "click",
+          "target": "Load\nCharacter"
+        },
+        {
+          "op": "click",
+          "target": "Import"
+        },
+        {
+          "op": "click",
+          "target": "PCGen file"
+        },
+        {
+          "op": "nativeFile",
+          "text": "tests/fixtures/pcg_characters/fighter/fighter.pcg"
+        },
+        {
+          "op": "click",
+          "target": "Close report"
+        },
+        {
+          "op": "click",
+          "target": "fighter"
+        },
+        {
+          "op": "timeTab",
+          "target": "Load",
+          "tab": "Weapons",
+          "label": "open (Load)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Defense"
+        },
+        {
+          "op": "timeTab",
+          "target": "Gear"
+        },
+        {
+          "op": "timeTab",
+          "target": "Spells"
+        },
+        {
+          "op": "timeTab",
+          "target": "Pets"
+        },
+        {
+          "op": "timeTab",
+          "target": "Abilities",
+          "label": "Abilities (opens on Feats)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Racial Abilities",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Traits",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Archetype",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Background",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Class Features",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Misc",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Feats",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Actions"
+        },
+        {
+          "op": "timeTab",
+          "target": "Custom"
+        },
+        {
+          "op": "timeTab",
+          "target": "Biography"
+        },
+        {
+          "op": "timeTab",
+          "target": "Notes"
+        },
+        {
+          "op": "timeTab",
+          "target": "Weapons"
+        }
+      ],
+      "marker": "Market",
+      "expect": [
+        "Market"
+      ],
+      "notes": "A committed character (tests/fixtures/pcg_characters/fighter, one class), imported as a player does, then timed as the default character is."
+    },
+    {
+      "id": "tab-timing-heavy-rogue",
+      "screen": "sheet",
+      "sidecar": true,
+      "steps": [
+        {
+          "op": "click",
+          "target": "Load\nCharacter"
+        },
+        {
+          "op": "click",
+          "target": "Import"
+        },
+        {
+          "op": "click",
+          "target": "PCGen file"
+        },
+        {
+          "op": "nativeFile",
+          "text": "tests/fixtures/pcg_characters/rogue/rogue.pcg"
+        },
+        {
+          "op": "click",
+          "target": "Close report"
+        },
+        {
+          "op": "click",
+          "target": "rogue"
+        },
+        {
+          "op": "timeTab",
+          "target": "Load",
+          "tab": "Weapons",
+          "label": "open (Load)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Defense"
+        },
+        {
+          "op": "timeTab",
+          "target": "Gear"
+        },
+        {
+          "op": "timeTab",
+          "target": "Spells"
+        },
+        {
+          "op": "timeTab",
+          "target": "Pets"
+        },
+        {
+          "op": "timeTab",
+          "target": "Abilities",
+          "label": "Abilities (opens on Feats)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Racial Abilities",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Traits",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Archetype",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Background",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Class Features",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Misc",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Feats",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Actions"
+        },
+        {
+          "op": "timeTab",
+          "target": "Custom"
+        },
+        {
+          "op": "timeTab",
+          "target": "Biography"
+        },
+        {
+          "op": "timeTab",
+          "target": "Notes"
+        },
+        {
+          "op": "timeTab",
+          "target": "Weapons"
+        }
+      ],
+      "marker": "Market",
+      "expect": [
+        "Market"
+      ],
+      "notes": "A heavy committed multiclass character: the rogue fixture (19 levels, 2 classes)."
+    },
+    {
+      "id": "tab-timing-heavy-oracle",
+      "screen": "sheet",
+      "sidecar": true,
+      "steps": [
+        {
+          "op": "click",
+          "target": "Load\nCharacter"
+        },
+        {
+          "op": "click",
+          "target": "Import"
+        },
+        {
+          "op": "click",
+          "target": "PCGen file"
+        },
+        {
+          "op": "nativeFile",
+          "text": "tests/fixtures/pcg_characters/oracle/oracle.pcg"
+        },
+        {
+          "op": "click",
+          "target": "Close report"
+        },
+        {
+          "op": "click",
+          "target": "oracle"
+        },
+        {
+          "op": "timeTab",
+          "target": "Load",
+          "tab": "Weapons",
+          "label": "open (Load)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Defense"
+        },
+        {
+          "op": "timeTab",
+          "target": "Gear"
+        },
+        {
+          "op": "timeTab",
+          "target": "Spells"
+        },
+        {
+          "op": "timeTab",
+          "target": "Pets"
+        },
+        {
+          "op": "timeTab",
+          "target": "Abilities",
+          "label": "Abilities (opens on Feats)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Racial Abilities",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Traits",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Archetype",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Background",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Class Features",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Misc",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Feats",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Actions"
+        },
+        {
+          "op": "timeTab",
+          "target": "Custom"
+        },
+        {
+          "op": "timeTab",
+          "target": "Biography"
+        },
+        {
+          "op": "timeTab",
+          "target": "Notes"
+        },
+        {
+          "op": "timeTab",
+          "target": "Weapons"
+        }
+      ],
+      "marker": "Market",
+      "expect": [
+        "Market"
+      ],
+      "notes": "A heavy committed multiclass character: the oracle fixture (13 levels, 3 classes, a caster)."
+    },
+    {
+      "id": "tab-timing-sample-1",
+      "screen": "sheet",
+      "sidecar": true,
+      "steps": [
+        {
+          "op": "click",
+          "target": "Load\nCharacter"
+        },
+        {
+          "op": "click",
+          "target": "Import"
+        },
+        {
+          "op": "click",
+          "target": "PCGen file"
+        },
+        {
+          "op": "nativeFile",
+          "text": "{SAMPLE_1}"
+        },
+        {
+          "op": "click",
+          "target": "Close report"
+        },
+        {
+          "op": "click",
+          "target": "{SAMPLE_1_NAME}"
+        },
+        {
+          "op": "timeTab",
+          "target": "Load",
+          "tab": "Weapons",
+          "label": "open (Load)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Defense"
+        },
+        {
+          "op": "timeTab",
+          "target": "Gear"
+        },
+        {
+          "op": "timeTab",
+          "target": "Spells"
+        },
+        {
+          "op": "timeTab",
+          "target": "Pets"
+        },
+        {
+          "op": "timeTab",
+          "target": "Abilities",
+          "label": "Abilities (opens on Feats)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Racial Abilities",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Traits",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Archetype",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Background",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Class Features",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Misc",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Feats",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Actions"
+        },
+        {
+          "op": "timeTab",
+          "target": "Custom"
+        },
+        {
+          "op": "timeTab",
+          "target": "Biography"
+        },
+        {
+          "op": "timeTab",
+          "target": "Notes"
+        },
+        {
+          "op": "timeTab",
+          "target": "Weapons"
+        }
+      ],
+      "marker": "Market",
+      "expect": [
+        "Market"
+      ],
+      "notes": "The operator's first sample by place in $CODEX_TAB_TIMING_SAMPLE_DIR (this host only; SKIPPED without the variable)."
+    },
+    {
+      "id": "tab-timing-sample-2",
+      "screen": "sheet",
+      "sidecar": true,
+      "steps": [
+        {
+          "op": "click",
+          "target": "Load\nCharacter"
+        },
+        {
+          "op": "click",
+          "target": "Import"
+        },
+        {
+          "op": "click",
+          "target": "PCGen file"
+        },
+        {
+          "op": "nativeFile",
+          "text": "{SAMPLE_2}"
+        },
+        {
+          "op": "click",
+          "target": "Close report"
+        },
+        {
+          "op": "click",
+          "target": "{SAMPLE_2_NAME}"
+        },
+        {
+          "op": "timeTab",
+          "target": "Load",
+          "tab": "Weapons",
+          "label": "open (Load)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Defense"
+        },
+        {
+          "op": "timeTab",
+          "target": "Gear"
+        },
+        {
+          "op": "timeTab",
+          "target": "Spells"
+        },
+        {
+          "op": "timeTab",
+          "target": "Pets"
+        },
+        {
+          "op": "timeTab",
+          "target": "Abilities",
+          "label": "Abilities (opens on Feats)"
+        },
+        {
+          "op": "timeTab",
+          "target": "Racial Abilities",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Traits",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Archetype",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Background",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Class Features",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Misc",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Feats",
+          "index": -1
+        },
+        {
+          "op": "timeTab",
+          "target": "Actions"
+        },
+        {
+          "op": "timeTab",
+          "target": "Custom"
+        },
+        {
+          "op": "timeTab",
+          "target": "Biography"
+        },
+        {
+          "op": "timeTab",
+          "target": "Notes"
+        },
+        {
+          "op": "timeTab",
+          "target": "Weapons"
+        }
+      ],
+      "marker": "Market",
+      "expect": [
+        "Market"
+      ],
+      "notes": "The operator's second sample by place in $CODEX_TAB_TIMING_SAMPLE_DIR (this host only; SKIPPED without the variable)."
+    }
+  ]
+}
