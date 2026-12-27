@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Horizon Walker",
+    "name": "Horizon Walker",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Horizon Walker",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 35,
+    "record_key": "CLASS:Horizon Walker.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

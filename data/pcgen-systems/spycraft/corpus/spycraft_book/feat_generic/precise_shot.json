@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Precise Shot",
+    "name": "Precise Shot",
+    "description": "You are especially skilled at firing into melee combat or past intervening obstacles.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangedCombat"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Point Blank Shot"
+      },
+      {
+        "key": "DESC",
+        "value": "You are especially skilled at firing into melee combat or past intervening obstacles."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 94,
+    "record_key": "Precise Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

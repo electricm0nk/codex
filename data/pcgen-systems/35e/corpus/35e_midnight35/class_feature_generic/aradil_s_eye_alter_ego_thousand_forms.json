@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Aradil's Eye ~ Alter Ego ~ Thousand Forms",
+    "name": "Alter Ego ~ Thousand Forms",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aradil's Eye ~ Alter Ego ~ Thousand Forms"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_AradilsEye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Supernatural.SpecialQuality.AradilsEyeAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Requires returning to Caradul to perform a one month ritual."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "95"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Casting Time|1 Full Round"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Form Restriction|Any Small or Medium Humanoid"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Number of Forms|Multiple"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Action Damage|1d4 nonlethal"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Detectable|True Seeing Spell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 225,
+    "record_key": "Aradil's Eye ~ Alter Ego ~ Thousand Forms"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

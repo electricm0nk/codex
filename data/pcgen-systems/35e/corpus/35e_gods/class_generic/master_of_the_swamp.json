@@ -1,0 +1,378 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Master of the Swamp",
+    "name": "Master of the Swamp",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex,Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MotS"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Iron Will,Track"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Point Blank Shot,Power Attack"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LN,TN"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Lizardfolk,Human,Elf%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Nature)=6,Survival=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must take a vow never to harm Lizardfolk. See text."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Heal|Hide|Jump|Listen|Move Silently|Search|Spot|Survival|Swim|Use Magic Device"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex,Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MotS"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Iron Will,Track"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Point Blank Shot,Power Attack"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,TN"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Lizardfolk,Human,Elf%"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Nature)=6,Survival=8"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must take a vow never to harm Lizardfolk. See text."
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Climb|TYPE=Craft|Heal|Hide|Jump|Listen|Move Silently|Search|Spot|Survival|Swim|Use Magic Device"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 311,
+        "head": "CLASS:Master of the Swamp",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Iron Will,Track"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Point Blank Shot,Power Attack"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LN,TN"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Lizardfolk,Human,Elf%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Nature)=6,Wilderness Lore=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must take a vow never to harm Lizardfolk. See text."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 313,
+        "head": "CLASS:Master of the Swamp",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Climb|TYPE=Craft|Heal|Hide|Intuit Direction|Jump|Listen|Move Silently|Search|Spot|Swim|Use Magic Device|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 315,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Deity Weapon|1"
+          }
+        ]
+      },
+      {
+        "line": 317,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Lizardfolk Ally"
+          },
+          {
+            "key": "SAB",
+            "value": "Water Breathing"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LizardfolkAllyBonus|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL|Entangle,12+CHA"
+          }
+        ]
+      },
+      {
+        "line": 318,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Increased Agility"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|IncreasedAgilityBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 319,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL|Summon Nature's Ally II,12+CHA|PREVARLT:CL,5"
+          }
+        ]
+      },
+      {
+        "line": 320,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Woodlands Stride"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LizardfolkAllyBonus|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|IncreasedAgilityBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 321,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL|Summon Nature's Ally III,13+CHA|PREVARLT:CL,9"
+          }
+        ]
+      },
+      {
+        "line": 322,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "AEG Trackless Step"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|IncreasedAgilityBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 323,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|LizardfolkAllyBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 324,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Power of the Swamp"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|IncreasedAgilityBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 325,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|CASTERLEVEL=CL|Summon Nature's Ally IV,14+CHA"
+          }
+        ]
+      },
+      {
+        "line": 326,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Power of [redacted PI]"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LizardfolkAllyBonus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "e02b9231594a0e07cde4e510fbda1370e9a4b3b1ab09136810022f8484e5e5d0",
+    "line": 309,
+    "record_key": "Master of the Swamp"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

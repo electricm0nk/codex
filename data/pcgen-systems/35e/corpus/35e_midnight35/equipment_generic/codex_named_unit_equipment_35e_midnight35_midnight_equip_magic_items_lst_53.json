@@ -1,0 +1,127 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_53)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_53)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Bolas"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Bludgeoning.Specific.Enhancement.Thrown.Magic.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EndikensPainLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EndikensPainLvlMx|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "LEATHER"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "309"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=TL|Animate Rope|PRETEXT:Affects Chain Only|PREVARGTEQ:EndikensPainLvl,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|2|PREABILITY:1,CATEGORY=FEAT,TYPE=Magecraft"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EndikensPainLvl|(TL>=2)+(TL>=4)+(TL>=6)+(TL>=10)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EndikensPainLvlMx|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|max(EndikensPainLvl-EndikensPainLvlMx,0)|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "As a free action, the bearer of [redacted PI] can lengthen or shorten it to a minimum of one foot and a maximum of 50 feet in length. In addition, the chain can be commanded to become rigid, allowing it to be used as a crossing wire or pole.|PREVARGTEQ:EndikensPainLvl,3"
+      },
+      {
+        "key": "SPROP",
+        "value": "The chain may be used as if it were a rope of entanglement with an AC of 20, 25 hit points, and a hardness of 10.|PREVARGTEQ:EndikensPainLvl,2"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Bolas|PREVARGTEQ:EndikensPainLvl,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 53,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_53)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:53"
+  }
+}

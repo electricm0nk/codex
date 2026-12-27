@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Jack of All Trades",
+    "name": "Heroic Path ~ Jack of All Trades",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Jack-of-All-Trades Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellChoiceLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Heroic SpellLike Ability|1+(TL>=6)+(TL>=10)+(TL>=16)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Heroic Skill Boost|1+(TL>=11)+(TL>=17)+(TL>=20)|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Heroic Ability Boost|1+(TL>=8)+(TL>=12)+(TL>=18)|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Heroic Save Boost|1+(TL>=9)+(TL>-15)|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|1+(TL>=14)|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellChoiceLvl|1|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellChoiceLvl|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellChoiceLvl|1|PREPCLEVEL:MIN=16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jack of all Trades ~ Spontaneous Spell ~ 0 Level|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jack of all Trades ~ Spontaneous Spell ~ 1st Level|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jack of all Trades ~ Spontaneous Spell ~ 2nd Level|PREPCLEVEL:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 23,
+    "record_key": "Heroic Path ~ Jack of All Trades"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

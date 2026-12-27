@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Companion ~ Ort",
+    "name": "Companion (Ort)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Ort"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|5|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-8|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGE|max(0,STR/2)"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Trip"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Bludgeoning.Piercing.Slashing,*1,1d6"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "AnimalCompanion"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "6"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "324"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races_monsters.lst",
+    "sha256": "a0dc1beef72fbaa0712b94887794b7986f9af05fdd78ca71a15764626025f988",
+    "line": 10,
+    "record_key": "Companion ~ Ort"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

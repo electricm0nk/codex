@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Philosopher",
+    "name": "Philosopher",
+    "description": "Through exploration of the unseen world, you have reached equilibrium",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Magus"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Enlightened"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=16"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Occult)=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Through exploration of the unseen world, you have reached equilibrium"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.221"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 90,
+    "record_key": "Philosopher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

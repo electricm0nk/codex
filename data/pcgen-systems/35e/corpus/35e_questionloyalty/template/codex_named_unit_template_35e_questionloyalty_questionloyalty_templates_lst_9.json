@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Codex-Named Unit (template_35e_questionloyalty_questionloyalty_templates_lst_9)",
+    "name": "Codex-Named Unit (template_35e_questionloyalty_questionloyalty_templates_lst_9)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "!PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Survival=2"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Knight of St. John of the Hospital,The Teutonic Knights,Brotherhood of the Temple of Solomon"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Radiant Enlightenment|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Radiant Enlightenment|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Radiant Enlightenment|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Radiant Enlightenment|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Cleric"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenOrderPerpetDay-2|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenOrderPerpetDayLV7|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|PerpetualDay|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenOrderPerpetDay"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_templates.lst",
+    "sha256": "98fc0458e43384f83a455bd9dc0461f2dd139edf6b5732a839cc98ffa85f10f2",
+    "line": 9,
+    "record_key": "Codex-Named Unit (template_35e_questionloyalty_questionloyalty_templates_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_questionloyalty:questionloyalty_templates.lst:9"
+  }
+}

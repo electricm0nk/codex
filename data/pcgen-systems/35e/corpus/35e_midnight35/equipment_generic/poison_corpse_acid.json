@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Poison (Corpse acid)",
+    "name": "Poison (Corpse acid)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Poison.Thrown.Splash.Acid"
+      },
+      {
+        "key": "COST",
+        "value": "40"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "147"
+      },
+      {
+        "key": "SPROP",
+        "value": "Contact Comporeal Undead Only. 1d6 damage first round and 1d6 the following round"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_general.lst",
+    "sha256": "a8f0cc24512748f244d07dcc5f1ce40f33f8defbc3f87c1b69228b38b00e9042",
+    "line": 15,
+    "record_key": "Poison (Corpse acid)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

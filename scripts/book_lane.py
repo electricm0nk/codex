@@ -431,6 +431,9 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
                 if fn in by_base and (fn, ln) not in unit_rows and not is_declared(fn, ln, base)
                 and k in MOD_RECORD_KINDS]
     mod_rows, mod_twins = mod_rows_without_twins(corpus, mod_rows)  # fix lane 6 G3 e
+    # more books lane M5 (c): a RACE .MOD row is filed with its target: `monster_mod/` for a monster row
+    mod_rows = [(race_mod_kind(corpus, rel, base, book) if k == "race" else k, base, p, ln)
+                for k, base, p, ln in mod_rows]
     for fn, ln in mod_twins:
         en[book]["not_units"]["exact twin of an earlier row"].append(f"{fn}:{ln}")
     report = {}
@@ -445,15 +448,22 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     mods_elsewhere = sorted(f"{fn}:{ln} {base}" for fn, ln, base in own_mods
                             if (fn, ln) not in merged and (fn, ln) not in unit_rows and (fn, ln) not in as_mod_records
                             and (fn, ln) not in mod_twins)
-    lic, third_lines = license_split(corpus, rel)
-    notice = SR.license_notice(corpus, rel)
+    src = S.licence_source(corpus, rel)  # M2: a listed book with no licence line carries its needing book's
+    lic, third_lines = license_split(corpus, src)
+    notice = SR.license_notice(corpus, src)
     lic = {**lic, **notice, "pi_names": len(pi_names) + len(pi_narrow)}  # R3: no fixed term list
+    if src != rel:
+        lic["licence_from"] = S.book_id(corpus, src)
     perm = permission_lines(corpus, rel)
+    notice_lines = book_notice(corpus, rel, pi_names)  # P4: and the designation, flagged names hidden
     if perm:  # H3: the permission or policy sentence, verbatim (the book is held; it is kept with the run)
         lic["permission_lines"] = perm
     if pi_narrow:  # G3d: a marked name that is a rules word stays inside tokens: an operator reads it
-        lic["pi_rules_words"] = sorted(pi_narrow)
+        # more books lane part 2, P3: a count and the 8-hex hashes (`name_hash`), never the word in clear
+        lic["pi_rules_words_count"] = len(pi_narrow)
+        lic["pi_rules_word_hashes"] = sorted({name_hash(n) for n in pi_narrow})
         lic["pi_review"] = "needed"
+        lic["pi_review_note"] = PI_REVIEW_NOTE.format(n=len(pi_narrow))
     tp_names = third_party_names(third_lines)
     held = held_sources(root)
     held_all = {s for v in held.values() for s in v}
@@ -481,14 +491,16 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
     todo += lane_todo
     if lic["third_party_copyright_lines"]:
         todo.append({"what": f"third-party COPYRIGHT line(s) {lic['third_party_copyright_lines']} (1-based, among the "
-                     "COPYRIGHT: lines): review the units they name before records ship", "where": rel,
-                     "command": f"grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{rel}\""})
+                     "COPYRIGHT: lines): review the units they name before records ship", "where": src,
+                     # P5: the .pcc that supplies the licence (M2: the needing book's, for a listed book)
+                     "command": f"grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{src}\""})
     if pi_narrow:
         todo.append({"what": f"PI review needed: {len(pi_narrow)} marked name(s) are also rules words of the system "
                      "(a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, "
-                     "description and file name of the marked record, never inside tokens: "
-                     + ", ".join(sorted(pi_narrow)), "where": rel,
-                     "command": f"grep -n -w -F -e '{sorted(pi_narrow)[0]}' \"$PCGEN_CORPUS_ROOT/{rel}\""})
+                     "description and file name of the marked record, never inside tokens; by the 8 hex of the "
+                     "SHA-256 of the name (`book_lane.name_hash`): " + ", ".join(sorted({name_hash(n) for n in pi_narrow})),
+                     "where": rel,
+                     "command": f"grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/{os.path.dirname(rel)}\""})
     if notice["pi_review"] == "needed":
         todo.append({"what": f"PI review needed: LICENSE: line(s) {notice['license_lines_claiming_names']} of the .pcc "
                      "claim names of a kind (deities, equipment, feats, spells, ...) that NAMEISPI need not mark",
@@ -565,7 +577,7 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
         "kinds": dict(sorted(kinds.items())), "needs": book_needs, "todo": todo,
         "generated_by": "scripts/book_lane.py",
     }
-    sec15, sec15_sources = S.section_15_parts(corpus, rel)  # G2 (b): and the lines an OGL text file adds
+    sec15, sec15_sources = S.section_15_parts(corpus, src)  # G2 (b): and the lines an OGL text file adds
     sec15_hit = [i for i, line in enumerate(sec15, 1) if SR.redact_text(line, pi_names)[1]]
     if sec15_hit:  # F2: a COPYRIGHT title holds a NAMEISPI name: the folder carries none, so the line is redacted too
         sec15 = [SR.redact_text(line, pi_names)[0] for line in sec15]
@@ -573,13 +585,15 @@ def _run_system(repo: str, book: str, rel: str, corpus: str, sha: str, tool) -> 
         manifest["todo"].append({
             "what": f"operator ruling: Section 15 line(s) {sec15_hit} (1-based, among the COPYRIGHT: lines) hold a name "
                     "the book marks NAMEISPI:YES and are redacted in LICENSE.json; the OGL asks for them verbatim",
-            "where": rel, "command": f"grep -n '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{rel}\""})
+            "where": src, "command": f"grep -n '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{src}\""})
     if pi_names:  # F2: the manifest names units and rows; PCGen paths stay as they are (the check reads them)
         keep = {k: manifest[k] for k in ("schema_version", "id", "pcgen_path", "system", "game_mode", "needs", "files",
                                          "oracle_sha", "generated_by")}  # the book id is the folder name (`35e_undead`)
         manifest = {**SR.redact_manifest(manifest, pi_names), **keep}
     write_json(os.path.join(root, "book.json"), manifest)
-    write_license(root, book, rel, manifest["license"], section_15=sec15, notice=perm or None, sources=sec15_sources)
+    write_license(root, book, rel, manifest["license"], section_15=sec15, notice=notice_lines or None, sources=sec15_sources,
+                  licence_from=None if src == rel else {"book": S.book_id(corpus, src), "pcgen_path": src,
+                                                        "ruling": S.LICENCE_FROM_NEEDING_BOOK_RULING})
     return manifest
 
 
@@ -597,6 +611,25 @@ def mod_rows_without_twins(corpus: str, rows):
         seen.add(key)
         kept.append(row)
     return kept, twins
+
+
+def race_mod_kind(corpus: str, rel: str, name: str, book: str) -> str:
+    """More books lane M5 (c): the kind of the target of a RACE `.MOD` row of another book's record: the first RACE
+    row named `name` (first column or `KEY:`) in the book's loaded files, then `copy_base_files`, is `monster` when the
+    system's race rule makes it one (`book_inventory_producer.is_monster_race_row`); else (or not found) `race`."""
+    rule = INV.race_rule_of(book)
+    files = [(r["path"], r["tag"]) for r in S.loaded_files(corpus, rel)] + copy_base_files(corpus, rel)
+    for path, tag in files:
+        if tag != "RACE" or not os.path.isfile(os.path.join(corpus, path)):
+            continue
+        for line in S.read(corpus, path).splitlines():
+            fields = line.split("\t")
+            head = fields[0].strip()
+            if not head or head.startswith("#") or any(m in head for m in (".MOD", ".COPY", ".FORGET")):
+                continue
+            if head == name or (INV.token_value(fields, "KEY:") or "").strip() == name:
+                return "monster" if INV.is_monster_race_row(fields, True, rule) else "race"
+    return "race"
 
 
 def copy_base_files(corpus: str, rel: str) -> list[tuple[str, str]]:
@@ -1034,11 +1067,13 @@ def system_license_texts(doc: dict) -> dict:
     return doc
 
 
-def write_license(root: str, book: str, rel: str, lic: dict, section_15=None, notice=None, sources=None) -> None:
+def write_license(root: str, book: str, rel: str, lic: dict, section_15=None, notice=None, sources=None,
+                  licence_from=None) -> None:
     """docs/governance/ogl-pi-blacklist.md section 5 shape; `classified_at` kept from an earlier run. `section_15`
     (a system book): the book's COPYRIGHT lines, verbatim, the Section 15 the licence requires to be carried.
     `notice` (H3): the `.pcc`'s permission or policy sentences, verbatim. `sources` (G2 b): where the `section_15`
-    lines come from (`system_lane.section_15_parts`)."""
+    lines come from (`system_lane.section_15_parts`). `licence_from` (M2): `{book, pcgen_path, ruling}` of the book
+    whose licence fields a listed book with no licence line carries (`system_lane.licence_source`)."""
     path = os.path.join(root, "LICENSE.json")
     if os.path.isfile(path):  # kept as written (a reviewed file stays reviewed); only the counts follow the folder
         old = json.load(open(path, encoding="utf-8"))
@@ -1070,13 +1105,19 @@ def write_license(root: str, book: str, rel: str, lic: dict, section_15=None, no
         extra["section_15_sources"] = sources
     if notice is not None:
         extra["notice"] = notice
+    carries = f"the book's .pcc carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)"
+    if licence_from is not None:  # M2: said in plain words
+        extra["licence_from"] = licence_from
+        carries = (f"the book's own .pcc carries no licence line; by {licence_from['ruling']}, it carries the licence "
+                   f"of the book that needs it, {licence_from['book']} ({licence_from['pcgen_path']}), whose .pcc "
+                   f"carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)")
     doc = {**extra,
         "book": book,
         "classified_at": stamp,
         "classified_by_cycle": "book lane (scripts/book_lane.py run)",
         "license_declaration": {
             "open_game_content": f"OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md "
-                                 f"§2.2; the book's .pcc carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)",
+                                 f"§2.2; {carries}",
             "product_identity_source": "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)",
             "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game "
                                      "Content. Records are screened by the generators against the blacklist term list "
@@ -1116,16 +1157,25 @@ def relicense(repo: str, book: str) -> bool:
         rel = None
     corpus = INV.oracle_paths()[0] if rel else None
     if rel and os.path.isfile(os.path.join(corpus, rel)):  # G2 (b): the Section 15 an OGL text file adds
-        sec15, sources = S.section_15_parts(corpus, rel)
+        sec15, sources = S.section_15_parts(corpus, S.licence_source(corpus, rel))  # M2: a listed book's source
         strong, _narrow = SR.split_pi(corpus, rel)
         hit = [i for i, line in enumerate(sec15, 1) if SR.redact_text(line, strong)[1]]
         sec15 = [SR.redact_text(line, strong)[0] for line in sec15]
         if hit and new.get("section_15") != sec15:  # the redacted places are named in book.json, which is not written
             print(f"{book}: Section 15 line(s) {hit} hold a flagged name (redacted)", file=sys.stderr)
         new["section_15"], new["section_15_sources"] = sec15, sources
+        notice = book_notice(corpus, rel, strong)  # P4: the designation of Product Identity, names hidden
+        if notice:
+            new["notice"] = notice
     if new != old:
         write_json(path, new)
     return new != old
+
+
+# More books lane M3: the note a book written by the ruling keeps in book.json (`license.pi_review_note`)
+PI_REVIEW_NOTE = ("operator ruling 2026-12-26: the book is written; its {n} marked name(s) that are also rules words of "
+                  "the system are hidden in their own record only (name, key, description, file name), never inside "
+                  "tokens; pi_review stays needed")
 
 
 # --- holds (H3) ---------------------------------------------------------------------------------------
@@ -1164,13 +1214,65 @@ def permission_line_places(corpus: str, pcc: str) -> list[tuple[int, str]]:
     names the line numbers, never the sentence, which can hold a trademark or a setting name)."""
     out = []
     for n, line in enumerate(S.read(corpus, pcc).splitlines(), 1):
+        by_permission = open_by_permission_line(line)
         for t, v in S.pcc_tags(line):
             # fix lane 5 F7: the artwork exception reads INFOTEXT: and LICENSE: sentences too (no real book changes
             # its hold state: test CopyrightPermission.test_fix5_f7_no_real_book_changes_its_hold_state)
-            if t in ("INFOTEXT", "LICENSE", "COPYRIGHT") and any(PERMISSION.search(s) and not ARTWORK_ONLY.search(s)
-                                                                 for s in re.split(r"(?<=[.!?;])\s+", v)):
+            if t in ("INFOTEXT", "LICENSE", "COPYRIGHT") and any(
+                    PERMISSION.search(s) and not ARTWORK_ONLY.search(s)
+                    and not (by_permission and any(r.search(s) for r in ORDINARY_LICENCE_SENTENCES))
+                    for s in re.split(r"(?<=[.!?;])\s+", v)):
                 out.append((n, f"{t}:{v}"))
     return out
+
+
+# More books lane part 2, P4: a `.pcc` INFOTEXT:/LICENSE: line that designates Product Identity (what is not open,
+# and the notice it asks a user to bear) is carried in LICENSE.json `notice`, from the designation to the end of the
+# line, verbatim, with the book's own flagged names hidden (35e_shadmar, its line 29, the one parked book with one).
+DESIGNATION = re.compile(r"\bdesignation of product identity\b", re.IGNORECASE)
+
+
+def designation_lines(corpus: str, pcc: str) -> list[str]:
+    out = []
+    for line in S.read(corpus, pcc).splitlines():
+        for t, v in S.pcc_tags(line):
+            m = DESIGNATION.search(v) if t in ("INFOTEXT", "LICENSE") else None
+            if m:
+                out.append(v[m.start():].strip())
+    return out
+
+
+def book_notice(corpus: str, pcc: str, names) -> list[str]:
+    """The LICENSE.json `notice` of a book: its permission or policy lines (H3), then its Product Identity
+    designation (P4), each with the flagged names `names` hidden by the marker."""
+    return [SR.redact_text(x, names)[0] for x in permission_lines(corpus, pcc) + designation_lines(corpus, pcc)]
+
+
+# More books lane M1 (operator ruling 2026-12-26): a public statement in a `.pcc` that the book is printed under the
+# open licences 'by permission' of the system's publisher is the ordinary open licence statement, not a private deal.
+# The shape (one real line over the 11 systems, test OpenLicenceByPermission): the sentence names the Open Game
+# License and says the book is done under it "by permission from Wizards of the Coast".
+OPEN_BY_PERMISSION = re.compile(r"\bopen game license\b.*?\bby permission (?:from|of) wizards of the coast\b",
+                                re.IGNORECASE)
+# The ordinary licence sentences that stand beside it in that line; they hold no book only in a line with the
+# by-permission statement (each shape taken from that line): the statement itself, the OGL use sentence, the
+# reservation of the closed portions (`except ... the limited license`), the trademark disclaimer, and the system
+# publisher's trademark notice. A sentence may end in a closing quote of the source (`\W*$`).
+ORDINARY_LICENCE_SENTENCES = (
+    OPEN_BY_PERMISSION,
+    re.compile(r"^open game content may only be used under and in accordance with the terms of the ogl\b",
+               re.IGNORECASE),
+    re.compile(r"^reproduction or use without the written permission of the publisher is expressly forbidden, except "
+               r"for the purpose of review or use consistent with the limited license above\W*$", re.IGNORECASE),
+    re.compile(r"\bis not a challenge to the trademark or copyright concerned\W*$", re.IGNORECASE),
+    re.compile(r"^are registered trademarks of wizards of the coast, and are used with permission\W*$", re.IGNORECASE),
+)
+
+
+def open_by_permission_line(line: str) -> bool:
+    """M1: the `.pcc` line holds the open-licence-by-permission statement in an `INFOTEXT:`, `LICENSE:` or
+    `COPYRIGHT:` field (`OPEN_BY_PERMISSION`)."""
+    return any(t in ("INFOTEXT", "LICENSE", "COPYRIGHT") and OPEN_BY_PERMISSION.search(v) for t, v in S.pcc_tags(line))
 
 
 # System lane modern B5: a sentence of a `COPYRIGHT:` line that speaks of artwork, a cover or a logo (`Included
@@ -1207,8 +1309,8 @@ def hold_rules(corpus: str, pcc: str, repo: str = REPO) -> list[tuple[str, str]]
 
 def own_hold_rules(corpus: str, pcc: str, repo: str = REPO) -> list[tuple[str, str]]:
     """H3: the book's own hold rules (no need read), cached: `ISLICENSED:YES`; `ISOGL:NO` (not open content); under
-    `homebrew`; game mode not the system's (`mode_hold`); `pi_review: needed` (a `LICENSE:` line claims names, or a
-    marked name is a rules word); a permission or policy sentence in `INFOTEXT:`/`LICENSE:`/`COPYRIGHT:`; a line of
+    `homebrew`; game mode not the system's (`mode_hold`); `pi_review: needed` (a `LICENSE:` line claims names; M3,
+    ruling 2026-12-26: a marked name that is a rules word no longer holds); a permission or policy sentence in `INFOTEXT:`/`LICENSE:`/`COPYRIGHT:`; a line of
     the hand list (operator ruling R1: only licence or permission reasons). The `pi` rules are the Product Identity
     ones."""
     key = (os.path.abspath(corpus), pcc, os.path.abspath(repo))
@@ -1231,7 +1333,10 @@ def _own_hold_rules(corpus: str, pcc: str, repo: str) -> list[tuple[str, str]]:
         out.append(("mode", mode))
     notice = SR.license_notice(corpus, pcc)
     _strong, narrow = SR.split_pi(corpus, pcc)
-    if notice["pi_review"] == "needed" or narrow:
+    # More books lane M3 (operator ruling 2026-12-26): a marked name that is also a rules word no longer holds the
+    # book (it is hidden in its own record only; book.json keeps the `pi_review` note); a `LICENSE:` line that claims
+    # names still holds
+    if notice["pi_review"] == "needed":
         part = ([f"LICENSE: line(s) {notice['license_lines_claiming_names']} claim names"]
                 if notice["license_lines_claiming_names"] else [])
         # small systems lane: the count, not the words (the reason goes into the committed status file)
@@ -1428,6 +1533,80 @@ def pi_gate(root: str, corpus: str, pcc: str) -> list[str]:
                     hits.append(f"{rel}: its own marked rules word {w!r} in its name, key, description or file name")
                     break
     return hits
+
+
+def name_hash(name: str) -> str:
+    """P1: 8 hex of the SHA-256 of a name in its `_norm` form (lowercased words, one space): the way a report names a
+    flagged name without printing it."""
+    return hashlib.sha256(_norm(name).strip().encode()).hexdigest()[:8]
+
+
+def own_flag_gate(root: str, corpus: str, pcc: str) -> tuple[list[str], dict[str, int]]:
+    """More books lane part 2, P1 (operator ruling R1, 2026-12-25: a name a book ships unflagged is kept, also when
+    another book flags it): the book gate. The names the book's OWN files (`system_lane.owned_files`) mark
+    `NAMEISPI:YES` must not stand as whole words (with `s`, `es`; `'s` is a break) in a record's name, key or
+    description (`data.name`, `data.key`, `data.description`, `source.record_key`) or in any file or folder name
+    under the folder. A flagged name that is a rules word of the system (ruling M3) is a hit only in the records its
+    own rows make; where it stands in another record it is kept and counted. Returns (hits, {name hash: records}); a
+    hit names the path by the first 12 hex of the SHA-256 of its folder-relative path, the field and the name hash,
+    never the name. Not covered: tokens (`raw_tokens`), `book.json`, `LICENSE.json`, names other books flag."""
+    marks: dict[str, set] = {}
+    for r in S.owned_files(corpus, pcc):
+        for nm, where in SR.file_pi_marks(os.path.join(corpus, r["path"]), r["path"]).items():
+            marks.setdefault(nm, set()).update((a, int(b)) for a, b in where)
+    rw = SR.rules_words(corpus, S.system_of(pcc) or pcc.split("/", 1)[0])
+    narrow = {n: w for n, w in marks.items() if n.lower() in rw or _norm(n).strip() in rw}
+    strong = [n for n in marks if n not in narrow]
+    by_norm = {}
+    for n in marks:
+        by_norm.setdefault(_norm(n).strip(), n)
+    pat = _gate_pattern(strong)
+    npat = {n: _gate_pattern([n]) for n in narrow}
+
+    def ph(rel):
+        return hashlib.sha256(rel.encode()).hexdigest()[:12]
+
+    def found(p, text):
+        if p is None or not isinstance(text, str):
+            return None
+        m = p.search(_norm(text))
+        return m.group(0) if m else None
+
+    def which(word):  # the flagged name a match stands for (a plural ending dropped)
+        for cand in (word, re.sub(r"es$", "", word), re.sub(r"s$", "", word)):
+            if cand in by_norm:
+                return by_norm[cand]
+        return word
+    hits: list[str] = []
+    kept: dict[str, int] = {}
+    for dirpath, dirs, files in os.walk(root):
+        dirs.sort()
+        for f in sorted(files) + [d + "/" for d in dirs]:
+            rel = os.path.relpath(os.path.join(dirpath, f), root)
+            w = found(pat, os.path.basename(rel.rstrip("/")).replace(".json", ""))
+            if w:
+                hits.append(f"{ph(rel)} file name {name_hash(which(w))}")
+    for _kind, p in records(root):
+        rec = json.load(open(p, encoding="utf-8"))
+        rel = os.path.relpath(p, root)
+        data, src = rec.get("data") or {}, rec.get("source") or {}
+        fields = [("name", data.get("name")), ("key", data.get("key")), ("description", data.get("description")),
+                  ("record key", src.get("record_key"))]
+        for field, text in fields:
+            w = found(pat, text)
+            if w:
+                hits.append(f"{ph(rel)} {field} {name_hash(which(w))}")
+        where = (src.get("path") or "", int(src.get("line") or 0))
+        for n, np in npat.items():
+            places = [field for field, text in fields + [("file name", os.path.basename(p)[:-len(".json")])]
+                      if found(np, text)]
+            if not places:
+                continue
+            if where in narrow[n]:
+                hits.append(f"{ph(rel)} {places[0]} {name_hash(n)} (its own marked rules word)")
+            else:
+                kept[name_hash(n)] = kept.get(name_hash(n), 0) + 1
+    return hits, kept
 
 
 def check(repo: str, book: str, after_join: bool = False) -> list[str]:
@@ -1641,6 +1820,9 @@ def main(argv=None) -> int:
     lc = sub.add_parser("license", help="write the true texts into a system book's LICENSE.json (fix lane 5 F5)")
     lc.add_argument("--id", required=True)
     lc.add_argument("--repo", default=REPO)
+    g = sub.add_parser("gate", help="P1: the book's own flagged names in no record name, key, description, file name")
+    g.add_argument("--id", required=True)
+    g.add_argument("--repo", default=REPO)
     c = sub.add_parser("check")
     c.add_argument("--id", required=True)
     c.add_argument("--repo", default=REPO)
@@ -1656,6 +1838,19 @@ def main(argv=None) -> int:
             changed = relicense(os.path.abspath(a.repo), a.id)
             print(f"{a.id}: LICENSE.json {'written' if changed else 'already true'}")
             return 0
+        if a.cmd == "gate":
+            root = S.book_root(os.path.abspath(a.repo), a.id)
+            with open(os.path.join(root, "book.json"), encoding="utf-8") as fh:
+                pcc = json.load(fh)["pcgen_path"]
+            corpus, _ = INV.oracle_paths()
+            hits, kept = own_flag_gate(root, corpus, pcc)
+            for h in hits:
+                print(f"HIT {h}")
+            for h, n in sorted(kept.items()):
+                print(f"kept rules word {h}: {n} record(s)")
+            print(f"{a.id}: gate {len(hits)} hit(s), {sum(kept.values())} kept rules word use(s) "
+                  f"({len(kept)} word(s))")
+            return 1 if hits else 0
         if a.cmd == "done":
             ok, why = done(os.path.abspath(a.repo), a.id)
             print(f"{a.id}: {'done' if ok else 'not done'} ({why})")

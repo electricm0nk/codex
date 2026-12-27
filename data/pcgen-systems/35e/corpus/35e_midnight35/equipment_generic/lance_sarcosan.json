@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Lance (Sarcosan)",
+    "name": "Lance (Sarcosan)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sarcosan Lance"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Lance (Sarcosan)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Standard.Piercing.Metal.Reach.Ranged"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SPROP",
+        "value": "When mounted, may be used one-handed and deals double damage when used from the back of a charging mount, or triple damage if the wielder has the Spirited Change feat."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_weap_melee.lst",
+    "sha256": "93cc25cd85ca0265cc6d17c18f4edc5a9132ea76c560fd0fe51024cc9f16a8d2",
+    "line": 23,
+    "record_key": "Lance (Sarcosan)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

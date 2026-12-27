@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "ADAMANT_WONDROUS",
+    "name": "Adamantine",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ADAMANT_WONDROUS"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.MasterworkQuality.Wondrous"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Adamantine.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "STEEL,MWORKA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD SpecialMaterials"
+      },
+      {
+        "key": "SPROP",
+        "value": "40hp/inch and 20 hardness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_equipmods_35e.lst",
+    "sha256": "1887a15e3e59f67c654cedb0806a070a6bd5ad935227f222179d6df6391a0ecb",
+    "line": 6,
+    "record_key": "ADAMANT_WONDROUS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

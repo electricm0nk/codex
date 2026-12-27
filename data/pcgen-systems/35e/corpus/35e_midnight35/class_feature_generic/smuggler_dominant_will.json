@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Smuggler ~ Dominant Will",
+    "name": "Dominant Will",
+    "description": "Smugglers learn to control their minds so that they can almost convince themselves of their own lies as well as resist magic that would cause them to betray their cause.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smuggler ~ Dominant Will"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Smuggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.SmugglerAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Smugglers learn to control their minds so that they can almost convince themselves of their own lies as well as resist magic that would cause them to betray their cause."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "109"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|(SmugglerLvl/2)*2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 397,
+    "record_key": "Smuggler ~ Dominant Will"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

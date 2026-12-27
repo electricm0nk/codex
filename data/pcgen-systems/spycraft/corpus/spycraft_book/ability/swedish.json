@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Swedish",
+    "name": "Swedish",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.StartingNationality"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Nationality - Swedish"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Swedish"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities.lst",
+    "sha256": "f9ccea73b63fa9f9ea8f0fd1e05d004d59ca191810dd3ea00f42dfa743a961ea",
+    "line": 417,
+    "record_key": "Swedish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

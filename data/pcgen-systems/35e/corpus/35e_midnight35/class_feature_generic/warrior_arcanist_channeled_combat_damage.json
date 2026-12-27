@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Warrior Arcanist ~ Channeled Combat ~ Damage",
+    "name": "Channeled Combat ~ Damage",
+    "description": "The first thing the warrior arcanist learns is how to channel his spell energy points in ways that will aid him in combat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warrior Arcanist ~ Channeled Combat ~ Damage"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_WarriorArcanist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Supernatural.SpecialAttack.WarriorArcanistAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The first thing the warrior arcanist learns is how to channel his spell energy points in ways that will aid him in combat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "110"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Spell Energy Cost|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|DAMAGE|WarriorArcanistLvl/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 410,
+    "record_key": "Warrior Arcanist ~ Channeled Combat ~ Damage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

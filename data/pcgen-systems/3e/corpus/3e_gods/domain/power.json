@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Power",
+    "name": "Power",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 damage to melee strikes."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Power=1|Cause Fear|Power=2|Shatter|Power=3|Prayer|Power=4|Divine Power|Power=5|Circle of Doom|Power=6|Harm|Power=7|Power Word (Stun)|Power=8|Earthquake|Power=9|Implosion"
+      }
+    ],
+    "description": "+1 damage to melee strikes."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 35,
+    "record_key": "Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

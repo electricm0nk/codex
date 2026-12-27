@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Condition ~ Invisible",
+    "name": "Invisible",
+    "description": "An invisible creature is impossible to see without the aid of magic or a special sense. For the purpose of hiding, the creature is heavily obscured. The creature's location can be detected by any n oise it makes or any tracks it leaves. * Attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Condition ~ Invisible"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Condition"
+      },
+      {
+        "key": "DESC",
+        "value": "An invisible creature is impossible to see without the aid of magic or a special sense. For the purpose of hiding, the creature is heavily obscured. The creature's location can be detected by any n oise it makes or any tracks it leaves. * Attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 50,
+    "record_key": "Condition ~ Invisible"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

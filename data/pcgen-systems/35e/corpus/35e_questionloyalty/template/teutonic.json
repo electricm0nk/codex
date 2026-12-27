@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Teutonic",
+    "name": "Teutonic",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "KnighthoodAPG"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_templates.lst",
+    "sha256": "98fc0458e43384f83a455bd9dc0461f2dd139edf6b5732a839cc98ffa85f10f2",
+    "line": 22,
+    "record_key": "Teutonic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

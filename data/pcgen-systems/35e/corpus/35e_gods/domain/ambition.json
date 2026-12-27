@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Ambition",
+    "name": "Ambition",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Intimidate as a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Ambition=1|True Strike|Ambition=2|Obscure Object|Ambition=3|Tongues|Ambition=4|Scrying|Ambition=5|Greater Command|Ambition=6|Planar Ally|Ambition=7|Repulsion|Ambition=8|Demand|Ambition=9|Wish"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 5,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Ambition=5|Command (Greater)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Intimidate as a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Ambition=1|True Strike|Ambition=2|Obscure Object|Ambition=3|Tongues|Ambition=4|Scrying|Ambition=5|Greater Command|Ambition=6|Planar Ally|Ambition=7|Repulsion|Ambition=8|Demand|Ambition=9|Wish"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Ambition=5|Command (Greater)"
+      }
+    ],
+    "description": "You gain Intimidate as a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 10,
+    "record_key": "Ambition"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wizard Midnight ~ Wizardcraft",
+    "name": "Wizardcraft",
+    "description": "The wizard learns to prepare spells ahead of time to be cast later in the day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Midnight ~ Wizardcraft"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_WizardMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ExtraOrdinary.SpecialQuality.WizardAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellPreparation|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The wizard learns to prepare spells ahead of time to be cast later in the day."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Free Spell Book|PREVARGTEQ:WizardMidnightLvl,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellPreparation|WizardMidnightLvl*3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "113"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Spell Prep Max|%1|SpellPreparation"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 429,
+    "record_key": "Wizard Midnight ~ Wizardcraft"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

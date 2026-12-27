@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_undead_undeadequip_lst_6)",
+    "name": "Codex-Named Unit (equipment_35e_undead_undeadequip_lst_6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "3000"
+      },
+      {
+        "key": "WT",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Autopsy)|5|TYPE=Alchemical"
+      },
+      {
+        "key": "SPROP",
+        "value": "Takes over 4 hours to set up and break down."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadequip.lst",
+    "sha256": "69448c212f99009faab320c1469f5c6bdb44b34d2dc3223af587ba88ba607920",
+    "line": 6,
+    "record_key": "Codex-Named Unit (equipment_35e_undead_undeadequip_lst_6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadequip.lst:6"
+  }
+}

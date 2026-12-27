@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Knowledge (Nature)",
+    "name": "Knowledge (Nature)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Knowledge (Nature)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SITUATION",
+        "value": "In the Central Erenland region|In the Endless Ocean region|In the Erethor region|In the Northern Marches region|In the Northlands region|In the Kaladrun Mountains region|In the Icewall Mountains region|In the Pale Ocean region|In the Sea of Pelluria region|In the Southern Erenland region|In the Subterranean Kaladruns region|In the Surface Kaladruns region|In the Caraheen region|In the Aruun region|In the Varadeen region|In the Miraleen region"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Spirits)|SynergyBonus|PRESKILL:1,Knowledge (Nature)=5|TYPE=Synergy.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_skills.lst",
+    "sha256": "8169bbcf2b587af999d3074fbf3e89c5ef49d3a2dbc25e2846cf9849d6568c6c",
+    "line": 56,
+    "record_key": "Knowledge (Nature).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

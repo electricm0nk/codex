@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (domain_35e_[redacted PI]_undeaddomains_lst_8)",
+    "name": "Codex-Named Unit (domain_35e_[redacted PI]_undeaddomains_lst_8)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      },
+      {
+        "key": "DESC",
+        "value": "You may add +2 to any turning check you make, but only to rebuke [redacted PI], not to turn them."
+      }
+    ],
+    "description": "You may add +2 to any turning check you make, but only to rebuke [redacted PI], not to turn them."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeaddomains.lst",
+    "sha256": "16649c3f3b12513af68841b6f7f036019bdf59936747b8a1b61ea3352af7c191",
+    "line": 8,
+    "record_key": "Codex-Named Unit (domain_35e_[redacted PI]_undeaddomains_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens,description,key",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeaddomains.lst:8"
+  }
+}

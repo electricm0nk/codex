@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Diplomacy",
+    "name": "Diplomacy",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Diplomacy",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SITUATION",
+        "value": "Elves|Against a minion of the Shadow|Intelligent Plant Creatures|Elementals|In which verbal persuasion plays a role|When dealing with outsiders|Trading|Smuggling|When dealing with those of the opposite gender|Enemies of [redacted PI]|Orcs|Wild Empathy (Horses)|Wild Empathy (Animals native to cold environments)|Wild Empathy (Magical beasts native to cold environments)|Sarcosans|While interacting with a member of the dark god's forces|When interacting with enemies of the Shadow"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_skills.lst",
+    "sha256": "8169bbcf2b587af999d3074fbf3e89c5ef49d3a2dbc25e2846cf9849d6568c6c",
+    "line": 47,
+    "record_key": "Diplomacy.MOD"
+  },
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

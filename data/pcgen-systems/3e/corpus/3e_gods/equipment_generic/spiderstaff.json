@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Spiderstaff",
+    "name": "Spiderstaff",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Staff"
+      },
+      {
+        "key": "COST",
+        "value": "35000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=10|Spider Climb,11|Web,13"
+      },
+      {
+        "key": "SPROP",
+        "value": "Summon Spiders"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_equip_magic.lst",
+    "sha256": "9734683c27641e35f0537adec9c6b9bc5f5057783e1c9d8a2163c856426f6686",
+    "line": 42,
+    "record_key": "Spiderstaff"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

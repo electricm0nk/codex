@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Cloak (Bull)",
+    "name": "Cloak (Bull)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Cloak of the [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Cape"
+      },
+      {
+        "key": "COST",
+        "value": "16400"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=3|Darkness,13|Silence,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|10|TYPE=Competance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_equip_magic.lst",
+    "sha256": "9734683c27641e35f0537adec9c6b9bc5f5057783e1c9d8a2163c856426f6686",
+    "line": 57,
+    "record_key": "Cloak (Bull)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

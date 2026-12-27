@@ -1,0 +1,231 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_6)",
+    "name": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29-31"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Arcana)=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Intimidate|Knowledge (arcana)|Knowledge (religion)|TYPE=Profession|Ride|Swim"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Leader of the Dead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sanctuary of the Dead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rally Undead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Inspire Undead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Unholy Radiance ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warlord of the Dead ~ [redacted PI]"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "6c9bb922461b6bb1f7a74527cee7c6f2ca98c6eb030bc0a86a2a46294f02c4c3",
+    "line": 6,
+    "record_key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadclasses.lst:6"
+  }
+}

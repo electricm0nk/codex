@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Storm",
+    "name": "Storm",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you may cast the spell control weathe,: The casting time is one hour."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Storm=1|Endure Elements|Storm=2|Resist Elements|Storm=3|Wind Wall|Storm=4|Wither|Storm=5|Lightning Bolt|Storm=6|Wind Walk|Storm=7|Control Weather|Storm=8|Sunburst|Storm=9|Storm of Vengeance"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Storm=2|Resist Energy"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you may cast the spell control weathe,: The casting time is one hour."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Storm=1|Endure Elements|Storm=2|Resist Elements|Storm=3|Wind Wall|Storm=4|Wither|Storm=5|Lightning Bolt|Storm=6|Wind Walk|Storm=7|Control Weather|Storm=8|Sunburst|Storm=9|Storm of Vengeance"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Storm=2|Resist Energy"
+      }
+    ],
+    "description": "Once per day, you may cast the spell control weathe,: The casting time is one hour."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 39,
+    "record_key": "Storm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

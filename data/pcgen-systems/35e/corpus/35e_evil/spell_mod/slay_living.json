@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Slay Living",
+    "name": "Slay Living",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Slay Living",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Death,Disease,Rot=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_35e/evil_spells_35e.lst",
+    "sha256": "ba530a57ba6350983c09df0261a669042abf93013bfd7bff38c3a4bddbf0854a",
+    "line": 105,
+    "record_key": "Slay Living.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

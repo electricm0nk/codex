@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Poison Blood",
+    "name": "Poison Blood",
+    "description": "When cut, the blood in your body becomes toxic to others.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Infernal Pact,Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "When cut, the blood in your body becomes toxic to others."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|DC10/Initial Damage 0/Secondary Effect Death|DC11/Initial Damage 2d12 HP/Secondary Effect 2d12 HP|DC12/Initial Damage 1d3 CON + 1 WIS/Secondary Effect 1d3 CON + 1d3 WIS|DC13/Initial Damage 0/Secondary Effect Unconsciousness|DC14/Initial Damage 1 HP/Secondary Effect 2d6 CHA|DC15/Initial Damage 1 HP/Secondary Effect Ghoul Touch|DC16/Initial Damage 2d12 HP/Secondary Effect 1 CON|DC17/Initial Damage 1d6 STR/Secondary Effect 1d6 STR|DC18/Initial Damage 1d6 CON/Secondary Effect 2d6 HP|DC19/Initial Damage 1d6 DEX/Secondary Effect 1d6 WIS|DC22/Initial Damage 1d6 INT/Secondary Effect 1d4 HP|DC25/Initial Damage 1d6 HP/Secondary Effect 1d6 HP"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_feats.lst",
+    "sha256": "fd9bd603f31c0b5da88b55ec0fe5a8d36e2e62e427ae35503e18cc1ba64c3301",
+    "line": 31,
+    "record_key": "Poison Blood"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Hunter",
+    "name": "Hunter",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "You receive a +3 divine bonus to all Move Silently checks."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hunter=1|Deathwatch|Hunter=2|Silence|Hunter=3|Deeper Darkness|Hunter=4|Status|Hunter=5|Slay Living|Hunter=6|Find the Path|Hunter=7|Summon Monster VII|Hunter=8|Discern Location|Hunter=9|Power Word (Kill)"
+      }
+    ],
+    "description": "You receive a +3 divine bonus to all Move Silently checks."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 27,
+    "record_key": "Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

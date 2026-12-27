@@ -1,0 +1,258 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Underworld Druid of [redacted PI]",
+    "name": "Underworld Druid of [redacted PI]",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+(classlevel(\"APPLIEDAS=NONEPIC\")/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|UDoTh"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 406,
+        "head": "CLASS:Underworld Druid of [redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Track"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,SPELLCASTER.Divine=5"
+          },
+          {
+            "key": "PREDEITY",
+            "value": "1,[redacted PI]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Nature)=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have permenant, primary home in a subterranean cavern or similar realm."
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "CLASS:Underworld Druid of [redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intuit Direction|Knowledge (Nature)|TYPE=Profession|Scry|Spellcraft|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Druid"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DruidWildShape|CL+2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DruidWildShape|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wild Shape"
+          }
+        ]
+      },
+      {
+        "line": 413,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeElementalTimes|1|PREVARGTEQ:DruidWildShape,16"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeElementalTimes|2|PREVARGTEQ:DruidWildShape,18"
+          }
+        ]
+      },
+      {
+        "line": 414,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,14"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,18"
+          }
+        ]
+      },
+      {
+        "line": 415,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,8"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,11"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,15"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,16"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,20"
+          }
+        ]
+      },
+      {
+        "line": 417,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Underworld Denizen"
+          }
+        ]
+      },
+      {
+        "line": 418,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "DOMAIN",
+            "value": "Earth|Fire"
+          },
+          {
+            "key": "SAB",
+            "value": "Blessing of [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 419,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Underworld Forms"
+          }
+        ]
+      },
+      {
+        "line": 420,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Underworld Crusader"
+          }
+        ]
+      },
+      {
+        "line": 421,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Chosen of [redacted PI]"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "dfd00e2f7ee736f97cda8a9bf8b3fb5cb08cabc7a765460c4c5f4b0576946572",
+    "line": 404,
+    "record_key": "Underworld Druid of [redacted PI]"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines,key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

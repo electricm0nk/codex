@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Mace spray",
+    "name": "Mace spray",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Spray"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Ranged.Handgun"
+      },
+      {
+        "key": "COST",
+        "value": "7"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1-2"
+      },
+      {
+        "key": "RANGE",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_firearms.lst",
+    "sha256": "d37503ff7e725b68c2b2d45935f173a8eb9c84c5af133163b1b7507d57497a61",
+    "line": 32,
+    "record_key": "Mace spray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

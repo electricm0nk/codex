@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Faceman Quick Change (additional session)",
+    "name": "Faceman Quick Change (additional session)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.CrossClassAbility"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Faceman Quick Change"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PointmanQuickChange|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities.lst",
+    "sha256": "f9ccea73b63fa9f9ea8f0fd1e05d004d59ca191810dd3ea00f42dfa743a961ea",
+    "line": 322,
+    "record_key": "Faceman Quick Change (additional session)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

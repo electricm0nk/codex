@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Mimic",
+    "name": "Mimic",
+    "description": "You're a natural at impersonating others.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Disguise=1,Perform=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You're a natural at impersonating others."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Perform|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Perform|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Mimic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Perform|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Mimic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Perform|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Mimic)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 189,
+    "record_key": "Mimic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

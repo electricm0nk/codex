@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Magichardened",
+    "name": "Magichardened",
+    "description": "You are even more resistant than your kin to the effects of magic.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf%,Orc (Midnight),Dworg"
+      },
+      {
+        "key": "DESC",
+        "value": "You are even more resistant than your kin to the effects of magic."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialSpellResistance|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "124"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 26,
+    "record_key": "Magichardened"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

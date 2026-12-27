@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Mountainborn ~ Rallying Cry",
+    "name": "Rallying Cry",
+    "description": "Mountainborn survive in an environment where communication between members of a hunting party or warband is the key to avoid being surprised or ambushed by hidden foes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mountainborn ~ Rallying Cry"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Mountainborn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.MountainbornPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Mountainborn survive in an environment where communication between members of a hunting party or warband is the key to avoid being surprised or ambushed by hidden foes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "61"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times per Day|%1/Day.|(TL+1)/5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 455,
+    "record_key": "Mountainborn ~ Rallying Cry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

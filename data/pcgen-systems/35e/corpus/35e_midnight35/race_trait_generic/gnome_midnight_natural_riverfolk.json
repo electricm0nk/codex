@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Gnome Midnight ~ Natural Riverfolk",
+    "name": "Natural Riverfolk",
+    "description": "Life on the river requires you to know when to work and when to play, when to sail and when to swim.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome Midnight ~ Natural Riverfolk"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_GnomeMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.GnomeRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Life on the river requires you to know when to work and when to play, when to sail and when to swim."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Natural Riverfolk"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 169,
+    "record_key": "Gnome Midnight ~ Natural Riverfolk"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wogren Rider ~ Coordinated Attack",
+    "name": "Coordinated Attack",
+    "description": "The combination of attacks from rider and mount makes it very difficult for enemies to avoid either the flashing blade or snapping jaws.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wogren Rider ~ Coordinated Attack"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_WogrenRider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.WogrenRiderAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The combination of attacks from rider and mount makes it very difficult for enemies to avoid either the flashing blade or snapping jaws."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "116"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Combat Bonus|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 436,
+    "record_key": "Wogren Rider ~ Coordinated Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

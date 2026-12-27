@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Poison (Essence of silver)",
+    "name": "Poison (Essence of silver)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "147"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury, DC 15; Initial Damage 1d3 Con, Secondary Damage 1d6 Con."
+      },
+      {
+        "key": "SPROP",
+        "value": "Can damage enemies with silver vulnerability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_general.lst",
+    "sha256": "a8f0cc24512748f244d07dcc5f1ce40f33f8defbc3f87c1b69228b38b00e9042",
+    "line": 16,
+    "record_key": "Poison (Essence of silver)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

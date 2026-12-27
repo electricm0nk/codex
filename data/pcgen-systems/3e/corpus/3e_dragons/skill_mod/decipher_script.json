@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Decipher Script",
+    "name": "Decipher Script",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Decipher Script",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Decipher Script"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsskills.lst",
+    "sha256": "3152b5eebfda04cd9b6b534536d29425467050976018f24e1163787a15499a3d",
+    "line": 21,
+    "record_key": "Decipher Script.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

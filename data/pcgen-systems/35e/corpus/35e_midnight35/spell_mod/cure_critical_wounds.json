@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Cure Critical Wounds",
+    "name": "Cure Critical Wounds",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Cure Critical Wounds",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Channeler=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Lesser Conjuration"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Spellcasting (Lesser Conjuration)],[PREVARGT:UnlimitedSpells,0]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SpellLevelMx,4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_spells.lst",
+    "sha256": "bc4cb14f4f4a815c6d936a723eae39e89016c88d1fc07c6b482304690b6da1ac",
+    "line": 171,
+    "record_key": "Cure Critical Wounds.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

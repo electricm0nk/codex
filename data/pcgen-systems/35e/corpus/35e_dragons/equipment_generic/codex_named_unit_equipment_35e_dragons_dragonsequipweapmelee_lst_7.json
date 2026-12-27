@@ -1,0 +1,133 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_dragons_dragonsequipweapmelee_lst_7)",
+    "name": "Codex-Named Unit (equipment_35e_dragons_dragonsequipweapmelee_lst_7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.Medium"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsequipweapons_35e.lst",
+        "line": 7,
+        "raw_tokens": [
+          {
+            "key": "WIELD",
+            "value": "OneHanded"
+          },
+          {
+            "key": "SIZE",
+            "value": "M"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.Medium"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsequipweapmelee.lst",
+    "sha256": "db9f200cde842be4d38ffd888b8e49b81ae452d165e62890266a4b332920df2d",
+    "line": 7,
+    "record_key": "Codex-Named Unit (equipment_35e_dragons_dragonsequipweapmelee_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens,effective_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_dragons:dragonsequipweapmelee.lst:7"
+  }
+}

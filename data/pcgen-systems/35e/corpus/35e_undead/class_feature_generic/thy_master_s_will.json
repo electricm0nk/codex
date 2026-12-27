@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Thy Master's Will ~ [redacted PI]",
+    "name": "Thy Master's Will",
+    "description": "- %1 Ability",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thy Master's Will ~ [redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ThyMastersWill|0"
+      },
+      {
+        "key": "DESC",
+        "value": "- %1 Ability|ThyMastersWill|PREVARGTEQ:CodexVarc0fd65706a,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ThyMastersWill|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undead_abilities_class.lst",
+    "sha256": "8c41e48245b439671a65ec1bf440f4225f2340fdcb53b9793e71534056bdbc35",
+    "line": 89,
+    "record_key": "Thy Master's Will ~ [redacted PI]"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

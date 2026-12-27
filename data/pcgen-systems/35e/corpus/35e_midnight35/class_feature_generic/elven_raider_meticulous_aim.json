@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elven Raider ~ Meticulous Aim",
+    "name": "Meticulous Aim",
+    "description": "Raiders are expert shots, and given time to aim are able to bring down even the mightiest foes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elven Raider ~ Meticulous Aim"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_ElvenRaider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialAttack.ElvenRaiderAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Raiders are expert shots, and given time to aim are able to bring down even the mightiest foes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "103"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Max Aiming Rounds|ElvenRaiderLvl"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 272,
+    "record_key": "Elven Raider ~ Meticulous Aim"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

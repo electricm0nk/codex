@@ -1197,8 +1197,14 @@ class RulesWordsStayInTokens(unittest.TestCase):
             self.assertNotIn("undead", p.name)
             self.assertNotIn("Undead", json.dumps({k: dom["data"][k] for k in ("name", "key", "description")}))
             self.assertEqual(m["license"]["pi_review"], "needed")
-            self.assertEqual(m["license"]["pi_rules_words"], ["Undead"])
-            self.assertTrue(any("rules words" in t["what"] for t in m["todo"]), m["todo"])
+            # more books lane part 2, P3: book.json gives a count and the 8-hex hashes, never the word in clear
+            self.assertNotIn("pi_rules_words", m["license"])
+            self.assertEqual(m["license"]["pi_rules_words_count"], 1)
+            self.assertEqual(m["license"]["pi_rules_word_hashes"], [hashlib.sha256(b"undead").hexdigest()[:8]])
+            entry = next(t for t in m["todo"] if "rules words" in t["what"])
+            self.assertNotIn("undead", json.dumps(entry).lower())
+            self.assertNotIn("undead", json.dumps(m["license"]).lower())
+            self.assertIn(hashlib.sha256(b"undead").hexdigest()[:8], entry["what"])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1871,6 +1877,229 @@ class CopyrightPermission(unittest.TestCase):
                                 self.assertTrue(any(L.PERMISSION.search(x) and not L.ARTWORK_ONLY.search(x)
                                                     for x in _re.split(r"(?<=[.!?;])\s+", v)), (f, t))
         self.assertGreater(lines, 0)
+
+
+class OpenLicenceByPermission(unittest.TestCase):
+    """More books lane M1 (operator ruling 2026-12-26): a `.pcc` line that states the book is printed under the open
+    licences 'by permission' of the system's publisher is the ordinary open licence statement, not a private deal.
+    In such a line the ordinary licence sentences beside it (the OGL use sentence, the publisher's trademark notice,
+    the trademark disclaimer, the reservation of the closed portions) hold no book. Everything else still holds:
+    another permission sentence, `ISLICENSED:YES`, the same sentences in a line with no by-permission statement."""
+
+    BY = ("INFOTEXT:This printing of Small Book is done under version 1.0a of the Open Game License and the D20 System "
+          "Trademark License version 6.0 and the System Reference Document by permission from Wizards of the Coast. ")
+    ORDINARY = ("Open Game Content may only be used under and in accordance with the terms of the OGL as fully set "
+                "forth in the Legal Appendix. Reproduction or use without the written permission of the publisher is "
+                "expressly forbidden, except for the purpose of review or use consistent with the limited license "
+                "above. The mention of or reference to any company or product in these pages is not a challenge to "
+                "the trademark or copyright concerned. Wizards of the Coast. are Registered Trademarks of Wizards of "
+                "the Coast, and are used with Permission.")
+
+    def reason(self, line, head="CAMPAIGN:B\nGAMEMODE:35e\nISOGL:YES\n"):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m1_"))
+        try:
+            rel = "35e/pub/b/b.pcc"
+            (tmp / "corpus/35e/pub/b").mkdir(parents=True)
+            (tmp / "corpus" / rel).write_text(head + CopyrightPermission.OGL + line + "\nSPELL:b.lst\n")
+            (tmp / "corpus/35e/pub/b/b.lst").write_text("Light\tSCHOOL:Evocation\n")
+            (tmp / "repo").mkdir()
+            S._OWNERS.clear()
+            L._OWN_HOLDS.clear()
+            return L.hold_reason(str(tmp / "corpus"), rel, str(tmp / "repo"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_by_permission_line_with_its_ordinary_sentences_holds_no_book(self):
+        self.assertIsNone(self.reason(self.BY + self.ORDINARY))
+        self.assertIsNone(self.reason(self.BY.rstrip()))
+
+    def test_another_permission_sentence_in_the_same_line_still_holds(self):
+        r = self.reason(self.BY + "Proper names from Small Book are used here with his permission.")
+        self.assertIn("permission or policy sentence in its .pcc (line(s) 5)", r or "")
+
+    def test_the_ordinary_sentences_without_the_by_permission_statement_still_hold(self):
+        r = self.reason("INFOTEXT:" + self.ORDINARY)
+        self.assertIn("permission or policy sentence in its .pcc (line(s) 5)", r or "")
+
+    def test_a_use_policy_sentence_still_holds(self):
+        r = self.reason(self.BY + "This dataset uses trademarks owned by Small House, which are used under its "
+                        "Community Use Policy.")
+        self.assertIn("permission or policy sentence in its .pcc (line(s) 5)", r or "")
+
+    def test_islicensed_still_holds(self):
+        r = self.reason(self.BY + self.ORDINARY, head="CAMPAIGN:B\nGAMEMODE:35e\nISOGL:YES\nISLICENSED:YES\n")
+        self.assertIn("ISLICENSED:YES in its .pcc", r or "")
+
+    @unittest.skipUnless(CORPUS and (Path(CORPUS) / "3e").is_dir(), "needs the pinned PCGen checkout")
+    def test_one_real_line_has_the_by_permission_shape(self):
+        """The shape is narrow: over the 11 systems one `.pcc` line has it (the ruling's book), and that book's own
+        permission rule no longer holds it."""
+        found = []
+        for system in S.SYSTEMS:
+            for dirpath, _d, files in os.walk(Path(CORPUS) / system):
+                for f in files:
+                    if f.endswith(".pcc"):
+                        rel = os.path.relpath(os.path.join(dirpath, f), CORPUS).replace(os.sep, "/")
+                        for n, line in enumerate(S.read(CORPUS, rel).splitlines(), 1):
+                            if L.open_by_permission_line(line):
+                                found.append((rel, n))
+        self.assertEqual(found, [("35e/nitehawk_interactive/shadmar/shadmar.pcc", 29)])
+        self.assertEqual(L.permission_line_places(CORPUS, found[0][0]), [])
+
+
+class LicenceFromTheNeedingBook(unittest.TestCase):
+    """More books lane M2 (operator ruling 2026-12-26): a book with no licence line, on the short list
+    `system_lane.LICENCE_FROM_NEEDING_BOOK`, needed by an open book, is open content under the licence of the book that
+    needs it, and its LICENSE.json takes that book's licence fields and says so. Off the list, or with no open book
+    that needs it, it stays not open."""
+
+    HELPER = "5e/wizards_of_the_coast/universal_rules/_universal_rules.pcc"
+    SRD = "5e/wizards_of_the_coast/srd5/_system_reference_document_5.0.pcc"
+
+    def corpus(self, helper=HELPER, srd_open=True):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m2_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        h = tmp / helper
+        h.parent.mkdir(parents=True)
+        h.write_text("CAMPAIGN:Helper\nKEY:5e - Helper\n#GAMEMODE:5e\nABILITY:ur_abilities.lst\n")
+        (h.parent / "ur_abilities.lst").write_text("Help\tCATEGORY:Special Ability\tDESC:x\n")
+        srd = tmp / self.SRD
+        srd.parent.mkdir(parents=True)
+        inc = os.path.relpath(h, srd.parent).replace(os.sep, "/")
+        srd.write_text("CAMPAIGN:Core\nGAMEMODE:5e\nCOPYRIGHT:Core Copyright 2016, Big House.\n"
+                       f"PCC:{inc}\nSPELL:srd5_spells.lst\n")
+        (srd.parent / "srd5_spells.lst").write_text("Light\tSCHOOL:Evocation\n")
+        if srd_open:
+            (srd.parent / "OGL.txt").write_text("OPEN GAME LICENSE Version 1.0a\n")
+        (tmp / "repo").mkdir()
+        S._OWNERS.clear()
+        L._OWN_HOLDS.clear()
+        return str(tmp), helper
+
+    def test_a_listed_book_needed_by_an_open_book_is_open_under_its_licence(self):
+        c, h = self.corpus()
+        self.assertEqual(S.licence_source(c, h), self.SRD)
+        self.assertTrue(S.is_open(c, h))
+        self.assertIn("5e_system_reference_document_5_0", S.open_basis(c, h))
+        self.assertIsNone(L.hold_reason(c, h, os.path.join(c, "repo")))
+        self.assertIsNone(L.hold_reason(c, self.SRD, os.path.join(c, "repo")))
+
+    def test_a_book_off_the_list_stays_not_open(self):
+        c, h = self.corpus(helper="5e/wizards_of_the_coast/other_rules/_other_rules.pcc")
+        self.assertEqual(S.licence_source(c, h), h)
+        self.assertFalse(S.is_open(c, h))
+        self.assertIn("not open content", L.hold_reason(c, self.SRD, os.path.join(c, "repo")) or "")
+
+    def test_a_listed_book_with_no_open_book_that_needs_it_stays_not_open(self):
+        c, h = self.corpus(srd_open=False)
+        self.assertEqual(S.licence_source(c, h), h)
+        self.assertFalse(S.is_open(c, h))
+
+    def test_the_list_has_one_entry(self):
+        self.assertEqual(sorted(S.LICENCE_FROM_NEEDING_BOOK), [self.HELPER])
+
+    @unittest.skipUnless(CORPUS and (Path(CORPUS) / "5e").is_dir() and shutil.which("book_lane_data"),
+                         "needs the pinned PCGen checkout and book_lane_data on PATH")
+    def test_the_real_helper_is_written_with_the_needing_books_licence(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m2_run_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        S._OWNERS.clear()
+        L._OWN_HOLDS.clear()
+        book = S.book_id(CORPUS, self.HELPER)
+        L.run_system(str(tmp), book, self.HELPER, CORPUS, "0" * 40)
+        lic = json.loads((Path(S.book_root(str(tmp), book)) / "LICENSE.json").read_text())
+        self.assertEqual(lic["section_15"], S.section_15_parts(CORPUS, self.SRD)[0])
+        self.assertEqual(lic["licence_from"]["book"], "5e_system_reference_document_5_0")
+        self.assertEqual(lic["licence_from"]["pcgen_path"], self.SRD)
+        self.assertIn("2026-12-26", lic["licence_from"]["ruling"])
+        self.assertIn("5e_system_reference_document_5_0", lic["license_declaration"]["open_game_content"])
+        m = json.loads((Path(S.book_root(str(tmp), book)) / "book.json").read_text())
+        self.assertEqual(m["license"]["licence_from"], "5e_system_reference_document_5_0")
+        # more books lane part 2, P5: a todo entry on the COPYRIGHT lines names the .pcc that supplies the licence
+        cr = [t for t in m["todo"] if "COPYRIGHT" in t["what"]]
+        self.assertTrue(cr, m["todo"])
+        for t in cr:
+            self.assertIn(self.SRD, t["command"])
+            self.assertNotIn(self.HELPER, t["command"])
+            self.assertEqual(t["where"], self.SRD)
+
+
+class PiReviewBooksComeIn(unittest.TestCase):
+    """More books lane M3 (operator ruling 2026-12-26): a marked name that is also a rules word of the system no longer
+    holds the book; it is hidden in its own record only (name, key, description, file name), and book.json keeps the
+    `pi_review` note. A `LICENSE:` line that claims names still holds (`HoldRules`)."""
+
+    SRD = {"35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc": "CAMPAIGN:Core\nISOGL:YES\nRACE:r.lst\n",
+           "35e/wizards_of_the_coast/rsrd/basics/r.lst": "Zombie\tTYPE:Undead\tSIZE:M\n"}
+    PCC = ("CAMPAIGN:Setting\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nDOMAIN:setting_domains.lst\n"
+           "RACE:setting_races.lst\n")
+    FILES = {"setting_domains.lst": "Undead\tNAMEISPI:YES\tDESC:the Undead domain of the setting\n",
+             "setting_races.lst": "Ghoul Kin\tTYPE:Undead\tSIZE:M\tDESC:a kin\n"}
+
+    def test_a_marked_rules_word_holds_no_book_and_book_json_keeps_the_note(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m3_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        m, root = scratch_run(tmp, "35e/pub/setting/setting.pcc", self.FILES, self.PCC, extra=self.SRD)
+        L._OWN_HOLDS.clear()
+        self.assertIsNone(L.hold_reason(str(tmp / "corpus"), "35e/pub/setting/setting.pcc", str(tmp / "repo")))
+        self.assertEqual(m["license"]["pi_review"], "needed")
+        self.assertIn("2026-12-26", m["license"]["pi_review_note"])
+        self.assertIn("own record only", m["license"]["pi_review_note"])
+        self.assertFalse([e for e in L.check(str(tmp / "repo"), "35e_setting") if e.startswith("held")])
+
+
+class SmallDefectsM5(unittest.TestCase):
+    """More books lane M5. (a) `d20` race rule: a RACE row with `CR:` and no `MONSTERCLASS:`, `FAVCLASS:`, `PC` TYPE
+    segment or `LEVELADJUSTMENT:` is still a race when it is a Humanoid player race that gives a starting feat and a
+    choice of its sub-templates (`RACETYPE:Humanoid`, `STARTFEATS:`, `TEMPLATE:CHOOSE:`); without any of the three it
+    stays a monster. (b) the PCGen data team's conversion line of an OGL text file's Section 15 is an entry though it
+    names no year (or prints it with five digits)."""
+
+    ELF = ["Elf (Reef)", "OUTPUTNAME:Reef Elf", "STARTFEATS:1", "SIZE:M", "RACETYPE:Humanoid",
+           "TEMPLATE:CHOOSE:Coral Elf|Weed Elf", "CR:1/2"]
+
+    def r(self, fields):
+        return INV.refine_kind("race", fields, set(), set(), set(), pc_race_rule=True, race_rule="d20")
+
+    def test_a_humanoid_player_race_with_a_template_choice_is_a_race(self):
+        self.assertEqual(self.r(self.ELF), "race")
+        for drop in ("STARTFEATS:1", "RACETYPE:Humanoid", "TEMPLATE:CHOOSE:Coral Elf|Weed Elf"):
+            self.assertEqual(self.r([f for f in self.ELF if f != drop]), "monster", drop)
+        self.assertEqual(self.r([f if f != "RACETYPE:Humanoid" else "RACETYPE:Construct" for f in self.ELF]),
+                         "monster")
+        self.assertEqual(self.r(self.ELF + ["MONSTERCLASS:Humanoid:1"]), "monster")
+
+    def section_15(self, last):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m5b_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        (tmp / "OGL.txt").write_text("OPEN GAME LICENSE Version 1.0a\n\n15 COPYRIGHT NOTICE\n"
+                                     "Open Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc.\n"
+                                     "Small Book copyright 2002, Ann Bee.\n" + last + "\n\nEnd of License\n")
+        return S.text_section_15(str(tmp / "OGL.txt"))
+
+    def test_c_a_race_mod_row_of_a_monster_is_filed_with_its_target(self):
+        """(c): a RACE `.MOD` row of another book's record is filed in the kind of its target row: `monster_mod/` when
+        the system's race rule makes the target a monster, `race_mod/` otherwise."""
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_m5c_"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        srd = {"35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc": "CAMPAIGN:Core\nISOGL:YES\nRACE:r.lst\n",
+               "35e/wizards_of_the_coast/rsrd/basics/r.lst": "Gnollkin\tMONSTERCLASS:Humanoid:2\tCR:1\n"
+                                                             "Elfkin\tFAVCLASS:Wizard\tSIZE:M\n"}
+        m, root = scratch_run(tmp, "35e/pub/alt/alt.pcc", {
+            "alt_races.lst": "Gnollkin.MOD\tLANGBONUS:Common\nElfkin.MOD\tLANGBONUS:Sylvan\n"},
+            "CAMPAIGN:Alt\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nRACE:alt_races.lst\n", extra=srd)
+        folders = {p.parent.name: json.loads(p.read_text())["data"]["mod_of"] for p in root.rglob("*.json")
+                   if p.parent.name.endswith("_mod")}
+        self.assertEqual(folders["monster_mod"], {"kind": "monster", "key": "Gnollkin", "category": None})
+        self.assertEqual(folders["race_mod"], {"kind": "race", "key": "Elfkin", "category": None})
+
+    def test_b_the_conversion_line_is_an_entry(self):
+        for last in ("PCGen dataset conversion for Small Book, PCGen Data team (Including, but not limited to Ann Bee)",
+                     "PCGen dataset conversion for Small Book Copyright 20078, PCGen Data Team (including Ann Bee)"):
+            got = self.section_15(last)
+            self.assertEqual(len(got), 3, got)
+            self.assertEqual(got[-1], last)
+        self.assertEqual(len(self.section_15("Some other text with no year.")), 2)
 
 
 class ModRowIsNeverAnOrdinaryRecord(unittest.TestCase):
@@ -2554,10 +2783,11 @@ class MarkedRulesWordsReason(unittest.TestCase):
         pcc = next(p for p in S.system_pccs(CORPUS, "spycraft") if S.book_id(CORPUS, p) == "spycraft_book")
         _strong, narrow = SR.split_pi(CORPUS, pcc)
         self.assertTrue(narrow)
-        reason = next(r for k, r in L.hold_rules(CORPUS, pcc) if r.startswith("pi_review needed"))
-        self.assertIn(f"marked rules word(s): {len(narrow)}", reason)
+        # More books lane M3 (operator ruling 2026-12-26): the marked rules words no longer hold the book
+        reasons = [r for _k, r in L.hold_rules(CORPUS, pcc)]
+        self.assertFalse([r for r in reasons if r.startswith("pi_review needed")], reasons)
         for w in narrow:
-            self.assertNotIn(w.lower(), reason.lower())
+            self.assertNotIn(w.lower(), "; ".join(reasons).lower())
 
 
 
@@ -2733,8 +2963,175 @@ class OpenByOglText(unittest.TestCase):
         srd = next(p for p in by.values() if "/srd5/" in p)
         uni = next(p for p in by.values() if "/universal_rules/" in p)
         self.assertTrue(S.is_open(CORPUS, srd))
-        self.assertFalse(S.is_open(CORPUS, uni))
+        # More books lane M2 (operator ruling 2026-12-26): no licence line of its own, open under the SRD book's
+        self.assertIsNone(S._own_open_basis(CORPUS, uni))
+        self.assertFalse(S.has_licence_line(CORPUS, uni))
+        self.assertEqual(S.licence_source(CORPUS, uni), srd)
+        self.assertTrue(S.is_open(CORPUS, uni))
 
+
+class OwnFlagGateP1(unittest.TestCase):
+    """More books lane part 2, P1 (operator ruling R1, 2026-12-25): the book gate. The names the book's OWN files flag
+    `NAMEISPI:YES` do not stand as whole words (also with `s`, `es`, `'s`) in any record name, key, description or
+    file name of the book; a flagged name that is a rules word (ruling M3) is a hit only in the records its own rows
+    make, and is counted (by hash) where it stands elsewhere. A name only another book flags is no hit."""
+
+    PCC = "35e/pub/setting/setting.pcc"
+
+    def _book(self, tmp):
+        srd = {"35e/wizards_of_the_coast/rsrd/basics/_rsrd_basics.pcc": "CAMPAIGN:Core\nISOGL:YES\nRACE:r.lst\n",
+               "35e/wizards_of_the_coast/rsrd/basics/r.lst": "Zombie\tTYPE:Undead\tSIZE:M\n",
+               "35e/other/o/o.pcc": "CAMPAIGN:Other\nISOGL:YES\nSPELL:o.lst\n",
+               "35e/other/o/o.lst": "Korrin Lamp\tNAMEISPI:YES\tSCHOOL:Evocation\n"}
+        return scratch_run(tmp, self.PCC, {
+            "setting_domains.lst": "Undead\tNAMEISPI:YES\tDESC:the domain\n"
+                                   "Vessani Grace\tNAMEISPI:YES\tDESC:a grace\n",
+            "setting_races.lst": "Undead Kin\tTYPE:Undead\tSIZE:M\tDESC:kin\n"
+                                 "Korrin Lamp Bearer\tTYPE:Humanoid\tSIZE:M\tDESC:carries the Korrin Lamp\n"},
+            "CAMPAIGN:Setting\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nDOMAIN:setting_domains.lst\n"
+            "RACE:setting_races.lst\n", extra=srd)
+
+    def test_clean_book_other_books_names_kept_rules_word_counted(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p1a_"))
+        try:
+            m, root = self._book(tmp)
+            self.assertIn("Korrin", json.dumps([json.loads(p.read_text()) for p in root.rglob("*.json")]))
+            hits, kept = L.own_flag_gate(str(root), str(tmp / "corpus"), self.PCC)
+            self.assertEqual(hits, [])
+            h = hashlib.sha256(b"undead").hexdigest()[:8]
+            self.assertEqual(kept, {h: 1})
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_planted_own_names_hit_and_print_no_name(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p1b_"))
+        try:
+            m, root = self._book(tmp)
+            corpus = str(tmp / "corpus")
+            kin = next(p for p in root.rglob("undead_kin*.json"))
+            planted = kin.with_name("vessani_graces.json")
+            shutil.copy(kin, planted)
+            hits, _k = L.own_flag_gate(str(root), corpus, self.PCC)
+            self.assertEqual(len(hits), 1, hits)
+            planted.unlink()
+            rec = json.loads(kin.read_text())
+            rec["data"]["description"] = "the Vessani Grace's kin"
+            kin.write_text(json.dumps(rec))
+            hits, _k = L.own_flag_gate(str(root), corpus, self.PCC)
+            self.assertEqual(len(hits), 1, hits)
+            self.assertNotIn("essani", " ".join(hits))
+            self.assertIn(hashlib.sha256(b"vessani grace").hexdigest()[:8], hits[0])
+            rec["data"]["description"] = "kin"
+            rec["data"]["raw_tokens"] = [{"key": "DESC", "value": "Vessani Grace"}]  # tokens: not the gate's fields
+            kin.write_text(json.dumps(rec))
+            self.assertEqual(L.own_flag_gate(str(root), corpus, self.PCC)[0], [])
+            dom = next(p for p in root.rglob("*.json") if json.loads(p.read_text()).get("source", {}).get("line") == 1
+                       and "domains" in json.loads(p.read_text())["source"].get("path", ""))
+            rec = json.loads(dom.read_text())
+            rec["data"]["name"] = "Undead"  # a rules word in the record its own row makes
+            dom.write_text(json.dumps(rec))
+            hits, _k = L.own_flag_gate(str(root), corpus, self.PCC)
+            self.assertEqual(len(hits), 1, hits)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_command_exits_1_on_a_hit(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p1c_"))
+        try:
+            m, root = self._book(tmp)
+            env = {**os.environ, "PCGEN_CORPUS_ROOT": str(tmp / "corpus")}
+            cmd = [sys.executable, str(REPO / "scripts/book_lane.py"), "gate", "--id", m["id"], "--repo", str(tmp / "repo")]
+            r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("0 hit", r.stdout)
+            kin = next(p for p in root.rglob("undead_kin*.json"))
+            shutil.copy(kin, kin.with_name("vessani_grace.json"))
+            r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertNotIn("essani", r.stdout + r.stderr)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class ShadmarFixesP4(unittest.TestCase):
+    """More books lane part 2, P4: (a) a data file that is not UTF-8 whose only high bytes are the Mac Roman dashes
+    and quotes (0xD0-0xD5) and none of the Windows-1252 range 0x80-0x9F is read as Mac Roman (an apostrophe is
+    `\u2019`, not `\u00d5`); a Windows-1252 file is read as before. (b) A `.pcc` INFOTEXT:/LICENSE: line with a
+    Designation of Product Identity is carried in LICENSE.json `notice`, from the designation to the end of the
+    line, verbatim, the book's own flagged names hidden by the marker."""
+
+    def test_mac_roman_quotes_are_read_as_quotes(self):
+        raw = b"Adventurer\xd5s Handbook Copyright 2005 (\xd2Wizards\xd3) \xd0 x"
+        self.assertEqual(S.decode(raw), "Adventurer\u2019s Handbook Copyright 2005 (\u201cWizards\u201d) \u2013 x")
+        self.assertEqual(S.decode("caf\u00e9 \u2013 \u2019".encode("cp1252")), "caf\u00e9 \u2013 \u2019")
+        self.assertEqual(S.decode("\u00d5ld".encode("cp1252") + b" \xe9"), "\u00d5ld \u00e9")
+
+    def test_section_15_of_a_mac_roman_text_file(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p4a_"))
+        try:
+            p = tmp / "OGL.txt"
+            p.write_bytes(b"15 COPYRIGHT NOTICE\nOpen Game License v 1.0 Copyright 2000, Wizards of the Coast, Inc.\n\n"
+                          b"Adventurer\xd5s Handbook Copyright 2005-2009, Some Games\n")
+            self.assertEqual(S.text_section_15(str(p))[1], "Adventurer\u2019s Handbook Copyright 2005-2009, Some Games")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_designation_is_carried_as_the_notice(self):
+        tmp = Path(tempfile.mkdtemp(prefix="system_lane_p4b_"))
+        try:
+            pcc = ("CAMPAIGN:Lab\nISOGL:YES\nCOPYRIGHT:Open Game License v 1.0a\nSPELL:lab_spells.lst\n"
+                   "INFOTEXT:This printing is done under the OGL. Designation of Product Identity: the names of the "
+                   "Vessani Grace line. The above Product Identity is not Open Game Content. Any use must bear a "
+                   "legal notice.\n")
+            m, root = scratch_run(tmp, "35e/pub/lab/lab.pcc", {
+                "lab_spells.lst": "Vessani Grace\tNAMEISPI:YES\tSCHOOL:Evocation\tDESC:grace.\n"
+                                  "Light\tSCHOOL:Evocation\tDESC:light.\n"}, pcc)
+            lic = json.loads((root / "LICENSE.json").read_text())
+            self.assertEqual(lic["notice"], ["Designation of Product Identity: the names of the [redacted PI] line. "
+                                             "The above Product Identity is not Open Game Content. Any use must bear "
+                                             "a legal notice."])
+            old = os.environ.get("PCGEN_CORPUS_ROOT")
+            os.environ["PCGEN_CORPUS_ROOT"] = str(tmp / "corpus")
+            try:
+                del lic["notice"]
+                (root / "LICENSE.json").write_text(json.dumps(lic))
+                self.assertTrue(L.relicense(str(tmp / "repo"), m["id"]))
+                self.assertIn("notice", json.loads((root / "LICENSE.json").read_text()))
+            finally:
+                if old is None:
+                    os.environ.pop("PCGEN_CORPUS_ROOT", None)
+                else:
+                    os.environ["PCGEN_CORPUS_ROOT"] = old
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class StatusLeftOutReason(unittest.TestCase):
+    """More books lane part 2, P6: a book of `docs/stc/system-lanes/more-books-left-out.tsv` (columns `book`,
+    `reason`) shows its reason in the status table's `left out` column, is no work-list line, and is counted in the
+    totals; every other row shows `-`."""
+
+    def test_the_reason_is_in_the_row(self):
+        tmp = scratch_system(Path(tempfile.mkdtemp(prefix="system_lane_p6_")))
+        repo = tmp / "repo"
+        try:
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            f = repo / ST.LEFT_OUT_FILE
+            f.parent.mkdir(parents=True)
+            f.write_text(
+                "book\treason\tguard hash\n35e_supplement\tname guard hits: waits for a ruling\tabcd1234\n"
+                "35e_supplement\tname guard hits: waits for a ruling\tbcde2345\n")
+            rows = ST.rows(str(tmp), str(repo), "35e", check_fn=lambda r, b: [])
+            by = {r["id"]: r for r in rows}
+            self.assertEqual(by["35e_supplement"]["left_out"], "name guard hits: waits for a ruling")
+            self.assertEqual(by["35e_srd_basics"]["left_out"], "-")
+            self.assertNotIn("35e_supplement\t35e/pub_one_press/supplement_book/pop_supplement_35e.pcc",
+                             ST.todo_lines(rows))
+            self.assertIn("left out 1", ST.totals(rows))
+            self.assertIn("| name guard hits: waits for a ruling |", ST.render("35e", rows))
+            self.assertIn("left out", ST.HEADER)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,180 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Wyrm Spawn",
+    "name": "Wyrm Spawn",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42-44"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|0|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 73,
+        "head": "CLASS:Wyrm Spawn",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Draconic Blood ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Resist Elements ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Scent ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Flight ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immune to dragon fear ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Innate Magic ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Draconic Hide ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Longevity ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Polymorph ~ Wyrm Spawn"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Wyrm Spawn"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsclasses.lst",
+    "sha256": "5cb295ec8536b4ba9a0beba3ce61026f8d082af2d4c553c374981462f82868a1",
+    "line": 71,
+    "record_key": "Wyrm Spawn"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

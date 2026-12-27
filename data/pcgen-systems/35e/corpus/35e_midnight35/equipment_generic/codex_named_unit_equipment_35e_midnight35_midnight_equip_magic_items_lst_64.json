@@ -1,0 +1,115 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_64)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_64)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Urutuk Hatchet"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.Enhancement.Magic.Axe.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KorgsHatchetLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KorgsHatchetLvlMx|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "EQMOD",
+        "value": "DANCE|PREVARGTEQ:KorgsHatchetLvl,6"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "313"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KorgsHatchetLvl|1+(TL>=3)+(TL>=6)+(TL>=9)+(TL>=12)+(TL>=15)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KorgsHatchetLvlMx|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|(KorgsHatchetLvl>=3)+(KorgsHatchetLvl>=5)+max(KorgsHatchetLvl-KorgsHatchetLvlMx,0)|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "[redacted PI] is incredibly resilient, gaining hardness 15."
+      },
+      {
+        "key": "SPROP",
+        "value": "The weapon ignores up to %1 points of hardness when striking objects.|5*(1+(KorgsHatchetLvl>=4))|PREVARGTEQ:KorgsHatchetLvl,2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 64,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_64)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:64"
+  }
+}

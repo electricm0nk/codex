@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Leadership",
+    "name": "Leadership",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the cleric can grant a +1 competence bonus to all attacks, skill checks, and saves made by his allies. This ability lasts a number of rounds equal to his cleric level and affects all allies within 60 ft. of him."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Leadership=1|Remove Fear|Leadership=2|Enthrall|Leadership=3|Suggestion|Leadership=4|Emotion|Leadership=5|Dominate Person|Leadership=6|Mass Suggestion|Leadership=7|Demand|Leadership=8|Mass Charm|Leadership=9|Dominate Monster"
+      }
+    ],
+    "description": "Once per day, the cleric can grant a +1 competence bonus to all attacks, skill checks, and saves made by his allies. This ability lasts a number of rounds equal to his cleric level and affects all allies within 60 ft. of him."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 31,
+    "record_key": "Leadership"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

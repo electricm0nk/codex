@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Rifle (.30-30 Lever Action)",
+    "name": "Rifle (.30-30 Lever Action)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "30-30 Lever Action Rifle"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Ranged.Piercing.Firearm.Rifle"
+      },
+      {
+        "key": "COST",
+        "value": "27"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8+2"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.114"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_firearms.lst",
+    "sha256": "d37503ff7e725b68c2b2d45935f173a8eb9c84c5af133163b1b7507d57497a61",
+    "line": 48,
+    "record_key": "Rifle (.30-30 Lever Action)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

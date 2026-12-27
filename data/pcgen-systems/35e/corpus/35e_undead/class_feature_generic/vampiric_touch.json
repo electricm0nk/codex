@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Vampiric Touch ~ [redacted PI]",
+    "name": "Vampiric Touch",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vampiric Touch ~ [redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "VampiricTouch|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day|VampiricTouch"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undead_abilities_class.lst",
+    "sha256": "8c41e48245b439671a65ec1bf440f4225f2340fdcb53b9793e71534056bdbc35",
+    "line": 109,
+    "record_key": "Vampiric Touch ~ [redacted PI]"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

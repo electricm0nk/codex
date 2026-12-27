@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Giantblooded ~ Rock Throwing",
+    "name": "Rock Throwing",
+    "description": "Part of the giantblooded's heritage is his capability to become a living siege engine, throwing rocks that lesser men would be hard put to even lift.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Giantblooded ~ Rock Throwing"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Giantblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.GiantBloodedPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Part of the giantblooded's heritage is his capability to become a living siege engine, throwing rocks that lesser men would be hard put to even lift."
+      },
+      {
+        "key": "BONUS",
+        "value": "RANGEADD|THROWN|30+((TL>=6)*30)+((TL>=13)*30)+((TL>=19)*30)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Rock Throw|DAMAGESIZE|(TL>=9)+(TL>=16)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "58"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Rock Throw,Weapon.Natural.Ranged.Bludgeoning.Thrown,*1,1d10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 145,
+    "record_key": "Giantblooded ~ Rock Throwing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

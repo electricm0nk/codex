@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Charismatic Channeler ~ Force of Personality ~ Inspire Confidence",
+    "name": "Force of Personality ~ Inspire Confidence",
+    "description": "The channeler can use his strong sense of self to help others resist assaults on their minds. Times per Day=%1/day Ability Type=Mind-Affecting",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charismatic Channeler ~ Force of Personality ~ Inspire Confidence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.ForceOfPersonality.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The channeler can use his strong sense of self to help others resist assaults on their minds."
+      },
+      {
+        "key": "DESC",
+        "value": "Times per Day=%1/day|ForceOfPersonalityTimes"
+      },
+      {
+        "key": "DESC",
+        "value": "Ability Type=Mind-Affecting"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "80"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|ALL|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 54,
+    "record_key": "Charismatic Channeler ~ Force of Personality ~ Inspire Confidence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

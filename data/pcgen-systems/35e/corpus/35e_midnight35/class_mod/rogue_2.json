@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Rogue",
+    "name": "Rogue",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Rogue",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "STARTSKILLPTS",
+        "value": "8"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Intimidate|Jump|Knowledge (Shadow)|Listen|Move Silently|Open Lock|TYPE=Perform|TYPE=Profession|Search|Sense Motive|Sleight of Hand|Speak Language"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "c0a7503fc0de64383f383704625ac45a179e85de8b8b7b37d8c2224e0364199c",
+    "line": 143,
+    "record_key": "CLASS:Rogue.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

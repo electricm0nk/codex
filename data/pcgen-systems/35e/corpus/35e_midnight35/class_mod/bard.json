@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bard",
+    "name": "Bard",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Bard",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "c0a7503fc0de64383f383704625ac45a179e85de8b8b7b37d8c2224e0364199c",
+    "line": 16,
+    "record_key": "CLASS:Bard.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

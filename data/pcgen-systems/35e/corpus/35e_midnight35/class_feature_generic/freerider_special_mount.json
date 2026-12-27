@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Freerider ~ Special Mount",
+    "name": "Special Mount",
+    "description": "The light warhorses granted to Sarcosan knights as mounts are the fastest and strongest of their species.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Freerider ~ Special Mount"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Freerider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.FreeriderAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FreeRiderSpecialMountLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The light warhorses granted to Sarcosan knights as mounts are the fastest and strongest of their species."
+      },
+      {
+        "key": "BONUS",
+        "value": "FOLLOWERS|Special Mount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FreeRiderSpecialMountLvl|(FreeriderLvl-1)/3+1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Special Mount|Companion ~ Horse (Warhorse Light)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "104"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 281,
+    "record_key": "Freerider ~ Special Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

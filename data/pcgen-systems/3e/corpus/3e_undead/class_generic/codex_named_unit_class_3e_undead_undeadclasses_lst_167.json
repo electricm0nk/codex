@@ -1,0 +1,203 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (class_3e_undead_undeadclasses_lst_167)",
+    "name": "Codex-Named Unit (class_3e_undead_undeadclasses_lst_167)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49-50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|0*classlevel(\"APPLIEDAS=NONEPIC\")"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 169,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,LE,TN,NE,CN,CE"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Special (see text)"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Decipher Script|Disguise|Gather Information|Intimidate|Listen|Read Lips|Search|Sense Motive|Spellcraft|Spot"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CodexVarc0fd65706a|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EmpLink|10"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CodexVarc0fd65706a|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EmpLink|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Empathic Link ~ [redacted PI]|Thy Master's Will ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Strengthened Resolve ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Corruptive Influence ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EmpLink|15"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ThyMastersWill|1"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ThyMastersWill|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ThyMastersWill|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "524567e10591d845d0be150676aad29dd2b4e3f64a056307e0b946e6c910ecf2",
+    "line": 167,
+    "record_key": "Codex-Named Unit (class_3e_undead_undeadclasses_lst_167)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeadclasses.lst:167"
+  }
+}

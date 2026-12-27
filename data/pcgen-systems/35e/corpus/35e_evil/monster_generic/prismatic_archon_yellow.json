@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Prismatic Archon (Yellow)",
+    "name": "Prismatic Archon (Yellow)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,60"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Prismatic Burst,Weapon.Natural.Melee.Piercing,1,4d8"
+      },
+      {
+        "key": "SAB",
+        "value": "Celestial Qualities"
+      },
+      {
+        "key": "SAB",
+        "value": "Aura of Menace"
+      },
+      {
+        "key": "SAB",
+        "value": "Magic Circle Against Evil"
+      },
+      {
+        "key": "SAB",
+        "value": "Petrification"
+      },
+      {
+        "key": "SAB",
+        "value": "Electricity Immunity"
+      },
+      {
+        "key": "SAB",
+        "value": "Teleport"
+      },
+      {
+        "key": "SAB",
+        "value": "Tongues"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 Save Vs. Poisons"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell-Like Abilities"
+      },
+      {
+        "key": "SAB",
+        "value": "Electrical Damage Special"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_races.lst",
+    "sha256": "72863335da933b5bb67daa4f913e3261dfb9f8486037617c9e9d9232736e6487",
+    "line": 7,
+    "record_key": "Prismatic Archon (Yellow)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elven Raider",
+    "name": "Elven Raider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElvenRaiderLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElvenRaiderLvl|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 154,
+        "head": "CLASS:Elven Raider",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Weapon Focus (Longbow),Weapon Focus (Longbow (Icewood))"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Point Blank Shot,Rapid Shot"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Hide=8,Move Silently=8,Survival=8"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BAB,5"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "CLASS:Elven Raider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Heal|Hide|Intimidate|Jump|Listen|Move Silently|TYPE=Profession|Ride|Search|Speak Language|Spot|Survival|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "CLASS:Elven Raider",
+        "raw_tokens": [
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Elven Raider|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Ranged Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Meticulous Aim"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Intimidating Shot"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Leaf Reader"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Disarming Shot"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Elven Raider ~ Close Combat Archery"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 152,
+    "record_key": "Elven Raider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Nature",
+    "name": "Nature",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.128"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain nature sense and woodland stride as the druid abilities of the same names. Knowledge (Nature) and Wilderness Lore are class skills."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Nature=1|Pass without Trace|Nature=2|Speak with Animals|Nature=3|Plant Growth|Nature=4|Treant Shape|Nature=5|Commune with Nature|Nature=6|Cleanse|Nature=7|Control Weather|Nature=8|Control Plants|Nature=9|Control Nature"
+      }
+    ],
+    "description": "Gain nature sense and woodland stride as the druid abilities of the same names. Knowledge (Nature) and Wilderness Lore are class skills."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 32,
+    "record_key": "Nature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

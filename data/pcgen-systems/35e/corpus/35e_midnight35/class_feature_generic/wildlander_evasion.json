@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wildlander ~ Evasion",
+    "name": "Evasion",
+    "description": "The wildlander can avoid even magical and unusual attacks with great agility.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildlander ~ Evasion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Wildlander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeatures.Wildlander.WildlanderTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Wildlander ~ Instinctive Response,Woodland Stride"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvasionUsable|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedEvasionUsable|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The wildlander can avoid even magical and unusual attacks with great agility."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvasionUsable,ImprovedEvasionUsable|1|TYPE=Prerequisite|PREEQUIP:1,TYPE=Medium,TYPE=Heavy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 110,
+    "record_key": "Wildlander ~ Evasion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

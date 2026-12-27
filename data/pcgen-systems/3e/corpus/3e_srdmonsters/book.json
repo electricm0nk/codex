@@ -112,13 +112,13 @@
     },
     "monster": {
       "excluded": {},
-      "held": 456,
-      "pcgen": 456
+      "held": 455,
+      "pcgen": 455
     },
     "race": {
       "excluded": {},
-      "held": 19,
-      "pcgen": 19
+      "held": 20,
+      "pcgen": 20
     },
     "template": {
       "excluded": {},

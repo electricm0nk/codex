@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Point Blank Shot",
+    "name": "Point Blank Shot",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Point Blank Shot",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Hunter"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_feats_35e.lst",
+    "sha256": "97399e3cd43c6f523c4a4b8ca6466262c0d6be17da83dbdbfe7ea3eb8454523e",
+    "line": 12,
+    "record_key": "CATEGORY=FEAT|Point Blank Shot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

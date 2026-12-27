@@ -1,0 +1,326 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Soldier",
+    "name": "Soldier",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(floor((CL*3)/5))-(floor(CL/5))|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|CL-(CL>=4)-(CL>=8)-(CL>=13)-(CL>=18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(((classlevel(\"APPLIEDAS=NONEPIC\")+3)*2)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|CL/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Sol"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 127,
+        "head": "CLASS:Soldier",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Demolitions|Driver|First Aid|Intimidate|Jump|TYPE=Profession|TYPE=Sport|Spot|Survival|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Armor Use ~ Soldier"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Portable Cover ~ Soldier"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|One in a Million ~ Soldier"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Hurled)|Weapon Group Proficiency (Melee)|Weapon Group Proficiency (Rifle)|Weapon Group Proficiency (Tactical)"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "1/-"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArmorUse|CL/4"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PortableCover|4"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "DR|-|1"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Solder Class Ability|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "DR|-|1"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PortableCover|-2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_classes.lst",
+    "sha256": "72c38e44c9eb2c850d2c8dd02dfccf1ad6f880a15c2deb6b7a4a56f9e3c000d7",
+    "line": 125,
+    "record_key": "Soldier"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

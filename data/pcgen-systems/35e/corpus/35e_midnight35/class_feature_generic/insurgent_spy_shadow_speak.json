@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Insurgent Spy ~ Shadow Speak",
+    "name": "Shadow Speak",
+    "description": "Through her contact with minions of the Shadow, the character learns jargon, names, speech patterns, and other verbal cues that allow her to more effectively communicate with those characters.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insurgent Spy ~ Shadow Speak"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_InsurgentSpy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.InsurgentSpyAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Through her contact with minions of the Shadow, the character learns jargon, names, speech patterns, and other verbal cues that allow her to more effectively communicate with those characters."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Against a minion of the Shadow,Diplomacy=Against a minion of the Shadow,Intimidate=Against a minion of the Shadow,Sense Motive=Against a minion of the Shadow|InsurgentSpyLvl/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "107"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 bonus to Bluff, Diplomacy, Intimidate, or Sense Motive check against a minion of the Shadow|InsurgentSpyLvl/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 391,
+    "record_key": "Insurgent Spy ~ Shadow Speak"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Combat Sense ~ Knight Commander",
+    "name": "Combat Sense",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Sense ~ Knight Commander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatSenseVar|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1|CombatSenseVar"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatSenseVar|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatSenseVar|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_abilities.lst",
+    "sha256": "ce9d08a2c45667a70fbc4ad7768edb3fc56d0fcf8971fca294234ea44a96e36e",
+    "line": 77,
+    "record_key": "Combat Sense ~ Knight Commander"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

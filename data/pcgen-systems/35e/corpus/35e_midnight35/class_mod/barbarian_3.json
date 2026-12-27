@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Barbarian",
+    "name": "Barbarian",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Barbarian",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SPELLSTAT",
+        "value": "OTHER"
+      },
+      {
+        "key": "BONUSSPELLSTAT",
+        "value": "NONE"
+      },
+      {
+        "key": "SPELLBOOK",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Barbarian|TL"
+      },
+      {
+        "key": "SPELLLIST",
+        "value": "1|Channeler"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 11,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|.CLEAR.Barbarian ~ Illiteracy"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "c0a7503fc0de64383f383704625ac45a179e85de8b8b7b37d8c2224e0364199c",
+    "line": 9,
+    "record_key": "CLASS:Barbarian.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

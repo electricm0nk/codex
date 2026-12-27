@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Companion ~ Eel (River)",
+    "name": "Companion (Eel (River))",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Eel (River)"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,60"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|7|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|3|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-8|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGE|max(0,STR/2)"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,1d8"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:7"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "AnimalCompanion"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "11,18"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "325"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races_monsters.lst",
+    "sha256": "a0dc1beef72fbaa0712b94887794b7986f9af05fdd78ca71a15764626025f988",
+    "line": 12,
+    "record_key": "Companion ~ Eel (River)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

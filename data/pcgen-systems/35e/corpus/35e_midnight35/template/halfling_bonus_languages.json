@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Halfling Bonus Languages",
+    "name": "Halfling Bonus Languages",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Black Tongue,TYPE=Colonial,TYPE=Courtier,TYPE=Danisil,TYPE=Erenlander,TYPE=Halfling,TYPE=Orcish,TYPE=TradersTongue"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal.Languages"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates_races.lst",
+    "sha256": "3fdedb19afdfc7bb03106ed8b1cb856d084987ab1ee0877d1ecbe4f3a6296fbf",
+    "line": 41,
+    "record_key": "Halfling Bonus Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

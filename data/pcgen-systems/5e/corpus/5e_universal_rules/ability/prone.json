@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Condition ~ Prone",
+    "name": "Prone",
+    "description": "A prone creature's only movement option is to crawl, unless it stands up and thereby ends the condition. * The creature has disadvantage on attack rolls. * An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Condition ~ Prone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Condition"
+      },
+      {
+        "key": "DESC",
+        "value": "A prone creature's only movement option is to crawl, unless it stands up and thereby ends the condition. * The creature has disadvantage on attack rolls. * An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 54,
+    "record_key": "Condition ~ Prone"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

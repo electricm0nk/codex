@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Shadow Walker ~ Shadow Jump",
+    "name": "Shadow Jump",
+    "description": "A shadow walker can become one with the shadows, stepping into and traveling through them as if they were rivers of darkness.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Walker ~ Shadow Jump"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_ShadowWalker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.ShadowWalkerAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A shadow walker can become one with the shadows, stepping into and traveling through them as if they were rivers of darkness."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "71"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Max Distance|%1 ft.|(TL/4)*10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 548,
+    "record_key": "Shadow Walker ~ Shadow Jump"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

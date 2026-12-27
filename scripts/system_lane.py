@@ -136,11 +136,25 @@ def snake(text: str) -> str:
 READ_AS_CP1252: set[str] = set()
 
 
+# More books lane part 2, P4: a file whose only high bytes are the Mac Roman dashes and quotes (0xD0-0xD5: en and em
+# dash, the double and single quotes) and none of the Windows-1252 range 0x80-0x9F is Mac Roman (6 OGL text files of
+# the 11 systems at the pin, among them 35e_shadmar's: `Adventurer\xd5s` is an apostrophe, not `\u00d5`).
+MAC_ROMAN_PUNCT = frozenset(range(0xD0, 0xD6))
+
+
+def is_mac_roman(raw: bytes) -> bool:
+    high = {b for b in raw if b > 0x7F}
+    return bool(high) and high <= MAC_ROMAN_PUNCT
+
+
 def decode(raw: bytes, path: str | None = None) -> str:
-    """UTF-8; else Windows-1252 (a byte it leaves undefined becomes U+FFFD), noting the file in `READ_AS_CP1252`."""
+    """UTF-8; else Mac Roman when its only high bytes are Mac Roman punctuation (`is_mac_roman`, P4); else
+    Windows-1252 (a byte it leaves undefined becomes U+FFFD), noting the file in `READ_AS_CP1252`."""
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError:
+        if is_mac_roman(raw):
+            return raw.decode("mac_roman")
         if path:
             READ_AS_CP1252.add(os.path.abspath(path))
         return raw.decode("cp1252", errors="replace")
@@ -337,9 +351,50 @@ def ogl_text_files(corpus: str, pcc: str) -> list[str]:
     return out
 
 
+# More books lane M2 (operator ruling 2026-12-26): the PCGen data team wrote the 5e universal rules book, which has no
+# licence line at all; it is open content under the licence of the book that needs it (the SRD 5 book). A book on
+# this list, with no licence line of its own, needed by an open book of its system, takes its licence fields from
+# that book (`licence_source`). One entry; a new one needs a new operator ruling.
+LICENCE_FROM_NEEDING_BOOK = frozenset({"5e/wizards_of_the_coast/universal_rules/_universal_rules.pcc"})
+LICENCE_FROM_NEEDING_BOOK_RULING = ("operator ruling 2026-12-26: a book on the short list of system_lane.py with no "
+                                    "licence line, written by the PCGen data team and needed by an open book, is open "
+                                    "content under the licence of the book that needs it")
+LICENCE_TAGS = ("ISOGL", "ISLICENSED", "COPYRIGHT", "LICENSE")
+
+
+def has_licence_line(corpus: str, pcc: str) -> bool:
+    """M2: the `.pcc` has an `ISOGL:`, `ISLICENSED:`, `COPYRIGHT:` or `LICENSE:` line, or an OGL text file in its
+    own folder."""
+    return any(t in LICENCE_TAGS for t, _v in pcc_tags(read(corpus, pcc))) or bool(ogl_text_files(corpus, pcc))
+
+
+def licence_source(corpus: str, pcc: str) -> str:
+    """M2: the `.pcc` whose licence fields the book carries: the book itself, or, for a book of
+    `LICENCE_FROM_NEEDING_BOOK` with no licence line, the first open book of its system (by path) that needs it."""
+    if pcc not in LICENCE_FROM_NEEDING_BOOK or has_licence_line(corpus, pcc):
+        return pcc
+    import system_records as SR
+    system = system_of(pcc)
+    for p in system_pccs(corpus, system) if system else []:
+        if p != pcc and p not in LICENCE_FROM_NEEDING_BOOK and pcc in SR.needed_pccs(corpus, p) and \
+                _own_open_basis(corpus, p) is not None:
+            return p
+    return pcc
+
+
 def open_basis(corpus: str, pcc: str):
     """Why the book is open content, or None: `ISOGL:YES`; with no `ISOGL:` line, a `COPYRIGHT:` line that names the
-    Open Game License (`OGL block in its .pcc`) or (small systems lane 5e S4) an OGL text file in its own folder."""
+    Open Game License (`OGL block in its .pcc`) or (small systems lane 5e S4) an OGL text file in its own folder;
+    (M2) for a book of `LICENCE_FROM_NEEDING_BOOK`, the licence of the open book that needs it."""
+    basis = _own_open_basis(corpus, pcc)
+    if basis is None:
+        src = licence_source(corpus, pcc)
+        if src != pcc:
+            return f"licence of the book that needs it, {book_id(corpus, src)} ({_own_open_basis(corpus, src)})"
+    return basis
+
+
+def _own_open_basis(corpus: str, pcc: str):
     text = read(corpus, pcc)
     isogl = tag_value(text, "ISOGL")
     if isogl is not None:
@@ -420,6 +475,9 @@ def section_15(corpus: str, pcc: str) -> list[str]:
 S15_HEAD = re.compile(r"^\s*15\.?\s*copyright\s+notice\b", re.IGNORECASE)
 S15_YEAR = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")  # an entry names its year (`Title Copyright 2002, Holder`)
 S15_END = (".", ")", ";", "!", "?", '"', "\u201d", "'")
+# More books lane M5 (b): the PCGen data team's conversion line is a Section 15 entry, though it names no year (or
+# prints it with five digits)
+S15_CONVERSION = re.compile(r"^PCGen dataset conversion for\b", re.IGNORECASE)
 
 
 def _s15_norm(text: str) -> str:
@@ -430,7 +488,8 @@ def text_section_15(path: str) -> list[str]:
     """G2 (b): the entries of the Section 15 of an OGL text file, verbatim (a wrapped entry's lines joined by one
     space), in order. The section starts after its heading (`15 COPYRIGHT NOTICE`); a line goes on the entry before it
     when no blank line is between and that line ends without a full stop or another closing mark (`S15_END`); the
-    section ends at the first entry that names no year (19xx, 20xx): another licence or text follows. Limit: entries
+    section ends at the first entry that names no year (19xx, 20xx) and is no PCGen conversion line
+    (`S15_CONVERSION`, M5 b): another licence or text follows. Limit: entries
     wrapped with no closing mark between them are carried as one element (the text is whole, the split coarser).
     Empty when the file has no Section 15 heading."""
     lines = read_file(path).splitlines()
@@ -454,7 +513,7 @@ def text_section_15(path: str) -> list[str]:
         prev = text
     out = []
     for e in entries:
-        if not S15_YEAR.search(e):
+        if not S15_YEAR.search(e) and not S15_CONVERSION.match(e):
             break
         out.append(e)
     return out

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Gnome Midnight ~ Favored Region",
+    "name": "Favored Region",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome Midnight ~ Favored Region"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_GnomeMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Internal.GnomeRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=On rivers in the Central Erenland region,Knowledge (Nature)=On rivers in the Central Erenland region|2|TYPE=Racial|PRESKILL:1,[redacted PI]=1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "45"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|Gnomes' favored region bonuses increase by +2 when they are on rivers."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 167,
+    "record_key": "Gnome Midnight ~ Favored Region"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted"
+}

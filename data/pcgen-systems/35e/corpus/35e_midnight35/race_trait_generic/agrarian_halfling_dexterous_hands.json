@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Agrarian Halfling ~ Dexterous Hands",
+    "name": "Dexterous Hands",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Agrarian Halfling ~ Dexterous Hands"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_AgrarianHalfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.AgrarianHalflingRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|TYPE.Craft=Non-metal or Non-wood|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Heal|2|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "46"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 racial bonus on all non-metal and non-wood Craft checks and all Heal checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 193,
+    "record_key": "Agrarian Halfling ~ Dexterous Hands"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

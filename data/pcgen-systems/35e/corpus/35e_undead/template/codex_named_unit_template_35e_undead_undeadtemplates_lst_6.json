@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (template_35e_undead_undeadtemplates_lst_6)",
+    "name": "Codex-Named Unit (template_35e_undead_undeadtemplates_lst_6)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to poison/sleep/paralysis/stunning/disease/death effects/necromantic effects/mind-influencing effects"
+      },
+      {
+        "key": "SAB",
+        "value": "Not subject to critical hits/subdual damage/ability damage/energy drain/death from massive damage"
+      },
+      {
+        "key": "SAB",
+        "value": "No longer has a Constitution score and is immune to any effects requiring a Fort save"
+      },
+      {
+        "key": "SAB",
+        "value": "Negative energy effects heal"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadtemplates.lst",
+    "sha256": "3a78d214f73df433f6740d62b674b91574504208421d74af188e5992d8f6b9be",
+    "line": 6,
+    "record_key": "Codex-Named Unit (template_35e_undead_undeadtemplates_lst_6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadtemplates.lst:6"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Stealthy",
+    "name": "Stealthy",
+    "description": "You rarely leave a strong impression.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Hide=1,Move Silently=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You rarely leave a strong impression."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Stealthy)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Stealthy)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Stealthy)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 196,
+    "record_key": "Stealthy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

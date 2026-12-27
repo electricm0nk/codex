@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Justice",
+    "name": "Justice",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times per day, you can perform a Sense Motive check with a +15 insight bonus. Once per day, you can rage, as per a barbarian of equal level, but only if you are aware that someone has lied to you."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Justice=1|Command|Justice=2|Hold Person|Justice=3|Searing Light|Justice=4|Discern Lies|Justice=5|Mark of Justice|Justice=6|True Seeing|Justice=7|Dictum|Justice=8|Sunburst|Justice=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Three times per day, you can perform a Sense Motive check with a +15 insight bonus. Once per day, you can rage, as per a barbarian of equal level, but only if you are aware that someone has lied to you."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 29,
+    "record_key": "Justice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Friendly Agent",
+    "name": "Friendly Agent",
+    "description": "In a land where trust is more valuable than coin, you have a sixth sense about the enemy and a trusting veneer to allies.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Human%,Gnome (Midnight)"
+      },
+      {
+        "key": "DESC",
+        "value": "In a land where trust is more valuable than coin, you have a sixth sense about the enemy and a trusting veneer to allies."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Sense Motive=Agents of [redacted PI],Diplomacy=Enemies of [redacted PI]|4|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "122"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 13,
+    "record_key": "Friendly Agent"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

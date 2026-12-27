@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Codex-Named Unit (domain_35e_gods_aeg_gods_domains_lst_12)",
+    "name": "Codex-Named Unit (domain_35e_gods_aeg_gods_domains_lst_12)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "SAB",
+        "value": "You may call upon the Giant Mother to protect your tribe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "DESC",
+        "value": "You may call upon the Giant-Mother to protect your tribe."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|[redacted PI]=1|Bless|[redacted PI]=2|Aid|[redacted PI]=3|Cure Serious Wounds|[redacted PI]=4|Death Ward|[redacted PI]=5|Wall of Stone|[redacted PI]=6|Heal|[redacted PI]=7|Greater Restoration|[redacted PI]=8|Antimagic Field|[redacted PI]=9|Miracle"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|[redacted PI]=7|Restoration (Greater)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "SAB",
+        "value": "You may call upon the Giant Mother to protect your tribe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "DESC",
+        "value": "You may call upon the Giant-Mother to protect your tribe."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|[redacted PI]=1|Bless|[redacted PI]=2|Aid|[redacted PI]=3|Cure Serious Wounds|[redacted PI]=4|Death Ward|[redacted PI]=5|Wall of Stone|[redacted PI]=6|Heal|[redacted PI]=7|Greater Restoration|[redacted PI]=8|Antimagic Field|[redacted PI]=9|Miracle"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|[redacted PI]=7|Restoration (Greater)"
+      }
+    ],
+    "description": "You may call upon the Giant-Mother to protect your tribe."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 12,
+    "record_key": "Codex-Named Unit (domain_35e_gods_aeg_gods_domains_lst_12)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens,effective_tokens,mods",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_gods:aeg_gods_domains.lst:12"
+  }
+}

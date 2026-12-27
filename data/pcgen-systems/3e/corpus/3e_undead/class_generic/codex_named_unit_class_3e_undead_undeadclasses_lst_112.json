@@ -1,0 +1,207 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (class_3e_undead_undeadclasses_lst_112)",
+    "name": "Codex-Named Unit (class_3e_undead_undeadclasses_lst_112)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42-44"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 114,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Martial Weapon Proficiency"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,CG,CN"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Disguise|Forgery|Gather Information|Hide|Intuit Direction|TYPE=Knowledge|Listen|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FavoredEnemy|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Favored Enemy ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "SenseUndead|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sense Undead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HardenedSoul|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HardenedSoul|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Hardened Soul ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Hand of the Hunter ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Track the Dead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Banished|(CL-2)/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Banished|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Banished ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FavoredEnemy,SenseUndead|1"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|True Death ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FavoredEnemy|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "524567e10591d845d0be150676aad29dd2b4e3f64a056307e0b946e6c910ecf2",
+    "line": 112,
+    "record_key": "Codex-Named Unit (class_3e_undead_undeadclasses_lst_112)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeadclasses.lst:112"
+  }
+}

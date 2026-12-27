@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Sloth",
+    "name": "Sloth",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can transform a handful of pebbles or stones into enough food or water to sustain a number of people equal to your level. You can create whatever simple food you desire."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Sloth=1|Sleep|Sloth=2|Hold Person|Sloth=3|Create Food and Water|Sloth=4|Sending|Sloth=5|Enslave|Sloth=6|Planar Ally|Sloth=7|Limited Wish|Sloth=8|Greater Planar Ally|Sloth=9|Miracle"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 20,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Sloth=8|Planar Ally (Greater)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can transform a handful of pebbles or stones into enough food or water to sustain a number of people equal to your level. You can create whatever simple food you desire."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Sloth=1|Sleep|Sloth=2|Hold Person|Sloth=3|Create Food and Water|Sloth=4|Sending|Sloth=5|Enslave|Sloth=6|Planar Ally|Sloth=7|Limited Wish|Sloth=8|Greater Planar Ally|Sloth=9|Miracle"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Sloth=8|Planar Ally (Greater)"
+      }
+    ],
+    "description": "Once per day, you can transform a handful of pebbles or stones into enough food or water to sustain a number of people equal to your level. You can create whatever simple food you desire."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 37,
+    "record_key": "Sloth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

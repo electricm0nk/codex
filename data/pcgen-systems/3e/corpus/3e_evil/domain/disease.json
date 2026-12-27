@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:59Z",
+  "data": {
+    "key": "Disease",
+    "name": "Disease",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to all natural diseases. In adition, you may add your spell-caster level to any saving throw against magical diseases."
+      }
+    ],
+    "description": "Immunity to all natural diseases. In adition, you may add your spell-caster level to any saving throw against magical diseases."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_domains.lst",
+    "sha256": "f12a20caa5e2b4cd45b25d220f8334eeb84845a6246555222d831ea514776a5c",
+    "line": 8,
+    "record_key": "Disease"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

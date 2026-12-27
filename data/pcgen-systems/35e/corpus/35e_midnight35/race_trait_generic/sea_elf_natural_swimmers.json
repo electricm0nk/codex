@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Sea Elf ~ Natural Swimmers",
+    "name": "Natural Swimmers",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sea Elf ~ Natural Swimmers"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_SeaElf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.SeaElfRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeepLungsMultiplier|0"
+      },
+      {
+        "key": "MOVECLONE",
+        "value": "Walk,Swim,/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeepLungsMultiplier|6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "44"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Hold Breath Duration|%1 Rounds|DeepLungsMultiplier*CON"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 161,
+    "record_key": "Sea Elf ~ Natural Swimmers"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

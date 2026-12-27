@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_35e_dragons_dragonsdeities_lst_5)",
+    "name": "Codex-Named Unit (deity_35e_dragons_dragonsdeities_lst_5)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Animal,Chaos,Magic,Strength,Travel,Water|PREALIGN:LN,NG,TN,NE,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "King of the Sea, Leviathan"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Draconic"
+      },
+      {
+        "key": "ALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18-19"
+      }
+    ],
+    "description": "King of the Sea, Leviathan"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsdeities.lst",
+    "sha256": "ae9f9a4fcdbbdcd5fe15bd4d568ce560d4d4203e30d68b6dda14c83bedf0dbab",
+    "line": 5,
+    "record_key": "Codex-Named Unit (deity_35e_dragons_dragonsdeities_lst_5)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_dragons:dragonsdeities.lst:5"
+  }
+}

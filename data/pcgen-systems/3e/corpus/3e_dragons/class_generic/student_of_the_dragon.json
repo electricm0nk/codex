@@ -1,0 +1,201 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Student of the Dragon",
+    "name": "Student of the Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37-40"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SotD"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 41,
+        "head": "CLASS:Student of the Dragon",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+          },
+          {
+            "key": "PRELANG",
+            "value": "1,Draconic"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Arcana)=13"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "CLASS:Student of the Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|TYPE=Climb|Concentration|TYPE=Craft|TYPE=Diplomacy|Escape Artist|Hide|TYPE=Jump|Knowledge (Arcana)|Listen|Move Silently|TYPE=Profession|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|StudentoftheDragonLvl|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "StudentoftheDragonLvl|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wings of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Strength of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Darkvision (60')"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Eyes of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fist of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ki Strike ~ Student of the Dragon|Tactics of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Roar of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fury of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "8",
+        "raw_tokens": []
+      },
+      {
+        "line": 52,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Thunder of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master of the Dragon ~ Student of the Dragon"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsclasses.lst",
+    "sha256": "5cb295ec8536b4ba9a0beba3ce61026f8d082af2d4c553c374981462f82868a1",
+    "line": 39,
+    "record_key": "Student of the Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

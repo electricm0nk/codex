@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_67)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_67)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Amulet.Magic.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "314"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2+((TL>=12)*2)|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "SPROP",
+        "value": "The character's normal healing rate doubles, and he suffers one less point of damage each time he is affected by extreme weather or other environmental conditions."
+      },
+      {
+        "key": "SPROP",
+        "value": "The character needs only 1/5 the normal food and water to survive.|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPROP",
+        "value": "The wearer needs only four hours of sleep to refresh him as if he had rested for a full eight hours.|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Each time the wearer suffers damage, %1 point(s) are converted to nonlethal damage.|1+(TL>=10)|PREPCLEVEL:MIN=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 67,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_67)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:67"
+  }
+}

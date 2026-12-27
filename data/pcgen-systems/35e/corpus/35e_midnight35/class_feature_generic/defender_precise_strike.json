@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Defender ~ Precise Strike",
+    "name": "Precise Strike",
+    "description": "Assaulting heavily armored orcs with one's bare fists is excellent training for finding the weak spots of creatures that seem immune or resistant to normal weapons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Defender ~ Precise Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Defender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PreciseStrike|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Assaulting heavily armored orcs with one's bare fists is excellent training for finding the weak spots of creatures that seem immune or resistant to normal weapons."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PreciseStrike|(DefenderLvl+2)/6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 11,
+    "record_key": "Defender ~ Precise Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

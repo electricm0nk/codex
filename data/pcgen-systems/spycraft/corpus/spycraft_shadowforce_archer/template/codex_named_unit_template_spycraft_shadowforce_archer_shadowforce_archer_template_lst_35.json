@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Codex-Named Unit (template_spycraft_shadowforce_archer_shadowforce_archer_template_lst_35)",
+    "name": "Codex-Named Unit (template_spycraft_shadowforce_archer_shadowforce_archer_template_lst_35)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChamberNumber|0"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "ChamberNumber,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChamberNumber|2"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_template.lst",
+    "sha256": "873170855ab4b0e9e77f2dbe51ef25119728e2806181964aa71f3c250042af00",
+    "line": 35,
+    "record_key": "Codex-Named Unit (template_spycraft_shadowforce_archer_shadowforce_archer_template_lst_35)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_shadowforce_archer:shadowforce_archer_template.lst:35"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "WIND_RESISTANCE_REDUCTION_1",
+    "name": "Wind resistance reduction (+1)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "WIND_RESISTANCE_REDUCTION_1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vehicle"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.154"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CURRENTVEHICLEMODS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHANDLING|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wind resistance reduction (+10%% of original top speed)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicle_mods.lst",
+    "sha256": "ec0dcd557e51193753101909b3fb90960554a0aa98af04e48a0516bea3933be3",
+    "line": 35,
+    "record_key": "WIND_RESISTANCE_REDUCTION_1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

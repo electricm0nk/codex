@@ -30,10 +30,11 @@
     "Curses! copyright 2002, Eytan Bernstein. All game mechanics in the book are to be considered Open Game Content.",
     "PCGen dataset conversion for Curses! 2007, PCGen Data team (Including, but not limited to Eddy Anthony (MoSaT))",
     "Included artwork is Product Identity and is included by permission. Copyright 2008, 12 to Midnight",
-    "Open Game Licence v 1.0 Copyright 2000, Wizards of the Coast, Inc. System Reference Document Copyright 2000, Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte Cook, Skip Williams, based on original material by Dave Arneson and E. Gary Gygax."
+    "Open Game Licence v 1.0 Copyright 2000, Wizards of the Coast, Inc. System Reference Document Copyright 2000, Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte Cook, Skip Williams, based on original material by Dave Arneson and E. Gary Gygax.",
+    "PCGen dataset conversion for Curses!, PCGen Data team (Including, but not limited to Eddy Anthony (MoSaT))"
   ],
   "section_15_sources": {
-    "OGL.txt": 1,
+    "OGL.txt": 2,
     "pcc_copyright_lines": 5
   }
 }

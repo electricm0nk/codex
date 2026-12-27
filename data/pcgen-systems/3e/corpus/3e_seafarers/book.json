@@ -82,13 +82,13 @@
     },
     "monster": {
       "excluded": {},
-      "held": 5,
-      "pcgen": 5
+      "held": 4,
+      "pcgen": 4
     },
     "race": {
       "excluded": {},
-      "held": 2,
-      "pcgen": 2
+      "held": 3,
+      "pcgen": 3
     },
     "skill": {
       "excluded": {},

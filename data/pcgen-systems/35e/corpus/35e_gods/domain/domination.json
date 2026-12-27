@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Domination",
+    "name": "Domination",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can cause fear, as per the spell. Your caster level is equal to your cleric level for the purposes of this spell."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Domination=1|Command|Domination=2|[redacted PI]|Domination=3|Hold Person|Domination=4|Lesser Geas|Domination=5|Enslave|Domination=6|Geas/Quest|Domination=7|Blasphemy|Domination=8|Unholy Aura|Domination=9|Implosion"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Domination=4|Geas (Lesser)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can cause fear, as per the spell. Your caster level is equal to your cleric level for the purposes of this spell."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Domination=1|Command|Domination=2|[redacted PI]|Domination=3|Hold Person|Domination=4|Lesser Geas|Domination=5|Enslave|Domination=6|Geas/Quest|Domination=7|Blasphemy|Domination=8|Unholy Aura|Domination=9|Implosion"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Domination=4|Geas (Lesser)"
+      }
+    ],
+    "description": "Once per day, you can cause fear, as per the spell. Your caster level is equal to your cleric level for the purposes of this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 19,
+    "record_key": "Domination"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "effective_tokens,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

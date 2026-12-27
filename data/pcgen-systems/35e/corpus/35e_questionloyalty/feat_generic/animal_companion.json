@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Animal Companion",
+    "name": "Animal Companion",
+    "description": "You have a special empathy towards animals and easily bond in mutual friendship",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Order"
+      },
+      {
+        "key": "!PRECLASS",
+        "value": "1,Ranger=1,Druid=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Teutonic"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExtraAnimalCompanionLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a special empathy towards animals and easily bond in mutual friendship"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVL|ExtraAnimalCompanionLVL/2"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dog,Dog (Riding),Hawk,Horse (Heavy),Horse (Light),Pony,Wolf"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+    "sha256": "6cbbfd2e372deae3ce199ab328700ebfffa30b8274d65a4ca5461c46a40aea37",
+    "line": 12,
+    "record_key": "Animal Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Dworg ~ Minor Light Sensitivity",
+    "name": "Minor Light Sensitivity",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dworg ~ Minor Light Sensitivity"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_Dworg"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.DworgRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "49"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Dworgs in bright sunlight or within the radius of a daylight spell must make a Fortitude save (DC 15 for sunlight, or the save DC of the spell) or suffer a -1 penalty on attack rolls as long as they remain in the lighted area"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 234,
+    "record_key": "Dworg ~ Minor Light Sensitivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

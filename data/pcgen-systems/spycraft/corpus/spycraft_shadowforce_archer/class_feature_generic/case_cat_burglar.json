@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Case ~ Cat Burglar",
+    "name": "Case",
+    "description": "(scout)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Case ~ Cat Burglar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": " (scout)|PREVARLT:CatBurglarLvl,5"
+      },
+      {
+        "key": "DESC",
+        "value": " (foil)|PREVARGTEQ:CatBurglarLvl,5|PREVARLT:CatBurglarLvl,9"
+      },
+      {
+        "key": "DESC",
+        "value": "(penetrate)|PREVARGTEQ:CatBurglarLvl,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilities_class.lst",
+    "sha256": "97cd63b3471684c2b6c738ef8f147bbe0ad3c6cf0aabb73cef8b4a6fbeefe76f",
+    "line": 12,
+    "record_key": "Case ~ Cat Burglar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
