@@ -44,6 +44,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 7 | Character sheet, attack lines | A ranged weapon's attack line does not show its range bands. Seen on the second sample's cane sword pistol; the operator names the first sample's ranged weapon too. | *"The attack should show the range bands. This is true of all ranged weapons."* | none yet |
 | 8 | Character sheet, attack lines, after a PCGen import | The second sample has several attacks by level. PCGen shows +20/+15/+10 for its named sword. Codex shows +20 only (operator, 2026-12-27). | *"We need to ensure that all the attack values are present."* Every attack of the full attack shows, with the same values as PCGen. | none yet |
 | 9 | Character sheet, hit points, after a PCGen import | The second sample has 115 hit points in Codex, and a Fortitude save of +8. | 126 hit points and Fortitude +9, as in PCGen. | none yet |
+| 10 | Gear and attack lines: the estoc | The second sample's named sword is an estoc. In PCGen the operator built it as a custom masterwork longsword with 2d4 damage, because PCGen did not let it work as an estoc: one-handed with the exotic proficiency feat, with Dexterity on the attack. The operator also granted an extra feat in PCGen to work around it. | *"Next one is a bug in pcgen. Maybe you can fix it."* In Codex the sword is a real estoc: with Exotic Weapon Proficiency (Estoc) it is wielded in one hand and takes the Dexterity bonus. No workaround feat is needed. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -203,6 +204,26 @@ Item 9 note (lead, 2026-12-27):
   and the same on `explained.tsv`). So the open-bug rows are in the operator's own samples, which is where the
   operator tests.
 
+Item 10 note (lead, 2026-12-27):
+
+- The file: `grep -a '^EQUIPNAME:Mourn' <file>` shows `BASEITEM:Longsword (Base)`, damage set to 2d4 by hand, and the
+  note "(Estoc), (Masterwork Longsword) (18-20 x2 critical)". The feats: `Exotic Weapon Proficiency|APPLIEDTO:Estoc`,
+  `Slashing Grace|APPLIEDTO:Longsword`, and the award `GM Awards ... +1 Bonus Feat`
+  (`grep -a -i -E '^ABILITY:.*(Exotic|Slashing Grace|Bonus Feat)' <file>`).
+- **Codex holds the real estoc:** `data/corpus/melee_tactics_toolbox/equipment/estoc.json`: 2d4, critical range 3
+  (18 to 20), two-handed, type `Finesseable.OneHanded.TwoHanded`, and the rule as a raw chain: wield category one
+  step lower when the character has the estoc's exotic use (`raw_bonus_chains`, `PREVARGTEQ:EstocExoticUse,1`). Its
+  text: "Wieldable one-handed with Exotic Weapon Proficiency (Estoc), can be used with Weapon Finesse if also have
+  Exotic Weapon Proficiency (Estoc)".
+- **Not looked up:** whether the engine applies that chain today (one hand with the feat; Dexterity on the attack),
+  or only stores it. That is the work of this item.
+- The pinned PCGen data holds the estoc too
+  (`grep -rn -a '^Estoc' "$PCGEN_REPO_DIR/data/pathfinder/paizo/player_companion/melee_tactics_toolbox/"`), and the
+  operator's file loads that book (`CAMPAIGN:Melee Tactics Toolbox`). So the fault the operator met is in how PCGen
+  6.08 handles it, not a missing record. PCGen itself is not ours to change; the fix is in Codex.
+- **How the sword becomes an estoc in Codex is open: OPEN Q13.** The import cannot know that a custom longsword
+  "is" an estoc, except from the operator's own note text.
+
 ## Open questions
 
 - **OPEN Q2. Which build does the operator test?** Lead's pick: the newest alpha from `develop`
@@ -212,6 +233,11 @@ Item 9 note (lead, 2026-12-27):
 - **OPEN Q5. Item 2: what else differs?** One example is in (Armor Class 26 against 29). The lead needs the other
   values the operator saw, and the name of any other character the operator imported.
 - **OPEN Q7. Item 4: how many leftover skill points does Codex show for the second sample?**
+- **OPEN Q13. Item 10: how does the imported sword become an estoc?** (1) The import stays true to the file (a
+  custom longsword). The operator swaps it for an Estoc in the Codex gear screen and removes the workaround feat;
+  the package makes sure the estoc then computes right and keeps the sword's name. (2) The import offers the swap
+  itself when a custom weapon's note names a weapon Codex holds ("(Estoc)"). Lead's pick: 1; 2 is a guess on free
+  text.
 - **OPEN Q4. Refresh the graph at the end of this package?** The default is no.
 
 ## Cards already waiting for a next package
