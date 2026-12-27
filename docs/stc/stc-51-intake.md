@@ -18,7 +18,11 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 
 | # | Screen | What was seen | What is expected | Card |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Load character (`apps/desktop/src/characterHub/LoadCharacterScreen.tsx`) | Rule-pack characters are below a line, apart from the default characters and the imported character. They have their own Open button. They cannot be selected for load, delete, preview or the other actions. | *"That is wrong. There should be no difference."* A rule-pack character is one row like every other character: same list, same selection, same actions. | none yet |
+
+Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
+(`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
+`apps/desktop/src/packs/build/PackBuildScreen.tsx`). This is one visible part of the STC-49 pack handling of **OPEN Q1**.
 
 ## Open questions
 
