@@ -49,6 +49,7 @@ The operator adds items here, or files a YouTrack card (project `CODEX`, type `F
 | 12 | Printed sheet, weapons | Page 1 holds the weapons. | *"Let's have that set to unarmed and what is equipped. Page 2 should be every other weapon in the inventory."* Page 1: the unarmed attack and each equipped weapon. Page 2: every other weapon the character holds. | none yet |
 | 13 | Printed sheet, skills table | The skills table has a total at the bottom. | *"Skills doesn't need a total at the bottom of the table."* No total at the bottom. Each skill keeps its own total. | none yet |
 | 14 | Printed sheet, languages | The languages print on page 1. | *"Move languages on the printed page to the Bio section."* On paper the languages are in the Bio section, not on page 1. | none yet |
+| 15 | Printed sheet, attack boxes | A box with several attack values is too small. The melee box shows +11/+6/+1; the text wraps and goes outside the box. | *"You need more room in the boxes to support upwards of 3 figures."* The full set of values prints on one line inside its box. | none yet |
 
 Item 1 note (lead): the split is in the code, not only on the screen. A pack character opens through its own path
 (`onOpenPackCharacter` in `apps/desktop/src/characterHub/CharacterHubPage.tsx`, then the pack screen
@@ -281,14 +282,19 @@ Items 12 to 14 notes (lead, 2026-12-27; the operator added these three after ite
 - Item 12 joins items 7 and 8: the weapon lines on both pages carry every attack of a full attack and, for a
   ranged weapon, the range bands. "Equipped" as the lead reads it: in a hand slot, or a natural attack. A weapon
   in a pack or on the mule is "other" and goes to page 2.
+- Item 15 (operator, 2026-12-27, after item 14): the case is the second sample's melee box, +11/+6/+1, the same
+  values as PCGen's export (`ATTACK.MELEE.TOTAL`). The lead's reading of the size: a base attack of +16 or more gives
+  four values (for example +20/+15/+10/+5), so each box that holds an attack set is sized for four values of two
+  digits, and the check prints such a character. This holds for the melee and ranged boxes, the combat manoeuvre
+  box if it lists a set, and every weapon line of items 8 and 12.
 - Item 14 changes the STC-40 placement on paper (`docs/stc/stc-40-pf-sheet-design/decisions.md`, the amendment that
   puts `languages` on page 1). It does not change item 5: on the screen the languages show in the Skills panel and
   in the Biography. On paper: the Bio section only.
 
 ## Open questions
 
-None. The intake list is complete (operator, 2026-12-27: item 11 was named the last item; items 12 to 14 came
-after, as one more tweak).
+None. The intake list is complete (operator, 2026-12-27: item 11 was named the last item; items 12 to 15 came
+after, as tweaks to the print).
 
 ## Answers of 2026-12-27 (operator: "yes to all", to the lead's four picks)
 
