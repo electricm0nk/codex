@@ -838,6 +838,33 @@ mod tests {
         fs::remove_dir_all(&app).unwrap();
     }
 
+    /// Delete removes the character's one file, so its id no longer lists or loads; an id that is
+    /// not a character id, and an id with no saved file, are refused (never a quiet success).
+    #[test]
+    fn delete_removes_the_saved_file_and_refuses_a_bad_or_missing_id() {
+        let app = scratch("character-delete");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let kept = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let gone = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let file = app.join(CHARACTERS_DIR).join(format!("{gone}.json"));
+        assert!(file.exists());
+
+        delete_character(&app, &gone).expect("the delete");
+        assert!(!file.exists(), "the file is removed");
+        let listed: Vec<String> = list_characters(&app, "lantern-road").unwrap().into_iter().map(|c| c.character_id).collect();
+        assert_eq!(listed, vec![kept.clone()], "the id no longer lists; the other stays");
+        assert!(load_character(&app, &gone).is_err(), "it no longer loads");
+
+        let errors = delete_character(&app, &gone).unwrap_err();
+        assert!(errors.iter().any(|e| e.contains(&gone)), "a second delete is refused: {errors:?}");
+        for bad in ["../escape", "Upper", "", "-dash", "a/b"] {
+            let errors = delete_character(&app, bad).unwrap_err();
+            assert!(errors.iter().any(|e| e.contains("is not a character id")), "{bad}: {errors:?}");
+        }
+        assert!(app.join(CHARACTERS_DIR).join(format!("{kept}.json")).exists(), "the kept file stays");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
     #[test]
     fn a_character_of_a_pack_that_is_gone_is_refused_with_the_reason() {
         let app = scratch("character-no-pack");

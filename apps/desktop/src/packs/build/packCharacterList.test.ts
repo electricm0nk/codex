@@ -1,12 +1,14 @@
 import { assert, assertEqual } from '../../testSupport/asserts';
 import type { StoredPack } from '../packStore';
 import type { SavedPackCharacter, StepAnswer } from './buildSteps';
-import { closeAfterAsking, loadPackCharacterList, mustAskBeforeClose, packCharacterList } from './packCharacterList';
+import type { CharacterHubListRowSurface } from '../../characterHub/buildCharacterHubListSurface';
+import { closeAfterAsking, loadListRows, loadPackCharacterList, mustAskBeforeClose, packCharacterList, savedAtLabel, type PackCharacterRow } from './packCharacterList';
 
 /**
  * Rule-pack characters on the Load screen: one list built from every stored pack's saved characters,
  * each with its pack's name, newest first inside a pack; a pack whose list fails gives its error lines
- * and keeps the other packs' characters. And the build screen's Close asks first only while an answer
+ * and keeps the other packs' characters. The Load screen merges them with the core rows into one
+ * newest-first list keyed by kind and id, with one date format. And the build screen's Close asks first only while an answer
  * stands and no save was made.
  */
 
@@ -75,6 +77,36 @@ function leavingAsksTheQuestionOnlyWhenItMust() {
   assertEqual(asked.join('|'), 'Close and lose this character?|Close and lose this character?', 'the question');
 }
 
+// The Load screen's one list: core rows and rule-pack rows merged newest first, each keyed by its kind and id.
+function coreAndPackRowsMergeIntoOneNewestFirstListKeyedByKindAndId() {
+  const core = (characterId: string, savedAt: string): CharacterHubListRowSurface => ({
+    characterId,
+    displayLabel: `Core ${characterId}`,
+    gameSystemLabel: 'Pathfinder 1e',
+    raceLabel: 'Human',
+    classSummary: 'class:fighter:1',
+    savedAtLabel: savedAt,
+    savedAt,
+  });
+  const road = pack('lantern-road', 'Lantern Road');
+  const packRow = (id: string, ms: number): PackCharacterRow => ({ pack: road, packName: 'Lantern Road', character: character(id, ms) });
+  const rows = loadListRows(
+    [core('c-new', '2026-12-27T10:00:00.000Z'), core('c-old', '2026-12-01T10:00:00.000Z')],
+    [packRow('p-mid', Date.parse('2026-12-15T10:00:00.000Z')), packRow('p-newest', Date.parse('2026-12-28T10:00:00.000Z'))],
+  );
+  assertEqual(rows.map((r) => r.key).join(','), 'pack:p-newest,core:c-new,pack:p-mid,core:c-old', 'one list, newest first, keyed by kind and id');
+  assertEqual(rows[0].kind, 'pack', 'a pack row keeps its kind');
+  assertEqual(rows[1].kind === 'core' && rows[1].core.characterId, 'c-new', 'a core row carries its row');
+  assertEqual(rows[0].kind === 'pack' && rows[0].pack.packName, 'Lantern Road', 'a pack row carries its pack');
+  // A core id and a pack id that are the same string stay two rows.
+  const twin = loadListRows([core('same', '2026-12-02T00:00:00.000Z')], [packRow('same', Date.parse('2026-12-01T00:00:00.000Z'))]);
+  assertEqual(twin.map((r) => r.key).join(','), 'core:same,pack:same', 'the key tells the kinds apart');
+  // Both kinds print one date format.
+  assertEqual(rows[0].savedAtLabel, savedAtLabel(Date.parse('2026-12-28T10:00:00.000Z')), 'the pack row date in the one format');
+  assertEqual(rows[1].savedAtLabel, savedAtLabel(Date.parse('2026-12-27T10:00:00.000Z')), 'the core row date in the one format');
+}
+
+coreAndPackRowsMergeIntoOneNewestFirstListKeyedByKindAndId();
 theListGivesPackCharactersWithTheirPackNameNewestFirstInsideAPack();
 leavingAsksTheQuestionOnlyWhenItMust();
 aPackWhoseListFailsKeepsTheGoodPacks();
