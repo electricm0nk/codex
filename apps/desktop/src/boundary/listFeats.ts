@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
+import { catalogOnce } from './catalogOnce';
 import type { CreateCharacterRequest } from './loadCreateCharacter';
 
 /**
@@ -89,7 +90,7 @@ export interface FeatCatalogResponse {
   entries: FeatCatalogEntryDto[];
 }
 
-export async function listFeats(filter: FeatCatalogFilter): Promise<FeatCatalogResponse> {
+export const listFeats = catalogOnce(async (filter: FeatCatalogFilter): Promise<FeatCatalogResponse> => {
   if (!hasTauriRuntime()) {
     throw new Error('Tauri runtime not available for listing feats');
   }
@@ -99,7 +100,7 @@ export async function listFeats(filter: FeatCatalogFilter): Promise<FeatCatalogR
   } catch (cause: unknown) {
     throw new Error(`Failed to list feats: ${formatError(cause)}`);
   }
-}
+});
 
 /**
  * The same catalog, evaluated against one saved character's real corpus feat

@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1460 units.
+1461 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1478,3 +1478,4 @@ earlier path, `-` if it kept its name.
 | apps/desktop/src/characterHub/LanguagesField.test.ts | frontend | Checks the Languages field is one wrapping text area holding the whole saved list, shows no bonus-slot text, is used in the Skills panel and the Biography tab, and that a commit refreshes the engine records. | KEEP | KEEP: asserts the static render of LanguagesField and the two call sites and the refresh in CharacterSheet.tsx | default | - | - |
 | apps/desktop/scripts/ui-smoke/lib/tabTiming.test.mjs | frontend | Checks that a timed tab switch counts as settled only when the tab is selected, no backend command is pending and no Loading text shows, and that its click-to-settled time splits into command time and screen time, and that the probe records each backend command from the IPC request it posts until its answer is read | KEEP | tabSettled/splitTabTiming on synthetic probe snapshots: each settle condition alone keeps it unsettled; overlapping commands count once; a command started before the click counts from the click; samplesIn/expandSamples name an operator sample only by place; recordingFetch records a Tauri IPC command from send to body read, ends a failed one, skips the probe's own and non-IPC fetches | default | - | - |
 | apps/desktop/src-tauri/src/tab_command_timing.rs | rust-src | Measures the engine time of each sheet tab's commands on committed characters imported as a player does; ignored, run in the release profile, it prints one line per command | KEEP | One ignored test: imports the fighter, rogue and oracle fixtures and prints first and second call times of each tab's commands; every command must answer Ok | default | - | - |
+| apps/desktop/src/boundary/catalogOnce.test.ts | frontend | Two calls with the same arguments load the catalog once, a rejected load is tried again on the next call, and different arguments are separate entries. | KEEP | KEEP: pins the once-per-run catalog cache (fails if a second visit calls the loader again, a failed load is kept, or two argument sets share an entry); no other test covers it (catalog once) | default | - | - |
