@@ -151,6 +151,12 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   brought in other cards' code, not map.rs), and the red/green lines carry test-result lines but no exit codes. The
   first sample's Armor Class 26 rests on the receipt's desktop gate run; its scratch output is gone, not re-run here.
   Card `Done`; worktree, branch and build folder already removed.
+- 2026-12-27 E7.1 (CODEX-462) attempt 1: checker verdict partial. Commits de02d94cc01, 06ebddfc00c, 318977a58e9 on `tranche-51`;
+  receipt `artifacts/epic_7/E7.1_cycle_receipt.md`. Found cards: none. Open: E0.4's measure (`tab_command_timing`, release)
+  was not run after the change, so the criterion's before/after sentence rests on a debug unit measure; the name guard on
+  the whole card diff gives 1 hit in the receipt (`git diff 70c8b52a4d8 318977a58e9 | python3 scripts/name_term_guard.py --scan-stdin`);
+  the receipt's `rest_text` grep names 6 files, not 3; the final-code green has no wrapper command and no exit code. Card
+  `In Progress`; worktree `.worktrees/stc51-e7-1` kept.
 
 ## TODO
 
@@ -192,7 +198,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
-| E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
+| E7.1 | CODEX-462 | sonnet | `In Progress` | partial (attempt 1) | de02d94cc01, 06ebddfc00c, 318977a58e9 |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
 | E7.4 | CODEX-465 | opus | `Open` | not started | — |
