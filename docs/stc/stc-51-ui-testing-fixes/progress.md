@@ -31,6 +31,12 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-27 E3.3 (CODEX-453) attempt 1: checker verdict complete. Commit da7c18c93f3 on `tranche-51`; receipt
   `artifacts/epic_3/E3.3_cycle_receipt.md`; page `pack-differences.md` (13 places). Found cards: none. Receipt
   summarizes the §7 audits instead of pasting them; the checker ran them on the commit, all clean. Card `Done`.
+- 2026-12-27 E5.1 (CODEX-455) attempt 1: checker verdict partial. Commits f7162d4fb51, 6360e5c64bd, 76668b65a6a on
+  `tranche-51`; receipt `artifacts/epic_5/E5.1_cycle_receipt.md`. Found cards: none. The code looks right, and the
+  audits are clean when re-run. Remaining: (1) the receipt names commits that are on no branch (382aaacd373,
+  7095d35a22b) and the wrong base. (2) The audit output and the four no-stub checks are not pasted. (3) No printed page
+  is named (§6). (4) The `Total` assertion was never seen red. (5) The after-count has no command. (6) No exit codes.
+  (7) The screen Feats tab is not checked. Card back to `In Progress`.
 
 ## TODO
 
@@ -65,7 +71,7 @@ CODEX-472 (Found in E0.1).
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 1) | 0e3fde66383, 248a83366ab |
-| E5.1 | CODEX-455 | sonnet | `Open` | not started | — |
+| E5.1 | CODEX-455 | sonnet | `In Progress` | partial (attempt 1) | f7162d4fb51, 6360e5c64bd, 76668b65a6a |
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
