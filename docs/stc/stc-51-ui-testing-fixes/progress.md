@@ -111,6 +111,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   kept PDFs). Nits, none blocking: the code comments say the Weapons tab shows the same band words, which is not true
   until E2.1; only filters of the picker's module ran (the PR check runs the rest); one green run states no exit code.
   Card `Done`; worktree, branches and build folder already removed.
+- 2026-12-27 E6.2 (CODEX-460) attempt 1: checker verdict complete. Commits 581911506a6, fbd92637a61 on `tranche-51`;
+  receipt `artifacts/epic_6/E6.2_cycle_receipt.md`. Found cards: none. Re-derived: gauntlet-weight rows of
+  `explained.tsv` 5 -> 4 and ruled rows 52 -> 51 (`grep -c -P` and `awk 'NR>1'` at 1068711e9d3 and origin/tranche-51);
+  the four kept rows are breastplate wearers (their `values.txt`); PCGen's fighter `TOTAL.WEIGHT=71.5 lbs.` equals the
+  screen's 71.5 lb; the `encumbrance.rs` change is inside `mod tests`. Nits, none blocking: the red run states no exit
+  code; the desktop picked tests did not finish (three broker drops, retro `test-broker-connection-closed`), left to
+  the PR check with the reason in the receipt. Card `Done`; worktree, branches and build folder already removed.
 
 ## TODO
 
@@ -120,7 +127,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), 
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -150,7 +157,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
-| E6.2 | CODEX-460 | opus | `Open` | not started | — |
+| E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
