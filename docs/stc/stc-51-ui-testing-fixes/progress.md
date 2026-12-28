@@ -105,6 +105,12 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   re-derived and equal (143, 125, 139). Remaining, for the lead only: (1) land `stc51/e6-1` on `tranche-51`. The
   branch no longer fast-forwards (d8b8310045c came after it), but `git merge-tree --write-tree` merges it cleanly.
   Card stays `In Progress`.
+- 2026-12-27 E5.2 (CODEX-456) attempt 1: checker verdict complete. Commits e4a6e48fdb5, 55bb47794f9, 880b58c2010,
+  6321bf10671, 4fd5786c41c, 15065c372f6 on `tranche-51`; receipt `artifacts/epic_5/E5.2_cycle_receipt.md`. Found cards:
+  none. The page-1 four-value lines were re-counted at 4 on Letter and 4 on A4 (grep -c and awk agree, pdftotext over the
+  kept PDFs). Nits, none blocking: the code comments say the Weapons tab shows the same band words, which is not true
+  until E2.1; only filters of the picker's module ran (the PR check runs the rest); one green run states no exit code.
+  Card `Done`; worktree, branches and build folder already removed.
 
 ## TODO
 
@@ -114,7 +120,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), 
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -140,7 +146,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
 | E5.1 | CODEX-455 | sonnet | `Done` | complete (attempt 2) | f7162d4fb51, 6360e5c64bd, 76668b65a6a, 49c28196f71, 1068711e9d3 |
-| E5.2 | CODEX-456 | opus | `Open` | not started | — |
+| E5.2 | CODEX-456 | opus | `Done` | complete (attempt 1) | e4a6e48fdb5, 55bb47794f9, 880b58c2010, 6321bf10671, 4fd5786c41c, 15065c372f6 |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
