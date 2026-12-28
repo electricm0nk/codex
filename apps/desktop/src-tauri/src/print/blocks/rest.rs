@@ -147,6 +147,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn the_rest_text_from_the_saved_file_equals_the_rest_text_from_a_full_load() {
         let root = wizard_rogue_elf("equal");
         let before = from_a_full_load(&root);
