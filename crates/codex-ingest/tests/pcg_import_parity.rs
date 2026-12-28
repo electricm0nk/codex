@@ -167,6 +167,8 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         // A class held at level 0 (a creature's casting class, its level printed empty) holds no level.
         if let Some(class) = key.strip_prefix("pcg.class.").filter(|_| !value.trim().is_empty()) {
             out.insert(format!("class.{}", catalog.class_id(class).map_or_else(|| fold(class), id_tail)), value.to_string());
+        } else if *key == "pcg.languages" {
+            out.insert("languages".into(), language_list(value.split(',')));
         } else if *key == "pcg.gold" {
             put(&mut out, "money".into(), value.trim().replace(',', "").parse::<f64>().ok().map(|gp| ((gp * 100.0).round() as i64).to_string()));
         } else if key.starts_with("pcg.gear.") {
@@ -442,6 +444,7 @@ fn codex_view(file: &ImportFile, books: &BTreeSet<String>) -> BTreeMap<String, S
         out.insert(class_field(&class.class_id), class.level.to_string());
     }
     out.insert("money".into(), file.money.total_copper.to_string());
+    out.insert("languages".into(), language_list(file.bio.languages.iter().map(String::as_str)));
     for feat in &chosen.selected_feats {
         out.insert(format!("feat.{}", id_tail(feat)), "held".into());
     }
@@ -798,7 +801,15 @@ fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -
         // PCGen exports no proficiency group for a weapon whose record carries none of the game mode's
         // weapon categories (it prints `Non-Standard`), so there is nothing to compare the record's with.
         .filter(|(f, p, _)| !(f.ends_with(".proficiency") && p == "absent"))
+        // An export made before the template held the language list (the committed ones) has none to compare.
+        .filter(|(f, p, _)| !(f == "languages" && p == "absent"))
         .collect()
+}
+
+/// A language list as both sides are compared: each name trimmed, sorted, joined by `, ` (PCGen's
+/// `LANGUAGES` prints its sorted set so; Codex's bio holds the file's order).
+fn language_list<'a>(names: impl IntoIterator<Item = &'a str>) -> String {
+    names.into_iter().map(str::trim).filter(|name| !name.is_empty()).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>().join(", ")
 }
 
 /// The file's character name, as its export must carry it.
@@ -1277,4 +1288,34 @@ fn pcg_import_parity_a_starfinder_gear_line_weighs_its_records_bulk() {
     assert_eq!(sf_bulk_weight(package, "core:equipment:no_such_item", 1), None);
     // An augmentation states no bulk: it is part of the body, 0 (`sf_loadout`'s rule), as PCGen prints it.
     assert_eq!(sf_bulk_weight(package, "core:equipment:personal_upgrade_mk_3", 1), Some(0.0));
+}
+
+/// PCGen's language list (`pcg.languages=`, its `LANGUAGES` token, sorted and joined by `, `) is the
+/// `languages` field, read in sorted order on both sides; the skill points left (`pcg.skillpoints.unused=`)
+/// are the desktop gate's, no field here.
+#[test]
+fn pcg_import_parity_the_language_list_is_read_and_compared_with_the_bio_languages() {
+    let export = "pcg.skillpoints.unused=3\npcg.languages=Common, Elven, Sylvan\n";
+    let (pcgen, unread) = pcgen_view(export, false);
+    assert!(unread.is_empty(), "{unread:?}");
+    assert_eq!(pcgen.get("languages").map(String::as_str), Some("Common, Elven, Sylvan"), "{pcgen:?}");
+    assert!(!pcgen.keys().any(|key| key.contains("skillpoints")), "{pcgen:?}");
+    // A Starfinder export reads it too, and its key is no unread key.
+    let (sf, unread) = pcgen_view(export, true);
+    assert!(unread.is_empty() && sf.contains_key("languages"), "{sf:?} {unread:?}");
+    // Codex's bio languages, in file order, are compared as a sorted list: a missing one differs.
+    let codex = view(&[("languages", &language_list(["Sylvan", "Common"]))]);
+    let languages = |compared: Vec<(String, String, String)>| compared.into_iter().filter(|(field, _, _)| field == "languages").collect::<Vec<_>>();
+    assert_eq!(languages(compare(&pcgen, &codex)), [("languages".to_owned(), "Common, Elven, Sylvan".to_owned(), "Common, Sylvan".to_owned())]);
+    assert_eq!(language_list(["Sylvan", "Elven", "Common"]), "Common, Elven, Sylvan");
+}
+
+/// A committed export made before the template held the language list compares no languages: the key
+/// is compared only where the export holds it.
+#[test]
+fn pcg_import_parity_an_export_without_the_language_key_makes_no_row() {
+    let (pcgen, _) = pcgen_view("pcg.gold=10\n", false);
+    let compared = compare(&pcgen, &view(&[("money", "1000"), ("languages", "Common")]));
+    assert!(compared.contains(&("money".to_owned(), "1000".to_owned(), "1000".to_owned())), "{compared:?}");
+    assert!(!compared.iter().any(|(field, _, _)| field == "languages"), "{compared:?}");
 }

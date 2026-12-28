@@ -256,7 +256,9 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
     for (key, text) in &kv {
         let parts: Vec<&str> = key.split('.').collect();
         match parts.as_slice() {
-            // The sidecar's gate compares these (the name, race, classes, feats, gear and money).
+            // The skill points left, compared with the total less the saved ranks ([`skill_points_left`]).
+            ["pcg", "skillpoints", "unused"] => put("skillpoints.unused".to_owned(), text),
+            // The sidecar's gate compares these (the name, race, classes, feats, gear, money and languages).
             ["NAME" | "RACE"] | ["CLASS" | "FEAT" | "pcg", ..] => {}
             // Book 0 at a level with no number known is a prepared caster's class list: each spell on
             // it is on the class's list at that level.
@@ -910,9 +912,20 @@ fn ledger(path: &Path, committed: bool) -> Vec<Explained> {
         .collect()
 }
 
-/// Imports `pcg` as a player does and loads it, or the ids of the engine's refusal; the scratch root
-/// is removed after.
+/// The skill points left: the level-up ledger's total (`skill_point_total`) less the saved ranks;
+/// none when the engine states no total.
+fn skill_points_left(total: Option<i64>, ranks: impl IntoIterator<Item = i64>) -> Option<i64> {
+    total.map(|total| total - ranks.into_iter().sum::<i64>())
+}
+
+/// [`sheet_of`]'s sheet.
 fn sheet_of(pcg: &Path, label: &str) -> Result<LoadSavedCharacterResponse, String> {
+    imported(pcg, label).map(|(sheet, _)| sheet)
+}
+
+/// Imports `pcg` as a player does and loads it, with its skill points left ([`skill_points_left`] of the
+/// saved file), or the ids of the engine's refusal; the scratch root is removed after.
+fn imported(pcg: &Path, label: &str) -> Result<(LoadSavedCharacterResponse, Option<i64>), String> {
     let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
     let scratch = std::env::temp_dir().join(format!("codex-pcg-parity-{label}-{}-{unique}", std::process::id()));
     std::fs::create_dir_all(&scratch).unwrap();
@@ -921,7 +934,12 @@ fn sheet_of(pcg: &Path, label: &str) -> Result<LoadSavedCharacterResponse, Strin
     let root = scratch.join("characters").join(label);
     let response = import_pcg_json(&std::fs::read_to_string(&out).unwrap(), &root, label, "2026-11-19T00:00:00Z", "0.0.0-test").expect("the import runs");
     let sheet = match response.outcome {
-        CreateCharacterResponse::Saved { .. } => Ok(load_saved_character_at_root(&root).expect("the imported character loads")),
+        CreateCharacterResponse::Saved { .. } => {
+            let input = SavedCharacterStore::load(&root).expect("the imported character's file loads").character_input;
+            let custom = load_character_custom_at_root(&root).expect("the imported character's Custom tab loads");
+            let left = skill_points_left(crate::character_ledger::skill_point_total(&input, &custom), input.chosen.skill_allocations.iter().map(|a| i64::from(a.ranks)));
+            Ok((load_saved_character_at_root(&root).expect("the imported character loads"), left))
+        }
         CreateCharacterResponse::Blocked { diagnostics } => {
             Err(diagnostics.iter().filter(|d| d.claim_blocking).map(|d| d.id.as_str()).collect::<Vec<_>>().join(","))
         }
@@ -946,9 +964,10 @@ struct Compared {
 /// difference rows (`<build>.differences.tsv`) and every engine row of its sheet (`<build>.rows.tsv`).
 fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
     let (mut pcgen, unread) = pcgen_view(export);
-    let sheet = sheet_of(pcg, build);
-    let codex = match &sheet {
-        Ok(sheet) => codex_view(sheet).into_iter().chain(class_list_view(&pcgen_classes(export), &held_classes(&sheet.summary.class_summary))).chain(wizard_known_cantrips(&held_classes(&sheet.summary.class_summary), &file_books(&std::fs::read_to_string(pcg).unwrap_or_default()))).collect(),
+    let imported = imported(pcg, build);
+    let sheet = imported.as_ref().map(|(sheet, _)| sheet);
+    let codex = match &imported {
+        Ok((sheet, left)) => codex_view(sheet).into_iter().chain(left.map(|left| ("skillpoints.unused".to_owned(), left.to_string()))).into_iter().chain(class_list_view(&pcgen_classes(export), &held_classes(&sheet.summary.class_summary))).chain(wizard_known_cantrips(&held_classes(&sheet.summary.class_summary), &file_books(&std::fs::read_to_string(pcg).unwrap_or_default()))).collect(),
         // A refused import has none of PCGen's values: every one is a difference, and so is the refusal.
         Err(refused) => {
             pcgen.insert("import".into(), "computes".into());
@@ -1653,4 +1672,22 @@ fn pcg_import_parity_desktop_a_creatures_fly_takes_its_size_and_a_swim_speed_add
     let total = |skill: &str| row(&format!("skill.total.{skill}")).map(|(value, _)| value);
     assert_eq!((total("fly"), total("swim")), (Some(19), Some(24)), "fly {:?}; swim {:?}", row("skill.total.fly"), row("skill.total.swim"));
     assert!(row("skill.total.swim").is_some_and(|(_, detail)| detail.contains("swim speed +8 racial")), "{:?}", row("skill.total.swim"));
+}
+
+/// PCGen's skill points left (`pcg.skillpoints.unused=`, its `SKILLPOINTS.UNUSED` token) is the
+/// `skillpoints.unused` field; the language list (`pcg.languages=`) is the sidecar gate's, no field here.
+#[test]
+fn pcg_import_parity_desktop_the_skill_points_left_are_read_and_compared() {
+    let view = |pairs: &[(&str, &str)]| pairs.iter().map(|(field, value)| ((*field).to_owned(), (*value).to_owned())).collect::<BTreeMap<String, String>>();
+    let (pcgen, unread) = pcgen_view("pcg.skillpoints.unused=0\npcg.languages=Common, Elven\n");
+    assert!(unread.is_empty(), "{unread:?}");
+    assert_eq!(pcgen, view(&[("skillpoints.unused", "0")]));
+    // Codex's side is the skill point total less the saved ranks: three points not spent differ.
+    assert_eq!(skill_points_left(Some(40), [10, 12, 15]), Some(3));
+    assert_eq!(skill_points_left(None, [1]), None, "a total the engine cannot state is no value");
+    let codex = view(&[("skillpoints.unused", "3")]);
+    assert_eq!(compare(&pcgen, &codex), [("skillpoints.unused".to_owned(), "0".to_owned(), "3".to_owned())]);
+    // An export made before the template held the key compares no skill points left.
+    let (old, _) = pcgen_view("HP=30\n");
+    assert_eq!(compare(&old, &codex.into_iter().chain([("hp".to_owned(), "30".to_owned())]).collect()), [("hp".to_owned(), "30".to_owned(), "30".to_owned())]);
 }
