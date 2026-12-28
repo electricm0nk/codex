@@ -2947,14 +2947,31 @@ struct FactGranted {
 }
 
 impl FactGranted {
-    fn file(&mut self, id: &RuleId, rule: &SheetRule, _always_held: &BTreeSet<RuleId>) {
+    fn file(&mut self, id: &RuleId, rule: &SheetRule, always_held: &BTreeSet<RuleId>) {
         let fact_based = |by: &Granter| matches!(by, Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_));
         if !rule.granted_by.iter().any(|grant| fact_based(&grant.by)) {
             return;
         }
-        if rule.granted_by.iter().any(|grant| matches!(grant.by, Granter::Rule(_) | Granter::Class { at_level: 0, .. })) {
+        // `HeldSet::holds` and `SheetRulePackage::is_always_held` meet such a granter without it being a held rule.
+        let unwalked = |granter: &str| {
+            let principal = granter.split('#').next().unwrap_or(granter);
+            split_rule_id(granter).1 == "class" || always_held.contains(principal)
+        };
+        if rule.granted_by.iter().any(|grant| match &grant.by {
+            Granter::Class { at_level: 0, .. } => true,
+            Granter::Rule(granter) => unwalked(granter),
+            _ => false,
+        }) {
             self.always.push(id.clone());
             return;
+        }
+        for grant in &rule.granted_by {
+            if let Granter::Rule(granter) = &grant.by {
+                let granted = self.by_counted_rule.entry(granter.clone()).or_default();
+                if granted.last() != Some(id) {
+                    granted.push(id.clone());
+                }
+            }
         }
         for grant in &rule.granted_by {
             let bucket = match &grant.by {
