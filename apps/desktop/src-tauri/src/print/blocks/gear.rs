@@ -172,7 +172,7 @@ fn critical(weapon: &WeaponDamageDto) -> String {
 /// weapon in hand, its cells every attack of its full attack, else the attack total
 /// (`combat.weapon_attack_bonus.<weapon>`, [`attack_cell`]), the damage total
 /// (`combat.weapon_damage_total.<weapon>`), the critical and the range increment, then its range
-/// bands and firearm lines ([`attack_lines`], STC-45 E3.8) and its feat notes; the engine's four per-weapon rows are behind that line (Show the math), not lines of their
+/// bands and firearm lines ([`attack_lines`]) and its feat notes; the engine's four per-weapon rows are behind that line (Show the math), not lines of their
 /// own. A per-weapon row no weapon in hand matches still prints, as a line of its own. The engine
 /// orders the lines: in hand, then carried "(carried)", then the Unarmed strike last (SD-41
 /// `decisions.md §9, §22`). A weapon that fires ammunition is a line of kind `ammunition` with a

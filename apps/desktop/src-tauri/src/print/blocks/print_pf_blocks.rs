@@ -2856,7 +2856,7 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     assert!(text.contains(&words), "`{words}` prints: {text}");
 }
 
-/// STC-45 E3.8 (D-16, print the rule): a weapon's line prints, in its Attack cell, each attack of its
+/// Print the rule: a weapon's line prints, in its Attack cell, each attack of its
 /// full attack (`combat.weapon_iterative_attack.<weapon>.<n>`), and under it its range bands
 /// ([`print_pf_blocks_weapons_print_each_band_as_distance_and_value`]) and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
 /// `combat.weapon_capacity.<weapon>`). The shape of the operator's imported swashbuckler: Aldric
