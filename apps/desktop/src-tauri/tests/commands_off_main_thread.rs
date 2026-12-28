@@ -69,6 +69,13 @@ const SHEET_WRITE_COMMANDS: &[(&str, &str)] = &[
     ("src/abilities.rs", "remove_ability_selection"),
     ("src/character_custom.rs", "create_custom_item"),
     ("src/character_custom.rs", "save_character_custom"),
+    ("src/character_custom.rs", "import_custom_items"),
+    ("src/character_custom.rs", "export_custom_items"),
+    ("src/character_hub.rs", "create_equipment_set"),
+    ("src/character_hub.rs", "rename_equipment_set"),
+    ("src/character_hub.rs", "delete_equipment_set"),
+    ("src/character_hub.rs", "activate_equipment_set"),
+    ("src/character_hub.rs", "clone_character"),
 ];
 
 /// Commands that resolve a root and do not lock: `import_pcg` writes only a fresh root (a new id no
@@ -132,22 +139,28 @@ fn every_tab_and_sheet_write_command_is_async() {
     assert!(sync.is_empty(), "{} of {} listed commands are not async:\n{}", sync.len(), TAB_COMMANDS.len() + SHEET_WRITE_COMMANDS.len(), sync.join("\n"));
 }
 
-/// Each command (a `#[tauri::command` fn) whose body resolves a character root, with its body.
-fn root_commands(relative: &str) -> Vec<(String, Vec<String>)> {
+/// Each command (a `#[tauri::command` fn) in the file: its name, its body and whether it is async.
+fn commands(relative: &str) -> Vec<(String, Vec<String>, bool)> {
     let text = source(relative);
     let lines = live_lines(&text);
-    let mut commands: Vec<(String, Vec<String>, bool)> = Vec::new();
+    let mut commands: Vec<(String, Vec<String>, Option<bool>)> = Vec::new();
     for (i, line) in lines.iter().enumerate() {
         let trimmed = line.trim_start();
         let name = ["pub fn ", "pub async fn ", "pub(crate) fn ", "fn "].iter().find_map(|prefix| trimmed.strip_prefix(prefix)).and_then(|rest| rest.split(['(', '<']).next());
         if let Some(name) = name {
-            let is_command = attributes_above(&lines, i).iter().any(|a| a.trim().starts_with("#[tauri::command"));
-            commands.push((name.to_owned(), Vec::new(), is_command));
+            let attributes = attributes_above(&lines, i);
+            let is_async = attributes.iter().any(|a| a.trim().starts_with("#[tauri::command")).then(|| line.contains("async fn ") || attributes.iter().any(|a| a.trim() == "#[tauri::command(async)]"));
+            commands.push((name.to_owned(), Vec::new(), is_async));
         } else if let Some((_, body, _)) = commands.last_mut() {
             body.push((*line).to_owned());
         }
     }
-    commands.into_iter().filter(|(_, body, is_command)| *is_command && body.iter().any(|l| l.contains("resolve_character_root("))).map(|(name, body, _)| (name, body)).collect()
+    commands.into_iter().filter_map(|(name, body, is_async)| is_async.map(|is_async| (name, body, is_async))).collect()
+}
+
+/// Each command whose body resolves a character root, with its body.
+fn root_commands(relative: &str) -> Vec<(String, Vec<String>)> {
+    commands(relative).into_iter().filter(|(_, body, _)| body.iter().any(|l| l.contains("resolve_character_root("))).map(|(name, body, _)| (name, body)).collect()
 }
 
 #[test]
@@ -170,4 +183,25 @@ fn every_character_command_locks_the_character_files_before_it_resolves_the_root
     // Reach floor: the scan must still see the commands (`grep -c 'resolve_character_root(' <file>`).
     assert!(found >= 40, "the scan found only {found} character commands; it no longer reads the commands");
     assert!(unlocked.is_empty(), "{} of {found} character commands do not lock:\n{}", unlocked.len(), unlocked.join("\n"));
+}
+
+/// A sync command runs on the main thread, so a sync command that takes the character-files lock
+/// freezes the window for as long as any async command holds it. Every locking command is async.
+#[test]
+fn every_command_that_takes_the_character_files_lock_is_async() {
+    let mut found = 0;
+    let mut sync = Vec::new();
+    for relative in LOCKING_FILES {
+        for (name, body, is_async) in commands(relative) {
+            if body.iter().any(|l| l.contains("lock_character_files()")) {
+                found += 1;
+                if !is_async {
+                    sync.push(format!("{relative}: {name} takes lock_character_files() on the main thread"));
+                }
+            }
+        }
+    }
+    // Reach floor: `grep -c 'let _files = .*lock_character_files();' <file>` over the locking files.
+    assert!(found >= 40, "the scan found only {found} locking commands; it no longer reads the commands");
+    assert!(sync.is_empty(), "{} of {found} locking commands are sync:\n{}", sync.len(), sync.join("\n"));
 }
