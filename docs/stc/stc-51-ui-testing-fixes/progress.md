@@ -28,16 +28,19 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   between two runs), now on the board. Receipt prose swaps the two samples in the largest-QUANTITY note (the 84 are
   the second sample's, operator-1). The picker's FULL set (the shared helper `operator_samples.rs`) is the lead's,
   once. Card `Done`.
+- 2026-12-27 E3.3 (CODEX-453) attempt 1: checker verdict complete. Commit da7c18c93f3 on `tranche-51`; receipt
+  `artifacts/epic_3/E3.3_cycle_receipt.md`; page `pack-differences.md` (13 places). Found cards: none. Receipt
+  summarizes the §7 audits instead of pasting them; the checker ran them on the commit, all clean. Card `Done`.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3 (done), E4.1, E5.1, E6.1, E6.3.
 
 ## DONE
 
-E0.1 (CODEX-440).
+E0.1 (CODEX-440), E3.3 (CODEX-453).
 
 ## Discovered
 
@@ -60,7 +63,7 @@ CODEX-472 (Found in E0.1).
 | E2.3 | CODEX-450 | opus | `Open` | not started | — |
 | E3.1 | CODEX-451 | opus | `Open` | not started | — |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
-| E3.3 | CODEX-453 | sonnet | `Open` | not started | — |
+| E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 1) | 0e3fde66383, 248a83366ab |
 | E5.1 | CODEX-455 | sonnet | `Open` | not started | — |
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
