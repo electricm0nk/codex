@@ -1028,6 +1028,14 @@ pub fn holds_two_weapon_fighting(input: &CharacterInput) -> bool {
     crate::rules_core::feat_identity::holds(&effective_character_feats(input), "Two-Weapon Fighting")
 }
 
+/// CRB p.145, "Crossbow, light": operating one "requires two hands. However, you can shoot, but not
+/// load, a light crossbow with one hand at a -2 penalty on attack rolls." The penalty when one of
+/// `records` (a held record and its base item) is the weapon table's Light Crossbow, else `None`.
+/// shortcut: the heavy crossbow's one-handed -4 is not read; add its row when a sample needs it.
+pub fn one_handed_light_crossbow_attack_penalty(records: &[&str]) -> Option<i16> {
+    records.iter().any(|record| equipped_weapon_stat_block(record).is_some_and(|weapon| weapon.key == "Light Crossbow")).then_some(-2)
+}
+
 /// CRB Table 8-7, "Two-Weapon Fighting Penalties": the (primary hand, off hand) attack penalties
 /// while fighting with a weapon in each hand. A light off-hand weapon eases both by 2; Two-Weapon
 /// Fighting eases the primary hand by 2 and the off hand by 6. The off hand's penalty beyond the

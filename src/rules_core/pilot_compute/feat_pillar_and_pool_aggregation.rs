@@ -2731,7 +2731,10 @@ fn class_lists_answer(
     let mut unknown: Vec<String> = Vec::new();
     for class_level in &input.chosen.class_levels {
         if let Some(proficiency) = weapon_tables::class_weapon_proficiency(&class_level.class_id) {
-            if weapon_tables::class_is_proficient_with(proficiency, weapon) {
+            // The Gunslinger's `AUTO:WEAPONPROF|TYPE=Firearm`, a type selector its static row leaves out:
+            // proficient "with all firearms" (UC p.9).
+            let firearm = class_level.class_id == "class:gunslinger" && weapon.weapon_group == Some("Firearms");
+            if firearm || weapon_tables::class_is_proficient_with(proficiency, weapon) {
                 any_proficient = true;
             }
             continue;

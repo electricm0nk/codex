@@ -3313,6 +3313,17 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
             }
         }
     }
+    // A light crossbow is fired with one hand while the off hand is full: its -2 (CRB p.145), beside the bow's term.
+    let mut bow_attack_penalties = bow_attack_penalties;
+    if let Some(holder) = off_hand_holder(&held_rows, corpus_fixture_bundle()) {
+        for (penalty, weapon) in bow_attack_penalties.iter_mut().zip(&weapon_damage) {
+            let Some(key) = weapon.weapon_record_key.as_deref() else { continue };
+            let base = codex::rules_core::equipment_resolver::equipment_converted_resolve(key, corpus_fixture_bundle()).and_then(|record| record.base_item.as_deref());
+            if let Some(one_hand) = codex::rules_core::pilot_compute::one_handed_light_crossbow_attack_penalty(&[key, base.unwrap_or(key)]) {
+                *penalty = Some((one_hand, format!("{one_hand:+} a light crossbow fired with one hand, the other holding {holder} (CRB p.145)")));
+            }
+        }
+    }
     let (sheet_lines, sheet_rules_unavailable_reason, feat_skill_bonuses, conditional_notes) =
         sheet_lines_for(&sheet_input, &corpus_receipt.base);
     if let Some(snapshot) = snapshot.as_mut() {
@@ -3584,6 +3595,17 @@ fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_p
     }
 }
 
+/// The name of what fills the off hand in the active set: a copy held there, or a worn shield other
+/// than a buckler (CRB p.152: a light shield's hand "cannot use weapons"; a buckler leaves a bow or
+/// crossbow free). `None` when the off hand is free.
+fn off_hand_holder(held: &[HeldEquipmentCopyDto], corpus: &codex::rules_core::source_content::SourcePackageContent) -> Option<String> {
+    use codex::rules_core::pilot_compute_corpus::is_shield_with_no_bash;
+    held.iter()
+        .filter(|row| row.active_state == ActiveStateDto::EquippedActive)
+        .find(|row| row.location == (Location::Slot { slot: BodySlot::WieldOff }) || (row.slot == BodySlot::Shield && !is_shield_with_no_bash(&row.item_id, corpus)))
+        .map(|row| row.name.clone())
+}
+
 /// A full-attack or range-band row with the weapon's own attack terms (`bonus`, named in `words`)
 /// added: its value, and the attacks its detail prints first (`+11/+6/+1: range band 1 ...`).
 fn with_full_attack_terms(row: &ExplanationDto, bonus: i16, words: &str) -> ExplanationDto {
@@ -3636,9 +3658,8 @@ fn push_two_weapon_attack_rows(
     let weapons = 0..sheet.weapon_damage.len();
     let (Some(main), Some(off)) = (
         weapons.clone().find(|index| hand(*index) == Some(BodySlot::WieldMain)),
-        weapons.clone().find(|index| {
-            hand(*index) == Some(BodySlot::WieldOff) && copies.get(*index).and_then(Option::as_ref).is_some_and(|copy| recorded_off_hand.contains(copy))
-        }),
+        // In hand and recorded in the off hand: a shield's record fills the shield slot, yet held there it bashes.
+        weapons.clone().find(|index| hand(*index).is_some() && copies.get(*index).and_then(Option::as_ref).is_some_and(|copy| recorded_off_hand.contains(copy))),
     ) else {
         return;
     };
@@ -22230,12 +22251,21 @@ mod tests {
 
     /// A light shield held in the off hand beside a one-handed weapon is the off-hand weapon (its bash,
     /// CRB p.152 "Shield Bash Attacks": "using it as an off-hand weapon"), a light one: the two-weapon
-    /// attacks take -4 and -8 (CRB Table 8-7), though the shield's record fills the shield slot.
+    /// attacks take -4 and -8 (CRB Table 8-7), though the shield's record fills the shield slot. The
+    /// off hand is recorded as an import records a file's `Secondary Hand` (the Gear screen's move
+    /// puts a shield in the shield slot only).
     #[test]
     fn a_light_shield_in_the_off_hand_reads_the_two_weapon_penalties_on_both_hands() {
         let root = slot_conflict_character("two-weapon-light-shield", &["Shield (Light/Steel)"]);
         assert_worn(&slot_conflict_wear(&root, "Shield (Light/Steel)"));
-        move_saved(&root, &sets_key("Shield (Light/Steel)", 0), Location::Slot { slot: BodySlot::WieldOff }, None);
+        let worn = load_saved_character_at_root(&root).unwrap();
+        assert!(worn.explanations.iter().all(|row| !row.id.contains("two_weapon")), "a shield in the shield slot is no off-hand weapon");
+        let mut sets = equipment_sets::load(&root).unwrap().expect("the sets file");
+        let active = sets.sets.iter_mut().find(|set| set.name == sets.active).expect("the active set");
+        let shield = sets_key("Shield (Light/Steel)", 0);
+        active.locations.retain(|entry| entry.copy != shield);
+        active.locations.push(equipment_sets::SetEntry { copy: shield, location: Location::Slot { slot: BodySlot::WieldOff } });
+        save_sets(&root, &sets).unwrap();
         let sheet = load_saved_character_at_root(&root).unwrap();
         let row = |id: &str| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{id}")).unwrap_or_else(|| panic!("no {id} row"));
         let shield = sheet.weapon_damage.iter().find_map(|weapon| weapon.copy_row.clone().filter(|line| line.contains("shield"))).expect("the shield's line");
