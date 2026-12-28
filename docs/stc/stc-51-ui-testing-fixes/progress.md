@@ -98,6 +98,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   tables give the same counts per sample and per card (awk over `totals-receipt.md` §7). The door result files give
   exit 101 for both gates and 0 for both operator-file tests; the desktop log holds `operator-2 ac 26 29`. Receipt nit:
   the door's result key is `exit`, not `exit_code`. Card `Done`.
+- 2026-12-27 E6.1 (CODEX-459) attempt 3: checker verdict partial. Commits 58d44506171, 6dea194faa3, 65694a872e3 on
+  `stc51/e6-1`, not on `tranche-51`; receipt `artifacts/epic_6/E6.1_cycle_receipt.md` (on `stc51/e6-1`). Found cards:
+  none. Attempt 2's defects 2 to 5 are closed: the receipt now has exit codes, the TS assertion was seen red (exit 1)
+  and then green (exit 0), the stale limit is rewritten, and the typecheck is left to the PR check. Label counts
+  re-derived and equal (143, 125, 139). Remaining, for the lead only: (1) land `stc51/e6-1` on `tranche-51`. The
+  branch no longer fast-forwards (d8b8310045c came after it), but `git merge-tree --write-tree` merges it cleanly.
+  Card stays `In Progress`.
 
 ## TODO
 
@@ -136,7 +143,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
-| E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 2) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171 (stc51/e6-1) |
+| E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
 | E6.2 | CODEX-460 | opus | `Open` | not started | — |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
