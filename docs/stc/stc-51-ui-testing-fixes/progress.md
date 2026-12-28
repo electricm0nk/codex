@@ -225,6 +225,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 
 - 2026-12-28 E9.7 (CODEX-487) run 3, checker attempt 1: verdict blocked-escalated. Commit 4ff5ed68e0f (one green test `an_item_level_zero_spell_that_states_no_dc_reads_ten`, the receipt, the retro event; no production change) is an ancestor of origin/tranche-51 and touches only Owns plus the retro event. The card's premise is false: Touch of the Sea is 1st level on 20 of 20 class-list rows (`awk -F'\t' '$2=="Touch of the Sea"{print $3}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv | sort | uniq -c` prints `20 1`, re-run by the checker), so Codex's 11 is 10 + 1 + 0; PCGen's export books the item spell at level 0 (checked read-only in the second sample's export). A true level-0 item spell already reads 10, so the stated red does not exist. Making the gate row read 10 would move a 1st-level item DC, which the criterion forbids. Ruling asked on the card (tag `needs-todd`, State `Open`): Q-11 below. Nits: the Commit SHA field names no SHA; the engine-level figure `Some(1)` came from an uncommitted probe. Receipt: `artifacts/epic_9/E9.7_cycle_receipt.md`. Found cards: none. Worktree, branch and build folder already removed; no remote branch.
 
+- 2026-12-28 E9.1 (CODEX-495) run 3, checker attempt 1: verdict partial. Commits 4396a6aea16 (red), 34a7ece3a6c (fix), 8d0c9bc4666 (D-22, the grip), 62371f94c4a and 1f8e04b8c67 (receipt) are ancestors of origin/tranche-51 and touch only Owns plus the retro event (`git diff --name-only 72e61b594cb 1f8e04b8c67` lists 5 files). The engine half is right: a copy recorded at `WieldTwoHanded` keeps its record's category. Remaining: `apps/desktop/src-tauri/src/character_hub.rs` does not pass the grip (`git grep -n 'resolve_weapon_damage_breakdown_with_grips\|recorded_both_hands_copies' origin/tranche-51 -- '*.rs' | grep -v src/rules_core/` prints nothing), so the Weapons tab, the print and the desktop gate still read x1 and 2 differences; the gate has not run on landed code (its 0 was on scratch commit 31fbdc342c5); no tab or print evidence. A lead ordering question (character_hub.rs order E7.4 -> E9.3 -> E2.3 -> E7.6; the four lines are in the receipt), no needs-todd. Receipt `docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.1_cycle_receipt.md`. Found cards: none. Worktree, branch and build folder already removed by the card agent.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -285,7 +287,7 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E8.1 | CODEX-469 | opus | `Open` | not started | — |
 | E8.2 | CODEX-470 | sonnet | `Open` | not started | — |
 | E8.3 | CODEX-471 | sonnet | `Open` | not started | — |
-| E9.1 | CODEX-495 | opus | `Open` | TODO: not started | — |
+| E9.1 | CODEX-495 | opus | `Open` | TODO: attempt 1 partial, engine half landed; the four character_hub.rs lines wait for the lead's order | 34a7ece3a6c |
 | E9.2 | CODEX-474 | opus | `Open` | TODO: not started | — |
 | E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `Open` | TODO: not started | — |
 | E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: not started | — |
