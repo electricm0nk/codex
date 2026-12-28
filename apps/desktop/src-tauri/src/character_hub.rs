@@ -22797,6 +22797,32 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// The sheet's commands run off the main thread, so two can overlap on one save. Each command
+    /// body holds `lock_character_files`: eight threads that each add 1 cp 25 times and re-save the
+    /// envelope, as overlapping commands would, keep every coin and leave a save that loads.
+    #[test]
+    fn overlapping_commands_on_one_save_keep_every_change_and_a_loadable_save() {
+        let root = tempdir("files-lock-overlap");
+        let envelope = level_up_test_envelope("race:human", 1);
+        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
+
+        std::thread::scope(|scope| {
+            for _ in 0..8 {
+                scope.spawn(|| {
+                    for _ in 0..25 {
+                        adjust_character_money_at_root(&root, 1).expect("each adjustment should not error");
+                        let saved = SavedCharacterStore::load(&root).expect("the save loads between commands");
+                        save_and_mirror(&saved, &root).expect("each re-save should not error");
+                    }
+                });
+            }
+        });
+
+        assert_eq!(load_character_money_at_root(&root).expect("reload").total_copper, 200, "no overlapping change may be lost");
+        assert_eq!(SavedCharacterStore::load(&root).expect("the save still loads").character_id, envelope.character_id);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     // ----- No hit-point tracking (SD-40 E2.29, decisions.md §24.8) -----
 
     /// A save from before E2.29 may hold the retired `hp.json` sidecar (current HP and nonlethal
