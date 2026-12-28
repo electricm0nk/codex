@@ -685,7 +685,8 @@ let rowTimings = [];
  */
 function timeTab(step) {
   const tab = step.tab ?? step.target;
-  const ack = sendUntilOk(cmdPath, probePath, { op: 'click', target: step.target, ...(step.index === undefined ? {} : { index: step.index }), ...(step.by ? { by: step.by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: CLICK_TARGET_WAIT_MS });
+  // The click waits as long as the switch may take: a sync command still running blocks the webview's ack.
+  const ack = sendUntilOk(cmdPath, probePath, { op: 'click', target: step.target, ...(step.index === undefined ? {} : { index: step.index }), ...(step.by ? { by: step.by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: step.settleMs ?? TAB_SETTLE_WAIT_MS });
   if (!ack.ok) {
     throw new TargetNotFoundError(`${step.target}${ack.error ? ` (${ack.error})` : ''}`);
   }
