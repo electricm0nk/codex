@@ -144,6 +144,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   TAB-TIMING lines of the default-character row (awk over `$HOME/smoke-e7-3b.log`). None of the five Rust catalog files
   reads the pack store, so a pack change has nothing to clear. Nits: the receipt names the pre-rebase SHA f46d4588ffc, and
   its red/green ran outside `scripts/run_tests.sh` with no exit codes. Card `Done`; worktree and build folder already removed.
+- 2026-12-27 E1.1 (CODEX-444) attempt 1: checker verdict complete. Commits d5bd4d4c143, a7c76fb626b, f30d00a2c57,
+  dee41f185b7 on `tranche-51`; receipt `artifacts/epic_1/E1.1_cycle_receipt.md`. Found cards: none. The diff touches only
+  map.rs, fixtures_tests.rs, the receipt and the retro file (`git diff --name-only 4810111cd85 dee41f185b7`); audits 1 to 3
+  give 0, 0, 0 and the name guard 0 hits on that range. Nits: the runs ran at the pre-rebase d3022d3b48f (the rebase
+  brought in other cards' code, not map.rs), and the red/green lines carry test-result lines but no exit codes. The
+  first sample's Armor Class 26 rests on the receipt's desktop gate run; its scratch output is gone, not re-run here.
+  Card `Done`; worktree, branch and build folder already removed.
 
 ## TODO
 
@@ -153,7 +160,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444).
 
 ## Discovered
 
@@ -167,7 +174,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E0.2 | CODEX-441 | opus | `Done` | complete (attempt 1) | 93903e2f5be, bb929c35d47, b7ec46d4144 |
 | E0.3 | CODEX-442 | opus | `Done` | complete (attempt 1) | e0998033573, bdb3c017d0a, aec98a946f7 |
 | E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
-| E1.1 | CODEX-444 | opus | `Open` | not started | — |
+| E1.1 | CODEX-444 | opus | `Done` | complete (attempt 1) | d5bd4d4c143, a7c76fb626b, f30d00a2c57, dee41f185b7 |
 | E1.2 | CODEX-445 | opus | `Open` | not started | — |
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
 | E1.4 | CODEX-447 | opus | `Open` | not started | — |
