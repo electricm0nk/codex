@@ -157,6 +157,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   the whole card diff gives 1 hit in the receipt (`git diff 70c8b52a4d8 318977a58e9 | python3 scripts/name_term_guard.py --scan-stdin`);
   the receipt's `rest_text` grep names 6 files, not 3; the final-code green has no wrapper command and no exit code. Card
   `In Progress`; worktree `.worktrees/stc51-e7-1` kept.
+- 2026-12-27 E5.3 (CODEX-457) attempt 2: checker verdict complete. Commits 5f5986e1279, 8888e1719f5, 16222b2c899,
+  a919a76f23d, 3616449fa9e on `tranche-51`; receipt `artifacts/epic_5/E5.3_cycle_receipt.md`. Found cards: none. The four
+  defects of attempt 1 are closed: the Primary guard is gone from `pf1e.rs` (red exit 101, then `10 passed; 0 failed`,
+  exit 0). Nits: the receipt's build-scope line names the pre-rebase 386b5adb846 (same print code as 3cb4f8b92ce), and a
+  test doc comment says "(Q-3)". Card `Done`; worktree, branch and build folder already removed.
 
 ## TODO
 
@@ -166,7 +171,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457).
 
 ## Discovered
 
@@ -193,7 +198,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
 | E5.1 | CODEX-455 | sonnet | `Done` | complete (attempt 2) | f7162d4fb51, 6360e5c64bd, 76668b65a6a, 49c28196f71, 1068711e9d3 |
 | E5.2 | CODEX-456 | opus | `Done` | complete (attempt 1) | e4a6e48fdb5, 55bb47794f9, 880b58c2010, 6321bf10671, 4fd5786c41c, 15065c372f6 |
-| E5.3 | CODEX-457 | sonnet | `In Progress` | partial (attempt 1) | c1acade21fc, 2632f17bacc, 615be9b2193, 109b0f4f579, 3cb4f8b92ce, 725fe63393c, c5873f5d797 |
+| E5.3 | CODEX-457 | sonnet | `Done` | complete (attempt 2) | c1acade21fc, 2632f17bacc, 615be9b2193, 109b0f4f579, 3cb4f8b92ce, 725fe63393c, c5873f5d797; 5f5986e1279, 8888e1719f5, 16222b2c899, a919a76f23d, 3616449fa9e |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
