@@ -381,6 +381,26 @@ mod tests {
         assert!(psion.default_pick_groups.contains("Knowledge"), "{psion:?}");
     }
 
+    /// A multiclass character's main class credits its own class skills: the two Advanced Class
+    /// Guide classes at the levels a sample holds them answer Known with their record's list.
+    #[test]
+    fn swashbuckler_and_skald_at_their_sample_levels_read_their_class_skill_records() {
+        for (slug, level, skills, groups) in [
+            ("swashbuckler", 10u8, &["diplomacy", "escape_artist", "sense_motive"][..], &[][..]),
+            ("skald", 8, &["appraise", "spellcraft", "use_magic_device"][..], &["Knowledge"][..]),
+        ] {
+            let answer = class_skill_view(slug, level);
+            println!("{slug} {level}: {answer:?}");
+            let ClassSkillAnswer::Known(view) = answer else { panic!("{slug} {level}: {answer:?}") };
+            for skill in skills {
+                assert!(view.contains(skill), "{slug} {level}: {skill}: {view:?}");
+            }
+            for group in groups {
+                assert!(view.groups.contains(*group), "{slug} {level}: {group}: {view:?}");
+            }
+        }
+    }
+
     #[test]
     fn a_class_with_no_converted_record_is_unknown_never_empty() {
         assert!(matches!(class_skill_view("no_such_class", 1), ClassSkillAnswer::Unknown { .. }));
