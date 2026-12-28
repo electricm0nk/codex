@@ -1,4 +1,4 @@
-import { FEAT_VARIANT_LABELS } from '../bookLabels';
+import { FEAT_VARIANT_LABELS, SPELL_BOOK_LABELS } from '../bookLabels';
 import type { EquipmentCatalogEntryDto } from '../boundary/loadEquipmentCatalog';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
@@ -181,7 +181,7 @@ export function mapSpellCatalogEntries(entries: SpellCatalogEntryDto[]): ItemPic
     // `spellsTabModel.ts`). Same wording as `SpellCatalogScreen.tsx`,
     // the other cross-class browse.
     detail: [
-      entry.book,
+      SPELL_BOOK_LABELS[entry.book] ?? entry.book,
       entry.school,
       entry.level === null ? null : `Lowest class level ${entry.level}`,
     ]

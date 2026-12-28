@@ -203,7 +203,8 @@ function verifiesSpellMappingUsesKeyAsNameAndCombinesBookSchoolAndLevel() {
   const [mapped] = mapSpellCatalogEntries([SPELL_ENTRIES[1]]);
   assertEqual(mapped.key, 'spell:fireball', 'key is preserved');
   assertEqual(mapped.name, 'spell:fireball', 'the spell catalog has no separate name field, so key doubles as the display name');
-  assert(mapped.detail.includes('CRB'), 'detail names the book the spell comes from');
+  assert(mapped.detail.includes('Core Rulebook'), 'detail names the book the spell comes from by its title');
+  assert(!mapped.detail.includes('CRB'), 'the book code does not show when the label list holds the title');
   assert(mapped.detail.includes('Evocation'), 'detail includes the school');
   assert(mapped.detail.includes('3'), 'detail includes the spell level');
   // The catalog record's level is the minimum across every class on the
@@ -213,7 +214,7 @@ function verifiesSpellMappingUsesKeyAsNameAndCombinesBookSchoolAndLevel() {
   // that class's real level instead (see `spellsTabModel.ts`).
   assertEqual(
     mapped.detail,
-    'CRB · Evocation · Lowest class level 3',
+    'Core Rulebook · Evocation · Lowest class level 3',
     'a cross-class browse labels the level as the record minimum, never a bare "Level N"'
   );
 }
@@ -222,9 +223,14 @@ function verifiesSpellMappingOmitsSchoolAndLevelTheCorpusDoesNotHave() {
   const [mapped] = mapSpellCatalogEntries([SPELL_ENTRIES[3]]);
   assertEqual(
     mapped.detail,
-    'APG',
+    "Advanced Player's Guide",
     'a record whose corpus row has no school or level shows only its book, never a fabricated school/level'
   );
+}
+
+function verifiesSpellMappingKeepsTheCodeOfABookTheLabelListLacks() {
+  const [mapped] = mapSpellCatalogEntries([{ ...SPELL_ENTRIES[1], book: 'ZZNOBOOK' }]);
+  assertEqual(mapped.detail, 'ZZNOBOOK · Evocation · Lowest class level 3', 'a book the generated labels lack keeps its code');
 }
 
 function verifiesFilterOverSpellEntriesMatchesBySchool() {
@@ -355,6 +361,7 @@ function main() {
   verifiesDescriptionSummaryIsBoundedAndMarksItsOwnTruncation();
   verifiesSpellMappingUsesKeyAsNameAndCombinesBookSchoolAndLevel();
   verifiesSpellMappingOmitsSchoolAndLevelTheCorpusDoesNotHave();
+  verifiesSpellMappingKeepsTheCodeOfABookTheLabelListLacks();
   verifiesFilterOverSpellEntriesMatchesBySchool();
   verifiesFeatMappingLeadsWithTheBookThenCategoryThenDescription();
   verifiesFeatMappingOmitsADescriptionTheCorpusDoesNotHave();
