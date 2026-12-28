@@ -37,6 +37,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   7095d35a22b) and the wrong base. (2) The audit output and the four no-stub checks are not pasted. (3) No printed page
   is named (§6). (4) The `Total` assertion was never seen red. (5) The after-count has no command. (6) No exit codes.
   (7) The screen Feats tab is not checked. Card back to `In Progress`.
+- 2026-12-27 E6.1 (CODEX-459) attempt 1: checker verdict partial. Commits 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9 on
+  `tranche-51`; receipt `artifacts/epic_6/E6.1_cycle_receipt.md`. Found cards: none. Four label counts re-derived and
+  equal (143, 125, 139, 179). Remaining: (1) the Racial traits Manage dialog still shows the bare book code
+  (`manageItems.ts:58`, `alternateTraitItems` uses `row.alternate.book`, the code from `race_catalog.rs` `book_code`).
+  (2) The receipt gives no exit codes. Card back to `In Progress`.
 
 ## TODO
 
@@ -75,7 +80,7 @@ CODEX-472 (Found in E0.1).
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
-| E6.1 | CODEX-459 | sonnet | `Open` | not started | — |
+| E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 1) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9 |
 | E6.2 | CODEX-460 | opus | `Open` | not started | — |
 | E6.3 | CODEX-461 | opus | `Open` | not started | — |
 | E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
