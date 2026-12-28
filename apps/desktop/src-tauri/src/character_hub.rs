@@ -2408,7 +2408,7 @@ pub(crate) fn create_character_at_root(
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn create_character(
     app: tauri::AppHandle,
     request: CreateCharacterRequest,
@@ -2432,7 +2432,7 @@ pub struct CloneCharacterRequest {
 /// display label, recomputing and saving it exactly like `create_character`.
 /// Never persists an unproven build — a source that no longer computes
 /// (e.g. after an engine change) returns `Blocked` rather than saving a copy.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn clone_character(
     app: tauri::AppHandle,
     request: CloneCharacterRequest,
@@ -4751,7 +4751,7 @@ pub struct LevelUpResourcePoolDeltaDto {
 
 /// Previews what the next level in `class_id` grants, without persisting
 /// anything. Read-only twin of `level_up_character`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn preview_level_up(
     app: tauri::AppHandle,
     request: PreviewLevelUpRequest,
@@ -7426,28 +7426,28 @@ pub struct EquipmentSetRequest {
     pub saved_at: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn create_equipment_set(app: tauri::AppHandle, request: CreateEquipmentSetRequest) -> Result<EquipmentSetsSummaryDto, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     create_equipment_set_at_root(&root, &request.name, request.copy_active)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn rename_equipment_set(app: tauri::AppHandle, request: RenameEquipmentSetRequest) -> Result<EquipmentSetsSummaryDto, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     rename_equipment_set_at_root(&root, &request.from, &request.to)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_equipment_set(app: tauri::AppHandle, request: EquipmentSetRequest) -> Result<CreateCharacterResponse, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     delete_equipment_set_at_root(&root, &request.name, &request.saved_at)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn activate_equipment_set(app: tauri::AppHandle, request: EquipmentSetRequest) -> Result<CreateCharacterResponse, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
@@ -8240,7 +8240,7 @@ pub struct DescribeMarketEntryRequest {
 }
 
 /// The Market's description box for one row; see [`describe_market_entry_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn describe_market_entry(app: tauri::AppHandle, request: DescribeMarketEntryRequest) -> Result<MarketEntryDetailDto, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
@@ -8730,7 +8730,7 @@ pub struct LoadCharacterHitPointsRequest {
     pub character_id: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_hit_points(
     app: tauri::AppHandle,
     request: LoadCharacterHitPointsRequest,
@@ -9052,7 +9052,7 @@ fn delete_character_at_root(root: &Path) -> DeleteCharacterResponse {
 
 /// Resolves the character's root directory and deletes it — see
 /// `delete_character_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_character(
     app: tauri::AppHandle,
     request: DeleteCharacterRequest,
@@ -9497,7 +9497,7 @@ pub struct ImportCharacterRequest {
 /// shape the frontend's own `crypto.randomUUID()` ids already use for
 /// `create_character`), and imports it — see `import_character_from_json`
 /// for the full parse -> recompute -> save semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn import_character(
     app: tauri::AppHandle,
     request: ImportCharacterRequest,
@@ -10002,7 +10002,7 @@ pub struct ExportCharacterRequest {
 /// `export_character_json` (which writes whatever `contents` string the
 /// caller already built), this command builds the export payload itself
 /// from the real on-disk envelope, so what it writes is always importable.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn export_character(app: tauri::AppHandle, request: ExportCharacterRequest) -> Result<(), String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;

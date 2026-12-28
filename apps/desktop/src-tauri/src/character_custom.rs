@@ -1097,14 +1097,14 @@ pub struct ImportCustomItemsRequest {
     pub saved_at: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn export_custom_items(app: tauri::AppHandle, request: ExportCustomItemsRequest) -> Result<usize, String> {
     let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     export_custom_items_at_root(&root, &request.item_ids, Path::new(&request.path))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn import_custom_items(app: tauri::AppHandle, request: ImportCustomItemsRequest) -> Result<ImportedCustomItemsDto, String> {
     let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
