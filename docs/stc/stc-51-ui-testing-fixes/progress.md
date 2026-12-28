@@ -217,6 +217,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 
 - 2026-12-28 E3.1 (CODEX-451) run 3, checker attempt 1: verdict partial. The code is landed and meets the criterion: 1009aef3f7c, bfa15dcaf38 and 91c7da58195 plus the receipt commits ed8122f6694, 181c081245b and cd0f68ceb96 are all ancestors of origin/tranche-51. The receipt is not true: its "Commit SHA" line still names c6316f5f8b5, 0ac9242e699 and 713efc6dc54 as "not landed", and none of the three is on tranche-51 (`git merge-base --is-ancestor <sha> origin/tranche-51` fails). It still calls buildCharacterHubListSurface.ts "outside Owns" after D-27. The fix is a receipt-only commit. YouTrack is set back to `In Progress` with the defect commented. Receipt: `artifacts/epic_3/E3.1_cycle_receipt.md`. Found cards: none. The worktree, branch and build folder are already gone.
 
+- 2026-12-28 E7.2 (CODEX-463) run 3, checker attempt 1: verdict partial. Commits 50686ad669e (code and test), 5a53394d6ef and ea6363c919b (receipt) are ancestors of origin/tranche-51. Sentences 1 and 2 of the criterion are met: the open's mount skips its second read, and each gear write or sale handler has one `republishFromDisk` and no second read (9 removed: `git diff 50686ad669e~1 50686ad669e -- apps/desktop/src/characterHub/CharacterSheet.tsx | awk '/^-.*await refreshEngineRecords\(\);/{n++} END{print n}'`). Remaining: sentence 3, E0.4's measure of the command count before and after for an open and for a gear move (only the open after is measured; the before count is read from the code; no gear move measured), and receipt evidence (red and green not through `scripts/run_tests.sh`, no exit codes, §7 audit output not pasted). YouTrack is set back from `Done` to `In Progress` with the defects commented. Receipt: `artifacts/epic_7/E7.2_cycle_receipt.md`. Found cards: none. Worktree `stc51-e7-2` kept for attempt 2.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -268,7 +270,7 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Done` | complete (attempt 2) | de02d94cc01, 06ebddfc00c, 318977a58e9, 3f2d81978a6, 4628b883bda, f2265034aa0 |
-| E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
+| E7.2 | CODEX-463 | sonnet | `In Progress` | partial (attempt 1): the before-and-after measure remains | 50686ad669e, 5a53394d6ef, ea6363c919b |
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
 | E7.4 | CODEX-465 | opus | `Done` | complete (attempt 2) | 2028ff48f0d, ea5f71ee430, 3a00495b0e0, eb320b4530d, bf12ef58850, ed186badf88, 6f23a9e9c64, b63768bc968 |
 | E7.5 | CODEX-466 | opus | `Done` | complete (attempt 1) | 19b91e5863f, a5197eb0a93, 4200eec47db, 5750f2dc35c |
