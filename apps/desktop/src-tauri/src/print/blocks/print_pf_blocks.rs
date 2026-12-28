@@ -2856,10 +2856,9 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     assert!(text.contains(&words), "`{words}` prints: {text}");
 }
 
-/// STC-45 E3.8 (D-16, print the rule): a weapon's line prints, under it, each attack of its full
-/// attack (`combat.weapon_iterative_attack.<weapon>.<n>`), its range band table
-/// (`combat.weapon_range_band.<weapon>.<n>`, the attacks and reach the engine's detail opens with)
-/// and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
+/// STC-45 E3.8 (D-16, print the rule): a weapon's line prints, in its Attack cell, each attack of its
+/// full attack (`combat.weapon_iterative_attack.<weapon>.<n>`), and under it its range bands
+/// ([`print_pf_blocks_weapons_print_each_band_as_distance_and_value`]) and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
 /// `combat.weapon_capacity.<weapon>`). The shape of the operator's imported swashbuckler: Aldric
 /// saved as a Swashbuckler 10 / Gunslinger 1 (base attack +11, three attacks) carrying a Pistol and
 /// a Pepperbox Rifle beside his Longsword. With `PRINT_PF_BLOCKS_OUT` set the PDF is kept as
@@ -2891,47 +2890,139 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
     for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox"), ("Longsword", "longsword")] {
         let attacks: Vec<String> = rows_of(&format!("combat.weapon_iterative_attack.{key}.")).iter().map(|row| format!("{:+}", row.value)).collect();
         assert_eq!(attacks.len(), 3, "{name}: base attack +11 reads three attacks");
-        let full = format!("Full attack: {}", attacks.join("/"));
-        assert!(line(name).notes.contains(&full), "{name}: `{full}` under its line: {:?}", line(name).notes);
+        // The Attack cell holds the whole full attack, so no note repeats it.
+        assert_eq!(line(name).values[0], attacks.join("/"), "{name}: the Attack cell holds every attack: {:?}", line(name));
+        assert!(line(name).notes.iter().all(|note| !note.starts_with("Full attack")), "{name}: no full-attack note: {:?}", line(name).notes);
     }
-    let reach = |row: &crate::character_hub::ExplanationDto| row.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map(|(reach, _)| reach.to_owned()).expect("the band's reach");
-    let touch = |row: &crate::character_hub::ExplanationDto| if row.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
     let mut printed = Vec::new();
     for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox")] {
-        let bands = rows_of(&format!("combat.weapon_range_band.{key}."));
-        assert_eq!(bands.len(), 5, "{name}: a firearm reaches five range increments");
-        let table: Vec<String> = bands.iter().enumerate().map(|(at, row)| format!("Band {} ({}): {}{}", at + 1, reach(row), opening(row), touch(row))).collect();
-        for band in &table {
-            assert!(line(name).notes.contains(band), "`{band}` under the {name}: {:?}", line(name).notes);
-        }
+        assert_eq!(rows_of(&format!("combat.weapon_range_band.{key}.")).len(), 5, "{name}: a firearm reaches five range increments");
         // The engine's rows as filed: a record that states no misfire has no misfire row and prints the dash.
         let misfire = find(&format!("combat.weapon_misfire.{key}")).map_or_else(|| "—".to_owned(), opening);
         let capacity = find(&format!("combat.weapon_capacity.{key}")).unwrap_or_else(|| panic!("{name}: a capacity row")).value;
         let firearm = format!("Misfire {misfire} · Capacity {capacity}");
         assert!(line(name).notes.contains(&firearm), "`{firearm}` under the {name}: {:?}", line(name).notes);
-        printed.extend([table[1].clone(), firearm]);
+        printed.push(firearm);
     }
     assert!(printed.contains(&"Misfire 1-2 · Capacity 4".to_owned()), "the rifle's record states its misfire and capacity: {printed:?}");
     // STC-45 E3.17: the Inner Sea World Guide's Pistol states its misfire as `FUMBLERANGE:1`
     // (`iswg_equip_arms_armor.lst:26`), the token the oracle's sheet prints as `FIREARM.n.MISFIRE`.
     assert!(printed.contains(&"Misfire 1 · Capacity 1".to_owned()), "the pistol's record states its misfire as FUMBLERANGE: {printed:?}");
     let sword = line("Longsword");
-    assert!(sword.notes.iter().all(|note| !note.starts_with("Band ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
+    assert!(sword.notes.iter().all(|note| !note.starts_with("Range: ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
     // STC-45 E3.14: the Dagger's thrown line (`daggerthrown`) prints under its line, its attacks and
     // damage total, then its bands; no row of it prints as a line of its own.
     let thrown: Vec<String> = rows_of("combat.weapon_iterative_attack.daggerthrown.").iter().map(|row| format!("{:+}", row.value)).collect();
     let total = find("combat.weapon_damage_total.daggerthrown").map(opening).expect("the thrown dagger's damage total");
     let thrown = format!("Thrown: {}, {total}", thrown.join("/"));
-    let band = rows_of("combat.weapon_range_band.daggerthrown.").first().map(|row| format!("Band 1 ({}): {}", reach(row), opening(row))).expect("the thrown dagger's first band");
     let dagger = line("Dagger");
-    assert!(dagger.notes.contains(&thrown) && dagger.notes.contains(&band), "`{thrown}` and `{band}` under the Dagger: {:?}", dagger.notes);
+    assert!(dagger.notes.contains(&thrown), "`{thrown}` under the Dagger: {:?}", dagger.notes);
     assert!(weapons.rows.iter().all(|row| !row.label.contains("daggerthrown")), "no thrown row prints alone: {:?}", weapons.rows);
-    printed.extend([thrown, band]);
+    printed.push(thrown);
     let pdf = render(&root, &request(false, false, false));
     keep_pdf("swashbuckler-gunslinger-weapons", &pdf);
     let text = pdf_text(&pdf);
     for words in &printed {
         assert!(text.contains(words.as_str()), "`{words}` prints: {text}");
+    }
+}
+
+/// A ranged or thrown weapon prints its range bands on one line under its line, each band as its far
+/// distance and that band's value (`combat.weapon_range_band.<weapon>.<n>`: the reach its detail
+/// states, the row's value), `vs touch AC` where the engine says so: `Range: 20 ft. +12 vs touch AC,
+/// 40 ft. +10, ...`. A thrown weapon's bands are its thrown line's. The words the Weapons tab shows.
+/// A Swashbuckler 10 / Gunslinger 1 carrying a Pistol and a Dagger; with `PRINT_PF_BLOCKS_OUT` set
+/// the PDF is kept as `weapon-range-bands.pdf`.
+#[test]
+fn print_pf_blocks_weapons_print_each_band_as_distance_and_value() {
+    use codex::rules_core::character_input::CharacterClassLevel;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("weapons-range-bands", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![
+        CharacterClassLevel { class_id: "class:swashbuckler".to_owned(), level: 10 },
+        CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+    ];
+    SavedCharacterStore::save(&envelope, &root).expect("the classes save");
+    hold(&root, "Pistol", ActiveState::SelectedInactive);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let loaded = load_saved_character_at_root(&root).expect("the build loads");
+    let bands_of = |key: &str| -> Vec<&crate::character_hub::ExplanationDto> {
+        (1..).map_while(|n| loaded.explanations.iter().find(|row| row.id == format!("combat.weapon_range_band.{key}.{n}"))).collect()
+    };
+    // Typed here from the engine's words, not read through the print's code: `up to 20 ft.` and
+    // `21-40 ft.` read `20 ft.` and `40 ft.`.
+    let far = |row: &crate::character_hub::ExplanationDto| -> String {
+        let reach = row.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map(|(reach, _)| reach).expect("the band's reach");
+        reach.rsplit(['-', ' ']).nth(1).map(|feet| format!("{feet} ft.")).expect("the band's far distance")
+    };
+    let expected = |key: &str| -> String {
+        let bands = bands_of(key);
+        assert!(!bands.is_empty(), "{key}: the engine states range bands");
+        let words: Vec<String> = bands
+            .iter()
+            .map(|row| format!("{} {:+}{}", far(row), row.value, if row.detail.contains("Against touch AC.") { " vs touch AC" } else { "" }))
+            .collect();
+        format!("Range: {}", words.join(", "))
+    };
+    let pistol = expected("pistol");
+    let first = bands_of("pistol")[0];
+    assert!(pistol.starts_with(&format!("Range: 20 ft. {:+} vs touch AC, 40 ft. {:+}, ", first.value, first.value - 2)), "the pistol's first bands: {pistol}");
+    let dagger = expected("daggerthrown");
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
+    for (name, words) in [("Pistol", &pistol), ("Dagger", &dagger)] {
+        let bands: Vec<&String> = line(name).notes.iter().filter(|note| note.starts_with("Range") || note.starts_with("Band ")).collect();
+        assert_eq!(bands, [words], "{name}: one band line, distance and value: {:?}", line(name).notes);
+    }
+    let pdf = render(&root, &request(false, false, false));
+    keep_pdf("weapon-range-bands", &pdf);
+    // The note may wrap in its cell: compare without the spaces and line breaks.
+    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
+    let text = squeezed(&pdf_text(&pdf));
+    for words in [&pistol, &dagger] {
+        assert!(text.contains(&squeezed(words)), "`{words}` prints: {text}");
+    }
+}
+
+/// Each box that holds an attack set (the Attack block's Melee and Ranged, a weapon's Attack cell)
+/// is sized for four values of two digits: a Fighter 16 (base attack +16, four attacks) prints each
+/// set on one line inside its box, as the looks measure it at their own font (`attack-look`,
+/// `weapons-look`: the set's width against the box's room). Letter and A4.
+#[test]
+fn a_base_attack_sixteen_character_prints_each_attack_set_inside_its_box() {
+    use codex::rules_core::character_input::CharacterClassLevel;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("attack-sets-fit", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 16 }];
+    SavedCharacterStore::save(&envelope, &root).expect("the class saves");
+    hold(&root, "Longbow", ActiveState::SelectedInactive);
+    let four = |set: &str| set.split('/').count() == 4;
+    for paper in [Paper::Letter, Paper::A4] {
+        let (document, _, pdf) = page_one_text(&root, paper, Vec::new());
+        keep_pdf(&format!("attack-sets-fit-{paper:?}"), &pdf);
+        let attack = document.blocks.iter().find(|block| block.id == "attack").expect("the Attack block");
+        for label in ["Melee", "Ranged"] {
+            let set = &attack.rows.iter().find(|row| row.label == label).unwrap_or_else(|| panic!("a {label} line")).values[0];
+            assert!(four(set), "{paper:?}: {label} prints four attacks: {set}");
+        }
+        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+        let cells: Vec<&String> = weapons.rows.iter().skip(1).filter_map(|row| row.values.first()).filter(|cell| four(cell)).collect();
+        assert!(cells.len() >= 2, "{paper:?}: the longsword and the longbow print four attacks in their Attack cells: {:?}", weapons.rows);
+        let boxes: Vec<serde_json::Value> = ["attack-look", "weapons-look"]
+            .iter()
+            .flat_map(|label| crate::print::typst::look_metadata(&document, label).expect("the sheet typesets"))
+            .flat_map(|fact| fact["sets"].as_array().cloned().unwrap_or_default())
+            .collect();
+        let measured: Vec<&str> = boxes.iter().filter_map(|set| set["text"].as_str()).collect();
+        for set in attack.rows.iter().filter(|row| ["Melee", "Ranged"].contains(&row.label.as_str())).map(|row| &row.values[0]).chain(cells) {
+            assert!(measured.contains(&set.as_str()), "{paper:?}: the look measures `{set}`: {boxes:?}");
+        }
+        for set in &boxes {
+            assert_eq!(set["fits"], true, "{paper:?}: `{}` prints on one line inside its box: {set}", set["text"]);
+        }
     }
 }
 
