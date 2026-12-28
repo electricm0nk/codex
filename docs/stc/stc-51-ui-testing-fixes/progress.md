@@ -91,6 +91,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   The diff is the four Owns files and the receipt. The printed PDF shows the feat text under Combat Expertise and
   Slashing Grace, and 0 'Total'. The counts reproduce: feat 4080/510/608, class 229/23/23, spell 3630/546/681. Receipt
   nit: it names the pre-rebase 955960700a7 for 49c28196f71 (same print files). Card `Done`.
+- 2026-12-27 E0.3 (CODEX-442) attempt 1: checker verdict complete. Commits e0998033573, bdb3c017d0a, aec98a946f7 on
+  `tranche-51`; receipts `artifacts/epic_0/E0.3_cycle_receipt.md` and `artifacts/E0/totals-receipt.md`. Found cards:
+  CODEX-475 to CODEX-494 (20; 480, 481, 482 tagged `needs-todd`), added to the board by the lead. Open rows 98
+  (operator-1, the second sample) and 116 (operator-2, the first sample), 214 in all, 0 without a card; the receipt's
+  tables give the same counts per sample and per card (awk over `totals-receipt.md` §7). The door result files give
+  exit 101 for both gates and 0 for both operator-file tests; the desktop log holds `operator-2 ac 26 29`. Receipt nit:
+  the door's result key is `exit`, not `exit_code`. Card `Done`.
 
 ## TODO
 
@@ -100,11 +107,11 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), 
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E6.3 (CODEX-461).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3).
 
 ## Status matrix
 
@@ -112,7 +119,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 |---|---|---|---|---|---|
 | E0.1 | CODEX-440 | opus | `Done` | complete (attempt 1) | 126a75ac129, 987d0062efc |
 | E0.2 | CODEX-441 | opus | `Done` | complete (attempt 1) | 93903e2f5be, bb929c35d47, b7ec46d4144 |
-| E0.3 | CODEX-442 | opus | `Open` | not started | — |
+| E0.3 | CODEX-442 | opus | `Done` | complete (attempt 1) | e0998033573, bdb3c017d0a, aec98a946f7 |
 | E0.4 | CODEX-443 | opus | `In Progress` | partial (attempt 1) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618 |
 | E1.1 | CODEX-444 | opus | `Open` | not started | — |
 | E1.2 | CODEX-445 | opus | `Open` | not started | — |
