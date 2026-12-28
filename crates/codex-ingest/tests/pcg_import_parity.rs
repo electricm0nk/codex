@@ -193,7 +193,7 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         }
     }
     out.extend(gear.into_iter().map(|(k, v)| (k, v.to_string())));
-    out.extend(weight.into_iter().map(|(k, v)| (k, ((v * 100.0).round() / 100.0).to_string())));
+    out.extend(weight.into_iter().map(|(k, v)| (k, weight_text(v))));
     if starfinder {
         let mut unread = Vec::new();
         for (key, value) in &kv {
@@ -379,6 +379,12 @@ fn copy_bonus(selection: &EquipmentSelection) -> u8 {
     (1..=10u8).filter(|n| [Enhanceable::Armor, Enhanceable::Shield, Enhanceable::Weapon].iter().any(|kind| selection.applied_modifiers.contains(&kind.modifier_key(*n)))).max().unwrap_or(0)
 }
 
+/// A line's weight as PCGen's weight column prints it: two places (the game mode's `WEIGHTPATTERN:#.##`),
+/// a tie to the even place, as Java's `DecimalFormat` rounds by default; `{:.2}` rounds the same way.
+fn weight_text(lbs: f64) -> String {
+    format!("{lbs:.2}").parse::<f64>().map_or_else(|_| lbs.to_string(), |v| v.to_string())
+}
+
 /// What each copy weighs, keyed by its sets-file key (`CopyKey::map_key`): the record's weight times the
 /// pieces the file states, as the sheet's load weighs it (`compute_encumbrance_sized` with the copy's
 /// own size and weight). A copy is weighed wherever it is: a line's weight is its own, and what a bag
@@ -505,8 +511,8 @@ fn codex_view(file: &ImportFile, books: &BTreeSet<String>) -> BTreeMap<String, S
         *gear.entry(line).or_insert(0) += u64::from(facts.quantity.unwrap_or(1) / record_base_quantity(&key.item_id));
     }
     out.extend(gear.into_iter().map(|(k, v)| (k, v.to_string())));
-    // Rounded to two places, as PCGen's line weight is read.
-    out.extend(weight.into_iter().map(|(k, v)| (k, ((v * 100.0).round() / 100.0).to_string())));
+    // In the text PCGen's weight column prints.
+    out.extend(weight.into_iter().map(|(k, v)| (k, weight_text(v))));
     if starfinder {
         // A weapon is named as its gear line is: a copy's custom name (`Cavitation pistol,
         // thermodynamic (Small)`), else its record.
@@ -1241,6 +1247,16 @@ fn pcg_import_parity_a_create_items_line_weighs_its_records_weight() {
     assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-1", 1), Some(0.0));
     assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-2", 3), Some(4.5));
     assert_eq!(custom_copy_weight(&records, "Longsword (Base)", 1), None);
+}
+
+/// A line's weight reads as PCGen prints it: 0.125 lb is 0.12 and 0.375 lb is 0.38 (a tie goes to
+/// the even place), so a Small item of 0.125 lb is no difference; two weights apart by 0.014 lb still are.
+#[test]
+fn pcg_import_parity_a_weight_reads_as_pcgen_prints_it() {
+    assert_eq!([0.125, 0.375, 0.625, 1.0, 2.5, 0.02].map(weight_text), ["0.12", "0.38", "0.62", "1", "2.5", "0.02"]);
+    let (pcgen, _) = pcgen_view("pcg.gear.0=Cap|long=Cap|qty=1|location=Equipped|wt=0.12\n", false);
+    assert_eq!(pcgen.get("gear.cap@equipped.weight").map(String::as_str), Some(weight_text(0.125).as_str()));
+    assert_ne!(weight_text(0.134), weight_text(0.12));
 }
 
 /// A natural attack is a line in PCGen's gear list and no gear of the sheet's.
