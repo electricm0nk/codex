@@ -390,8 +390,12 @@ fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus:
     let quantities: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.quantity?))).collect();
     let sizes: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.size?))).collect();
     let overrides: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.weight_override_lbs?))).collect();
-    // An absent copy is weighed too: its line holds a weight whether or not it is carried.
-    let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection }).collect();
+    // An absent copy is weighed too: its line holds a weight whether or not it is carried. Every other
+    // copy keeps its state, so a worn suit still takes its gauntlet's weight (CRB Gauntlet).
+    let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| match selection.active_state {
+        ActiveState::Absent => EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection },
+        _ => selection,
+    }).collect();
     let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[], None);
     // `per_item` holds one row for each copy the corpus resolves and weighs, in order.
     let mut rows = load.per_item.iter();
@@ -1192,6 +1196,22 @@ fn pcg_import_parity_a_gear_line_weighs_what_the_sheets_load_weighs() {
     let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
     let weights = copy_weights(&selections, &sets, &corpus);
     assert_eq!([weights.get(&keys[0].map_key()).copied(), weights.get(&keys[1].map_key()).copied(), weights.get(&keys[2].map_key()).copied()], [Some(25.0), Some(8.0), None], "{weights:?}");
+}
+
+/// A copy keeps its worn state while it is weighed: a carried spiked gauntlet beside a worn full plate
+/// is part of the suit and weighs 0 (CRB Gauntlet), as the sheet's load weighs it; an absent copy is
+/// still weighed at its record's weight.
+#[test]
+fn pcg_import_parity_a_gauntlet_beside_the_worn_suit_weighs_what_the_sheets_load_weighs() {
+    let selection = |item_id: &str, active_state: ActiveState| EquipmentSelection { item_id: item_id.to_owned(), equipped_or_active: active_state == ActiveState::EquippedActive, active_state, applied_modifiers: Vec::new() };
+    let suit = EquipmentSelection { applied_modifiers: vec!["Special Ability ~ +4 ~ Armor".to_owned()], ..selection("Full Plate", ActiveState::EquippedActive) };
+    let selections = [suit, selection("Gauntlet (Spiked)", ActiveState::SelectedInactive), selection("Longsword (Base)", ActiveState::Absent)];
+    let keys = copy_keys(selections.iter().map(|s| (s.item_id.as_str(), copy_bonus(s))));
+    let sets = EquipmentSets { schema: 1, active: "Default".to_owned(), sets: Vec::new(), copies: BTreeMap::new() };
+    let core = GameSystem::Pathfinder1e.package_roots(&repo_root()).corpus.join("core_rulebook");
+    let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
+    let weights = copy_weights(&selections, &sets, &corpus);
+    assert_eq!([weights.get(&keys[1].map_key()).copied(), weights.get(&keys[2].map_key()).copied()], [Some(0.0), Some(4.0)], "{weights:?}");
 }
 
 /// PCGen prints a race with the SUBRACE of a template it holds after the race's own name
