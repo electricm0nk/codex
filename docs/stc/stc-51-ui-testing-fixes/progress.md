@@ -197,6 +197,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   (`activate_equipment_set`, `create_equipment_set`, `rename_equipment_set`, `delete_equipment_set`, character_hub.rs) are
   still sync and absent from `SHEET_WRITE_COMMANDS`; they now take the lock on the main thread. Decide the sheet menu's
   `clone_character`. Lead ruling owed on the one-line write outside Owns (`equipment_catalog.rs`). Card back to `In Progress`.
+- 2026-12-27 E7.4 (CODEX-465) attempt 2: checker verdict complete. Commits ed186badf88, 6f23a9e9c64, b63768bc968 on
+  `tranche-51`; receipt `artifacts/epic_7/E7.4_cycle_receipt.md` ("Attempt 2"). Found cards: CODEX-496 (no new one; board
+  membership still not checked, no Vault AppRole login on this host: the lead adds it). All 14 sync commands that took
+  the lock are now async. An awk scan over the four locking files finds 53 lockers, all `(async)`. 142 sync and 68 async
+  attributes (`git grep -c '#\[tauri::command\]' origin/tranche-51 -- apps/desktop/src-tauri/src | awk -F: '{s+=$NF} END{print s}'`).
+  The `equipment_catalog.rs` one-line write is accepted: no card owns the file. Card `Done`; worktree, branch and build
+  folder already removed.
 
 ## TODO
 
@@ -206,11 +213,11 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4).
 
 ## Status matrix
 
@@ -241,7 +248,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E7.1 | CODEX-462 | sonnet | `Done` | complete (attempt 2) | de02d94cc01, 06ebddfc00c, 318977a58e9, 3f2d81978a6, 4628b883bda, f2265034aa0 |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
-| E7.4 | CODEX-465 | opus | `In Progress` | partial (attempt 1) | 2028ff48f0d, ea5f71ee430, 3a00495b0e0, eb320b4530d, bf12ef58850 |
+| E7.4 | CODEX-465 | opus | `Done` | complete (attempt 2) | 2028ff48f0d, ea5f71ee430, 3a00495b0e0, eb320b4530d, bf12ef58850, ed186badf88, 6f23a9e9c64, b63768bc968 |
 | E7.5 | CODEX-466 | opus | `Done` | complete (attempt 1) | 19b91e5863f, a5197eb0a93, 4200eec47db, 5750f2dc35c |
 | E7.6 | CODEX-467 | opus | `Open` | not started | — |
 | E7.7 | CODEX-468 | sonnet | `Open` | not started | — |
