@@ -203,3 +203,7 @@ Sums over the 18 timed switches (the awk in "How to measure" on the run 8 and ru
 - **No click sends a gear write on a tab switch:** neither sample's Spells line holds a `move_equipment_copy`.
   Check: `grep TAB-TIMING <log> | awk -F' [|] ' '$2=="Spells"' | grep -c move_equipment_copy` prints 0 on both
   logs.
+
+## SHAs on tranche-51
+
+At landing the branch was rebased onto origin/tranche-51. Each attempt-2 SHA above is the pre-rebase one, the commit the runs ran at; on tranche-51 they are 388c683689e = 7c5a837baa2, 30c17743189 = 2c4c2cf209b, 0398a320db5 = 0f289ecf41d, 2f271db8698 = a6eb6a86ad2, and the receipt commits 587994d0e43 and 52376270b19. Check: `git log --oneline origin/tranche-51 | grep -E "7c5a837baa2|a6eb6a86ad2"`.
