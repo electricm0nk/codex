@@ -314,5 +314,5 @@ page of their own").
 - **Stashed.** A weapon left Not Carried has no engine weapon row, so it prints on no weapons block; the Inventory
   section still lists it under Not Carried. Nothing new in the engine.
 - **Vocabulary.** `otherWeapons` is a print-only id of `golden/block_vocabulary.json`.
-- **Not done.** The Show the math section's Weapons breakdown still lists the weapons in hand only; the carried
-  weapons' derivations are not printed there (not in the card's criterion).
+- **Unchanged.** The Show the math section's Weapons breakdown (`weapons_breakdown`) still lists every weapon row,
+  carried ones marked, as before.
