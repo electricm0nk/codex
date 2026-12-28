@@ -432,6 +432,16 @@ pub fn load_character(app_data_dir: &Path, character_id: &str) -> Result<PackVie
     compute_character(app_data_dir, character)
 }
 
+/// Deletes a saved character's one file. An id with no saved file is refused, so a screen never
+/// reports a delete that removed nothing.
+pub fn delete_character(app_data_dir: &Path, character_id: &str) -> Result<(), Vec<String>> {
+    let path = character_path(app_data_dir, character_id)?;
+    fs::remove_file(&path).map_err(|err| match err.kind() {
+        std::io::ErrorKind::NotFound => vec![format!("No saved character `{character_id}`.")],
+        _ => vec![format!("{}: {err}", path.display())],
+    })
+}
+
 /// The title a character's printed sheet carries: its label, or `<pack name> character`.
 fn print_label(character: &PackCharacter, pack_name: &str) -> String {
     if character.display_label.is_empty() { format!("{pack_name} character") } else { character.display_label.clone() }
@@ -574,6 +584,12 @@ pub fn pack_save_character(app: tauri::AppHandle, character: PackCharacter) -> R
 #[tauri::command]
 pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
     load_character(&app_data(&app)?, &character_id)
+}
+
+/// Deletes a saved character (`delete_character`).
+#[tauri::command]
+pub fn pack_delete_character(app: tauri::AppHandle, character_id: String) -> Result<(), Vec<String>> {
+    delete_character(&app_data(&app)?, &character_id)
 }
 
 /// The saved characters of a stored pack, to open one again (`list_characters`).

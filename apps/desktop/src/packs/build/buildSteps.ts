@@ -136,6 +136,11 @@ export function packListCharacters(packId: string): Promise<SavedPackCharacter[]
   return invoke<SavedPackCharacter[]>('pack_list_characters', { packId });
 }
 
+/** Deletes a saved character's file; an id with no saved file rejects with the command's error lines. */
+export function packDeleteCharacter(characterId: string): Promise<void> {
+  return invoke<void>('pack_delete_character', { characterId });
+}
+
 /** A saved character, computed against the newest stored copy of its pack (a dropped record is a warning row). */
 export function packLoadCharacter(characterId: string): Promise<PackView> {
   return invoke<PackView>('pack_load_character', { characterId });
