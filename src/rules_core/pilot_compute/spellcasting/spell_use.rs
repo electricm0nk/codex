@@ -427,6 +427,34 @@ mod tests {
         assert!(row(&rows(&wearing("hand_of_the_mage")), "spell_use.item.hand_of_the_mage.0.magehand.save_dc").is_none(), "Mage Hand allows no save");
     }
 
+    /// An item's level-0 spell that allows a save and states no DC: 10 + 0 + 0 = 10 (the lowest score
+    /// that casts a level-0 spell is 10, modifier 0).
+    #[test]
+    fn an_item_level_zero_spell_that_states_no_dc_reads_ten() {
+        use crate::rules_core::pilot_compute::class_casting_tables::spell_cell_bonus_tests::record;
+        let mut package = crate::rules_core::sheet_rule::SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": "testbook:equipment:circlet_of_dazing", "label": "Circlet of Dazing"})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:equipment:circlet_of_dazing#spell1_daze", "label": "Daze",
+            "value": {"Number": {"Const": 1}},
+            "also": [[{"Uses": {"period": "day"}}, {"Number": {"Const": 1}}], ["CasterLevel", {"Number": {"Const": 1}}]]
+        })));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:spell:daze", "label": "Daze",
+            "prose": [{"family": {"StatBlock": "Saving throw"}, "pieces": [{"Text": "Will negates"}], "pick_last": false, "suppress_when_all_zero": false}]
+        })));
+        package.finish();
+        let mut input = character("race:human", &[("fighter", 1)], ("cha", 10));
+        input.chosen.equipment_selections.push(crate::rules_core::character_input::EquipmentSelection {
+            item_id: "item:circlet_of_dazing".to_owned(),
+            ..input.chosen.equipment_selections[0].clone()
+        });
+        let mut rows = Vec::new();
+        super::explain_held_spell_lines(&input, &package, &mut rows);
+        let dc = row(&rows, "spell_use.item.circlet_of_dazing.0.daze.save_dc");
+        assert_eq!(dc.map(|r| r.value), Some(10), "{rows:?}");
+    }
+
     /// The level an item's spell is read at (`decisions.md` D-28): its lowest on the lists of the
     /// classes printed by the item's book's date. Detect Thoughts is 2nd for every Core Rulebook class
     /// and 1st for the Psychic (Occult Adventures, 2015-07): a Core Rulebook item reads 2, an Occult
