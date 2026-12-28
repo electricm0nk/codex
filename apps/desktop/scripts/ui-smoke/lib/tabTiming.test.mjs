@@ -42,6 +42,13 @@ assert.deepEqual(tabSettled(settledSnapshot, { tab: 'Spells', clickId: 'c1' }), 
   assert.match(why.join(';'), /Loading/);
 }
 {
+  // The screen's loading notes start their line ('Loading archetype…'); a rules text may hold the word inside a line.
+  const archetypes = { ...settledSnapshot, bodyText: 'Techslinger\nReplaces Deed Deadeye, Deed Expert Loading, Guntraining' };
+  assert.equal(tabSettled(archetypes, { tab: 'Spells', clickId: 'c1' }).settled, true, "'Loading' inside a line of rules text: settled");
+  const note = { ...settledSnapshot, bodyText: 'Abilities\nArchetype\n  Loading archetype…' };
+  assert.equal(tabSettled(note, { tab: 'Spells', clickId: 'c1' }).settled, false, "a line that starts with 'Loading': not settled");
+}
+{
   const { settled } = tabSettled({ ...settledSnapshot, lastCommand: { id: 'c0', ok: true, at: 500 } }, { tab: 'Spells', clickId: 'c1' });
   assert.equal(settled, false, 'the probe has not reported the click yet: not settled');
 }

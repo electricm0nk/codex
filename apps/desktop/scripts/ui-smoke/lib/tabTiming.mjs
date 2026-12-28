@@ -14,7 +14,7 @@ export const SAMPLE_DIR_VAR = 'CODEX_TAB_TIMING_SAMPLE_DIR';
 
 /**
  * Settled: the probe reported the click (`lastCommand.id === clickId`, ok), `tab` is a selected tab, no
- * command is pending (every record has an `end`), and no 'Loading' text is on screen. `why` names each
+ * command is pending (every record has an `end`), and no line on screen starts with 'Loading'. `why` names each
  * condition that does not hold.
  */
 export function tabSettled(snapshot, { tab, clickId }) {
@@ -27,7 +27,8 @@ export function tabSettled(snapshot, { tab, clickId }) {
   else if (!snapshot.selectedTabs.includes(tab)) why.push(`'${tab}' is not the selected tab (selected: ${snapshot.selectedTabs.join(', ') || 'none'})`);
   const pending = (snapshot.commands ?? []).filter((c) => c.end == null).map((c) => c.cmd);
   if (pending.length > 0) why.push(`pending: ${pending.join(', ')}`);
-  if ((snapshot.bodyText ?? '').includes('Loading')) why.push("'Loading' on screen");
+  // The screen's loading notes start their line; rules text may hold the word inside one ('Deed Expert Loading').
+  if (/^\s*Loading\b/m.test(snapshot.bodyText ?? '')) why.push("'Loading' on screen");
   return { settled: why.length === 0, why };
 }
 
