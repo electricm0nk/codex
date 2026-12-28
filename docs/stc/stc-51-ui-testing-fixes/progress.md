@@ -55,6 +55,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   Figures re-derived and equal (12 of 12 schemas at 1.2, 5 of 5 rule-page headings, 24 changed files). Note: 16 files
   outside Owns (rules 1.2 stamps, headings, a safety.md row, a test constant, `crates/codex-pack/tests/links.rs`), owned
   by no card and forced by the bump; for the lead to ratify. Card `Done`.
+- 2026-12-27 E4.1 (CODEX-454) attempt 2: checker verdict partial. Commits 0e3fde66383, 8f968345be0 on `tranche-51`;
+  receipt `artifacts/epic_4/E4.1_cycle_receipt.md`. Found cards: none. Attempt 1's defects 2 to 4 are closed: red at
+  aedd255b83b, exit 1, then green through the door, exit 0. The receipt is on the §8 template. Screen rows were run:
+  `sheet-biography-stored-aldric` green, `sheet-languages-stored-aldric` red at step 6. The probe names a text area by
+  its text (`uiProbe.ts:126-129`). Remaining, all in spec.json (E8.1's file): (1) rows for both samples, wrapped, and
+  for the cross-place edit; (2) repair of the row this card broke. Another dispatch of E4.1 cannot close these. The
+  lead rules that E8.1 carries them, or grants spec.json to E4.1. Card stays `In Progress`.
 
 ## TODO
 
@@ -88,7 +95,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | E3.1 | CODEX-451 | opus | `Open` | not started | — |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
-| E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 1) | 0e3fde66383, 248a83366ab |
+| E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 2) | 0e3fde66383, 8f968345be0 |
 | E5.1 | CODEX-455 | sonnet | `In Progress` | partial (attempt 1) | f7162d4fb51, 6360e5c64bd, 76668b65a6a |
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
