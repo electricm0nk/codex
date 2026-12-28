@@ -1,6 +1,6 @@
 # Tab switch timing: click to settled screen, split into command time and screen time
 
-Made by E0.4 (CODEX-443) on 2026-12-27. E7.1 to E7.7 read it as their "before" measure.
+Made by E0.4 (CODEX-443) on 2026-12-27. The operator-sample rows were measured again on 2026-12-28 (attempt 2). E7.1 to E7.7 read it as their "before" measure.
 
 ## How to measure
 
@@ -19,8 +19,21 @@ What the numbers are:
 
 - **Click to settled** starts when the webview ran the click (the probe's `lastCommand.at`) and ends at the later of
   the last DOM mutation and the last end of a backend command that ran after the click. Settled means: the tab is
-  the selected one, no command is pending, no "Loading" text is on screen, and that still holds 1 s later
-  (`apps/desktop/scripts/ui-smoke/lib/tabTiming.mjs`).
+  the selected one, no command is pending, no loading note is on screen (a line of its own, at most about 70
+  characters, that starts with "Loading" and ends with "…" or "."; since 2f271db8698, before which any "Loading"
+  anywhere counted, so a rules text such as "Deed Expert Loading" held the Archetype switch of the second sample (Swashbuckler 10 / Gunslinger 1)), and that still holds after a
+  quiet window in which no command started: 1 s, or 15 s on the Gear tab
+  (`apps/desktop/scripts/ui-smoke/lib/tabTiming.mjs`, `tabSettled` and `quietBetween`).
+- **The Gear tab includes the one-time move.** The first Gear visit puts loose carried items away by itself: one
+  `move_equipment_copy` and one re-read (two `load_saved_character`, `load_character_custom`, `list_held_equipment`)
+  per item, with no click (`apps/desktop/src/characterHub/gearOneTimeMove.tsx`, STC-49 decisions D-10, D-11). Before
+  commit 388c683689e the 1 s window could end before the move began, so the next tab (Spells) was timed with the
+  move inside it. That is why the first attempt's sample rows went wrong (CODEX-474). The Gear row now holds the
+  15 s window and waits up to 3,600 s, so the move counts as Gear's. Of the committed rows, only heavy-oracle had a
+  move (one item), and run 4 already counted it inside Gear. No committed row's Spells switch holds a
+  `move_equipment_copy`. Check:
+  `grep -h TAB-TIMING <run 3 and run 4 logs> | awk -F' [|] ' '/move_equipment_copy/{print $1, $2}'` prints only
+  `tab-timing-heavy-oracle | Gear`.
 - **Command time** is the union of the command intervals after the click (two at once count once). A command runs
   from when the webview sent its IPC request to when its answer's body was read
   (`apps/desktop/src/testSupport/uiProbe.ts`, `recordingFetch`), so it holds the engine time, the wait for the main
@@ -30,7 +43,7 @@ What the numbers are:
 
 What the numbers are not: the screen tests run a dev build at opt-level 2 (`run.mjs`, the `CARGO_PROFILE_DEV_OPT_LEVEL`
 line), not the alpha's release build; the probe resolves its snapshots in about 150 ms (its report debounce) and
-the settle check adds a 1 s quiet wait that is not counted. The host was shared with other agents during every run
+the settle check adds a quiet wait (1 s, 15 s on Gear) that is not counted. The host was shared with other agents during every run
 (load average 13 to 40, `uptime` at the run times), so the absolute figures are this host's under load and promise
 nothing for the operator's alpha. The shares below are the finding; the absolute numbers are the "before" to compare
 against on the same host.
@@ -131,35 +144,62 @@ figures, on an unloaded machine, are about one seventh of this host's: `load_sav
 
 ## Operator samples (this host only)
 
-Run 6 at commit 2bf07ca19d5 (`--only tab-timing-sample-1,tab-timing-sample-2`, `CODEX_TAB_TIMING_SAMPLE_DIR` set):
-`1/2 green, 1 red`. The rows name the samples only by place (`{SAMPLE_1}`, `{SAMPLE_2}`: the sorted `.pcg` files of the
-folder).
+The rows name the samples only by place (`{SAMPLE_1}`, `{SAMPLE_2}`: the sorted `.pcg` files of the folder). By
+place, `tab-timing-sample-1` is the second sample (Swashbuckler 10 / Gunslinger 1) and `tab-timing-sample-2` is the
+first sample (Skald 8 / Shifter 1). Check: `for f in "$CODEX_TAB_TIMING_SAMPLE_DIR"/*.pcg; do awk -F'|' '/^CLASS:/{sub(/^CLASS:/, "", $1); printf "%s %s, ", $1, $2} END{print ""}' "$f"; done`
+(the glob sorts as `samplesIn` does) prints the Swashbuckler 10 / Gunslinger 1 classes first, then Skald 8 / Shifter 1. The first attempt's
+version of this table had the two columns the wrong way round.
 
-| Tab | the first sample (Skald 8 / Shifter 1) | the second sample (Swashbuckler 10 / Gunslinger 1) |
+Runs, all through the door on this host with `CODEX_TAB_TIMING_SAMPLE_DIR` set and `RUN_TESTS_GUESTS=` (attempt 2
+of the card; runs 1 to 6 were attempt 1's):
+
+| Run | Commit | Rows | Result |
+|---|---|---|---|
+| 7 | 388c683689e | sample-1, sample-2 | not run: the 900 s launch budget ran out on a cold build |
+| 8 | 388c683689e | sample-1, sample-2 | `1/2 green, 1 red`: sample-2 green (18 of 18); sample-1 red at Archetype, `'Loading' on screen` with no command pending (the archetype text "Deed Expert Loading") |
+| 9 | 30c17743189 | sample-1 | stopped by hand at Archetype once the probe's screen text showed the cause |
+| 10 | 0398a320db5 | sample-1 | red at Class Features: a line that starts with "Loading" in rules text, no command pending |
+| 11 | 2f271db8698 | sample-1 | `PASS tab-timing-sample-1` (18 of 18) |
+
+The commits between run 8 and run 11 change only the settle rule's "Loading" check: it is now looser, and the
+timing is the same. The first sample's figures stand from run 8.
+
+| Tab | the first sample (Skald 8 / Shifter 1), run 8 | the second sample (Swashbuckler 10 / Gunslinger 1), run 11 |
 |---|---:|---:|
-| open (Load) | 188708 = 188331 + 377 | 127187 = 126958 + 229 |
-| Defense | 174 = 0 + 174 | 62 = 0 + 62 |
-| Gear | 113178 = 113097 + 81 | 254 = 27 + 227 |
-| Spells | not measured: CODEX-474 | 252100 = 252088 + 12 |
-| Pets | not measured: CODEX-474 | 55 = 0 + 55 |
-| Abilities (opens on Feats) | not measured: CODEX-474 | 427 = 329 + 98 |
-| Racial Abilities | not measured: CODEX-474 | 560 = 519 + 41 |
-| Traits | not measured: CODEX-474 | 5660 = 4937 + 723 |
-| Archetype | not measured: CODEX-474 | 4878 = 4808 + 70 |
-| Background | not measured: CODEX-474 | 7033 = 6811 + 222 |
-| Class Features | not measured: CODEX-474 | 46261 = 46054 + 207 |
-| Misc | not measured: CODEX-474 | 11500 = 11389 + 111 |
-| Feats | not measured: CODEX-474 | 332 = 280 + 52 |
-| Actions | not measured: CODEX-474 | 851 = 687 + 164 |
-| Custom | not measured: CODEX-474 | 91 = 0 + 91 |
-| Biography | not measured: CODEX-474 | 73080 = 72745 + 335 |
-| Notes | not measured: CODEX-474 | 1005 = 0 + 1005 |
-| Weapons | not measured: CODEX-474 | 164 = 0 + 164 |
+| open (Load) | 116031 = 115841 + 190 | 172389 = 172019 + 370 |
+| Defense | 62 = 0 + 62 | 176 = 0 + 176 |
+| Gear (with the one-time move) | 245509 = 244985 + 524 | 636671 = 635866 + 805 |
+| Spells | 17878 = 17796 + 82 | 39891 = 39714 + 177 |
+| Pets | 41 = 0 + 41 | 122 = 0 + 122 |
+| Abilities (opens on Feats) | 328 = 240 + 88 | 1203 = 919 + 284 |
+| Racial Abilities | 84 = 53 + 31 | 793 = 681 + 112 |
+| Traits | 5344 = 4707 + 637 | 11365 = 9972 + 1393 |
+| Archetype | 4255 = 4189 + 66 | 10086 = 9883 + 203 |
+| Background | 6822 = 6675 + 147 | 16755 = 16194 + 561 |
+| Class Features | 45517 = 45294 + 223 | 93682 = 93622 + 60 |
+| Misc | 11423 = 11293 + 130 | 23275 = 23048 + 227 |
+| Feats | 319 = 265 + 54 | 529 = 413 + 116 |
+| Actions | 835 = 639 + 196 | 1451 = 1221 + 230 |
+| Custom | 103 = 0 + 103 | 153 = 0 + 153 |
+| Biography | 69178 = 68885 + 293 | 117791 = 117271 + 520 |
+| Notes | 655 = 0 + 655 | 1037 = 0 + 1037 |
+| Weapons | 119 = 0 + 119 | 91 = 0 + 91 |
 
-- **The second sample:** all 18 switches measured; screen time is again under 2 % of every switch over 10 s. Its Spells
-  switch (252,100 ms) is not a Spells cost: its record holds three rounds of `move_equipment_copy`, two
-  `load_saved_character`, `load_character_custom` and `list_held_equipment`, the first `move_equipment_copy` started
-  before the click (while Gear showed). No click sends a gear write there; filed as CODEX-474.
-- **The first sample:** the open, Defense and Gear are measured. Its Spells switch did not settle within 600 s with
-  `move_equipment_copy` still pending (runs 4 and 6), so the 15 switches from Spells to Weapons are not measured.
-  A guess: the same write loop without an end (CODEX-474). Until it is fixed this row cannot time those tabs.
+Sums over the 18 timed switches (the awk in "How to measure" on the run 8 and run 11 logs):
+
+| Row | Total | Command time | Screen time |
+|---|---:|---:|---:|
+| the first sample (Skald 8 / Shifter 1) | 524,503 | 520,862 (99.3 %) | 3,641 (0.7 %) |
+| the second sample (Swashbuckler 10 / Gunslinger 1) | 1,127,460 | 1,120,823 (99.4 %) | 6,637 (0.6 %) |
+
+- **The one-time move is the largest single cost of a first Gear visit to an imported sample:** 3 items on the first
+  sample and 4 on the second. Count the `move_equipment_copy` entries of the Gear line:
+  `grep TAB-TIMING <log> | awk -F' [|] ' '$2=="Gear"{n=split($4,x,", "); m=0; for(i=1;i<=n;i++) if(x[i] ~ /^move_equipment_copy/) m++; print $1, m}'`.
+  Each item costs about 8,200 to 9,000 ms of `move_equipment_copy` plus two `load_saved_character` of about 35,000 to
+  39,000 ms each on the first sample (its run 8 Gear line). A later Gear visit has no loose items left to move.
+  Whether one item should cost two whole sheet loads is a speed question for E7 (CODEX-474 holds the cause).
+- **The split matches the committed rows:** screen time is 0.6 to 0.7 % of click to settled on both samples. Every
+  slow tab is slow in its backend commands, and they are the same commands as on the committed rows.
+- **No click sends a gear write on a tab switch:** neither sample's Spells line holds a `move_equipment_copy`.
+  Check: `grep TAB-TIMING <log> | awk -F' [|] ' '$2=="Spells"' | grep -c move_equipment_copy` prints 0 on both
+  logs.
