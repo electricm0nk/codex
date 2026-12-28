@@ -139,6 +139,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   lists 5); receipt `artifacts/epic_3/E3.1_cycle_receipt.md` on that branch. Found cards: none. The one sort order needs
   each core row's save time, and 713efc6dc54 adds it in `buildCharacterHubListSurface.ts`, a file in the card's Reads,
   not its Owns. Card `Open` with tag `needs-todd` and the question as a comment. Worktree, branch and remote branch kept.
+- 2026-12-27 E7.3 (CODEX-464) attempt 1: checker verdict complete. Commits 65e63c3e61d, c11f34731f8 on `tranche-51`;
+  receipt `artifacts/epic_7/E7.3_cycle_receipt.md`. Found cards: none. The five catalog calls each appear once in the 18
+  TAB-TIMING lines of the default-character row (awk over `$HOME/smoke-e7-3b.log`). None of the five Rust catalog files
+  reads the pack store, so a pack change has nothing to clear. Nits: the receipt names the pre-rebase SHA f46d4588ffc, and
+  its red/green ran outside `scripts/run_tests.sh` with no exit codes. Card `Done`; worktree and build folder already removed.
 
 ## TODO
 
@@ -148,7 +153,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464).
 
 ## Discovered
 
@@ -182,7 +187,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
-| E7.3 | CODEX-464 | sonnet | `Open` | not started | — |
+| E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
 | E7.4 | CODEX-465 | opus | `Open` | not started | — |
 | E7.5 | CODEX-466 | opus | `Open` | not started | — |
 | E7.6 | CODEX-467 | opus | `Open` | not started | — |
