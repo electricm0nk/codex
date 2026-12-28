@@ -134,6 +134,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   with no ruling; (4) the receipt names the SHAs from before the rebase and gives a summary of the audits, not the
   outputs. My audit re-run over the range is clean. Card set back to `In Progress`. The worktree and build folder were
   already removed.
+- 2026-12-27 E3.1 (CODEX-451) attempt 1: checker verdict blocked-escalated. Commits c6316f5f8b5, 0ac9242e699,
+  713efc6dc54, f8552eb7cb6, 884b8d03d59 on `stc51/e3-1` only, not on `tranche-51` (`git log origin/tranche-51..stc51/e3-1`
+  lists 5); receipt `artifacts/epic_3/E3.1_cycle_receipt.md` on that branch. Found cards: none. The one sort order needs
+  each core row's save time, and 713efc6dc54 adds it in `buildCharacterHubListSurface.ts`, a file in the card's Reads,
+  not its Owns. Card `Open` with tag `needs-todd` and the question as a comment. Worktree, branch and remote branch kept.
 
 ## TODO
 
@@ -164,7 +169,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E2.1 | CODEX-448 | sonnet | `Open` | not started | — |
 | E2.2 | CODEX-449 | opus | `Done` | complete (attempt 1) | 82be6d848bd, 71f3a8da2aa, 26b8606420f, cad7e91cb62, 8541b40b881 |
 | E2.3 | CODEX-450 | opus | `Open` | not started | — |
-| E3.1 | CODEX-451 | opus | `Open` | not started | — |
+| E3.1 | CODEX-451 | opus | `Open` | blocked-escalated (attempt 1) | c6316f5f8b5, 0ac9242e699, 713efc6dc54, f8552eb7cb6, 884b8d03d59 (stc51/e3-1, to land) |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
@@ -201,6 +206,12 @@ None. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
 | Q-6 | Old rows marked `codex-rule`, `oracle-departs`, `desktop-computes` | "All are open work" (a) | E0.1 (CODEX-440), E0.3 (CODEX-442) |
 | Q-7 | Rule-pack characters under every rule set? | "Always, as today" (a) | E3.1 (CODEX-451) |
 | review | A portrait in a rule-pack character's preview at level 1 | "Later package" | E3.1 (CODEX-451); `later_package` |
+
+Open, 2026-12-27: **Q-9, E3.1 (CODEX-451), write scope.** The one Load list sorts core and rule-pack rows newest first
+together; a core row on the screen carries only a date label, built in `apps/desktop/src/characterHub/buildCharacterHubListSurface.ts`
+(card's Reads, owned by no card). (a) add that file to E3.1's Owns and land `stc51/e3-1` as it is (3 lines, commit
+713efc6dc54; the card agent's pick); (b) name another source for each core row's save time; (c) sort the two kinds as
+separate blocks (breaks "one sort order"). The question is on the card, tag `needs-todd`.
 
 Q-8 (the version to `0.51.0`, D-9) is closed: E8.2 owns the version surfaces in `card-plan.json`.
 
