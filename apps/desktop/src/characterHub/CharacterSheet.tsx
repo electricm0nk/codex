@@ -66,7 +66,14 @@ import { cloneCharacter } from '../boundary/cloneCharacter';
 import { recomputeCharacter, type RecomputedCharacterSnapshotDto } from '../boundary/recomputeCharacter';
 import { buildRecomputeCharacterRequest } from './characterHubRuntime';
 import { ActionBanner, CAMPAIGN_MANAGER_ART, type RuleSetId } from './LandingScreen';
-import { blockedMessageFromDiagnostics, publishOneRead, toCharacterMutationRefresh } from './characterSheetRefresh';
+import {
+  blockedMessageFromDiagnostics,
+  detailHoldsEngineRecordsFor,
+  publishOneRead,
+  toCharacterMutationRefresh,
+  toEngineRecords,
+  type EngineRecords,
+} from './characterSheetRefresh';
 import { resolveSpellRouting } from './spellRoutingModel';
 import { getHideUnmetFeats, setHideUnmetFeats } from '../settings/featPickerPreference';
 import {
@@ -2820,79 +2827,19 @@ export function CharacterSheet(props: {
    * Seeded from `props.detail` so the browser preview (no Tauri runtime)
    * still renders its sample records.
    */
-  const [engineRecords, setEngineRecords] = useState<{
-    explanations: ExplanationDto[];
-    weaponDamage: WeaponDamageDto[];
-    resolvedRacialTraits: RaceSelectionResponse | null;
-    /** SD-35 AT-35-E2-002: the "Rules and features" lines, re-read with the rest. */
-    sheetLines: SheetLineDto[];
-    sheetRulesUnavailableReason: string | null;
-    /** SD-36 F6b: the engine's feat skill-bonus fold, re-read with the sheet lines. */
-    featSkillBonuses: FeatSkillBonusesDto;
-    /** SD-36 F7a: the engine's effective ability scores (the Abilities panel prints them). */
-    abilityScores: AbilityScoresDto | null;
-    /** SD-36 F7a: the persisted skill allocation; `null` until a read carries it. */
-    skillAllocations: SkillAllocationEntryDto[] | null;
-    /** What the character holds under an override; a mutation's response does not carry it. */
-    admittedUnderOverride: AdmittedRecordDto[];
-    /** SD-40 E2.8: the engine's known languages (`languages.known`); empty until a read carries them. */
-    knownLanguages: string[];
-    /** SD-40 E2.24: the engine's `flyManeuverability` words; `null` until a read carries them. */
-    flyManeuverability: string | null;
-    /** SD-40 E2.25: the engine's `conditionalNotes` (the Saving Throws box lists them); `undefined` until a read carries them. */
-    conditionalNotes: ConditionalNotesDto | undefined;
-    /** SD-40 E2.26: the engine's `resistances` (the Defense tab's Resistances panel); `undefined` until a read carries them. */
-    resistances: ResistancesDto | undefined;
-  }>({
-    explanations: props.detail?.explanations ?? [],
-    weaponDamage: props.detail?.weaponDamage ?? [],
-    resolvedRacialTraits: props.detail?.resolvedRacialTraits ?? null,
-    sheetLines: props.detail?.sheetLines ?? [],
-    sheetRulesUnavailableReason: props.detail?.sheetRulesUnavailableReason ?? null,
-    featSkillBonuses: props.detail?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
-    abilityScores: props.detail?.abilityScores ?? null,
-    skillAllocations: props.detail?.skillAllocations ?? null,
-    admittedUnderOverride: props.detail?.admittedUnderOverride ?? [],
-    knownLanguages: props.detail?.languages?.known ?? [],
-    flyManeuverability: props.detail?.flyManeuverability ?? null,
-    conditionalNotes: props.detail?.conditionalNotes,
-    resistances: props.detail?.resistances,
-  });
+  const [engineRecords, setEngineRecords] = useState<EngineRecords>(() => toEngineRecords(props.detail));
   useEffect(() => {
+    // The load screen already read this character with its engine records; reading it again doubles the open.
+    if (detailHoldsEngineRecordsFor(props.detail, props.row.characterId)) {
+      setEngineRecords(toEngineRecords(props.detail));
+      return;
+    }
     let cancelled = false;
-    setEngineRecords({
-      explanations: props.detail?.explanations ?? [],
-      weaponDamage: props.detail?.weaponDamage ?? [],
-      resolvedRacialTraits: props.detail?.resolvedRacialTraits ?? null,
-      sheetLines: props.detail?.sheetLines ?? [],
-      sheetRulesUnavailableReason: props.detail?.sheetRulesUnavailableReason ?? null,
-    featSkillBonuses: props.detail?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
-    abilityScores: props.detail?.abilityScores ?? null,
-    skillAllocations: props.detail?.skillAllocations ?? null,
-    admittedUnderOverride: props.detail?.admittedUnderOverride ?? [],
-    knownLanguages: props.detail?.languages?.known ?? [],
-    flyManeuverability: props.detail?.flyManeuverability ?? null,
-    conditionalNotes: props.detail?.conditionalNotes,
-    resistances: props.detail?.resistances,
-    });
+    setEngineRecords(toEngineRecords(props.detail));
     loadSavedCharacterDetail({ characterId: props.row.characterId })
       .then((loaded) => {
         if (!cancelled) {
-          setEngineRecords({
-            explanations: loaded.explanations,
-            weaponDamage: loaded.weaponDamage,
-            resolvedRacialTraits: loaded.resolvedRacialTraits,
-            sheetLines: loaded.sheetLines,
-            sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-          });
+          setEngineRecords(toEngineRecords(loaded));
         }
       })
       .catch(() => {
@@ -3388,26 +3335,11 @@ export function CharacterSheet(props: {
    * the property a removal has to survive.
    */
   async function republishFromDisk() {
-    const loaded = await loadSavedCharacterDetail({ characterId: props.row.characterId });
-    props.onDetailRefreshed(loaded);
-    setEngineRecords({
-      explanations: loaded.explanations,
-      weaponDamage: loaded.weaponDamage,
-      // Removing a feat can move a racial trait's stated magnitude just as
-      // surely as adding one — dropping `Fortunate One` takes halfling luck
-      // back from "4 times per day" to "Three".
-      resolvedRacialTraits: loaded.resolvedRacialTraits,
-      sheetLines: loaded.sheetLines,
-      sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-    });
+    await publishOneRead(
+      () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+      props.onDetailRefreshed,
+      (loaded) => setEngineRecords(toEngineRecords(loaded)),
+    );
   }
 
   /**
@@ -3436,7 +3368,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // G-3 inverse: a removal can make other held-able feats ineligible.
       announceEligibilityDelta(verdictsBefore, await featVerdictsForCharacter(), featId);
     } catch (cause: unknown) {
@@ -3463,7 +3394,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3487,7 +3417,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3508,7 +3437,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3525,7 +3453,6 @@ export function CharacterSheet(props: {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
       setCustom(await loadCharacterCustom(props.row.characterId));
       return null;
@@ -3553,7 +3480,6 @@ export function CharacterSheet(props: {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       setMoney(await loadCharacterMoney(props.row.characterId));
       return null;
     } catch (cause: unknown) {
@@ -3576,7 +3502,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3607,7 +3532,6 @@ export function CharacterSheet(props: {
         return null;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // Selling an item back can return money (50% or 100% by price mode), so show the new balance.
       const balance = await loadCharacterMoney(props.row.characterId);
       setMoney(balance);
@@ -3628,7 +3552,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3852,21 +3775,7 @@ export function CharacterSheet(props: {
   async function refreshEngineRecords(read?: LoadSavedCharacterResponse) {
     try {
       const loaded = read ?? (await loadSavedCharacterDetail({ characterId: props.row.characterId }));
-      setEngineRecords({
-        explanations: loaded.explanations,
-        weaponDamage: loaded.weaponDamage,
-        resolvedRacialTraits: loaded.resolvedRacialTraits,
-        sheetLines: loaded.sheetLines,
-        sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-      });
+      setEngineRecords(toEngineRecords(loaded));
     } catch {
       // Intentionally keeps the current records.
     }
