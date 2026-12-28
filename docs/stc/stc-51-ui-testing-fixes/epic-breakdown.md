@@ -78,7 +78,7 @@ Notes column. Tier is the model set on the agent call (overlay §2). The YouTrac
 
 Cards that wait for nothing start at once: E0.1, E0.4, E2.2, E3.3, E4.1, E5.1, E6.1, E6.3.
 
-Run 3 (lead rulings D-25 to D-32, 2026-12-28) dispatches the open cards of E1, E2, E3 and E7 and the 13 cards of E9.
+Run 3 (lead rulings D-25 to D-32, 2026-12-28) dispatches the open cards of E1, E2, E3 and E7 and the cards of E9.
 Of these, the ones whose waits are all met at its start are E1.2, E3.1, E7.2, E9.1, E9.3, E9.5, E9.7, E9.8, E9.9, E9.11,
 E9.12 and E9.13.
 
