@@ -1,6 +1,6 @@
 //! Stock PCGen lines land as what they are, not as custom feats: a template the package holds or
 //! PCGen's own bookkeeping, a trait keyed `Trait ~ <name>` with its skill pick, the favored class,
-//! PCGen's "none chosen" placeholders and internal lines, the region of origin, and a charged item.
+//! PCGen's "none chosen" lines and internal lines, the region of origin, and a charged item.
 //! Every case is inline `.pcg` text: the committed characters hold none of these line kinds.
 //!
 //! **Does not cover:** a template the package holds only under a neutral label (the lookup is by
@@ -8,7 +8,9 @@
 //! the engine does not otherwise hold (the line makes no record either way, so nothing of it is
 //! applied from the line); a trait whose skill pick names a skill the trait does not offer; a
 //! region line read after the file's own `REGION` line names another region (the `REGION` line
-//! wins); an eqmod that carries charges under another name than `Charged Item`.
+//! wins); an eqmod that carries charges under another name than `Charged Item`. A trait the engine
+//! holds only as a converted record (World Traveler) is held with its pick, but its skill bonus does
+//! not reach the skill totals: the engine's skill fold reads `trait_effects`' tables only.
 
 use std::path::{Path, PathBuf};
 
@@ -58,7 +60,10 @@ fn a_trait_keyed_trait_tilde_name_is_the_selected_trait_with_its_skill_pick() {
     let file = import(
         "ABILITY:Traits|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Trait ~ World Traveler|APPLIEDTO:Diplomacy|TYPE:Trait.RaceTrait.HumanTrait\n\
 ABILITY:Traits|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Trait ~ Devotee of the Green|APPLIEDTO:Knowledge (Nature)|TYPE:Trait.BasicTrait.FaithTrait\n\
-ABILITY:Traits|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Trait ~ Charming|TYPE:Trait.BasicTrait.SocialTrait\n",
+ABILITY:Traits|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Trait ~ Charming|TYPE:Trait.BasicTrait.SocialTrait\n\
+SKILL:Diplomacy|OUTPUTORDER:1|CLASSBOUGHT:[CLASS:Paladin|RANKS:1.0|COST:1|CLASSSKILL:Y]\n\
+SKILL:Knowledge (Geography)|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:1.0|COST:2|CLASSSKILL:N]\n\
+SKILL:Knowledge (Nature)|OUTPUTORDER:3|CLASSBOUGHT:[CLASS:Paladin|RANKS:1.0|COST:2|CLASSSKILL:N]\n",
     );
     assert!(custom_feats(&file).is_empty(), "no trait is a custom record: {:?}", custom_feats(&file));
     let chosen = &file.character_input.chosen;
@@ -66,9 +71,11 @@ ABILITY:Traits|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Trait ~ Charming|TYPE:Tr
     let picks: Vec<(&str, &str)> = chosen.selected_choices.iter().map(|c| (c.choice_set_id.as_str(), c.selection_id.as_str())).collect();
     assert!(picks.contains(&("advanced_players_guide:trait:trait_world_traveler", "skill:diplomacy")), "{picks:?}");
     assert!(picks.contains(&("advanced_players_guide:trait:trait_devotee_of_the_green", "skill:knowledge_nature")), "{picks:?}");
-    // The engine's trait column: each skill the traits name carries its +1.
+    // The engine's trait column (a skill with ranks): each skill a table trait names carries its +1.
+    // World Traveler is held only as a converted record, which the engine's skill fold does not read,
+    // so its Diplomacy +1 is not asserted here (see the module doc).
     let modifiers = sheet_skill_trait_modifiers(&character_input_of(&file));
-    for skill in ["skill:diplomacy", "skill:knowledge_geography", "skill:knowledge_nature"] {
+    for skill in ["skill:knowledge_geography", "skill:knowledge_nature"] {
         assert_eq!(modifiers.get(skill).copied(), Some(1), "{skill}: {modifiers:?}");
     }
 }

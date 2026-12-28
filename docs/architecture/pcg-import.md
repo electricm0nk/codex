@@ -130,7 +130,14 @@ past the first. The file's `MONEY` stays the credits remaining (`market.credits_
 - A companion file (a `MASTER` line, such as a mechanic's drone) read without its master's file beside it
   is refused by name, unless the SF engine computes it alone; with the master's file there, it imports onto
   the master (§"A companion file").
-- An alternate racial trait or character trait is a custom feat.
+- An alternate racial trait is a custom feat. A character trait is a selected trait when the engine
+  holds it (`Trait ~ <name>`, or the older `<name> ~ Trait`), with its `APPLIEDTO` skill as the trait's
+  pick; one the engine does not hold is a custom feat. A trait the engine holds only as a converted record
+  (no row of `trait_effects`' tables) is held and its pick saved, but its skill bonus is not in the skill
+  totals: the engine's skill fold reads the tables only.
+- A template line is no record when the package holds a template of its label or the name is PCGen's
+  bookkeeping (`Creature with Class Levels`, `Race Bonus Language ~ ...`); a template held only under a
+  neutral label, and any other name, is a custom feat.
 
 ## Key mapping
 
@@ -144,7 +151,7 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `CLASS` | mapped | classLevels |
 | `RACE` | mapped | raceId |
 | `STAT` | mapped | abilityScores, plus the race's adjustments |
-| `ABILITY` | mapped | CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; other categories to a custom feat |
+| `ABILITY` | mapped | CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; Region of Origin to the biography's Region line; a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat |
 | `FEAT` | mapped | selectedFeats + a target choice (the older form of ABILITY) |
 | `SKILL` | mapped | skillAllocations, ranks summed over CLASSBOUGHT |
 | `SPELLNAME` | mapped | spellsSelected |
@@ -184,10 +191,10 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `PHOBIAS` | mapped | bio.biography, one Label: value line |
 | `INTERESTS` | mapped | bio.biography, one Label: value line |
 | `CATCHPHRASE` | mapped | bio.biography, one Label: value line |
-| `REGION` | mapped | bio.biography, one Label: value line |
+| `REGION` | mapped | bio.biography, one Label: value line; None is no line |
 | `NOTE` | mapped | bio.notes, under Note: and its name, before the import block; an empty note is skipped |
-| `TEMPLATESAPPLIED` | custom | a custom feat per template |
-| `TEMPLATE` | custom | a custom feat per template |
+| `TEMPLATESAPPLIED` | custom | a custom feat per template, unless the package holds a template of that label or the name is PCGen's bookkeeping (Creature with Class Levels, Race Bonus Language ~ ...): then derived |
+| `TEMPLATE` | custom | a custom feat per template, unless the package holds a template of that label or the name is PCGen's bookkeeping (Creature with Class Levels, Race Bonus Language ~ ...): then derived |
 | `DOMAIN` | mapped | selectedChoices: its class's domain pick, in place of the default one; a domain the class cannot pick is a custom feat |
 | `KIT` | custom | a custom feat |
 | `MASTER` | custom | a custom feat |
@@ -243,6 +250,7 @@ word for word under the same test. `PCGEN_SLOTS` there maps every location word 
 | `EQMOD PLUSnW/A/S` | applied_modifiers, the copy's +n |
 | `EQMOD material, masterwork, special ability` | eqmods: the Buy Custom option key (equipment_sets::eqmod_option_key) |
 | `EQMOD / ALTEQMOD _DAMAGE\|<die>` | CopyFacts.damage_override, the die as written |
+| `EQMOD Charged Item\|CHARGES[n]` | CopyFacts.properties, one 'Charges: n' line |
 | `SIZE` | CopyFacts.size (Medium is no size) |
 | `SPROP` | CopyFacts.properties, one line per '; '-separated part |
 | `COST (line)` | CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it |
