@@ -162,6 +162,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   defects of attempt 1 are closed: the Primary guard is gone from `pf1e.rs` (red exit 101, then `10 passed; 0 failed`,
   exit 0). Nits: the receipt's build-scope line names the pre-rebase 386b5adb846 (same print code as 3cb4f8b92ce), and a
   test doc comment says "(Q-3)". Card `Done`; worktree, branch and build folder already removed.
+- 2026-12-27 E7.5 (CODEX-466) attempt 1: checker verdict complete. Commits 19b91e5863f, a5197eb0a93, 4200eec47db,
+  5750f2dc35c on `tranche-51`; receipt `artifacts/epic_7/E7.5_cycle_receipt.md`. Found cards: CODEX-495 (desktop
+  committed gate, 2 weapon-damage rows the receipt shows on base c11f34731f8; added to the board by the checker). The diff
+  touches only `sheet_rule.rs`, the receipt and the retro file (`git diff --name-only 8925ce822f3 5750f2dc35c`); the
+  landed code equals the tested 901a08d9403 (`git diff 901a08d9403 4200eec47db -- src/rules_core/sheet_rule.rs` empty).
+  Nits: red/green lines carry test-result lines but no exit codes; the scratch debug commit 05bd11d5643 is not in the
+  object store, so its 0 mismatches was not re-checked. Card `Done`; worktree, branches and build folder already removed.
 
 ## TODO
 
@@ -171,11 +178,11 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5).
 
 ## Status matrix
 
@@ -207,7 +214,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
 | E7.4 | CODEX-465 | opus | `Open` | not started | — |
-| E7.5 | CODEX-466 | opus | `Open` | not started | — |
+| E7.5 | CODEX-466 | opus | `Done` | complete (attempt 1) | 19b91e5863f, a5197eb0a93, 4200eec47db, 5750f2dc35c |
 | E7.6 | CODEX-467 | opus | `Open` | not started | — |
 | E7.7 | CODEX-468 | sonnet | `Open` | not started | — |
 | E8.1 | CODEX-469 | opus | `Open` | not started | — |
