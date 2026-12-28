@@ -73,16 +73,23 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   (1) land 58d44506171. (2) The receipt is unchanged; the "Attempt 2" line the report names does not exist, so the exit
   codes are still missing. (3) "Does not cover (1)" is stale. (4) The TS assertion was never seen red. (5) The
   typecheck did not run (exit 127). Card stays `In Progress`.
+- 2026-12-27 E2.2 (CODEX-449) attempt 1: checker verdict complete. Commits 82be6d848bd, 71f3a8da2aa, 26b8606420f,
+  cad7e91cb62, 8541b40b881 on `tranche-51`; receipt `artifacts/epic_2/E2.2_cycle_receipt.md`. Found cards: none.
+  The diff is the three Owns code files, `decisions.md` D-22, the receipt and the retro events. The screen and print
+  Wield cells read the changed breakdown. Re-derived figures match: 15 records, 20 chains, 0 spec.json rows. Receipt
+  nits: the red and green runs give no exit codes, only the `test result` lines. Candidate for the lead:
+  `body_slots.rs` `worn_slot` still holds an estoc with the pick in both hands; not in the criterion, and no card is
+  filed. Card `Done`.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3 (done), E4.1, E5.1, E6.1, E6.3 (done).
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), E3.3 (done), E4.1, E5.1, E6.1, E6.3 (done).
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E3.3 (CODEX-453), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E2.2 (CODEX-449), E3.3 (CODEX-453), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -101,7 +108,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
 | E1.4 | CODEX-447 | opus | `Open` | not started | — |
 | E2.1 | CODEX-448 | sonnet | `Open` | not started | — |
-| E2.2 | CODEX-449 | opus | `Open` | not started | — |
+| E2.2 | CODEX-449 | opus | `Done` | complete (attempt 1) | 82be6d848bd, 71f3a8da2aa, 26b8606420f, cad7e91cb62, 8541b40b881 |
 | E2.3 | CODEX-450 | opus | `Open` | not started | — |
 | E3.1 | CODEX-451 | opus | `Open` | not started | — |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
