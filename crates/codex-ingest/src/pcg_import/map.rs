@@ -1531,17 +1531,15 @@ impl<'a> Importer<'a> {
         }
         let eqmods = ["EQMOD", "ALTEQMOD"].into_iter().filter_map(|field| data.get(field)).flat_map(|mods| mods.split('.'));
         let held = held_qualities(item_key);
-        // A resized copy repeats its record's own EQMOD list (Celestial Armor's +3): the record holds those parts.
+        // A resized copy repeats its record's own EQMOD list (Celestial Armor's +3): the record already folds that +N.
         let own = equipment_converted_resolve(item_key, equipment_corpus()).map_or(&[][..], |record| record.eqmod_references.as_slice());
+        let in_record = |eqmod: &str| own.iter().any(|part| part == eqmod.split('|').next().unwrap_or(eqmod).trim());
         let mut lightening: Vec<String> = Vec::new();
-        for eqmod in eqmods
-            .map(|eqmod| eqmod.trim().replace("&pipe;", "|"))
-            .filter(|eqmod| !eqmod.is_empty() && !own.iter().any(|part| part == eqmod.split('|').next().unwrap_or(eqmod).trim()))
-        {
+        for eqmod in eqmods.map(|eqmod| eqmod.trim().replace("&pipe;", "|")).filter(|eqmod| !eqmod.is_empty()) {
             if let Some(die) = eqmod.strip_prefix("_DAMAGE|") {
                 out.facts.damage_override.get_or_insert_with(|| die.trim().to_owned());
             } else if let Some(modifier) = enhancement_key(&eqmod) {
-                if !out.modifiers.contains(&modifier) {
+                if !in_record(&eqmod) && !out.modifiers.contains(&modifier) {
                     out.modifiers.push(modifier);
                 }
             } else if let Some(option) = eqmod_option_key(&eqmod) {
@@ -1557,7 +1555,7 @@ impl<'a> Importer<'a> {
                 if eqmod.contains('|') {
                     out.facts.properties.push(eqmod);
                 }
-            } else if !held.contains(&fold(eqmod.rsplit(" ~ ").next().unwrap_or(&eqmod))) {
+            } else if !held.contains(&fold(eqmod.rsplit(" ~ ").next().unwrap_or(&eqmod))) && !in_record(&eqmod) {
                 // A quality the record already holds (`DISARM` on a heavy flail) is no line of its own (E4.21).
                 kept_as_text.push(format!("EQMOD {eqmod}"));
             }

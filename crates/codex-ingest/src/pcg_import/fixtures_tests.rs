@@ -727,8 +727,8 @@ fn pcg_import_fixtures_a_material_that_lightens_an_item_is_a_modifier_the_engine
 }
 
 /// PCGen writes a resized magic item's own `EQMOD` list again in its customisation: the record
-/// already holds those parts (Celestial Armor folds its own +3), so the line adds none of them a
-/// second time and keeps none as text. A plain base keeps the +1 the line adds.
+/// already folds its own +3, so the line does not add that +3 again, and keeps none of the
+/// record's parts as text. A plain base keeps the +1 the line adds.
 #[test]
 fn pcg_import_fixtures_an_items_own_eqmods_are_not_attached_a_second_time() {
     let text = format!(
@@ -738,7 +738,6 @@ fn pcg_import_fixtures_an_items_own_eqmods_are_not_attached_a_second_time() {
     let file = convert(&text, "inline.pcg", catalog()).unwrap();
     let row = |item: &str| file.character_input.chosen.equipment_selections.iter().find(|row| row.item_id == item).unwrap_or_else(|| panic!("{item}"));
     assert!(row("Celestial Armor").applied_modifiers.is_empty(), "{:?}", row("Celestial Armor").applied_modifiers);
-    assert!(row("Celestial Armor").eqmods.is_empty(), "{:?}", row("Celestial Armor").eqmods);
     assert!(!file.bio.notes.contains("Enhancement Cost"), "{}", file.bio.notes);
     assert!(!file.report.warnings.iter().any(|warning| warning.contains("Celestial Armor")), "{:?}", file.report.warnings);
     assert_eq!(row("Chain Shirt").applied_modifiers, ["Special Ability ~ +1 ~ Armor", "Material ~ Mithril ~ Armor / Light"]);
