@@ -1,4 +1,4 @@
-import { FEAT_VARIANT_LABELS } from '../bookLabels';
+import { EQUIPMENT_BOOK_LABELS, FEAT_VARIANT_LABELS, SPELL_BOOK_LABELS } from '../bookLabels';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
 import type { CharacterTraitOptionDto } from '../boundary/loadCharacterTraits';
 import type { AlternateTraitRow } from './alternateTraitSelection';
@@ -55,7 +55,7 @@ export function alternateTraitItems(rows: AlternateTraitRow[], innate: RacialTra
       row.droppedArgs.length > 0 ? `\n\nThe engine could not resolve ${row.droppedArgs.join(', ')}, so this description is incomplete.` : '';
     return {
       id: row.alternate.key,
-      label: `${row.alternate.name} (${row.alternate.book}${row.alternate.sourcePage === null ? '' : ` ${row.alternate.sourcePage}`})`,
+      label: `${row.alternate.name} (${EQUIPMENT_BOOK_LABELS[row.alternate.book] ?? SPELL_BOOK_LABELS[row.alternate.book] ?? FEAT_VARIANT_LABELS[row.alternate.book] ?? row.alternate.book}${row.alternate.sourcePage === null ? '' : ` ${row.alternate.sourcePage}`})`,
       description: `${row.description}\n\n${replaces}${incomplete}`,
       qualified: row.disabledReason === null,
       ...(row.disabledReason === null ? {} : { unqualifiedReason: row.disabledReason }),
