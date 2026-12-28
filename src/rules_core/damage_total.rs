@@ -2248,7 +2248,7 @@ fn weapon_rows(
     state: ActiveState,
     copies: &CopyFactsIn,
 ) -> Vec<WeaponDamageBreakdown> {
-    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand, both_hands: _ } = copies;
+    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand, both_hands } = copies;
     let feat_effects: Vec<DamageRollFeatEffect> = character
         .chosen
         .selected_feats
@@ -2291,7 +2291,9 @@ fn weapon_rows(
             });
 
             let hand = if off_hand.contains(&key) { WeaponHandSlot::OffHand } else { WeaponHandSlot::Primary };
-            let strength = str_damage_modifier_held(Some(character), weapon_item_id, corpus, str_modifier, hand);
+            // Held in both hands, the weapon keeps its record's category: the exotic pick frees a hand, not the grip.
+            let held_by = Some(character).filter(|_| !both_hands.contains(&key));
+            let strength = str_damage_modifier_held(held_by, weapon_item_id, corpus, str_modifier, hand);
             let mut feat_effects = feat_effects.clone();
             if let Some(record) = equipment_converted_resolve(weapon_item_id, corpus) {
                 let wield = strength.as_ref().map(|part| part.wield_category);
