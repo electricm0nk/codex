@@ -22228,6 +22228,46 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// A light shield held in the off hand beside a one-handed weapon is the off-hand weapon (its bash,
+    /// CRB p.152 "Shield Bash Attacks": "using it as an off-hand weapon"), a light one: the two-weapon
+    /// attacks take -4 and -8 (CRB Table 8-7), though the shield's record fills the shield slot.
+    #[test]
+    fn a_light_shield_in_the_off_hand_reads_the_two_weapon_penalties_on_both_hands() {
+        let root = slot_conflict_character("two-weapon-light-shield", &["Shield (Light/Steel)"]);
+        assert_worn(&slot_conflict_wear(&root, "Shield (Light/Steel)"));
+        move_saved(&root, &sets_key("Shield (Light/Steel)", 0), Location::Slot { slot: BodySlot::WieldOff }, None);
+        let sheet = load_saved_character_at_root(&root).unwrap();
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{id}")).unwrap_or_else(|| panic!("no {id} row"));
+        let shield = sheet.weapon_damage.iter().find_map(|weapon| weapon.copy_row.clone().filter(|line| line.contains("shield"))).expect("the shield's line");
+        let (longsword, bash) = (row("longsword").value, row(&shield).value);
+        assert_eq!(row("two_weapon_main_hand").value, longsword - 4, "{}", row("two_weapon_main_hand").detail);
+        assert_eq!(row("two_weapon_off_hand").value, bash - 8, "{}", row("two_weapon_off_hand").detail);
+        assert!(row("two_weapon_off_hand").detail.contains("a light off-hand weapon"), "{}", row("two_weapon_off_hand").detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A light crossbow takes two hands; fired with one it takes -2 (CRB p.145, Crossbow, light). A
+    /// light shield fills the off hand ("you cannot use weapons with it", CRB p.152), so the carried
+    /// crossbow's line, as if wielded in the main hand, is fired with one hand: -2 on the attack and on
+    /// each further attack, named in the row's words. With the shield stowed the line reads no term.
+    #[test]
+    fn a_light_crossbow_beside_a_worn_light_shield_is_fired_with_one_hand() {
+        let root = slot_conflict_character("crossbow-one-hand", &["Shield (Light/Steel)", "Light Crossbow (Base)"]);
+        let value = |root: &Path, id: &str| {
+            let sheet = load_saved_character_at_root(root).unwrap();
+            sheet.explanations.iter().find(|row| row.id == id).map(|row| (row.value, row.detail.clone())).unwrap_or_else(|| panic!("no {id} row"))
+        };
+        let (free, words) = value(&root, "combat.weapon_attack_bonus.lightcrossbow");
+        assert!(!words.contains("one hand"), "{words}");
+        let (free_second, _) = value(&root, "combat.weapon_iterative_attack.lightcrossbow.1");
+        assert_worn(&slot_conflict_wear(&root, "Shield (Light/Steel)"));
+        let (one_hand, words) = value(&root, "combat.weapon_attack_bonus.lightcrossbow");
+        assert_eq!(one_hand, free - 2, "{words}");
+        assert!(words.contains("-2 a light crossbow fired with one hand"), "{words}");
+        assert_eq!(value(&root, "combat.weapon_iterative_attack.lightcrossbow.1").0, free_second - 2);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// Two-weapon rows need a recorded off hand, as half Strength does: a Dagger bought and worn
     /// beside the Longsword is swung alone, so neither the sheet nor the print offers a two-weapon
     /// attack until the player puts the Dagger in the off hand.

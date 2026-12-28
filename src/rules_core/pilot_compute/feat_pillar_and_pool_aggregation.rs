@@ -3744,6 +3744,20 @@ mod converted_record_proficiency_fallback_tests {
             .collect()
     }
 
+    /// A Gunslinger is proficient "with all firearms" (UC p.9, `AUTO:WEAPONPROF|TYPE=Firearm`), so
+    /// an Exotic two-handed firearm such as the Pepperbox Rifle owes no -4; a Fighter still owes it,
+    /// and a Swashbuckler / Gunslinger mix holds the Gunslinger's grant (proficiency is a union).
+    #[test]
+    fn a_gunslinger_is_proficient_with_a_two_handed_firearm() {
+        let rifle = crate::rules_core::pilot_compute_corpus::tagged_weapon_entry("Rifle (Pepperbox)").expect("the Pepperbox Rifle's tags");
+        assert_eq!((rifle.proficiency, rifle.weapon_group), (Some(WeaponProficiency::Exotic), Some("Firearms")));
+        assert_eq!(character_is_proficient_with(&single_class("class:gunslinger", 1), &rifle), Some(true));
+        assert_eq!(character_is_proficient_with(&single_class("class:fighter", 1), &rifle), Some(false));
+        let mut mix = single_class("class:swashbuckler", 10);
+        mix.chosen.class_levels.push(CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 });
+        assert_eq!(character_is_proficient_with(&mix, &rifle), Some(true));
+    }
+
     /// Samurai has no static row. Its converted `samurai_proficiencies` record grants the
     /// `Samurai` weapon set (Katana, Naginata, Wakizashi) expanded at ingest; the Katana is
     /// Exotic, so only set membership can make a Samurai proficient with it.
