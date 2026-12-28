@@ -331,3 +331,126 @@ page of their own").
 - **Default print.** The Bio box is off by default, so a default print carries no languages (Q-1, D-16).
 - **Pins moved.** `PAGE_ONE_BLOCKS` 13 to 12; the golden headings of the six Pathfinder cases; the vocabulary text;
   the proof case that prints seven languages now ticks the Bio box (`aldric-languages7-<paper>-bio.pdf`).
+
+## D-25. E6.1 is landed and complete; its checker's note is a found card (lead, 2026-12-28)
+
+Lead's ruling (territory and sequencing; not the operator's). The lead merged `origin/stc51/e6-1` into `tranche-51`
+(merge commit dd95d49b656). Check: `git merge-base --is-ancestor 58d44506171 origin/tranche-51; echo $?` prints 0, and
+the same for 65694a872e3. That was the one open item of the checker's attempt 3, so E6.1 (CODEX-459) is complete and
+`Done`. The worktree `.worktrees/stc51-e6-1` and the branch `stc51/e6-1` (local and remote) were removed after
+`git log origin/tranche-51..stc51/e6-1` printed nothing; no build folder `$HOME/cargo-target/stc51-e6-1` existed.
+
+The checker's attempt 1 saw one surface the card's criterion does not name: the spell picker on the Spells tab still
+shows a book's code (`itemPickerFilter.ts`, `mapSpellCatalogEntries`). It had no card. It is now CODEX-497, card E9.13.
+
+## D-26. E4.1 is complete; its sample rows and the broken screen row are E8.1's (lead, 2026-12-28)
+
+Lead's ruling. Three attempts of E4.1 (CODEX-454) ended partial for one reason: what was left is in
+`apps/desktop/scripts/ui-smoke/spec.json`, which only E8.1 writes. So these move into E8.1's text and CODEX-469:
+
+- the two sample rows: each sample's whole language list readable, wrapped, in the Skills panel and in the Biography
+  tab, on the built app;
+- the repair of the screen row `sheet-languages-stored-aldric`, which E4.1's change broke (it was already in E8.1's
+  Notes; it is now in its criterion).
+
+The cross-place edit row was E8.1's from the start. With that, E4.1 is complete on its landed commits 0e3fde66383 and
+8f968345be0, and CODEX-454 is `Done`. E7.2's wait on E4.1 is met. A sample row in spec.json reads the sample from a
+folder outside the repo and holds no name and no content of it (D-13).
+
+## D-27. E3.1 owns `buildCharacterHubListSurface.ts` (lead, 2026-12-28)
+
+Lead's ruling on Q-9 (`progress.md` "Open blockers"), option (a). `apps/desktop/src/characterHub/buildCharacterHubListSurface.ts`
+joins the Owns of E3.1 (CODEX-451): the one list needs each core row's save time, and that file builds the core rows.
+No other card owns the file (`grep -c buildCharacterHubListSurface docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`
+counts E3.1's lines only). It is a write-scope question between cards, so it is the lead's and not the operator's: tag
+`needs-todd` is off the card. The card lands `stc51/e3-1` in run 3.
+
+## D-28. E1.2 owns `trait_effects.rs` and `trait_picker.rs` for one trait row (lead, 2026-12-28)
+
+Lead's ruling on Q-10, option (a). `src/rules_core/trait_effects.rs` and `apps/desktop/src-tauri/src/trait_picker.rs`
+join the Owns of E1.2 (CODEX-445), for three things only: one `SKILL_CHOICE_TRAIT_BONUSES` row for World Traveler
+(Diplomacy, Knowledge (local), Sense Motive, +1), the table's length check, and the picker's count text. Then the
+second sample's Diplomacy carries its +1 and criterion (2) holds in full. A general fold of converted trait records into
+the skill totals (option (c)) is not in this package.
+
+No other open card of the plan owned either file: E7.4 owned `trait_picker.rs` and is `Done`. The found card E9.6 owns
+`trait_effects.rs` and waits for E1.2. Tag `needs-todd` is off the card.
+
+## D-29. CODEX-495 is card E9.1: two hands keep 1.5 times Strength (lead, 2026-12-28)
+
+Lead's ruling. The desktop committed-characters gate shows two differences on `tranche-51`: the psychic warrior's
+adamantine bastard sword and the samurai's keen katana read Strength x1 on damage where PCGen reads x1.5
+(CODEX-495, found by E7.5).
+
+- **The cause to prove first** is E2.2 (D-22): its rule moves the weapon one step lighter whenever the character holds
+  Exotic Weapon Proficiency in it, whatever the grip. Both committed characters hold the weapon in both hands.
+- **The rule, by the book.** Exotic Weapon Proficiency lets the weapon be used in one hand. Held in two hands it still
+  takes 1.5 times Strength. D-22's "What follows the held category" applies to the grip the character has, not to the
+  feat alone.
+- **Done when** the committed-characters gate reads 0 differences again, with no row added to a list.
+- It is a found card of run 3, tier opus. E2.3 and E7.6 wait on it.
+- It also carries the note of E2.2's checker: `body_slots.rs` `worn_slot` still holds an estoc with the pick in both
+  hands.
+
+## D-30. CODEX-474 is card E9.2: the Gear screen's one-time move is real work of item 11 (lead, 2026-12-28)
+
+Lead's ruling. On the first Gear visit of an imported character the one-time move costs one write and two whole sheet
+loads per item, in order and with no click. E0.4 measured it: a tab switch after Gear took 252,100 ms on one sample
+and did not settle within 600 s on the other (CODEX-474, its comments of 2026-12-28; `artifacts/E0/tab-switch-receipt.md`).
+E0.4's checker left it for the lead to close as explained or move to E7. It is not "explained": the operator's
+complaint is the wait itself (D-7). It is a found card of run 3, tier opus; E7.6 and E7.7 wait on it.
+
+## D-31. Not in run 3: CODEX-480, CODEX-481, CODEX-482 and CODEX-473 (lead, 2026-12-28)
+
+Lead's ruling.
+
+- CODEX-480 (Not Carried gear lines), CODEX-481 (old list rows the gates no longer measure) and CODEX-482 (an
+  equipment-set quantity) keep tag `needs-todd`. Each needs the operator's ruling, so by D-11 none is dispatched. They
+  stay open work of the package (Q-6, D-16) and E8.1 does not start while one is open.
+- CODEX-473 (the test guest closes the lease connection mid-run) is not this repo's code: the guest and the wrapper
+  are outside the repo. It gets no card in this run. It is a retrospective item; the retro events with
+  `--recurrence-key lease-machine-dropped` and `test-broker-connection-closed` are its record.
+
+## D-32. The found cards are epic E9 (lead, 2026-12-28)
+
+Lead's ruling. Runs 1 and 2 filed 26 found cards, CODEX-472 to CODEX-497
+(query `subtask of: CODEX-439 summary: "Found in"`; CODEX-497 was filed in this step, D-25). 13 cards plan 21 of them,
+1 is closed and 4 are not in run 3:
+
+| Card | YouTrack | Also closes | Tier | Waits for |
+|---|---|---|---|---|
+| E9.1 | CODEX-495 | | opus | nothing |
+| E9.2 | CODEX-474 | | opus | E7.2 |
+| E9.3 | CODEX-489 | CODEX-485, CODEX-486, CODEX-490 | opus | nothing |
+| E9.4 | CODEX-491 | CODEX-492 | opus | E9.1 |
+| E9.5 | CODEX-475 | | opus | nothing |
+| E9.6 | CODEX-488 | | opus | E1.2, E1.3, E9.5 |
+| E9.7 | CODEX-487 | | opus | nothing |
+| E9.8 | CODEX-477 | CODEX-478, CODEX-479 | opus | nothing |
+| E9.9 | CODEX-483 | | opus | nothing |
+| E9.10 | CODEX-494 | CODEX-484, CODEX-493 | opus | E1.4 |
+| E9.11 | CODEX-472 | | opus | nothing |
+| E9.12 | CODEX-496 | | sonnet | nothing |
+| E9.13 | CODEX-497 | | sonnet | nothing |
+
+The counts: `python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));e=[c for x in d['epics'] if x['id']=='E9' for c in x['cards']];print(len(e), sum(1+len(c['also_closes']) for c in e), len(d['found_cards_not_planned']))"`
+prints `13 21 5`.
+
+- **Merged.** Found rows with one file are one card, so two agents never hold that file at once: the four attack-line
+  rows (E9.3), the two damage-line rows (E9.4), the three arms of the desktop gate's view (E9.8), the three kinds of
+  item line in the importer (E9.10). A merged YouTrack card stays `Open`, names its card, and is set `Done` with it.
+- **Closed, not planned.** CODEX-476 (the first sample's armour check penalty): E1.1 closed its 16 rows. Evidence, from
+  `artifacts/epic_1/E1.1_cycle_receipt.md` "Figures": at f30d00a2c57 the first sample's desktop line went from 106 to 86
+  differences; the 20 rows that left are E1.1's 4 and CODEX-476's 16 (`comm -23` of the E0.3 fields against the new
+  differences), and `comm -13` prints nothing, so no row was added. Nothing was run again for this.
+- **Waits.** Two open cards never own one file without a wait between them. The orders are in `epic-breakdown.md` §2;
+  the check is a walk of `card-plan.json`: for each pair of open cards with a shared owned file, one must reach the
+  other through `depends_on` (it found 0 pairs without one on 2026-12-28). The three landing-order files of D-20 stay
+  the exception, and an E9 card that makes a new test file adds its inventory row the same way.
+- **New waits on plan cards.** E2.1 waits for E9.2 (CharacterSheet.tsx). E2.3 waits for E9.1 (D-29) and E9.3
+  (character_hub.rs). E7.6 measures last: it waits for every card that changes the engine, the importer or the sheet's
+  screen code (E1.4, E9.1 to E9.7, E9.10) and for E9.12 (its test file). E7.7 waits for E9.2. E8.1 waits for all 13.
+- **Tier.** opus, except E9.12 and E9.13, whose fix is stated and mechanical.
+- **A cause outside Owns stops the card.** Most causes are guesses. Each card proves its cause first; a cause in a file
+  it does not own stops it, and the lead sets the order.
+- **Run 3** dispatches the open cards of E1, E2, E3 and E7 and these 13. E8 starts after it (D-21).

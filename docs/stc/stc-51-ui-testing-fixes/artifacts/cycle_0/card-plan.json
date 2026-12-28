@@ -212,13 +212,13 @@
             "crates/codex-ingest/tests/pcg_import_stock_parts.rs (new)",
             "crates/codex-ingest/tests/pcg_import_notes.rs",
             "docs/testing/test-inventory.tsv",
-            "docs/testing/test-inventory.md"
+            "docs/testing/test-inventory.md",
+            "src/rules_core/trait_effects.rs",
+            "apps/desktop/src-tauri/src/trait_picker.rs"
           ],
           "read_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/scout/import-mapping.md",
             "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
-            "apps/desktop/src-tauri/src/trait_picker.rs",
-            "src/rules_core/trait_effects.rs",
             "src/rules_core/ability_budget.rs",
             "apps/desktop/src-tauri/src/character_hub.rs"
           ],
@@ -236,7 +236,7 @@
           "parallel": "yes-after-E1.1",
           "tier": "opus",
           "size": "medium",
-          "notes": "Proven by reading: every template line is a custom feat by rule (map.rs:116-117); the importer strips only the old ` ~ Trait` suffix (map.rs:1251); `ABILITY:Favored Class` is never read (map.rs:1124). Not looked up: how the Traits sub-tab saves a converted trait's skill pick; read it first, a wrong key computes silently with no pick. The template rule is keyed on the record's label, so a template held under a neutral name still becomes a custom feat: name that uncovered shape in the test's doc. docs/architecture/pcg-import.md must print every MAPPING row word for word (fixtures_tests.rs:498-510), so it changes in the same commit. The 55 committed characters hold none of these line kinds, so the proof is the inline text and the two operator samples only."
+          "notes": "Proven by reading: every template line is a custom feat by rule (map.rs:116-117); the importer strips only the old ` ~ Trait` suffix (map.rs:1251); `ABILITY:Favored Class` is never read (map.rs:1124). Not looked up: how the Traits sub-tab saves a converted trait's skill pick; read it first, a wrong key computes silently with no pick. The template rule is keyed on the record's label, so a template held under a neutral name still becomes a custom feat: name that uncovered shape in the test's doc. docs/architecture/pcg-import.md must print every MAPPING row word for word (fixtures_tests.rs:498-510), so it changes in the same commit. The 55 committed characters hold none of these line kinds, so the proof is the inline text and the two operator samples only. Lead ruling 2026-12-28 (D-28, option (a) of Q-10): `src/rules_core/trait_effects.rs` and `apps/desktop/src-tauri/src/trait_picker.rs` join Owns for one `SKILL_CHOICE_TRAIT_BONUSES` row for World Traveler, the table's length check and the picker's count text; nothing else in those files. Then the trait test asserts Diplomacy +1 again. No other open plan card owns either file; E9.6 writes trait_effects.rs after this card."
         },
         {
           "id": "E1.3",
@@ -346,12 +346,13 @@
           ],
           "depends_on": [
             "E0.3",
-            "E7.2"
+            "E7.2",
+            "E9.2"
           ],
           "parallel": "yes-after-E7.2",
           "tier": "sonnet",
           "size": "medium",
-          "notes": "Proven: the engine computes every attack (iterative_attack_rows) and the tab already prints it as a small 'Full attack:' line; the Attack cell shows the first value only (weaponsTabModel.ts:213). A GUESS still open: whether an imported copy lacks its iterative rows. First step: read the E0.3 receipt; if the imported copies have no such rows the cause is in the hub or the import, outside these files, and the card stops and names it. Defaults the intake left to the package: a band carries the first attack's value; every band of the weapon is listed and the list wraps (a projectile weapon has 10). The screen-test row that expects the old words (sheet-weapons-rifle-attacks-and-range-bands) is changed by E8.1, which owns spec.json. Range is checked against the weapon record's range increment (E0.3), not against PCGen, whose export holds no range field. Third in the CharacterSheet.tsx order."
+          "notes": "Proven: the engine computes every attack (iterative_attack_rows) and the tab already prints it as a small 'Full attack:' line; the Attack cell shows the first value only (weaponsTabModel.ts:213). A GUESS still open: whether an imported copy lacks its iterative rows. First step: read the E0.3 receipt; if the imported copies have no such rows the cause is in the hub or the import, outside these files, and the card stops and names it. Defaults the intake left to the package: a band carries the first attack's value; every band of the weapon is listed and the list wraps (a projectile weapon has 10). The screen-test row that expects the old words (sheet-weapons-rifle-attacks-and-range-bands) is changed by E8.1, which owns spec.json. Range is checked against the weapon record's range increment (E0.3), not against PCGen, whose export holds no range field. Third in the CharacterSheet.tsx order. Lead ruling 2026-12-28 (D-32): fourth in the CharacterSheet.tsx order, after E9.2."
         },
         {
           "id": "E2.2",
@@ -432,12 +433,14 @@
             "E2.1",
             "E2.2",
             "E3.2",
-            "E7.4"
+            "E7.4",
+            "E9.1",
+            "E9.3"
           ],
           "parallel": "no",
           "tier": "opus",
           "size": "large",
-          "notes": "Proven: every weapon feat offers the same 106 core-table rows, Estoc is not among them, the level-up pick saves a chooser feat with no target, and the backend guard accepts it (feat_catalog.rs:1373; CharacterSheet.tsx:3045-3077; character_hub.rs:6104). So the intake's 'if it is in there already' does not hold. The list becomes per feat and per character: a command with arguments, registered in main.rs. Not looked up: where the per-feat list rule comes from (PCGen's CHOOSE lines are not in the Codex feat records); settle it first, re-read at conversion or a Codex table. Weapon Focus needs the same wider list (it is Slashing Grace's prerequisite). Scope (lead ruling, D-19): the guard covers the weapon chooser feats the operator ruled on and the weapon feats that share their one picker; it does not widen to skill or school chooser feats, and another feat's pick list widens only where item 10's criterion needs it. Anything wider is in later_package. The import already carries APPLIEDTO into the pick. Creation saves every feat with no target today (CreateCharacterForm.tsx:886) and its help text sends weapon targets to the sheet (:1305): the create screen gets the same forced pick. The boundary doc of addFeatSelection.ts (lines 25-26) calls an untargeted chooser feat legitimate; it changes with the guard. Last in the CharacterSheet.tsx order; second in the character_hub.rs order; fourth in the main.rs order."
+          "notes": "Proven: every weapon feat offers the same 106 core-table rows, Estoc is not among them, the level-up pick saves a chooser feat with no target, and the backend guard accepts it (feat_catalog.rs:1373; CharacterSheet.tsx:3045-3077; character_hub.rs:6104). So the intake's 'if it is in there already' does not hold. The list becomes per feat and per character: a command with arguments, registered in main.rs. Not looked up: where the per-feat list rule comes from (PCGen's CHOOSE lines are not in the Codex feat records); settle it first, re-read at conversion or a Codex table. Weapon Focus needs the same wider list (it is Slashing Grace's prerequisite). Scope (lead ruling, D-19): the guard covers the weapon chooser feats the operator ruled on and the weapon feats that share their one picker; it does not widen to skill or school chooser feats, and another feat's pick list widens only where item 10's criterion needs it. Anything wider is in later_package. The import already carries APPLIEDTO into the pick. Creation saves every feat with no target today (CreateCharacterForm.tsx:886) and its help text sends weapon targets to the sheet (:1305): the create screen gets the same forced pick. The boundary doc of addFeatSelection.ts (lines 25-26) calls an untargeted chooser feat legitimate; it changes with the guard. Last in the CharacterSheet.tsx order; second in the character_hub.rs order; fourth in the main.rs order. Lead rulings 2026-12-28: waits for E9.1 (D-29: the grip rule of the exotic weapons must be right before the forced pick shows Dexterity on the estoc) and for E9.3 (D-32: character_hub.rs)."
         }
       ]
     },
@@ -462,12 +465,12 @@
             "apps/desktop/src/packs/build/packCharacterList.ts",
             "apps/desktop/src/packs/build/packCharacterList.test.ts",
             "docs/testing/test-inventory.tsv",
-            "docs/testing/test-inventory.md"
+            "docs/testing/test-inventory.md",
+            "apps/desktop/src/characterHub/buildCharacterHubListSurface.ts"
           ],
           "read_files": [
             "docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/scout/pack-list-and-waiting-cards.md",
             "apps/desktop/src/characterHub/CharacterHubPage.tsx",
-            "apps/desktop/src/characterHub/buildCharacterHubListSurface.ts",
             "apps/desktop/src-tauri/src/character_hub.rs"
           ],
           "tests_first": "In packCharacterList.test.ts: one function merges core rows and pack rows into one newest-first list keyed by kind and id. In packs/character.rs tests: delete removes the character's file, the id no longer lists, and an id that is not a character id is refused.",
@@ -484,7 +487,7 @@
           "parallel": "yes-after-E0.4",
           "tier": "opus",
           "size": "medium",
-          "notes": "Hazard, proven: a pack id sent to the core delete returns ok:true for a missing folder (character_hub.rs:8955-8960), so the screen would say 'Deleted' and keep the file. A pack row gets its own delete command and never reaches the core one. The pack list is fetched once on mount and the hub's refresh re-lists core rows only, so the screen re-reads it itself. Rows are keyed by kind and id; the portrait read is skipped for a pack row. character_hub.rs is not written. The operator ruled 2026-12-27 (Q-7, \"Always, as today\"; D-16): the pack rows show under every rule set, as today. A portrait for a pack row stays in the later package (operator, 2026-12-27: \"Later package\"). The purpose row of packCharacterList.test.ts changes in the inventory. Waits for E0.4 only for main.rs (second in its order). The screen-test row pack-load-character-opens-pack-character is changed by E8.1."
+          "notes": "Hazard, proven: a pack id sent to the core delete returns ok:true for a missing folder (character_hub.rs:8955-8960), so the screen would say 'Deleted' and keep the file. A pack row gets its own delete command and never reaches the core one. The pack list is fetched once on mount and the hub's refresh re-lists core rows only, so the screen re-reads it itself. Rows are keyed by kind and id; the portrait read is skipped for a pack row. character_hub.rs is not written. The operator ruled 2026-12-27 (Q-7, \"Always, as today\"; D-16): the pack rows show under every rule set, as today. A portrait for a pack row stays in the later package (operator, 2026-12-27: \"Later package\"). The purpose row of packCharacterList.test.ts changes in the inventory. Waits for E0.4 only for main.rs (second in its order). The screen-test row pack-load-character-opens-pack-character is changed by E8.1. Lead ruling 2026-12-28 (D-27, option (a) of Q-9): `apps/desktop/src/characterHub/buildCharacterHubListSurface.ts` joins Owns for each core row's save time (commit 713efc6dc54 on stc51/e3-1), so the one list sorts both kinds newest first. The card lands stc51/e3-1."
         },
         {
           "id": "E3.2",
@@ -585,7 +588,7 @@
           "parallel": "yes-always",
           "tier": "sonnet",
           "size": "medium",
-          "notes": "By the code the text that is cut is the one-line input, not the paragraph above it (likely; no screenshot checked). The commit handler refreshes only the detail, so the second place would stay stale: it must refresh the engine records the way the biography blur does (CharacterSheet.tsx:3810-3831). The bonus-slot text is removed on the STC-40 decision that the TypeScript rule goes (docs/stc/stc-40-pf-sheet-design/decisions.md:460), which was never carried out. 'Biography' is read as the Biography tab. Keep a body-text line: a screen-test row reads it. The new component is its own file, so the change in CharacterSheet.tsx is two call sites. First in the CharacterSheet.tsx order."
+          "notes": "By the code the text that is cut is the one-line input, not the paragraph above it (likely; no screenshot checked). The commit handler refreshes only the detail, so the second place would stay stale: it must refresh the engine records the way the biography blur does (CharacterSheet.tsx:3810-3831). The bonus-slot text is removed on the STC-40 decision that the TypeScript rule goes (docs/stc/stc-40-pf-sheet-design/decisions.md:460), which was never carried out. 'Biography' is read as the Biography tab. Keep a body-text line: a screen-test row reads it. The new component is its own file, so the change in CharacterSheet.tsx is two call sites. First in the CharacterSheet.tsx order. Lead ruling 2026-12-28 (D-26): the built-app proof on both samples (each sample's whole language list readable in the Skills panel and in the Biography tab) and the repair of the screen row sheet-languages-stored-aldric are E8.1's (CODEX-469), in spec.json. With that this card is complete."
         }
       ]
     },
@@ -919,7 +922,7 @@
           "parallel": "yes-after-E4.1",
           "tier": "sonnet",
           "size": "small",
-          "notes": "Proven by reading: the load screen loads the detail and the sheet loads it again on mount (CharacterSheet.tsx:2882-2926); a gear write reloads twice (:3542-3549). The mount reload may be the only refresh for a caller that hands over a detail without engine records (the campaign sheet, the browser preview): check every caller of the sheet before removing it. The waits of the screen-test row sheet-gear-enter-on-worn-item go back to the values CODEX-150 names in E8.1. Second in the CharacterSheet.tsx order."
+          "notes": "Proven by reading: the load screen loads the detail and the sheet loads it again on mount (CharacterSheet.tsx:2882-2926); a gear write reloads twice (:3542-3549). The mount reload may be the only refresh for a caller that hands over a detail without engine records (the campaign sheet, the browser preview): check every caller of the sheet before removing it. The waits of the screen-test row sheet-gear-enter-on-worn-item go back to the values CODEX-150 names in E8.1. Second in the CharacterSheet.tsx order. Lead ruling 2026-12-28 (D-26): E4.1 is complete, so this card's wait on it is met."
         },
         {
           "id": "E7.3",
@@ -1080,12 +1083,22 @@
             "E7.3",
             "E7.4",
             "E7.5",
-            "E2.3"
+            "E2.3",
+            "E1.4",
+            "E9.1",
+            "E9.2",
+            "E9.3",
+            "E9.4",
+            "E9.5",
+            "E9.6",
+            "E9.7",
+            "E9.10",
+            "E9.12"
           ],
           "parallel": "no",
           "tier": "opus",
           "size": "large",
-          "notes": "A stale cache is a wrong number on a sheet. Every file the compute reads must be in the key, or every writer must clear it: custom records, the biography, the ledger, equipment sets and campaign copies do not all go through one save call. Last in the character_hub.rs and main.rs orders. The first step is the re-measure; the build is not started if it is not needed."
+          "notes": "A stale cache is a wrong number on a sheet. Every file the compute reads must be in the key, or every writer must clear it: custom records, the biography, the ledger, equipment sets and campaign copies do not all go through one save call. Last in the character_hub.rs and main.rs orders. The first step is the re-measure; the build is not started if it is not needed. Lead rulings 2026-12-28 (D-29, D-30, D-32): the re-measure runs on the code the alpha will hold, so the card also waits for every card that changes the engine, the importer or the sheet's screen code (E1.4, E9.1 to E9.7, E9.10), and for E9.12, which writes every_character_root_writer_mirrors.rs first."
         },
         {
           "id": "E7.7",
@@ -1120,12 +1133,486 @@
             "E7.3",
             "E7.4",
             "E7.5",
-            "E7.6"
+            "E7.6",
+            "E9.2"
           ],
           "parallel": "no",
           "tier": "sonnet",
           "size": "small",
-          "notes": "The screen tests run locally, not in the PR workflow, on a dev build at opt-level 2, and a test guest is not the operator's machine: the limit guards that build. If a tab is still over the limit after E7.1 to E7.6, that is a blocker: the card names the tab, its split and what was tried, and stops for the lead. A screen share that the measure shows (the whole sheet component re-renders on a tab change, a guess today) has no card yet: it is raised here with its number."
+          "notes": "The screen tests run locally, not in the PR workflow, on a dev build at opt-level 2, and a test guest is not the operator's machine: the limit guards that build. If a tab is still over the limit after E7.1 to E7.6, that is a blocker: the card names the tab, its split and what was tried, and stops for the lead. A screen share that the measure shows (the whole sheet component re-renders on a tab change, a guess today) has no card yet: it is raised here with its number. Lead ruling 2026-12-28 (D-30): waits for E9.2 too (the Gear one-time move)."
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "title": "Found cards of runs 1 and 2 (planned 2026-12-28, D-32)",
+      "cards": [
+        {
+          "id": "E9.1",
+          "title": "Engine: a weapon held in two hands keeps 1.5 times Strength with Exotic Weapon Proficiency; the committed-characters gate reads 0 differences",
+          "youtrack": "CODEX-495",
+          "also_closes": [],
+          "items": [
+            "CODEX-495",
+            "item 10"
+          ],
+          "criterion": "A character with Exotic Weapon Proficiency in a bastard sword, a katana, an estoc or a dwarven waraxe who holds it in both hands reads 1.5 times Strength on its damage, on the Weapons tab and on paper. Held in one hand it reads 1 times Strength and takes finesse and Slashing Grace as D-22 says. The rule by the book (D-29): the feat lets the weapon be used in one hand; it does not make a two-handed grip one-handed. The desktop committed-characters gate reads 0 differences again: the rows `psychic_warrior weapon.adamantine_bastard_sword.damage` (PCGen 1d10+9, Codex 1d10+7) and `samurai weapon.katana_keen.damage` (PCGen 1d8+10, Codex 1d8+8) are gone, and no row is added to a list to hide them. The estoc held in both hands sits in the both-hands slot of the Gear screen, not in one hand.",
+          "owned_files": [
+            "src/rules_core/damage_total.rs",
+            "src/rules_core/body_slots.rs",
+            "docs/stc/stc-51-ui-testing-fixes/decisions.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.1_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_2/E2.2_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_7/E7.5_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/decisions.md",
+            "src/rules_core/feat_effects.rs",
+            "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
+            "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+            "tests/fixtures/pcg_characters/samurai",
+            "tests/fixtures/pcg_characters/psychic_warrior"
+          ],
+          "tests_first": "First prove the cause: run the two builds of the gate at 8541b40b881~5 (before E2.2) and at origin/tranche-51, or read the two rows' Strength term in the engine rows, and write which commit moved them. If it is not E2.2, stop and name the cause. Then in damage_total.rs: a character with Exotic Weapon Proficiency (Katana) and the katana in both hands (the committed samurai's `EQUIPSET:Both Hands` line) gets Strength x1.5 on its damage; the same character with the katana in one hand gets x1; a character without the feat keeps x1.5. In body_slots.rs: an estoc with the pick, held in both hands, takes the both-hands slot. Red for the stated reason: the first assertion reads x1 today.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::damage_total:: rules_core::body_slots::",
+            "LEASE_TARGET=desktop ~/.local/bin/stc50-lease cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- pcg_import_parity_desktop_committed_characters --ignored --nocapture (slow tier, run once on the final code: it is the criterion; it must print no difference the committed list does not hold)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Lead ruling D-29. The cause to prove first is E2.2 (CODEX-449): `held_wield_category` moves the weapon one step lighter whenever the character holds the feat, whatever the grip; both committed characters hold their weapon in both hands. E2.3 and E7.6 wait on this card. The `worn_slot` half is the note of E2.2's checker (`progress.md`, E2.2 attempt 1). The second sample's estoc is its custom longsword until the operator swaps it by hand (D-6), so no operator row moves here. D-22 gets one added sentence on the grip, appended below the last entry of decisions.md (landing order, D-20). A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.2",
+          "title": "Speed: the Gear screen's one-time move reloads the sheet once, not twice per item",
+          "youtrack": "CODEX-474",
+          "also_closes": [],
+          "items": [
+            "CODEX-474",
+            "item 11",
+            "answer 3"
+          ],
+          "criterion": "On the first Gear visit of an imported character the loose carried items are put away with one sheet reload in all, after the last move, and the note still names each item and its new place or why it did not move. E0.4's measure of the two sample rows shows the Gear step's command record before and after: today each item costs one `move_equipment_copy` and two `load_saved_character` (about 85 s per item on this host; a later tab switch took 252 s on one sample and did not settle in 600 s on the other, CODEX-474); after, the record holds at most one write per item and one reload. The receipt states the Gear step's settle time on both samples and whether the next tab switch is under the limit of D-7. If one write per item is still too slow, the card says so with its number and stops for the lead.",
+          "owned_files": [
+            "apps/desktop/src/characterHub/gearOneTimeMove.tsx",
+            "apps/desktop/src/characterHub/gearOneTimeMove.test.ts",
+            "apps/desktop/src/characterHub/GearScreen.tsx",
+            "apps/desktop/src/characterHub/CharacterSheet.tsx",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.2_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/tab-switch-receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_0/E0.4_cycle_receipt.md",
+            "apps/desktop/src/characterHub/gearWear.ts",
+            "apps/desktop/src/boundary/moveEquipmentCopy.ts",
+            "apps/desktop/src-tauri/src/character_hub.rs",
+            "apps/desktop/scripts/ui-smoke/tab-timing.json",
+            "docs/stc/stc-49-gear-tabs-and-campaign-screens/decisions.md"
+          ],
+          "tests_first": "In gearOneTimeMove.test.ts: with three items to move, the move calls the write three times, re-reads the held list after each, and asks for the sheet reload once, after the last; a refused move is still named in the note and does not stop the others. Red for the stated reason: today each move reloads the sheet.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "the frontend test command affected_tests.py prints for gearOneTimeMove.test.ts",
+            "npm run typecheck (apps/desktop)",
+            "scripts/run_tests.sh -- bash -c 'cd apps/desktop && RUN_DESKTOP_AGENT=stc51-e9-2 CODEX_TAB_TIMING_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples node scripts/ui-smoke/run.mjs --spec tab-timing.json --only tab-timing-sample-1,tab-timing-sample-2 --out $HOME/smoke-stc51-e9-2' (this host: it reads the samples; the command of artifacts/E0/tab-switch-receipt.md, two rows only)"
+          ],
+          "depends_on": [
+            "E7.2"
+          ],
+          "parallel": "yes-after-E7.2",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Lead ruling D-30: this is real work of intake item 11, not an explained row. Cause, found by E0.4 attempt 2: `runOneTimeMove` calls the sheet's write path once per item, and that path reloads the sheet twice (`CharacterSheet.tsx`, the gear write E7.2 brings to one reload). The move keeps its contract (STC-49 decisions D-10, D-11): once per character, a refusal named, no copy key reused. Second in the CharacterSheet.tsx order after E7.2; E2.1 waits on this card. One command that moves many copies in one save would be in character_hub.rs and main.rs, outside these files: only if the measure still needs it, and then the card stops and names it. E7.6 and E7.7 wait on this card."
+        },
+        {
+          "id": "E9.3",
+          "title": "Engine: the attack lines of an imported character match PCGen's: weapon and shield in hand, the light crossbow, the pepperbox rifle, the buckler",
+          "youtrack": "CODEX-489",
+          "also_closes": [
+            "CODEX-485",
+            "CODEX-486",
+            "CODEX-490"
+          ],
+          "items": [
+            "CODEX-489",
+            "CODEX-485",
+            "CODEX-486",
+            "CODEX-490",
+            "ruling 2",
+            "item 8"
+          ],
+          "criterion": "After import, the Weapons tab of the first sample (Skald 8 / Shifter 1) reads the heavy mace at +7/+2 and the light shield at +3 while both are in hand (today +11/+6 for each), and the light crossbow at +8/+3 (today +10/+5). The Weapons tab of the second sample (Swashbuckler 10 / Gunslinger 1) reads the pepperbox rifle at +18/+13/+8 (today +14/+9/+4) and lists the darkwood buckler's attack line (+11/+6/+1, 1d3, as PCGen lists it). Each term the card adds or removes is named in the row's words, so the player reads why. the rows of CODEX-485, CODEX-486, CODEX-489 and CODEX-490 in `artifacts/E0/totals-receipt.md` §7 (count them with that section's awk command) are gone from the desktop gate's differences, and no row is added. Where PCGen's figure is not the book's rule, the card does not copy it: it writes the rule and the page, and stops for the lead's ruling on that line.",
+          "owned_files": [
+            "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
+            "src/rules_core/pilot_compute/combat.rs",
+            "apps/desktop/src-tauri/src/character_hub.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.3_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+            "src/rules_core/damage_total.rs",
+            "src/rules_core/equipment_effects.rs",
+            "src/rules_core/feat_effects.rs"
+          ],
+          "tests_first": "One inline test per line, each on the smallest character that shows it, red for its stated reason: a one-handed weapon and a light shield in hand read the two-weapon penalties on both attack rows; a light crossbow line reads PCGen's value in the same hands; a gunslinger with a two-handed firearm reads no -4; a buckler in hand has an attack row. First step for each: read the row's words in <scratch>/operator-<n>.rows.tsv (`combat.weapon_attack_bonus.<line>`) and name the term that differs before changing code.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::pilot_compute::combat:: rules_core::pilot_compute::feat_pillar_and_pool_aggregation::",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "large",
+          "notes": "Four found cards, one card: all four are `combat.weapon_attack_bonus` rows, built in these files (the two-weapon hand rows in character_hub.rs). Causes: CODEX-489 likely (each weapon in hand is computed alone; PCGen's figures are Codex's less 4 and less 8); CODEX-490 not found (a guess: the same state of the hands); CODEX-486 a guess (a -4 term PCGen does not apply; the dragon pistol is equal); CODEX-485 a guess (Codex gives a shield an attack line only when it can bash). The buckler's die is the value CODEX-472 saw change between two exports (1d3, 1d4): read E9.11's result before pinning it. First in the character_hub.rs order of the open cards: E2.3 and E7.6 wait on this card. A line whose cause is in damage_total.rs waits for E9.1 and E9.4. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.4",
+          "title": "Engine: damage lines of an imported character: the Small shifter claw's die, and Strength on thrown lines",
+          "youtrack": "CODEX-491",
+          "also_closes": [
+            "CODEX-492"
+          ],
+          "items": [
+            "CODEX-491",
+            "CODEX-492",
+            "ruling 2",
+            "item 8"
+          ],
+          "criterion": "After import, the Weapons tab of the first sample (Skald 8 / Shifter 1) reads the shifter claw at 1d4+1 (today 1d3+1), the thrown silver dagger at 1d3-1 (today 1d3) and the oil flask at PCGen's 1d6-1 (today 1d6), or, where PCGen's figure is not the book's rule, the card writes the rule and the page and stops for the lead's ruling on that line. the rows of CODEX-491 and CODEX-492 in `artifacts/E0/totals-receipt.md` §7 (count them with that section's awk command) are gone from the desktop gate's differences, and no row is added.",
+          "owned_files": [
+            "src/rules_core/damage_total.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.4_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+            "src/rules_core/pilot_compute/untabled_base_class_features.rs",
+            "src/rules_core/equipment_effects.rs"
+          ],
+          "tests_first": "In damage_total.rs: a Small character's claw from the shifter's class feature reads the die its record states for Small; a thrown weapon line of a character with a Strength penalty carries the penalty on its damage. Red for the stated reason. First step: read `combat.weapon_damage_total.<line>` of the four lines in <scratch>/operator-2.rows.tsv and name the term that differs.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::damage_total::",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)"
+          ],
+          "depends_on": [
+            "E9.1"
+          ],
+          "parallel": "yes-after-E9.1",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Two found cards, one card: both are `combat.weapon_damage_total` rows of damage_total.rs. Causes are guesses: Codex steps the Medium claw die down for Small where the file's template states the Small die (E1.2 now holds that template as a record); the thrown lines lose a -1 (the dagger's may be the silver material, the oil's is not attributed). Second in the damage_total.rs order: waits for E9.1. E7.6 waits on this card. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.5",
+          "title": "Engine: a multiclass character gets the class-skill +3 from every class it holds",
+          "youtrack": "CODEX-475",
+          "also_closes": [],
+          "items": [
+            "CODEX-475",
+            "ruling 2"
+          ],
+          "criterion": "On the Skills panel and the printed skills table, a class skill of any class the character holds carries its +3 once the skill has a rank, and the row's words name the class that grants it. After import the second sample (Swashbuckler 10 / Gunslinger 1) is credited by Swashbuckler and the first sample (Skald 8 / Shifter 1) by Skald, where today only the one-level class is named (`grep -o 'class skill +3 (class:[a-z_]*)' <scratch>/operator-<n>.rows.tsv | sort | uniq -c`). the rows of CODEX-475 in `artifacts/E0/totals-receipt.md` §7 (count them with that section's awk command) lose their class-skill part: a row that names no other card is gone from the desktop gate's differences; a row shared with E1.2, E1.3, E1.4 or E9.6 is 3 closer.",
+          "owned_files": [
+            "src/rules_core/pilot_compute/class_skill_sheet_rules.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.5_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "apps/desktop/src-tauri/src/character_hub.rs",
+            "data/sheet_rules/advanced_class_guide/class/swashbuckler.json",
+            "data/sheet_rules/advanced_class_guide/class/skald.json",
+            "src/rules_core/sheet_rule.rs"
+          ],
+          "tests_first": "In class_skill_sheet_rules.rs: `class_skill_view` for swashbuckler at level 10 and for skald at level 8 is Known and holds the skills the class's converted record lists (Diplomacy, Escape Artist, Sense Motive for the swashbuckler; Appraise, Spellcraft, Use Magic Device and the Knowledge family for the skald). Red for the stated reason: the view is Unknown or lacks them today. First step: print both answers and write which it is.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::pilot_compute::class_skill_sheet_rules::",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Cause, proven on the engine rows by E0.3: every credit names the level-1 class only. The desktop builds the credit from `class_skill_view` per held class (`character_hub.rs` `push_skill_total_rows`, read, not written), so the view of the two Advanced Class Guide classes is the first place to look. Not looked up: whether the view is Unknown, or Known without these skills, or the converted class record lacks the grant. A fix in the converter or in the data under data/sheet_rules is outside Owns. E9.6 and E7.6 wait on this card. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.6",
+          "title": "Engine: the skill terms no cause yet explains on the second sample (Bluff, Perform (Oratory))",
+          "youtrack": "CODEX-488",
+          "also_closes": [],
+          "items": [
+            "CODEX-488",
+            "ruling 2"
+          ],
+          "criterion": "After import and after E1.2, E1.3 and E9.5, the Skills panel of the second sample (Swashbuckler 10 / Gunslinger 1) reads Bluff at PCGen's 16 and Perform (Oratory) at PCGen's 10, and each row's words name every term. The card first writes the cause of each of the two terms (Codex's `skill.trait_modifier.bluff +3` against PCGen's 2; PCGen's 2 on Perform (Oratory) that Codex lacks) with the row that shows it. the rows of CODEX-488 in `artifacts/E0/totals-receipt.md` §7 (count them with that section's awk command) are gone from the desktop gate's differences.",
+          "owned_files": [
+            "src/rules_core/trait_effects.rs",
+            "src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.6_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "apps/desktop/src-tauri/src/character_hub.rs",
+            "apps/desktop/src-tauri/src/character_custom.rs",
+            "src/rules_core/skill_allocation.rs"
+          ],
+          "tests_first": "After the cause is written: one inline test per term on the smallest character that shows it (the trait or the item that gives the term), red for the stated reason. If a term is PCGen's and not the book's (a bonus that holds only against some targets, counted always), the card writes the rule and stops for the lead's ruling on it.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::trait_effects:: rules_core::pilot_compute::feat_skill_bonus_sheet_rules::",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)"
+          ],
+          "depends_on": [
+            "E1.2",
+            "E1.3",
+            "E9.5"
+          ],
+          "parallel": "yes-after-E9.5",
+          "tier": "opus",
+          "size": "small",
+          "notes": "Cause not found by E0.3; both terms are skill bonuses with no source named. It waits for E1.2 (the two traits become selected traits, and trait_effects.rs is E1.2's file first), E1.3 (Bluff's award rank) and E9.5 (the class-skill part of the same rows), so it reads the rows that are left. Split the card if the two terms have two causes in two files. E7.6 waits on this card. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.7",
+          "title": "Engine: a level-0 spell from an item has save DC 10",
+          "youtrack": "CODEX-487",
+          "also_closes": [],
+          "items": [
+            "CODEX-487",
+            "ruling 2"
+          ],
+          "criterion": "The Spells tab and the printed sheet show save DC 10 for a level-0 spell an item grants when the item states no DC (the second sample's item spell reads one more than PCGen's 10 today: `awk -F'\\t' '$2==\"spell.magicitem.0.touchofthesea.dc\"' <scratch>/operator-1.differences.tsv`). The DCs of item spells of level 1 and above do not move. The row `spell.magicitem.0.touchofthesea.dc` is gone from the desktop gate's differences.",
+          "owned_files": [
+            "src/rules_core/pilot_compute/spellcasting/spell_use.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.7_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs"
+          ],
+          "tests_first": "In spell_use.rs, beside `an_item_spell_that_states_no_dc_takes_ten_plus_its_level_plus_the_lowest_casting_scores_modifier`: an item's level-0 spell that allows a save reads 10. Red: it reads one more today. The five pinned DCs of that test stay as they are.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::pilot_compute::spellcasting::spell_use::",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "small",
+          "notes": "Cause: a guess. The rule the engine states is 10 + the spell's level + the modifier of the lowest score that can cast it; for level 0 that score is 10 and the modifier 0. Read the `spell_use.item.*.touchofthesea.save_dc` row's words first. E7.6 waits on this card. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.8",
+          "title": "Import check: the desktop gate reads the class features, the known spells' count and the Perform stand-in lines the sheet holds",
+          "youtrack": "CODEX-477",
+          "also_closes": [
+            "CODEX-478",
+            "CODEX-479"
+          ],
+          "items": [
+            "CODEX-477",
+            "CODEX-478",
+            "CODEX-479",
+            "ruling 2"
+          ],
+          "criterion": "The desktop gate compares what the player reads, for three kinds of row it reads as absent today: (1) the second sample's swashbuckler and gunslinger class features, which the Abilities tab lists; (2) the times-known value of each known spell of the first sample, a spontaneous caster; (3) the lines PCGen prints for a skill used through a Perform skill (the skald's stand-in for Bluff, Diplomacy and Sense Motive). For each kind the card first writes whether the sheet holds the thing. Where it does, the gate reads it and the rows of CODEX-477, CODEX-478 and CODEX-479 in `artifacts/E0/totals-receipt.md` §7 (count them with that section's awk command) are gone from the differences. Where the sheet does not hold it, the gate is not changed to hide it: the card names what the sheet lacks, with the row, and the lead files the engine card.",
+          "owned_files": [
+            "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.8_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "src/rules_core/pilot_compute/class_bard_skald.rs",
+            "src/rules_core/pilot_compute/spellcasting/spell_use.rs",
+            "apps/desktop/src-tauri/src/character_hub.rs"
+          ],
+          "tests_first": "In pcg_import_parity_desktop.rs, three inline tests over engine rows of the shape the samples give (no sample content): a `multiclass.swashbuckler.class_feature` row yields its `ability.<name>` field under the name PCGen prints; a spontaneous caster's known spell yields `spell.knownspells.<level>.<spell>.times` = 1; a Perform stand-in the sheet states yields the stand-in skill's fields. Each red for its stated reason.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "LEASE_TARGET=desktop ~/.local/bin/stc50-lease cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- pcg_import_parity_desktop_ (the inline tests of the gate file, which read no sample)",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Three found cards, one card: all three are arms of the gate's `codex_view` in one file. Causes: CODEX-477 a guess (the engine holds swashbuckler class-feature rows, `awk -F'\\t' '$1 ~ /^multiclass\\.swashbuckler\\.class_feature/' <scratch>/operator-1.rows.tsv | wc -l` printed 18 in E0.3; the gate reads them under other names or not at all); CODEX-479 a guess (the spells compare equal, the view states no `times` for a spontaneous caster); CODEX-478 likely (Codex states no line per stand-in skill; not looked up whether the engine applies the stand-in). The committed characters go through the same view: a changed arm must not add a difference there (E9.1's gate run shows it; do not run the slow committed gate twice). A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.9",
+          "title": "Import check: a weight of 0.125 lb compares equal to PCGen's 0.12",
+          "youtrack": "CODEX-483",
+          "also_closes": [],
+          "items": [
+            "CODEX-483",
+            "ruling 2"
+          ],
+          "criterion": "A Small item of 0.125 lb no longer shows as a difference between Codex (0.13 today) and PCGen (0.12). The card first proves how PCGen rounds (from the export of an item of 0.125 lb and one of 0.375 lb or 0.135 lb), then either the root gate compares weights the way PCGen prints them, or, if Codex's shown weight is the wrong one by the book, the card names the engine file and stops. The weight rows of CODEX-483 (`grep -c 'CODEX-483 |$' docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md` prints 8) are gone from the root gate's differences, and a weight that differs by 0.01 lb for another reason still fails.",
+          "owned_files": [
+            "crates/codex-ingest/tests/pcg_import_parity.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.9_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "src/rules_core/encumbrance.rs",
+            "scripts/oracle_harness/pcg_import_parity/pcg-gear.txt.ftl"
+          ],
+          "tests_first": "In pcg_import_parity.rs: the weight view gives the same text for Codex's 0.125 lb as PCGen's export prints (0.12), and 0.13 against 0.12 from two different weights (0.134 and 0.12) is still a difference. Red: the first reads 0.13 today.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity -- --nocapture (this host: it reads the samples; over 30 minutes, run once on the final code of the card, because its rows are root-gate rows)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "small",
+          "notes": "Cause: a guess. A 0.5 lb item at Small size is 0.125 lb; PCGen cuts or rounds half to even, the gate rounds half up (`(v * 100.0).round() / 100.0`, two places in the file). The inline tests of the file need no sample and run first, on the broker. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.10",
+          "title": "Import: item lines land as what they are: the darkwood buckler's weight, the silver coin shot, a uses-per-day part, weight-add eqmods, the chronicle line",
+          "youtrack": "CODEX-494",
+          "also_closes": [
+            "CODEX-484",
+            "CODEX-493"
+          ],
+          "items": [
+            "CODEX-494",
+            "CODEX-484",
+            "CODEX-493",
+            "item 3",
+            "ruling 2"
+          ],
+          "criterion": "After import of the second sample (Swashbuckler 10 / Gunslinger 1) the darkwood buckler weighs 2.5 lb (today 1.25) and the carried weight reads PCGen's 56.5 lb; the import log has no 'Custom parts not applied' line for the gloves' uses-per-day part, which shows as a property of the item, and no custom feat for the chronicle line. After import of the first sample (Skald 8 / Shifter 1) the silver coin shot is its own weapon line with PCGen's damage (1d6+3), not a dart line, and the two `_WEIGHTADD` eqmods are no longer 'Eqmods kept as text': each changes its item's weight or is reported as derived. the rows of CODEX-484 and CODEX-493 in `artifacts/E0/totals-receipt.md` §7 (count them with that section's awk command) are gone from the gates' differences.",
+          "owned_files": [
+            "crates/codex-ingest/src/pcg_import/map.rs",
+            "crates/codex-ingest/src/pcg_import/fixtures_tests.rs",
+            "crates/codex-ingest/tests/pcg_import_stock_parts.rs",
+            "docs/architecture/pcg-import.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.10_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E0/totals-receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_1/E1.1_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_1/E1.2_cycle_receipt.md",
+            "src/rules_core/encumbrance.rs",
+            "apps/desktop/src-tauri/src/character_hub.rs"
+          ],
+          "tests_first": "In pcg_import_stock_parts.rs, one test per line kind, each red for its stated reason, on lines written as PCGen writes them (no sample content): a darkwood shield line keeps the weight its own line states, halved once; a coin-shot line maps to its own record; a `Uses per Day / n` eqmod is a property line; a `_WEIGHTADD|n` eqmod makes no text note; a `CHRONICLEENTRY` line makes no custom feat.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex-ingest --lib -- pcg_import::fixtures_tests:: pcg_import::map::",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex-ingest --test pcg_import_stock_parts --test pcg_import_notes --test pcg_import_custom --test pcg_import_stacks",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; then read <scratch>/operator-<n>.differences.tsv)",
+            "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked -p codex-ingest --test pcg_import_parity -- --nocapture (this host: it reads the samples; over 30 minutes, run once on the final code of the card, because its rows are root-gate rows)"
+          ],
+          "depends_on": [
+            "E1.4"
+          ],
+          "parallel": "yes-after-E1.4",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Three found cards, one card: all are item lines of the importer, in map.rs. E1.2 already closed one line of CODEX-494 (the second sample's favored-class line: its 'After' list in `artifacts/epic_1/E1.2_cycle_receipt.md` no longer holds it). Causes are guesses: the buckler's weight is halved twice (the record may hold the darkwood weight and the line's material divides it again, the shape E1.1 fixed for eqmods); the coin shot maps to the dart base record. Last in the map.rs, pcg-import.md and pcg_import_stock_parts.rs orders: waits for E1.4. The mapping doc changes with map.rs in the same commit (a test reads it). D-6 holds: the import does not rewrite what the file says. E7.6 waits on this card. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.11",
+          "title": "Import check: PCGen's export of a sample is the same on every run, or the run says which lines are not",
+          "youtrack": "CODEX-472",
+          "also_closes": [],
+          "items": [
+            "CODEX-472",
+            "ruling 2"
+          ],
+          "criterion": "Two runs of `run.sh --operator` at the pin give the same export for both samples once the line numbering is set aside, or the card proves why PCGen's output differs (the second sample's weapon and gear order, and one weapon's die, 1d3 in one export and 1d4 in the next) and `run.sh --operator` then makes the export in the way that is stable, and fails with the differing lines named when two exports of one sample differ. The receipt states which of the two die values is the right one for that weapon, so the gate rows that read it (the buckler's, E9.3) are judged against a fixed value.",
+          "owned_files": [
+            "scripts/oracle_harness/pcg_import_parity/run.sh",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.11_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_0/E0.1_cycle_receipt.md",
+            "scripts/pcgen-run-character.sh",
+            "scripts/pcgen-oracle-pin.env",
+            "scripts/oracle_harness/pcg_import_parity/pcg-gear.txt.ftl"
+          ],
+          "tests_first": "The check that compares two exports, run on two copies of one export with one `DAMAGE=` line changed: it names that line and exits non-zero; on two copies that differ only in the `WEAPON.<i>` and `pcg.gear.<n>` numbering it exits 0. Red: run.sh has no such check today.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "bash scripts/oracle_harness/pcg_import_parity/run.sh --operator (twice, this host: it reads the samples; about 11 minutes each by the E0.3 receipt)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Cause not proven. E0.1's guess: PCGen's order of equipment depends on state, and one weapon's size or damage step depends on that order. The exports stay outside the repo (D-13). PCGen is the pinned oracle (`scripts/pcgen-oracle-pin.env`): the card changes how the harness calls it, never PCGen. No other open card owns run.sh. A cause proven in a file outside Owns stops the card: it names the file and the lead sets the order."
+        },
+        {
+          "id": "E9.12",
+          "title": "Test: the root-writer mirror scan reads the live code after a file's first test module",
+          "youtrack": "CODEX-496",
+          "also_closes": [],
+          "items": [
+            "CODEX-496",
+            "CODEX-150"
+          ],
+          "criterion": "The scan that fails when a function writes under a character's folder without `after_write` reads every live function of each file it scans, also those after the file's first test module: in character_hub.rs the functions between its first and second test module (19 on stc51/e7-4 at a7fa8f93b8b; `awk 'NR>1 && prev==\"#[cfg(test)]\" && /^(pub\\(crate\\) )?mod /{print NR\": \"$0} {prev=$0}' apps/desktop/src-tauri/src/character_hub.rs` prints the module lines). A writer added there without `after_write` fails the test.",
+          "owned_files": [
+            "apps/desktop/src-tauri/tests/every_character_root_writer_mirrors.rs",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.12_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "apps/desktop/src-tauri/tests/commands_off_main_thread.rs",
+            "apps/desktop/src-tauri/src/character_hub.rs"
+          ],
+          "tests_first": "In every_character_root_writer_mirrors.rs: `live_functions` over a text with a test module in the middle returns the function after it and none from inside it. Red: it returns nothing after the module today.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "LEASE_TARGET=desktop ~/.local/bin/stc50-lease cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --test every_character_root_writer_mirrors"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "sonnet",
+          "size": "small",
+          "notes": "Mechanical: skip each top-level test module in place of cutting at the first, as `live_lines` of commands_off_main_thread.rs does (E7.4). Today no missed writer is in that range (its one `fs::write` is `export_character`, to the user's chosen path). If the wider scan finds a writer without `after_write`, that is a real defect in character_hub.rs, outside Owns: the card stops and names it. First in this file's order: E7.6 waits on this card."
+        },
+        {
+          "id": "E9.13",
+          "title": "Screen: the spell picker on the Spells tab shows each book by its title",
+          "youtrack": "CODEX-497",
+          "also_closes": [],
+          "items": [
+            "CODEX-497",
+            "CODEX-424",
+            "answer 5"
+          ],
+          "criterion": "In the spell picker of the Spells tab each row's detail line names its book by title, not by its code, as the spell catalog and the other pickers do since E6.1. A book the label list lacks keeps its code.",
+          "owned_files": [
+            "apps/desktop/src/characterHub/itemPickerFilter.ts",
+            "apps/desktop/src/characterHub/itemPickerFilter.test.ts",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.13_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "apps/desktop/src/bookLabels.ts",
+            "apps/desktop/src/characterHub/manageItems.ts",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_6/E6.1_cycle_receipt.md"
+          ],
+          "tests_first": "In itemPickerFilter.test.ts: a spell entry of a book the generated label list holds reads the title in its detail and not the code; an entry of a book the list lacks keeps its code. Red: the detail holds the code today.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "the frontend test command affected_tests.py prints for itemPickerFilter.test.ts",
+            "npm run typecheck (apps/desktop)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "sonnet",
+          "size": "small",
+          "notes": "Found by E6.1's checker (attempt 1), not counted against E6.1: `mapSpellCatalogEntries` puts the raw `entry.book` in the detail. Mechanical: the lookup `manageItems.ts` uses since 58d44506171. `bookLabels.ts` is generated by scripts/book_registry.py and is not edited by hand. E8.1 may add a row that reads the title."
         }
       ]
     },
@@ -1145,7 +1632,7 @@
             "item 10",
             "CODEX-150"
           ],
-          "criterion": "spec.json holds a row for each changed screen behaviour: a pack row selected then loaded, deleted, cloned, exported and imported back; the Weapons tab's full attack and band words; the languages edit showing in the Biography tab without reopening; the forced weapon pick; the gear row's waits at the values CODEX-150 names. The inventory page agrees. One local screen-test run on the final code is green, and its results are in the receipt.",
+          "criterion": "spec.json holds a row for each changed screen behaviour: a pack row selected then loaded, deleted, cloned, exported and imported back; the Weapons tab's full attack and band words; the languages edit showing in the Biography tab without reopening; each operator sample's whole language list readable, wrapped, in the Skills panel and in the Biography tab on the built app (moved here from E4.1, D-26); the row sheet-languages-stored-aldric repaired; the forced weapon pick; the gear row's waits at the values CODEX-150 names. The inventory page agrees. One local screen-test run on the final code is green, and its results are in the receipt.",
           "owned_files": [
             "apps/desktop/scripts/ui-smoke/spec.json",
             "docs/testing/ui-smoke-inventory.md",
@@ -1170,12 +1657,25 @@
             "E6.1",
             "E6.2",
             "E6.3",
-            "E7.7"
+            "E7.7",
+            "E9.1",
+            "E9.2",
+            "E9.3",
+            "E9.4",
+            "E9.5",
+            "E9.6",
+            "E9.7",
+            "E9.8",
+            "E9.9",
+            "E9.10",
+            "E9.11",
+            "E9.12",
+            "E9.13"
           ],
           "parallel": "no",
           "tier": "opus",
           "size": "medium",
-          "notes": "The only card that writes spec.json, so no work card waits on it. This is the one long local run of the package (AGENTS.md rule 10: the screen tests are what no workflow runs). Rows that break by design before this card: pack-load-character-opens-pack-character, sheet-weapons-rifle-attacks-and-range-bands, sheet-languages-stored-aldric, sheet-gear-enter-on-worn-item. Count the rows with python, not by hand."
+          "notes": "The only card that writes spec.json, so no work card waits on it. This is the one long local run of the package (AGENTS.md rule 10: the screen tests are what no workflow runs). Rows that break by design before this card: pack-load-character-opens-pack-character, sheet-weapons-rifle-attacks-and-range-bands, sheet-languages-stored-aldric, sheet-gear-enter-on-worn-item. Count the rows with python, not by hand. Lead ruling 2026-12-28 (D-26): the two sample rows of the languages come from E4.1. A sample row reads the sample from a folder outside the repo, given by an environment variable as the timing rows do (`CODEX_TAB_TIMING_SAMPLE_DIR`); spec.json holds no name and no content of a sample, and the row is skipped where the folder is absent. The card waits for every E9 card too (D-32)."
         },
         {
           "id": "E8.2",
@@ -1275,62 +1775,69 @@
         "E1.1",
         "E1.2",
         "E1.3",
-        "E1.4"
+        "E1.4",
+        "E9.10"
       ],
-      "order": "E1.1 -> E1.2 -> E1.3 -> E1.4"
+      "order": "E1.1 -> E1.2 -> E1.3 -> E1.4 -> E9.10"
     },
     {
       "file": "docs/architecture/pcg-import.md",
       "cards": [
         "E1.2",
-        "E1.3"
+        "E1.3",
+        "E9.10"
       ],
-      "order": "E1.2 -> E1.3 (changes with map.rs in the same commit; a test reads it)"
+      "order": "E1.2 -> E1.3 -> E9.10 (changes with map.rs in the same commit; a test reads it)"
     },
     {
       "file": "crates/codex-ingest/tests/pcg_import_stock_parts.rs",
       "cards": [
         "E1.2",
         "E1.3",
-        "E1.4"
+        "E1.4",
+        "E9.10"
       ],
-      "order": "E1.2 makes it -> E1.3 -> E1.4"
+      "order": "E1.2 makes it -> E1.3 -> E1.4 -> E9.10"
     },
     {
       "file": "crates/codex-ingest/tests/pcg_import_parity.rs",
       "cards": [
         "E0.1",
         "E0.2",
-        "E6.2"
+        "E6.2",
+        "E9.9"
       ],
-      "order": "E0.1 -> E0.2 -> E6.2"
+      "order": "E0.1 -> E0.2 -> E6.2 -> E9.9"
     },
     {
       "file": "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
       "cards": [
         "E0.1",
-        "E0.2"
+        "E0.2",
+        "E9.8"
       ],
-      "order": "E0.1 -> E0.2"
+      "order": "E0.1 -> E0.2 -> E9.8"
     },
     {
       "file": "apps/desktop/src/characterHub/CharacterSheet.tsx",
       "cards": [
         "E4.1",
         "E7.2",
+        "E9.2",
         "E2.1",
         "E2.3"
       ],
-      "order": "E4.1 -> E7.2 -> E2.1 -> E2.3"
+      "order": "E4.1 -> E7.2 -> E9.2 -> E2.1 -> E2.3"
     },
     {
       "file": "apps/desktop/src-tauri/src/character_hub.rs",
       "cards": [
         "E7.4",
+        "E9.3",
         "E2.3",
         "E7.6"
       ],
-      "order": "E7.4 -> E2.3 -> E7.6"
+      "order": "E7.4 -> E9.3 -> E2.3 -> E7.6"
     },
     {
       "file": "apps/desktop/src-tauri/src/main.rs",
@@ -1422,9 +1929,16 @@
       "cards": [
         "E2.2",
         "E6.2",
-        "E7.5"
+        "E7.5",
+        "E1.2",
+        "E9.1",
+        "E9.3",
+        "E9.4",
+        "E9.5",
+        "E9.6",
+        "E9.7"
       ],
-      "order": "E2.2 and E6.2 own different files and may run together; E7.5 runs after both"
+      "order": "E2.2 and E6.2 own different files and may run together; E7.5 runs after both. After E7.5 the open cards own different files and may run together, except the two orders below (damage_total.rs, trait_effects.rs)"
     },
     {
       "file": "apps/desktop/scripts/ui-smoke/spec.json",
@@ -1446,14 +1960,15 @@
         "E7.4",
         "E7.6"
       ],
-      "order": "landing order: the lead lands one card at a time on tranche-51; each card rebases, adds or changes its own row, and re-renders the .md with scripts/test_inventory.py (never merge the .md by hand)"
+      "order": "landing order: the lead lands one card at a time on tranche-51; each card rebases, adds or changes its own row, and re-renders the .md with scripts/test_inventory.py (never merge the .md by hand); an E9 card that makes a new test file adds its row the same way (D-32)"
     },
     {
       "file": "docs/stc/stc-51-ui-testing-fixes/decisions.md",
       "cards": [
         "E2.2",
         "E5.3",
-        "E5.4"
+        "E5.4",
+        "E9.1"
       ],
       "order": "append-only sections in landing order; made at package build"
     },
@@ -1464,6 +1979,63 @@
         "E8.3"
       ],
       "order": "E8.2 -> E8.3"
+    },
+    {
+      "file": "src/rules_core/damage_total.rs",
+      "cards": [
+        "E2.2",
+        "E9.1",
+        "E9.4"
+      ],
+      "order": "E2.2 -> E9.1 -> E9.4"
+    },
+    {
+      "file": "src/rules_core/trait_effects.rs",
+      "cards": [
+        "E1.2",
+        "E9.6"
+      ],
+      "order": "E1.2 -> E9.6"
+    },
+    {
+      "file": "src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs",
+      "cards": [
+        "E2.2",
+        "E9.3"
+      ],
+      "order": "E2.2 -> E9.3"
+    },
+    {
+      "file": "apps/desktop/src-tauri/tests/every_character_root_writer_mirrors.rs",
+      "cards": [
+        "E9.12",
+        "E7.6"
+      ],
+      "order": "E9.12 -> E7.6"
+    },
+    {
+      "file": "crates/codex-ingest/src/pcg_import/fixtures_tests.rs",
+      "cards": [
+        "E1.1",
+        "E9.10"
+      ],
+      "order": "E1.1 -> E9.10"
+    },
+    {
+      "file": "scripts/oracle_harness/pcg_import_parity/run.sh",
+      "cards": [
+        "E0.1",
+        "E9.11"
+      ],
+      "order": "E0.1 -> E9.11"
+    },
+    {
+      "file": "apps/desktop/src/characterHub/itemPickerFilter.ts",
+      "cards": [
+        "E6.1",
+        "E9.13"
+      ],
+      "order": "E6.1 -> E9.13 (and its test)"
     }
   ],
   "rulings_needed": [
@@ -1582,7 +2154,35 @@
   "items_without_card_note": "Answer 6 (no graph refresh) orders no work; it is carried as a rule of E8.3. Answer 4 is carried by E8.3.",
   "card_count": {
     "work_cards": 29,
+    "found_cards": 13,
     "closure_cards": 3,
-    "all": 32
-  }
+    "all": 45
+  },
+  "found_cards_not_planned": [
+    {
+      "youtrack": "CODEX-476",
+      "state": "Done",
+      "why": "closed by E1.1 (f30d00a2c57): its 16 rows left the first sample's desktop differences (artifacts/epic_1/E1.1_cycle_receipt.md, 'Figures'); D-32"
+    },
+    {
+      "youtrack": "CODEX-480",
+      "state": "Open, tag needs-todd",
+      "why": "needs the operator's ruling (Not Carried gear lines); not in run 3 (D-31)"
+    },
+    {
+      "youtrack": "CODEX-481",
+      "state": "Open, tag needs-todd",
+      "why": "needs the operator's ruling (old list rows no longer measured); not in run 3 (D-31)"
+    },
+    {
+      "youtrack": "CODEX-482",
+      "state": "Open, tag needs-todd",
+      "why": "needs the operator's ruling (an equipment-set quantity); not in run 3 (D-31)"
+    },
+    {
+      "youtrack": "CODEX-473",
+      "state": "Open",
+      "why": "the test guest drops the lease: not this repo's code; no card in run 3; a retrospective item (D-31)"
+    }
+  ]
 }

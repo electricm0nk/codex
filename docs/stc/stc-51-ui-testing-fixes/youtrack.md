@@ -9,7 +9,7 @@ date: 2026-12-27
 
 YouTrack holds the status; this file holds the map. Server `https://trantor.youtrack.cloud`, project `CODEX`
 (project id `0-2`). Made by REST on 2026-12-27 by the second package author; every step worked (two needed a workaround, §5). The card set is
-`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards
+`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7)
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`).
 
 ## 1. What was made
@@ -40,9 +40,9 @@ card.
 | E1.2 | CODEX-445 | E1.1 | — |
 | E1.3 | CODEX-446 | E1.2, E0.3 | — |
 | E1.4 | CODEX-447 | E1.3, E0.3 | — |
-| E2.1 | CODEX-448 | E0.3, E7.2 | — |
+| E2.1 | CODEX-448 | E0.3, E7.2, E9.2 | — |
 | E2.2 | CODEX-449 | — | — |
-| E2.3 | CODEX-450 | E2.1, E2.2, E3.2, E7.4 | — |
+| E2.3 | CODEX-450 | E2.1, E2.2, E3.2, E7.4, E9.1, E9.3 | — |
 | E3.1 | CODEX-451 | E0.4 | — |
 | E3.2 | CODEX-452 | E3.1 | — |
 | E3.3 | CODEX-453 | — | — |
@@ -59,9 +59,9 @@ card.
 | E7.3 | CODEX-464 | E0.4 | — |
 | E7.4 | CODEX-465 | E0.4, E7.1 | CODEX-150 |
 | E7.5 | CODEX-466 | E0.4, E2.2, E6.2 | CODEX-411, CODEX-412 |
-| E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3 | CODEX-150 |
-| E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6 | — |
-| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7 | CODEX-150 |
+| E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.7, E9.10, E9.12 | CODEX-150 |
+| E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2 | — |
+| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.13 | CODEX-150 |
 | E8.2 | CODEX-470 | E8.1 | CODEX-135 |
 | E8.3 | CODEX-471 | E8.2 | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
 
@@ -128,4 +128,39 @@ pushed). `Verified` is the operator's; no agent sets it. CODEX-439 goes to `In P
 ## 7. Found cards
 
 A card a run finds goes here, in a table that starts at the first one: `Task`, subtask of CODEX-439, on the board,
-`relates to` the card that found it (`workflow-instruction.md` §2.6). None yet.
+`relates to` the card that found it (`workflow-instruction.md` §2.6).
+
+Runs 1 and 2 filed CODEX-472 to CODEX-496; CODEX-497 was filed on 2026-12-28 from the note of E6.1's checker. The lead
+planned them on 2026-12-28 as epic E9 (`decisions.md` D-32). Each planned card is `Open`, with its E9 id, its owned
+files and its waits in its description, and one `depends on` link per wait. A card under "Also closes" was merged into
+the planned card (one cause or one file); it stays `Open`, says so in a comment, `relates to` the planned card, and is
+set `Done` with it.
+
+| Card | YouTrack | Also closes | Depends on | Tier |
+|---|---|---|---|---|
+| E9.1 | CODEX-495 | — | — | opus |
+| E9.2 | CODEX-474 | — | E7.2 | opus |
+| E9.3 | CODEX-489 | CODEX-485, CODEX-486, CODEX-490 | — | opus |
+| E9.4 | CODEX-491 | CODEX-492 | E9.1 | opus |
+| E9.5 | CODEX-475 | — | — | opus |
+| E9.6 | CODEX-488 | — | E1.2, E1.3, E9.5 | opus |
+| E9.7 | CODEX-487 | — | — | opus |
+| E9.8 | CODEX-477 | CODEX-478, CODEX-479 | — | opus |
+| E9.9 | CODEX-483 | — | — | opus |
+| E9.10 | CODEX-494 | CODEX-484, CODEX-493 | E1.4 | opus |
+| E9.11 | CODEX-472 | — | — | opus |
+| E9.12 | CODEX-496 | — | — | sonnet |
+| E9.13 | CODEX-497 | — | — | sonnet |
+
+Not planned:
+
+| YouTrack | State | Why |
+|---|---|---|
+| CODEX-476 | Done | closed by E1.1 (f30d00a2c57): its 16 rows left the first sample's desktop differences (artifacts/epic_1/E1.1_cycle_receipt.md, 'Figures'); D-32 |
+| CODEX-480 | Open, tag needs-todd | needs the operator's ruling (Not Carried gear lines); not in run 3 (D-31) |
+| CODEX-481 | Open, tag needs-todd | needs the operator's ruling (old list rows no longer measured); not in run 3 (D-31) |
+| CODEX-482 | Open, tag needs-todd | needs the operator's ruling (an equipment-set quantity); not in run 3 (D-31) |
+| CODEX-473 | Open | the test guest drops the lease: not this repo's code; no card in run 3; a retrospective item (D-31) |
+
+The new `depends on` links on plan cards (D-32): CODEX-448 on CODEX-474; CODEX-450 on CODEX-495 and CODEX-489;
+CODEX-467 on CODEX-447 and on the cards of E9.1 to E9.7, E9.10 and E9.12; CODEX-468 on CODEX-474; CODEX-469 on all 13.

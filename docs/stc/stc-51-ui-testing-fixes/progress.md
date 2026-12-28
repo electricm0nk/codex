@@ -7,7 +7,7 @@ date: 2026-12-27
 
 # STC-51 — progress
 
-**Status: built 2026-12-27; the operator's go and answers came on 2026-12-27; no card started yet; run 1 (E0 to E7, D-21) is next.** Only the lead writes this file during the
+**Status: runs 1 and 2 ended; 19 of the 32 plan cards are complete; the lead planned the found cards as epic E9 on 2026-12-28 (D-25 to D-32); run 3 is next.** Only the lead writes this file during the
 run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack.md`); this file is the lead's log.
 
 ## Cycle log
@@ -205,19 +205,39 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   The `equipment_catalog.rs` one-line write is accepted: no card owns the file. Card `Done`; worktree, branch and build
   folder already removed.
 
+- 2026-12-28 lead planning step before run 3 (run 2, wf_98e25276-4d6, ended). Lead rulings D-25 to D-32 in `decisions.md`,
+  carried into `epic-breakdown.md` §2 and §3, `artifacts/cycle_0/card-plan.json`, `card-plan.md`, `youtrack.md` and YouTrack.
+  E6.1 (CODEX-459): landed by the lead's merge dd95d49b656 (`git merge-base --is-ancestor 58d44506171 origin/tranche-51`
+  exits 0); `Done`; worktree and branch `stc51/e6-1` removed, local and remote. E4.1 (CODEX-454): complete, `Done`; its
+  two sample rows and the repair of `sheet-languages-stored-aldric` are E8.1's (D-26). E3.1 (CODEX-451) and E1.2
+  (CODEX-445): the files they asked for join their Owns (D-27, D-28); tag `needs-todd` off; `In Progress`. Found cards:
+  CODEX-497 filed (the spell picker's book code, from E6.1's checker). The found cards are epic E9, 13 cards for 21 found
+  cards (D-32); CODEX-476 `Done` on E1.1's receipt; CODEX-480, 481, 482 keep `needs-todd` and CODEX-473 gets no card
+  (D-31). CODEX-496 and CODEX-497 added to the board.
+
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (done), E3.3 (done), E4.1, E5.1 (done), E6.1, E6.3 (done).
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (done), E3.3 (done), E4.1 (done), E5.1 (done), E6.1 (done), E6.3 (done).
+
+Run 3 (2026-12-28, D-32). The plan now holds 45 cards (the same command prints 45): the 13 cards of E9 are added.
+Open plan cards: E1.2, E1.3, E1.4, E2.1, E2.3, E3.1, E3.2, E7.2, E7.6, E7.7, and E8.1 to E8.3 (closure, after run 3).
+Open found cards: E9.1 to E9.13. Ready at the start of run 3, because every wait is met: E1.2, E3.1, E7.2, E9.1, E9.3,
+E9.5, E9.7, E9.8, E9.9, E9.11, E9.12, E9.13. Not in run 3: CODEX-480, CODEX-481, CODEX-482 (tag `needs-todd`), CODEX-473.
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465), E6.1 (CODEX-459), E4.1 (CODEX-454).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4). CODEX-497 (Found in E6.1, filed 2026-12-28).
+
+Planned 2026-12-28 (D-32), status TODO: E9.1 CODEX-495; E9.2 CODEX-474; E9.3 CODEX-489 with CODEX-485, 486, 490; E9.4
+CODEX-491 with CODEX-492; E9.5 CODEX-475; E9.6 CODEX-488; E9.7 CODEX-487; E9.8 CODEX-477 with CODEX-478, 479; E9.9
+CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496; E9.13 CODEX-497. Closed: CODEX-476
+(`Done`, by E1.1). Waiting for the operator: CODEX-480, CODEX-481, CODEX-482. No card: CODEX-473 (retrospective).
 
 ## Status matrix
 
@@ -228,21 +248,21 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E0.3 | CODEX-442 | opus | `Done` | complete (attempt 1) | e0998033573, bdb3c017d0a, aec98a946f7 |
 | E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
 | E1.1 | CODEX-444 | opus | `Done` | complete (attempt 1) | d5bd4d4c143, a7c76fb626b, f30d00a2c57, dee41f185b7 |
-| E1.2 | CODEX-445 | opus | `Open` | blocked-escalated (attempt 1) | 2c88ab53484, 5e42b11a61a, 37d4aca43f1 |
+| E1.2 | CODEX-445 | opus | `In Progress` | blocked-escalated (attempt 1); unblocked by D-28 | 2c88ab53484, 5e42b11a61a, 37d4aca43f1 |
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
 | E1.4 | CODEX-447 | opus | `Open` | not started | — |
 | E2.1 | CODEX-448 | sonnet | `Open` | not started | — |
 | E2.2 | CODEX-449 | opus | `Done` | complete (attempt 1) | 82be6d848bd, 71f3a8da2aa, 26b8606420f, cad7e91cb62, 8541b40b881 |
 | E2.3 | CODEX-450 | opus | `Open` | not started | — |
-| E3.1 | CODEX-451 | opus | `Open` | blocked-escalated (attempt 1) | c6316f5f8b5, 0ac9242e699, 713efc6dc54, f8552eb7cb6, 884b8d03d59 (stc51/e3-1, to land) |
+| E3.1 | CODEX-451 | opus | `In Progress` | blocked-escalated (attempt 1); unblocked by D-27 | c6316f5f8b5, 0ac9242e699, 713efc6dc54, f8552eb7cb6, 884b8d03d59 (stc51/e3-1, to land) |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
-| E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
+| E4.1 | CODEX-454 | sonnet | `Done` | complete by D-26 (attempt 3; the screen rows are E8.1's) | 0e3fde66383, 8f968345be0 |
 | E5.1 | CODEX-455 | sonnet | `Done` | complete (attempt 2) | f7162d4fb51, 6360e5c64bd, 76668b65a6a, 49c28196f71, 1068711e9d3 |
 | E5.2 | CODEX-456 | opus | `Done` | complete (attempt 1) | e4a6e48fdb5, 55bb47794f9, 880b58c2010, 6321bf10671, 4fd5786c41c, 15065c372f6 |
 | E5.3 | CODEX-457 | sonnet | `Done` | complete (attempt 2) | c1acade21fc, 2632f17bacc, 615be9b2193, 109b0f4f579, 3cb4f8b92ce, 725fe63393c, c5873f5d797; 5f5986e1279, 8888e1719f5, 16222b2c899, a919a76f23d, 3616449fa9e |
 | E5.4 | CODEX-458 | sonnet | `Done` | complete (attempt 1) | b1e95c1af6d, d65795a684a, 6ad15f426e7, 2c5da8d3af7 |
-| E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
+| E6.1 | CODEX-459 | sonnet | `Done` | complete (attempt 3, landed by D-25) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 6dea194faa3, 65694a872e3 (merge dd95d49b656) |
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Done` | complete (attempt 2) | de02d94cc01, 06ebddfc00c, 318977a58e9, 3f2d81978a6, 4628b883bda, f2265034aa0 |
@@ -255,11 +275,26 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E8.1 | CODEX-469 | opus | `Open` | not started | — |
 | E8.2 | CODEX-470 | sonnet | `Open` | not started | — |
 | E8.3 | CODEX-471 | sonnet | `Open` | not started | — |
+| E9.1 | CODEX-495 | opus | `Open` | TODO: not started | — |
+| E9.2 | CODEX-474 | opus | `Open` | TODO: not started | — |
+| E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `Open` | TODO: not started | — |
+| E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: not started | — |
+| E9.5 | CODEX-475 | opus | `Open` | TODO: not started | — |
+| E9.6 | CODEX-488 | opus | `Open` | TODO: not started | — |
+| E9.7 | CODEX-487 | opus | `Open` | TODO: not started | — |
+| E9.8 | CODEX-477 (also CODEX-478, CODEX-479) | opus | `Open` | TODO: not started | — |
+| E9.9 | CODEX-483 | opus | `Open` | TODO: not started | — |
+| E9.10 | CODEX-494 (also CODEX-484, CODEX-493) | opus | `Open` | TODO: not started | — |
+| E9.11 | CODEX-472 | opus | `Open` | TODO: not started | — |
+| E9.12 | CODEX-496 | sonnet | `Open` | TODO: not started | — |
+| E9.13 | CODEX-497 | sonnet | `Open` | TODO: not started | — |
 
 ## Open blockers
 
-Q-9 and Q-10 (below the table) are open. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
-`tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing (read 2026-12-27).
+Q-9 and Q-10 (below the table) are closed by the lead on 2026-12-28 (D-27, D-28: option (a) for each; both are
+write-scope questions between cards). Q-1 to Q-7 are answered (operator, 2026-12-27, D-16). The query
+`tag: needs-todd subtask of: CODEX-439 #Unresolved` returns CODEX-480, CODEX-481 and CODEX-482 (read 2026-12-28): each
+waits for the operator's ruling and is not in run 3 (D-31).
 
 | # | Question, short | Answer (operator, 2026-12-27) | Card |
 |---|---|---|---|
@@ -272,13 +307,13 @@ Q-9 and Q-10 (below the table) are open. Q-1 to Q-7 are answered (operator, 2026
 | Q-7 | Rule-pack characters under every rule set? | "Always, as today" (a) | E3.1 (CODEX-451) |
 | review | A portrait in a rule-pack character's preview at level 1 | "Later package" | E3.1 (CODEX-451); `later_package` |
 
-Open, 2026-12-27: **Q-9, E3.1 (CODEX-451), write scope.** The one Load list sorts core and rule-pack rows newest first
+Closed 2026-12-28 by D-27, option (a). Was open, 2026-12-27: **Q-9, E3.1 (CODEX-451), write scope.** The one Load list sorts core and rule-pack rows newest first
 together; a core row on the screen carries only a date label, built in `apps/desktop/src/characterHub/buildCharacterHubListSurface.ts`
 (card's Reads, owned by no card). (a) add that file to E3.1's Owns and land `stc51/e3-1` as it is (3 lines, commit
 713efc6dc54; the card agent's pick); (b) name another source for each core row's save time; (c) sort the two kinds as
 separate blocks (breaks "one sort order"). The question is on the card, tag `needs-todd`.
 
-Open, 2026-12-27: **Q-10, E1.2 (CODEX-445), write scope.** World Traveler (the second sample's trait) is held only as a
+Closed 2026-12-28 by D-28, option (a). Was open, 2026-12-27: **Q-10, E1.2 (CODEX-445), write scope.** World Traveler (the second sample's trait) is held only as a
 converted record, and the engine adds trait bonuses to skill totals only from `src/rules_core/trait_effects.rs`' tables,
 so its +1 Diplomacy (criterion (2)) cannot be reached from the card's files. (a) add `src/rules_core/trait_effects.rs` and
 `apps/desktop/src-tauri/src/trait_picker.rs` to E1.2's Owns: one `SKILL_CHOICE_TRAIT_BONUSES` row (diplomacy,
