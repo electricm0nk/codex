@@ -931,7 +931,9 @@ fn a_mark_off_the_page_and_a_mark_on_a_missing_page_are_refused() {
     let mut map = json!({});
     map["marks"] = with_marks()["marks"].clone();
     files.insert(FORM_MAP, map);
-    let got = errors(&files);
+    let mut p = pack(&files);
+    p.members.remove(FORM);
+    let got = check_links(&p).expect_err("no form, no page");
     assert_eq!(got.len(), 2, "{got:?}");
     assert!(got.iter().all(|e| matches!(e, LinkError::FormMarkPlace { .. })), "{got:?}");
     // A fill naming nothing, and a shape the schema lacks.
