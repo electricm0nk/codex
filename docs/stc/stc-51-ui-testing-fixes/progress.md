@@ -191,6 +191,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   default print, Letter and A4. Nit: `golden/block_vocabulary.json:41` says "after the details", the block prints before
   them. Proof PDFs no longer on disk (not re-read). Card `Done`; worktree removed (no build folder, no remote branch).
 
+- 2026-12-27 E7.4 (CODEX-465) attempt 1: checker verdict partial. Commits 2028ff48f0d, ea5f71ee430, 3a00495b0e0,
+  eb320b4530d, bf12ef58850 on `tranche-51`; receipt `artifacts/epic_7/E7.4_cycle_receipt.md`. Found cards: CODEX-496 (board
+  membership not checked: no Vault AppRole login on this host). Remains: the Gear tab's four equipment-set writes
+  (`activate_equipment_set`, `create_equipment_set`, `rename_equipment_set`, `delete_equipment_set`, character_hub.rs) are
+  still sync and absent from `SHEET_WRITE_COMMANDS`; they now take the lock on the main thread. Decide the sheet menu's
+  `clone_character`. Lead ruling owed on the one-line write outside Owns (`equipment_catalog.rs`). Card back to `In Progress`.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -234,7 +241,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E7.1 | CODEX-462 | sonnet | `Done` | complete (attempt 2) | de02d94cc01, 06ebddfc00c, 318977a58e9, 3f2d81978a6, 4628b883bda, f2265034aa0 |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
-| E7.4 | CODEX-465 | opus | `Open` | not started | — |
+| E7.4 | CODEX-465 | opus | `In Progress` | partial (attempt 1) | 2028ff48f0d, ea5f71ee430, 3a00495b0e0, eb320b4530d, bf12ef58850 |
 | E7.5 | CODEX-466 | opus | `Done` | complete (attempt 1) | 19b91e5863f, a5197eb0a93, 4200eec47db, 5750f2dc35c |
 | E7.6 | CODEX-467 | opus | `Open` | not started | — |
 | E7.7 | CODEX-468 | sonnet | `Open` | not started | — |
