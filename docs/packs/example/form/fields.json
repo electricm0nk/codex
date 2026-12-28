@@ -24,8 +24,5 @@
       ],
       "fill": { "track": { "kind": "track", "name": "Oil" } }
     }
-  ],
-  "marks": [
-    { "page": 1, "x": 344, "y": 630, "shape": "dot", "max": 12, "fill": { "row": "Stamina" } }
   ]
 }

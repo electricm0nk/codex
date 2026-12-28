@@ -896,6 +896,10 @@ pub(crate) mod tests {
         let values = |t: &Value| field_text(t, &rows, &[], &BTreeMap::new());
         let filled = fill(&form, Some(&map("box", serde_json::json!({"row": "Wounds"}))), values, "f").unwrap();
         assert!(filled.warnings.is_empty(), "{:?}", filled.warnings);
+        // The printed sheet for a reader to look at: MARKS_SHEET_PDF=<path> writes it.
+        if let Ok(path) = std::env::var("MARKS_SHEET_PDF") {
+            std::fs::write(path, &filled.pdf).unwrap();
+        }
         let ops = mark_ops(&filled.pdf, 2);
         let boxes: Vec<Vec<f32>> = ops["marks/0"].iter().filter(|o| o.operator == "re").map(|o| o.operands.iter().map(|n| n.as_float().unwrap()).collect()).collect();
         let want: Vec<Vec<f32>> = (0..4).map(|i| vec![95.0 + 15.0 * i as f32, 195.0, 10.0, 10.0]).collect();

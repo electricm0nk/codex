@@ -62,13 +62,13 @@ class PackExample(unittest.TestCase):
         self.assertTrue(path.is_file(), f"{path.relative_to(ROOT)} is missing")
         self.assertEqual(self.errors("layout.schema.json", json.loads(path.read_text())), [])
 
-    def test_the_sheet_form_is_what_the_repo_script_builds_and_the_manifest_says_rules_1_2(self):
+    def test_the_sheet_form_is_what_the_repo_script_builds_and_the_manifest_says_rules_1_1(self):
         import build_example_form as script
         stored = PACK / "form" / "sheet.pdf"
         self.assertTrue(stored.is_file(), f"{stored.relative_to(ROOT)} is missing")
         self.assertEqual(stored.read_bytes(), script.build(), "run: python3 scripts/build_example_form.py")
         self.assertEqual(script.build(), script.build(), "two builds differ")
-        self.assertEqual(json.loads((PACK / "MANIFEST.json").read_text())["rules_version"], "1.2")
+        self.assertEqual(json.loads((PACK / "MANIFEST.json").read_text())["rules_version"], "1.1")
         text = stored.read_bytes().decode("latin-1")
         for active in ("/JS", "/JavaScript", "/URI", "/Launch", "/EmbeddedFile", "/OpenAction", "/XFA"):
             self.assertNotIn(active, text)
@@ -94,12 +94,6 @@ class PackExample(unittest.TestCase):
         self.assertTrue(names - set(fmap["fields"]) - set(grouped), "the form keeps a field the map leaves for the player")
         self.assertEqual([len(g["boxes"]) for g in fmap["groups"]], [1, 9], "one single box, one group of several")
         self.assertIn("Oil 5 under", names - set(grouped), "the second field of the printed box the map does not name")
-        # One marks entry at the spot the form labels, every one of its max marks on the page (rules 1.2).
-        [mark] = fmap["marks"]
-        self.assertEqual((mark["page"], mark["x"], mark["y"]), (1,) + script.MARKS[1:])
-        r, last = 4, mark["x"] + (mark["max"] - 1) * 1.5 * 8
-        self.assertTrue(0 <= mark["x"] - r and last + r <= script.PAGE[0] and 0 <= mark["y"] - r <= script.PAGE[1] - 2 * r)
-        self.assertNotIn(script.MARKS[0], names, "the marks are no form field")
         records = {(k, r["name"]) for k, rs in kind_members().items() for r in rs}
         for field, target in fmap["fields"].items():
             if "track" in target:
