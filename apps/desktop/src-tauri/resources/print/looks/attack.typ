@@ -17,8 +17,8 @@
 #let caption(t) = text(size: 8pt, fill: luma(60), t)
 
 // The box's width, and the size a value prints at: an attack set (`+21/+16/+11/+6`) one size smaller.
-#let box-width = 1.1cm
-#let size-of(v) = 11pt
+#let box-width = 2.9cm
+#let size-of(v) = if v.contains("/") { 10pt } else { 11pt }
 
 // A row's notes (a rule's words, a condition), under the boxes.
 #let notes-of(b) = {
