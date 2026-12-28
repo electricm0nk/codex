@@ -289,18 +289,18 @@ class TargetNotFoundError extends Error {
  * a late-acknowledged `click Load` had already opened the sheet, and every
  * re-send then failed on the vanished button).
  */
-function clickByNameChannel(name, index, by) {
+function clickByNameChannel(name, index, by, waitMs = CLICK_TARGET_WAIT_MS) {
   // Re-sends only on a 'not there yet' answer; a late acknowledgement is waited for, never
   // answered with a second send (lib/commandChannel.mjs's sendUntilOk).
-  const result = sendUntilOk(cmdPath, probePath, { op: 'click', target: name, index, ...(by ? { by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: CLICK_TARGET_WAIT_MS });
+  const result = sendUntilOk(cmdPath, probePath, { op: 'click', target: name, index, ...(by ? { by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: waitMs });
   if (!result.ok) {
     throw new TargetNotFoundError(`${name}${result.error ? ` (${result.error})` : ''}`);
   }
 }
 
 /** Clicks the named target via xdotool, scrolling it into view first if the probe says it's below the fold. Only reached with --xdotool. */
-function clickByNameXdotool(name) {
-  const deadline = Date.now() + CLICK_TARGET_WAIT_MS;
+function clickByNameXdotool(name, waitMs = CLICK_TARGET_WAIT_MS) {
+  const deadline = Date.now() + waitMs;
   let snapshot;
   let target;
   for (;;) {
@@ -373,8 +373,9 @@ function clickAtOffset(name, offset) {
 
 // `by: 'label'` matches the aria-label or the enclosing <label> (uiProbe.ts's labelOf), the
 // channel only: xdotool reads the probe's names.
-function clickByName(name, index, by) {
-  return USE_XDOTOOL && !by ? clickByNameXdotool(name) : clickByNameChannel(name, index, by);
+// `waitMs`: a step's own wait for its target (a `click` step's `waitMs`), for a target that comes after slow work.
+function clickByName(name, index, by, waitMs = CLICK_TARGET_WAIT_MS) {
+  return USE_XDOTOOL && !by ? clickByNameXdotool(name, waitMs) : clickByNameChannel(name, index, by, waitMs);
 }
 
 /**
@@ -726,7 +727,7 @@ function runStep(step) {
       if (step.offset) {
         clickAtOffset(step.target, step.offset);
       } else {
-        clickByName(expandSamples(step.target, SAMPLES), step.index, step.by);
+        clickByName(expandSamples(step.target, SAMPLES), step.index, step.by, step.waitMs);
       }
       break;
     case 'timeTab':

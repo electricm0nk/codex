@@ -17,7 +17,8 @@
           "op": "timeTab",
           "target": "Load",
           "tab": "Weapons",
-          "label": "open (Load)"
+          "label": "open (Load)",
+          "settleMs": 600000
         },
         {
           "op": "timeTab",
@@ -125,7 +126,8 @@
         },
         {
           "op": "click",
-          "target": "Close report"
+          "target": "Close report",
+          "waitMs": 600000
         },
         {
           "op": "click",
@@ -135,7 +137,8 @@
           "op": "timeTab",
           "target": "Load",
           "tab": "Weapons",
-          "label": "open (Load)"
+          "label": "open (Load)",
+          "settleMs": 600000
         },
         {
           "op": "timeTab",
@@ -243,7 +246,8 @@
         },
         {
           "op": "click",
-          "target": "Close report"
+          "target": "Close report",
+          "waitMs": 600000
         },
         {
           "op": "click",
@@ -253,7 +257,8 @@
           "op": "timeTab",
           "target": "Load",
           "tab": "Weapons",
-          "label": "open (Load)"
+          "label": "open (Load)",
+          "settleMs": 600000
         },
         {
           "op": "timeTab",
@@ -361,7 +366,8 @@
         },
         {
           "op": "click",
-          "target": "Close report"
+          "target": "Close report",
+          "waitMs": 600000
         },
         {
           "op": "click",
@@ -371,7 +377,8 @@
           "op": "timeTab",
           "target": "Load",
           "tab": "Weapons",
-          "label": "open (Load)"
+          "label": "open (Load)",
+          "settleMs": 600000
         },
         {
           "op": "timeTab",
@@ -479,7 +486,8 @@
         },
         {
           "op": "click",
-          "target": "Close report"
+          "target": "Close report",
+          "waitMs": 600000
         },
         {
           "op": "click",
@@ -489,7 +497,8 @@
           "op": "timeTab",
           "target": "Load",
           "tab": "Weapons",
-          "label": "open (Load)"
+          "label": "open (Load)",
+          "settleMs": 600000
         },
         {
           "op": "timeTab",
@@ -597,7 +606,8 @@
         },
         {
           "op": "click",
-          "target": "Close report"
+          "target": "Close report",
+          "waitMs": 600000
         },
         {
           "op": "click",
@@ -607,7 +617,8 @@
           "op": "timeTab",
           "target": "Load",
           "tab": "Weapons",
-          "label": "open (Load)"
+          "label": "open (Load)",
+          "settleMs": 600000
         },
         {
           "op": "timeTab",

@@ -45,8 +45,21 @@ function verifiesTabTimingRows(rows: SpecRow[]) {
       assert(step.settleMs === undefined || (Number.isInteger(step.settleMs) && (step.settleMs as number) > 0), `tab-timing row '${row.id}' has a timeTab settleMs that is not whole positive ms`);
     }
     assert(!JSON.stringify(row).includes('outbox'), `tab-timing row '${row.id}' names the operator's folder; name a sample as {SAMPLE_<n>}`);
+    // An import and a first open can take minutes on a loaded host (a run lost two rows at the 150 s click
+    // wait and the 180 s settle wait): those steps carry their own longer wait.
+    for (const step of steps as Array<{ op?: string; target?: unknown; label?: unknown; waitMs?: unknown; settleMs?: unknown }>) {
+      assert(step.waitMs === undefined || (Number.isInteger(step.waitMs) && (step.waitMs as number) > 0), `tab-timing row '${row.id}' has a waitMs that is not whole positive ms`);
+      if (step.op === 'click' && step.target === 'Close report') {
+        assert(typeof step.waitMs === 'number' && step.waitMs >= SLOW_STEP_WAIT_MS, `tab-timing row '${row.id}': the import's 'Close report' click needs waitMs >= ${SLOW_STEP_WAIT_MS}`);
+      }
+      if (step.op === 'timeTab' && step.label === 'open (Load)') {
+        assert(typeof step.settleMs === 'number' && step.settleMs >= SLOW_STEP_WAIT_MS, `tab-timing row '${row.id}': the open needs settleMs >= ${SLOW_STEP_WAIT_MS}`);
+      }
+    }
   }
 }
+
+const SLOW_STEP_WAIT_MS = 600000;
 
 function verifiesIdsAreUnique(rows: SpecRow[]) {
   const seen = new Set<string>();
