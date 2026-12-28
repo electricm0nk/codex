@@ -2787,10 +2787,9 @@ fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
     assert_in_order(&bare, &["Backpack", "Sack", "Rope(50ft.)", "Sack×3"]);
 }
 
-/// SD-41 E4.1 (`decisions.md §9, §22, §33`): the Weapons block prints the weapons in hand first,
-/// then the carried ones marked "(carried)", then the Unarmed strike last, marked "(nonlethal)"
-/// when it is; a Not Carried weapon is not on it. Aldric (longsword in hand) carrying a Dagger,
-/// with a Shortbow left Not Carried.
+/// Page 1's Weapons block lists the weapons in hand, then the Unarmed strike last, marked
+/// "(nonlethal)" when it is; a weapon carried but not in hand is on the Other Weapons block, marked
+/// "(carried)". Aldric (longsword in hand) carrying a Dagger, with a Shortbow left Not Carried.
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
@@ -2799,21 +2798,78 @@ fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
     hold(&root, "Shortbow (Base)", ActiveState::SelectedInactive);
     move_to(&root, "Shortbow (Base)", 0, codex::saved_character::equipment_sets::Location::NotCarried);
     let loaded = load_saved_character_at_root(&root).expect("Aldric loads");
-    assert!(loaded.weapon_damage.iter().any(|weapon| !weapon.in_hand), "a carried weapon row: {:?}", loaded.weapon_damage);
+    let in_hand = loaded.weapon_damage.iter().filter(|weapon| weapon.in_hand).count();
+    assert!(in_hand < loaded.weapon_damage.len(), "a carried weapon row: {:?}", loaded.weapon_damage);
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
-    let lines: Vec<&str> = weapons.rows[1..].iter().filter(|row| row.values.len() >= 4 && !row.values[1].is_empty()).map(|row| row.label.as_str()).collect();
-    assert_eq!(lines.len(), loaded.weapon_damage.len(), "one line per weapon row: {lines:?}");
-    let carried_at = lines.iter().position(|label| label.ends_with(" (carried)")).unwrap_or_else(|| panic!("a carried line: {lines:?}"));
-    assert!(carried_at > 0 && lines[..carried_at].iter().all(|label| !label.contains("(carried)")), "in hand first: {lines:?}");
-    assert!(lines[carried_at].starts_with("Dagger"), "the dagger is carried: {lines:?}");
-    let last = lines.last().expect("a line");
+    let labels = |id: &str| -> Vec<String> {
+        let block = document.blocks.iter().find(|block| block.id == id).unwrap_or_else(|| panic!("the {id} block"));
+        block.rows[1..].iter().filter(|row| row.values.len() >= 4 && !row.values[1].is_empty()).map(|row| row.label.clone()).collect()
+    };
+    let (page_one, other) = (labels("weapons"), labels("otherWeapons"));
+    assert_eq!(page_one.len(), in_hand, "page 1 holds the weapons in hand only: {page_one:?}");
+    assert!(page_one.iter().all(|label| !label.contains("(carried)")), "no carried line on page 1: {page_one:?}");
+    let last = page_one.last().expect("a line");
     assert!(loaded.weapon_damage.last().is_some_and(|weapon| weapon.unarmed && weapon.nonlethal), "the engine's last row is Unarmed, nonlethal");
-    assert!(last.starts_with("Unarmed") && last.ends_with(" (nonlethal)"), "Unarmed last, nonlethal: {lines:?}");
-    assert!(!lines.iter().any(|label| label.contains("Shortbow")), "a Not Carried weapon is not on the block: {lines:?}");
+    assert!(last.starts_with("Unarmed") && last.ends_with(" (nonlethal)"), "Unarmed last, nonlethal: {page_one:?}");
+    assert_eq!(other.len(), loaded.weapon_damage.len() - in_hand, "the rest is on page 2: {other:?}");
+    assert!(other.iter().all(|label| label.ends_with(" (carried)")) && other[0].starts_with("Dagger"), "the dagger, carried: {other:?}");
+    assert!(![&page_one, &other].iter().any(|lines| lines.iter().any(|label| label.contains("Shortbow"))), "a Not Carried weapon is on neither: {page_one:?} {other:?}");
     let text = pdf_text(&render(&root, &request(false, false, false)));
     let bare: String = text_between(&text, "Weapons Weapon", "Saving Throws").split_whitespace().collect();
-    assert_in_order(&bare, &["Longsword", "Dagger", "(carried)", "Unarmed", "(nonlethal)"]);
+    assert_in_order(&bare, &["Longsword", "Unarmed", "(nonlethal)"]);
+    assert!(!bare.contains("Dagger"), "no dagger on page 1: {bare}");
+}
+
+/// A weapon carried in a pack prints with its numbers in the Other Weapons block, the first block
+/// under the Abilities and Feats title (the top of page 2), and not in page 1's Weapons block.
+#[test]
+#[ignore = "slow"]
+fn a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons() {
+    let root = seeded("other-weapons-page-two", ALDRIC_ID);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
+    let title = ids.iter().position(|id| *id == "abilitiesAndFeatsTitle").expect("the Abilities and Feats title");
+    assert_eq!(ids[title + 1], "otherWeapons", "the other weapons open page 2: {ids:?}");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    assert!(!weapons.rows.iter().any(|row| row.label.starts_with("Dagger")), "no dagger on page 1: {:?}", weapons.rows);
+    let other = &document.blocks[title + 1];
+    assert_eq!(other.heading, "Other Weapons");
+    let dagger = other.rows.iter().find(|row| row.label.starts_with("Dagger")).unwrap_or_else(|| panic!("the dagger's line: {:?}", other.rows));
+    assert!(dagger.values[0].starts_with(['+', '-']) && dagger.values[1] != crate::print::layout::NO_VALUE, "its numbers print: {dagger:?}");
+    let text = pdf_text(&render(&root, &request(false, false, false)));
+    let bare: String = text.split_whitespace().collect();
+    assert_in_order(&bare, &["AbilitiesandFeats", "OtherWeapons", "Dagger(carried)"]);
+}
+
+/// A weapon left Not Carried (on the mule) prints on no page.
+#[test]
+#[ignore = "slow"]
+fn a_stashed_weapon_does_not_print() {
+    let root = seeded("other-weapons-stashed", ALDRIC_ID);
+    hold(&root, "Shortbow (Base)", ActiveState::SelectedInactive);
+    move_to(&root, "Shortbow (Base)", 0, codex::saved_character::equipment_sets::Location::NotCarried);
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    assert!(document.blocks.iter().all(|block| block.id != "otherWeapons"), "no weapon is carried but the one in hand: nothing to list");
+    assert!(!document.blocks.iter().any(|block| block.id == "weapons" && block.rows.iter().any(|row| row.label.contains("Shortbow"))));
+    let text = pdf_text(&render(&root, &request(false, false, false)));
+    assert!(!text.contains("Shortbow") && !text.contains("Other Weapons"), "the stashed bow prints nowhere");
+}
+
+/// With Abilities and Feats not ticked the other weapons print on a page of their own.
+#[test]
+#[ignore = "slow"]
+fn without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own() {
+    let root = seeded("other-weapons-own-page", ALDRIC_ID);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let sections = PrintSections { feats: false, ..PrintSections::FIRST_TIME };
+    let without = PrintRequest { paper: Paper::A4, sections: Some(sections), campaigns: Vec::new() };
+    let document = sheet_document_at_root(&root, &without).expect("the document builds");
+    assert!(document.blocks.iter().all(|block| block.id != "abilitiesAndFeatsTitle"));
+    let other = document.blocks.iter().find(|block| block.id == "otherWeapons").expect("the Other Weapons block");
+    assert!(other.new_page, "its own page");
+    let two_pages = PrintRequest { paper: Paper::A4, sections: Some(PrintSections { inventory: false, ..sections }), campaigns: Vec::new() };
+    assert_eq!(page_count(&render(&root, &two_pages)), 2, "Primary, then the weapons on a page of their own");
 }
 
 /// SD-41 E4.1 (`decisions.md §23, §28`): a weapon that fires ammunition prints 20 tick boxes under
