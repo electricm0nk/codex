@@ -12,9 +12,12 @@ import { join } from 'node:path';
 /** The variable that names the folder of the operator's samples; a row reads them only through it. */
 export const SAMPLE_DIR_VAR = 'CODEX_TAB_TIMING_SAMPLE_DIR';
 
+// A loading note: a line of its own, at most about 70 characters, that starts with 'Loading' and ends with '…' or '.'.
+const LOADING_NOTE = /^[ \t]*Loading\b[^\n]{0,60}[….][ \t]*$/m;
+
 /**
  * Settled: the probe reported the click (`lastCommand.id === clickId`, ok), `tab` is a selected tab, no
- * command is pending (every record has an `end`), and no line on screen starts with 'Loading'. `why` names each
+ * command is pending (every record has an `end`), and no loading note is on screen (LOADING_NOTE). `why` names each
  * condition that does not hold.
  */
 export function tabSettled(snapshot, { tab, clickId }) {
@@ -27,8 +30,10 @@ export function tabSettled(snapshot, { tab, clickId }) {
   else if (!snapshot.selectedTabs.includes(tab)) why.push(`'${tab}' is not the selected tab (selected: ${snapshot.selectedTabs.join(', ') || 'none'})`);
   const pending = (snapshot.commands ?? []).filter((c) => c.end == null).map((c) => c.cmd);
   if (pending.length > 0) why.push(`pending: ${pending.join(', ')}`);
-  // The screen's loading notes start their line; rules text may hold the word inside one ('Deed Expert Loading').
-  if (/^\s*Loading\b/m.test(snapshot.bodyText ?? '')) why.push("'Loading' on screen");
+  // The screen's loading notes are short lines of their own ('Loading archetype…', 'Loading what this character
+  // holds.'); rules text may hold the word inside a line ('Deed Expert Loading') or start a long one with it.
+  const note = LOADING_NOTE.exec(snapshot.bodyText ?? '');
+  if (note) why.push(`'Loading' on screen: '${note[0].trim()}'`);
   return { settled: why.length === 0, why };
 }
 

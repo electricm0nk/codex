@@ -46,7 +46,12 @@ assert.deepEqual(tabSettled(settledSnapshot, { tab: 'Spells', clickId: 'c1' }), 
   const archetypes = { ...settledSnapshot, bodyText: 'Techslinger\nReplaces Deed Deadeye, Deed Expert Loading, Guntraining' };
   assert.equal(tabSettled(archetypes, { tab: 'Spells', clickId: 'c1' }).settled, true, "'Loading' inside a line of rules text: settled");
   const note = { ...settledSnapshot, bodyText: 'Abilities\nArchetype\n  Loading archetype…' };
-  assert.equal(tabSettled(note, { tab: 'Spells', clickId: 'c1' }).settled, false, "a line that starts with 'Loading': not settled");
+  assert.equal(tabSettled(note, { tab: 'Spells', clickId: 'c1' }).settled, false, "a loading note on its own line: not settled");
+  assert.match(tabSettled(note, { tab: 'Spells', clickId: 'c1' }).why.join(';'), /Loading archetype…/, 'the reason quotes the note');
+  const rules = { ...settledSnapshot, bodyText: 'Gunsmith\nLoading a firearm is a move action that provokes attacks of opportunity unless the wielder has a feat.' };
+  assert.equal(tabSettled(rules, { tab: 'Spells', clickId: 'c1' }).settled, true, "a long rules line that starts with 'Loading': settled");
+  assert.equal(tabSettled({ ...settledSnapshot, bodyText: 'Loading…' }, { tab: 'Spells', clickId: 'c1' }).settled, false, "a bare 'Loading…': not settled");
+  assert.equal(tabSettled({ ...settledSnapshot, bodyText: 'Loading what this character holds.' }, { tab: 'Spells', clickId: 'c1' }).settled, false, 'a note that ends with a full stop: not settled');
 }
 {
   const { settled } = tabSettled({ ...settledSnapshot, lastCommand: { id: 'c0', ok: true, at: 500 } }, { tab: 'Spells', clickId: 'c1' });
