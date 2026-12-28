@@ -50,16 +50,21 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   Remaining: (1) the first sample's 15 switches, Spells to Weapons, blocked by CODEX-474. (2) The receipt's picker
   output is E0.1's diff, not E0.4's. (3) The red runs give no exit codes and did not go through the door. The agent
   force-pushed its card branch (retro incident). Card stays `In Progress`.
+- 2026-12-27 E6.3 (CODEX-461) attempt 1: checker verdict complete. Commits b01fee7e10b, db4cb3657e6, a6e1c8f8425,
+  ef163a6af8e, b8236f93fae on `tranche-51`; receipt `artifacts/epic_6/E6.3_cycle_receipt.md`. Found cards: none.
+  Figures re-derived and equal (12 of 12 schemas at 1.2, 5 of 5 rule-page headings, 24 changed files). Note: 16 files
+  outside Owns (rules 1.2 stamps, headings, a safety.md row, a test constant, `crates/codex-pack/tests/links.rs`), owned
+  by no card and forced by the bump; for the lead to ratify. Card `Done`.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3 (done), E4.1, E5.1, E6.1, E6.3.
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3 (done), E4.1, E5.1, E6.1, E6.3 (done).
 
 ## DONE
 
-E0.1 (CODEX-440), E3.3 (CODEX-453).
+E0.1 (CODEX-440), E3.3 (CODEX-453), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -90,7 +95,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 1) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9 |
 | E6.2 | CODEX-460 | opus | `Open` | not started | — |
-| E6.3 | CODEX-461 | opus | `Open` | not started | — |
+| E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
 | E7.3 | CODEX-464 | sonnet | `Open` | not started | — |
