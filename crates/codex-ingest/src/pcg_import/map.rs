@@ -1531,8 +1531,13 @@ impl<'a> Importer<'a> {
         }
         let eqmods = ["EQMOD", "ALTEQMOD"].into_iter().filter_map(|field| data.get(field)).flat_map(|mods| mods.split('.'));
         let held = held_qualities(item_key);
+        // A resized copy repeats its record's own EQMOD list (Celestial Armor's +3): the record holds those parts.
+        let own = equipment_converted_resolve(item_key, equipment_corpus()).map_or(&[][..], |record| record.eqmod_references.as_slice());
         let mut lightening: Vec<String> = Vec::new();
-        for eqmod in eqmods.map(|eqmod| eqmod.trim().replace("&pipe;", "|")).filter(|eqmod| !eqmod.is_empty()) {
+        for eqmod in eqmods
+            .map(|eqmod| eqmod.trim().replace("&pipe;", "|"))
+            .filter(|eqmod| !eqmod.is_empty() && !own.iter().any(|part| part == eqmod.split('|').next().unwrap_or(eqmod).trim()))
+        {
             if let Some(die) = eqmod.strip_prefix("_DAMAGE|") {
                 out.facts.damage_override.get_or_insert_with(|| die.trim().to_owned());
             } else if let Some(modifier) = enhancement_key(&eqmod) {
