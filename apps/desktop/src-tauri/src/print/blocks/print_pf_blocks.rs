@@ -2880,6 +2880,20 @@ fn without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own() 
     assert_eq!(page_count(&render(&root, &two_pages)), 2, "Primary, then the weapons on a page of their own");
 }
 
+/// With neither Primary nor Abilities and Feats ticked the other weapons still print, alone on one page (Q-3).
+#[test]
+#[ignore = "slow"]
+fn with_neither_primary_nor_abilities_and_feats_the_other_weapons_print_alone() {
+    let root = seeded("other-weapons-alone", ALDRIC_ID);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let sections = PrintSections { main: false, feats: false, inventory: false, ..PrintSections::FIRST_TIME };
+    let alone = PrintRequest { paper: Paper::A4, sections: Some(sections), campaigns: Vec::new() };
+    let document = sheet_document_at_root(&root, &alone).expect("the document builds");
+    let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
+    assert_eq!(ids, ["otherWeapons"], "only the Other Weapons block prints: {ids:?}");
+    assert_eq!(page_count(&render(&root, &alone)), 1, "the weapons alone on one page");
+}
+
 /// SD-41 E4.1 (`decisions.md §23, §28`): a weapon that fires ammunition prints 20 tick boxes under
 /// its line, with "<kind>: <n> carried" when the engine counts any; the others print none; the
 /// global Ammunition row is gone from the look. Aldric carrying a Longbow and three Arrows (20).
