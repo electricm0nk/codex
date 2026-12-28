@@ -86,7 +86,7 @@ function verifiesAlternateTraitsBecomeSelectableItemsAndStandardOnesBecomeInnate
   assertEqual(items.length, 2, 'one alternate and one innate');
   const alt = items[0];
   assertEqual(alt.id, 'Dwarf ~ Saltbeard', 'the corpus key is the id');
-  assert(alt.label.includes('Saltbeard') && alt.label.includes('ARG'), 'label names the trait and its book');
+  assert(alt.label.includes('Saltbeard') && alt.label.includes('Advanced Race Guide') && !alt.label.includes('ARG'), 'label names the trait and its book by title');
   assert((alt.description ?? '').includes('+2 bonus on Survival'), 'the engine-rendered prose is the description');
   assert((alt.description ?? '').includes('Replaces Stability'), 'and says what it replaces');
   assertEqual(alt.qualified, true, 'an available alternate is qualified');

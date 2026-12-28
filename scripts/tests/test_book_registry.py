@@ -69,11 +69,12 @@ class TestBookRegistry(unittest.TestCase):
     def test_every_code_the_catalogs_serve_has_a_label(self):
         ms = BR.manifests(REPO)
         labels = {n: {k for _b, e in BR.label_entries(BR.LIST_BY_NAME[n], ms) for k in [json.loads(e["key"])]}
-                  for n in ("book_label_equipment", "book_label_spell")}
-        for rust, name in (("equipment_catalog.rs", "book_label_equipment"), ("spell_catalog.rs", "book_label_spell")):
+                  for n in ("book_label_equipment", "book_label_spell", "book_label_feat_variant")}
+        both = set().union(*labels.values())
+        for rust, name in (("equipment_catalog.rs", "book_label_equipment"), ("spell_catalog.rs", "book_label_spell"), ("race_catalog.rs", None)):
             with open(os.path.join(REPO, "apps/desktop/src-tauri/src", rust), encoding="utf-8") as fh:
                 served = set(re.findall(r'^\s*(?:pub )?const BOOK_\w+: &str = "(\w+)";', fh.read(), re.M))
-            self.assertEqual(sorted(served - labels[name]), [], f"{rust}: codes with no label")
+            self.assertEqual(sorted(served - (labels[name] if name else both)), [], f"{rust}: codes with no label")
 
     def test_every_held_folder_has_a_book_json(self):
         corpus = os.path.join(REPO, "data", "corpus")
