@@ -185,6 +185,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   final-code green ran through `scripts/run_tests.sh`, exit 0. Nit: the receipt's inventory count 1462 predates the rebase
   (`git show 3f2d81978a6:docs/testing/test-inventory.tsv | awk 'NR>1{n++} END{print n}'` gives 1463; the extra row is E1.2's).
   Card `Done`; worktree and build folder removed (no remote branch).
+- 2026-12-27 E5.4 (CODEX-458) attempt 1: checker verdict complete. Commits b1e95c1af6d, d65795a684a, 6ad15f426e7,
+  2c5da8d3af7 on `tranche-51`; receipt `artifacts/epic_5/E5.4_cycle_receipt.md`. Found cards: none. `languages` leaves
+  `SHEET` and opens `BIO` (layout/pf1e.rs, D-24); tests assert no Languages on page 1, the list on the Bio page, none in a
+  default print, Letter and A4. Nit: `golden/block_vocabulary.json:41` says "after the details", the block prints before
+  them. Proof PDFs no longer on disk (not re-read). Card `Done`; worktree removed (no build folder, no remote branch).
 
 ## TODO
 
@@ -194,7 +199,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458).
 
 ## Discovered
 
@@ -222,7 +227,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E5.1 | CODEX-455 | sonnet | `Done` | complete (attempt 2) | f7162d4fb51, 6360e5c64bd, 76668b65a6a, 49c28196f71, 1068711e9d3 |
 | E5.2 | CODEX-456 | opus | `Done` | complete (attempt 1) | e4a6e48fdb5, 55bb47794f9, 880b58c2010, 6321bf10671, 4fd5786c41c, 15065c372f6 |
 | E5.3 | CODEX-457 | sonnet | `Done` | complete (attempt 2) | c1acade21fc, 2632f17bacc, 615be9b2193, 109b0f4f579, 3cb4f8b92ce, 725fe63393c, c5873f5d797; 5f5986e1279, 8888e1719f5, 16222b2c899, a919a76f23d, 3616449fa9e |
-| E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
+| E5.4 | CODEX-458 | sonnet | `Done` | complete (attempt 1) | b1e95c1af6d, d65795a684a, 6ad15f426e7, 2c5da8d3af7 |
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
