@@ -1052,7 +1052,7 @@ pub fn resolve_weapon_damage_breakdown(
     equipment_effects: &EquipmentEffects,
     str_modifier: i16,
 ) -> Vec<WeaponDamageBreakdown> {
-    weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[] })
+    weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[], both_hands: &[] })
 }
 
 /// SD-41 E1.4: the in-hand rows of [`resolve_weapon_damage_breakdown`] (unchanged, first), then
@@ -1097,9 +1097,19 @@ pub fn resolve_weapon_damage_breakdown_with_copies(
 /// (ruling D-42). A copy with no recorded hand, such as a second weapon bought beside the first, is
 /// swung alone and takes full Strength, even when a slot assigner shows it in the off hand.
 pub fn recorded_off_hand_copies(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey]) -> Vec<CopyKey> {
+    recorded_copies_at(set, copies, crate::rules_core::body_slots::BodySlot::WieldOff)
+}
+
+/// The copies `set` records as held in both hands (an imported `EQUIPSET:Both Hands` line, or the
+/// player's move to the both-hands slot).
+pub fn recorded_both_hands_copies(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey]) -> Vec<CopyKey> {
+    recorded_copies_at(set, copies, crate::rules_core::body_slots::BodySlot::WieldTwoHanded)
+}
+
+fn recorded_copies_at(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey], slot: crate::rules_core::body_slots::BodySlot) -> Vec<CopyKey> {
     use crate::saved_character::equipment_sets::{location_of, Location};
-    let off_hand = Location::Slot { slot: crate::rules_core::body_slots::BodySlot::WieldOff };
-    copies.iter().filter(|copy| location_of(set, copy) == off_hand).cloned().collect()
+    let at = Location::Slot { slot };
+    copies.iter().filter(|copy| location_of(set, copy) == at).cloned().collect()
 }
 
 /// [`resolve_weapon_damage_breakdown_with_copies`] with `off_hand`, the copies whose hand is recorded
@@ -1117,7 +1127,27 @@ pub fn resolve_weapon_damage_breakdown_with_hands(
     bow_ratings: &[(CopyKey, i16)],
     off_hand: &[CopyKey],
 ) -> Vec<WeaponDamageBreakdown> {
-    let copies = CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand };
+    resolve_weapon_damage_breakdown_with_grips(character, corpus, equipment_effects, str_modifier, quantities, sizes, damage_overrides, bow_ratings, off_hand, &[])
+}
+
+/// [`resolve_weapon_damage_breakdown_with_hands`] with `both_hands`, the copies recorded as held in
+/// both hands ([`recorded_both_hands_copies`]). Exotic Weapon Proficiency lets a weapon be used in
+/// one hand; it does not make a two-handed grip one-handed, so such a copy keeps its record's own
+/// wield category, and with it 1.5 times Strength (CRB p.187).
+#[allow(clippy::too_many_arguments)]
+pub fn resolve_weapon_damage_breakdown_with_grips(
+    character: &CharacterInput,
+    corpus: &SourcePackageContent,
+    equipment_effects: &EquipmentEffects,
+    str_modifier: i16,
+    quantities: &[(CopyKey, u32)],
+    sizes: &[(CopyKey, crate::rules_core::size::SizeCategory)],
+    damage_overrides: &[(CopyKey, String)],
+    bow_ratings: &[(CopyKey, i16)],
+    off_hand: &[CopyKey],
+    both_hands: &[CopyKey],
+) -> Vec<WeaponDamageBreakdown> {
+    let copies = CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand, both_hands };
     let mut rows = weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &copies);
     rows.extend(weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::SelectedInactive, &copies));
     rows.extend(granted_attack_rows(character, corpus, str_modifier));
@@ -1154,7 +1184,7 @@ pub fn granted_attack_selections(character: &CharacterInput) -> Vec<EquipmentSel
 fn granted_attack_rows(character: &CharacterInput, corpus: &SourcePackageContent, str_modifier: i16) -> Vec<WeaponDamageBreakdown> {
     let mut granted = character.clone();
     granted.chosen.equipment_selections = granted_attack_selections(character);
-    let none = CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[] };
+    let none = CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[], both_hands: &[] };
     let dice = crate::rules_core::pilot_compute::alchemist_bomb_damage_dice(class_level(character, ALCHEMIST_CLASS_ID));
     weapon_rows(&granted, corpus, &EquipmentEffects::default(), str_modifier, ActiveState::EquippedActive, &none)
         .into_iter()
@@ -2206,6 +2236,7 @@ struct CopyFactsIn<'a> {
     damage_overrides: &'a [(CopyKey, String)],
     bow_ratings: &'a [(CopyKey, i16)],
     off_hand: &'a [CopyKey],
+    both_hands: &'a [CopyKey],
 }
 
 /// One breakdown per weapon selection in `state`, in input order.
@@ -2217,7 +2248,7 @@ fn weapon_rows(
     state: ActiveState,
     copies: &CopyFactsIn,
 ) -> Vec<WeaponDamageBreakdown> {
-    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand } = copies;
+    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand, both_hands: _ } = copies;
     let feat_effects: Vec<DamageRollFeatEffect> = character
         .chosen
         .selected_feats
@@ -4734,6 +4765,35 @@ mod exotic_wield_tests {
         assert!(!without.contains("Swashbuckler Weapon Training"), "{without}");
         let with = swashbuckler(&[EWP], &[(EWP_CHOICE, "weapon:Estoc")]);
         assert!(with.contains("Swashbuckler Finesse"), "{with}");
+    }
+
+    /// The Strength on damage of the one weapon in hand, its copy recorded at `slot` in the set.
+    fn strength_held_at(input: &CharacterInput, corpus: &SourcePackageContent, slot: crate::rules_core::body_slots::BodySlot) -> (WieldCategory, i16) {
+        use crate::saved_character::equipment_sets::{EquipmentSet, Location, SetEntry};
+        let item = &input.chosen.equipment_selections[0].item_id;
+        let key = CopyKey { item_id: item.clone(), bonus: 0, ordinal: 0 };
+        let set = EquipmentSet { name: "Default".to_owned(), locations: vec![SetEntry { copy: key.clone(), location: Location::Slot { slot } }] };
+        let keys = [key];
+        let effects = compute_equipment_effects(&input.chosen.equipment_selections, corpus);
+        let rows = resolve_weapon_damage_breakdown_with_grips(
+            input, corpus, &effects, 2, &[], &[], &[], &[],
+            &recorded_off_hand_copies(&set, &keys), &recorded_both_hands_copies(&set, &keys),
+        );
+        let part = rows[0].str_modifier.as_ref().expect("a weapon with a wield category");
+        (part.wield_category, part.str_damage_modifier)
+    }
+
+    /// Exotic Weapon Proficiency lets the katana be used in one hand; held in both hands (the
+    /// `EQUIPSET:Both Hands` line of an imported file) it keeps 1.5 times Strength.
+    #[test]
+    fn a_katana_held_in_both_hands_keeps_strength_and_a_half_with_the_exotic_pick() {
+        use crate::rules_core::body_slots::BodySlot;
+        let corpus = corpus();
+        let picked = character("class:fighter:6", &[EWP], &[(EWP_CHOICE, "weapon:Katana")], "Katana");
+        assert_eq!(strength_held_at(&picked, &corpus, BodySlot::WieldTwoHanded), (WieldCategory::TwoHanded, 3), "both hands: Strength x1.5");
+        assert_eq!(strength_held_at(&picked, &corpus, BodySlot::WieldMain), (WieldCategory::OneHanded, 2), "one hand: Strength x1");
+        let unpicked = character("class:fighter:6", &[], &[], "Katana");
+        assert_eq!(strength_held_at(&unpicked, &corpus, BodySlot::WieldTwoHanded), (WieldCategory::TwoHanded, 3), "no pick: Strength x1.5");
     }
 
     /// The same rule read off a second, third and fourth weapon's own chain.
