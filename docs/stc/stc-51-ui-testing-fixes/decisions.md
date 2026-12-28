@@ -454,3 +454,10 @@ prints `13 21 5`.
 - **A cause outside Owns stops the card.** Most causes are guesses. Each card proves its cause first; a cause in a file
   it does not own stops it, and the lead sets the order.
 - **Run 3** dispatches the open cards of E1, E2, E3 and E7 and these 13. E8 starts after it (D-21).
+
+## D-22, the grip (card E9.1, 2026-12-28)
+
+Added to D-22 under D-29: a copy the equipment set records in both hands (an imported `EQUIPSET:Both Hands` line, or
+the both-hands slot of the Gear screen) keeps its record's wield category with Exotic Weapon Proficiency in it, and so
+1.5 times Strength, Power Attack's two-handed damage and no Slashing Grace; the lighter category of D-22 applies only
+to a copy held in one hand (`damage_total::resolve_weapon_damage_breakdown_with_grips`).
