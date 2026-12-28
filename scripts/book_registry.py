@@ -41,7 +41,9 @@ END = "// END GENERATED book_registry {name}"
 # name, file, row template (or a tuple of shapes: an entry's `shape` picks one, default the first), order ("id" or "at"), head/tail lines inside the block, the kind a new book needs,
 # and `needs`: when --join gives a new book the row ("" always, "kind:<k>" the book has units of kind k,
 # "file:<path>" the path exists; the generated gap tables are such files).
-Spec = namedtuple("Spec", "name file row order head tail needs")
+# `source`: a label list. It has no registry entries of its own: its rows are the keys (`code`, `code2`, `variant`,
+# or the book id for "*") the named lists (a tuple) already serve, each labelled with its book's `campaign`.
+Spec = namedtuple("Spec", "name file row order head tail needs source", defaults=((),))
 Book = namedtuple("Book", "id pcgen_path")
 
 GAP = "src/rules_core/rules_catalog/"
@@ -195,6 +197,20 @@ LISTS = (
          ("  {code}: '{label}',", '  {code}: "{label}",'), "at", (), (),
          "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
 )
+# The wire codes `equipment_catalog.rs` spells by hand (`BOOK_CRB`, `BOOK_PU`, ... in `corpus_book_dir_opt`), by book id:
+# the equipment label list takes them as well as the generated equipment rows. Not in a book.json: no Rust list is
+# generated from them.
+HAND_CODES = {"core_rulebook": "CRB", "advanced_players_guide": "APG", "advanced_class_guide": "ACG", "beastiary": "B1",
+              "advanced_race_guide": "ARG", "pathfinder_unchained": "PU", "ultimate_intrigue": "UI",
+              "ultimate_equipment": "UE", "ultimate_magic": "UM", "ultimate_psionics": "UPSI", "ultimate_combat": "UC"}
+LABELS = "apps/desktop/src/bookLabels.ts"
+LABEL_ROW = "  {key}: {label},"
+LISTS += (
+    Spec("book_label_equipment", LABELS, LABEL_ROW, "key", (), (), "", ("equipment_catalog_book", "hand_codes")),
+    Spec("book_label_spell", LABELS, LABEL_ROW, "key", (), (), "", ("spell_catalog_book", "spell_catalog_known_book")),
+    Spec("book_label_feat_variant", LABELS, LABEL_ROW, "key", (), (), "", ("rule_set_variant",)),
+    Spec("book_label_id", LABELS, LABEL_ROW, "key", (), (), "", ("*",)),
+)
 LIST_BY_NAME = {s.name: s for s in LISTS}
 
 
@@ -243,8 +259,33 @@ def render_row(spec: Spec, book: Book, entry: dict) -> str:
     return re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)], row)  # not str.format: rows hold literal braces
 
 
+def label_entries(spec: Spec, ms: dict[str, dict]) -> list[tuple[str, dict]]:
+    """(book, entry) of a label list: one per served key, the first book (by id) that serves it."""
+    seen: dict[str, str] = {}
+    out = []
+    for book, m in ms.items():
+        title = m.get("campaign")
+        if not title:
+            raise Unusable(f"{spec.name}: data/corpus/{book}/book.json has no 'campaign' (the book's title)")
+        entries = [{"code": book}] if spec.source == ("*",) else [
+            e for src in spec.source for e in ([{"code": HAND_CODES[book]}] if src == "hand_codes" and book in HAND_CODES
+                                               else (m.get("registry") or {}).get(src, []))]
+        for e in entries:
+            for field in ("code", "code2", "variant"):
+                key = e.get(field)
+                if key is None or key in seen:
+                    if key is not None and seen[key] != title:
+                        raise Unusable(f"{spec.name}: key {key!r} is a title of {seen[key]!r} and of {title!r}")
+                    continue
+                seen[key] = title
+                out.append((book, {"key": json.dumps(key), "label": json.dumps(title, ensure_ascii=False)}))
+    return sorted(out, key=lambda r: json.loads(r[1]["key"]))
+
+
 def render(spec: Spec, ms: dict[str, dict]) -> str:
     rows = []
+    if spec.source:
+        return "\n".join(render_row(spec, Book(b, ms[b]["pcgen_path"]), e) for b, e in label_entries(spec, ms))
     for book, m in ms.items():
         for entry in (m.get("registry") or {}).get(spec.name, []):
             key = (book,) if spec.order == "id" else (entry.get("at", float("inf")), book)
@@ -401,7 +442,7 @@ def join(repo: str, books: list[str]) -> dict[str, list[str]]:
                 reg[name] = [{}]  # its files exist before the lists below look for them (catalog_module, spell_catalog_book)
                 write_modules(repo, {book: m})
         for spec in LISTS:
-            if spec.name in reg:
+            if spec.name in reg or spec.source:
                 continue
             names = [n for n in re.findall(r"\{(\w+)\}", shapes(spec)[0]) if n not in ("id", "ID", "pcgen_path")]
             fields = {n: known.get(n, derived.get(n)) for n in names}
@@ -409,7 +450,7 @@ def join(repo: str, books: list[str]) -> dict[str, list[str]]:
                 continue
             ats = [e.get("at", -1) for o in ms.values() for e in (o.get("registry") or {}).get(spec.name, [])]
             reg[spec.name] = [dict(fields, **({} if spec.order == "id" else {"at": max(ats, default=-1) + 1}))]
-        missing[book] = [s.name for s in LISTS if s.name not in reg and eligible(repo, m, s, {**derived, **known})]
+        missing[book] = [s.name for s in LISTS if not s.source and s.name not in reg and eligible(repo, m, s, {**derived, **known})]
         write_manifest(os.path.join(repo, "data", "corpus", book, "book.json"), m)
     return missing
 

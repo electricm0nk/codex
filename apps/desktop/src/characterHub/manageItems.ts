@@ -1,3 +1,4 @@
+import { FEAT_VARIANT_LABELS } from '../bookLabels';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
 import type { CharacterTraitOptionDto } from '../boundary/loadCharacterTraits';
 import type { AlternateTraitRow } from './alternateTraitSelection';
@@ -121,8 +122,6 @@ export function characterTraitItems(options: CharacterTraitOptionDto[]): Transfe
   });
 }
 
-const FEAT_BOOK_LABELS: Record<string, string> = { Crb: 'CRB', Apg: 'APG', Acg: 'ACG', Arg: 'ARG', Pu: 'PU' };
-
 /**
  * Feats for the Manage dialog, with the draft character's verdicts. A feat that needs a target
  * (a weapon, skill or school) is listed but not selectable here: its target is chosen on the sheet.
@@ -137,7 +136,7 @@ export function featItems(entries: FeatCatalogEntryDto[]): TransferItem[] {
     }
     seen.add(entry.key);
     const verdict = entry.eligibility;
-    const book = FEAT_BOOK_LABELS[entry.source] ?? entry.source;
+    const book = FEAT_VARIANT_LABELS[entry.source] ?? entry.source;
     const lines = [entry.description ?? 'No description available.'];
     if (verdict !== undefined && verdict.met.length > 0) {
       lines.push(`Prerequisites met: ${verdict.met.join('; ')}.`);

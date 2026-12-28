@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
+import { SPELL_BOOK_LABELS } from '../bookLabels';
 import { loadSpellCatalogRuntime } from './spellCatalogRuntime';
 
 const panel: CSSProperties = {
@@ -29,18 +30,7 @@ const MAX_RENDERED_ROWS = 200;
  * reaches the user as a raw wire code, which names nothing a player can
  * recognise.
  */
-export const BOOK_LABELS: Record<string, string> = {
-  CRB: 'Core Rulebook',
-  APG: "Advanced Player's Guide",
-  ACG: 'Advanced Class Guide',
-  ARG: 'Advanced Race Guide',
-  UI: 'Ultimate Intrigue',
-  UM: 'Ultimate Magic',
-  OA: 'Occult Adventures',
-  UC: 'Ultimate Combat',
-  ISG: 'Inner Sea Gods',
-  UW: 'Ultimate Wilderness',
-};
+export const BOOK_LABELS: Record<string, string> = SPELL_BOOK_LABELS;
 
 /**
  * The served books in the order `spell_catalog.rs`'s `build_spell_catalog`
@@ -60,6 +50,17 @@ export const BOOK_LABELS: Record<string, string> = {
  * `ultimate_wilderness` lane) is added the same way.
  */
 export const BOOK_ORDER = ['CRB', 'APG', 'ACG', 'ARG', 'UI', 'UM', 'OA', 'UC', 'ISG', 'UW'] as const;
+
+/**
+ * The books to offer a filter button for: the chained books in chain order, then every other book the
+ * catalog served, sorted, so no served book is reachable only under "All books".
+ */
+export function booksInFilterOrder(served: readonly string[]): string[] {
+  const seen = new Set(served);
+  const chained = BOOK_ORDER.filter((code) => seen.has(code));
+  const rest = [...seen].filter((code) => !(BOOK_ORDER as readonly string[]).includes(code)).sort();
+  return [...chained, ...rest];
+}
 
 /**
  * Renders book codes as a prose list of their display labels, so the
@@ -116,6 +117,8 @@ export function SpellCatalogScreen(props: { onClose: () => void }) {
     return counts;
   }, [entries]);
 
+  const booksPresent = useMemo(() => booksInFilterOrder(Object.keys(bookCounts)), [bookCounts]);
+
   const schoollessCount = useMemo(
     () => (entries ?? []).filter((entry) => entry.school === null).length,
     [entries]
@@ -156,7 +159,7 @@ export function SpellCatalogScreen(props: { onClose: () => void }) {
         <>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', margin: '0 0 1rem' }}>
             Every real corpus record the engine knows about — {totalCount} spells across the{' '}
-            {formatBookList(BOOK_ORDER)}. Not what any one character has selected.
+            {booksPresent.length} ingested books. Not what any one character has selected.
             {schoollessCount > 0 ? (
               <>
                 {' '}
@@ -172,15 +175,15 @@ export function SpellCatalogScreen(props: { onClose: () => void }) {
             <button type="button" onClick={() => setBook('All')} style={schoolButtonStyle(book === 'All')}>
               All books ({totalCount})
             </button>
-            {BOOK_ORDER.map((code) => (
+            {booksPresent.map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => setBook(code)}
                 style={schoolButtonStyle(book === code)}
-                title={BOOK_LABELS[code]}
+                title={BOOK_LABELS[code] ?? code}
               >
-                {code} ({bookCounts[code] ?? 0})
+                {BOOK_LABELS[code] ?? code} ({bookCounts[code] ?? 0})
               </button>
             ))}
           </div>
@@ -248,7 +251,7 @@ export function SpellCatalogScreen(props: { onClose: () => void }) {
                       style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', marginLeft: '0.5rem' }}
                       title={BOOK_LABELS[entry.book] ?? entry.book}
                     >
-                      {entry.book}
+                      {BOOK_LABELS[entry.book] ?? entry.book}
                     </span>
                     {/* Absent school/level are stated as absent — the corpus
                         genuinely omits them on some APG rows — never

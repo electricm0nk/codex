@@ -1,3 +1,4 @@
+import { FEAT_VARIANT_LABELS } from '../bookLabels';
 import type { EquipmentCatalogEntryDto } from '../boundary/loadEquipmentCatalog';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
@@ -192,22 +193,10 @@ export function mapSpellCatalogEntries(entries: SpellCatalogEntryDto[]): ItemPic
 }
 
 /**
- * Friendly book labels for `RuleSetId` variants — mirrors the spell
- * catalog's own `book` strings. Every variant `list_feat_catalog` can
- * actually emit needs an entry: a missing one reaches the player as the raw
- * `RuleSetId` variant name (`Arg`, `Pu`) sitting beside properly-coded
- * CRB/APG/ACG rows. `feat_catalog.rs` serves Crb 185, Apg 172, Acg 129, Arg
- * 187 and Pu 17 (690 total), so ARG and PU alone are 204 of the picker's
- * rows. `Bestiary1` is deliberately absent: that book contributes equipment
- * but no feats.
+ * Book titles for `RuleSetId` variants, generated from the book data. A feat's `source` is a variant name
+ * (`Arg`, `Pu`); a variant with no title would reach the player as that raw name.
  */
-const FEAT_SOURCE_LABELS: Record<string, string> = {
-  Crb: 'CRB',
-  Apg: 'APG',
-  Acg: 'ACG',
-  Arg: 'ARG',
-  Pu: 'PU',
-};
+const FEAT_SOURCE_LABELS: Record<string, string> = FEAT_VARIANT_LABELS;
 
 export function mapFeatCatalogEntries(entries: FeatCatalogEntryDto[], admitUnmet = false): ItemPickerEntry[] {
   return entries.map((entry) => ({

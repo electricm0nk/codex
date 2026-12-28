@@ -45,6 +45,36 @@ class TestBookRegistry(unittest.TestCase):
     def test_committed_lists_equal_what_the_held_books_render(self):
         self.assertEqual(BR.check(REPO), [])
 
+    def test_label_blocks_render_each_served_key_with_the_books_campaign(self):
+        tmp = scratch_repo()
+        self.addCleanup(shutil.rmtree, tmp)
+        path = os.path.join(tmp, "data", "corpus", "core_rulebook", "book.json")
+        with open(path, encoding="utf-8") as fh:
+            m = json.load(fh)
+        m["campaign"] = "Core \"Rule\" Book's Title"
+        m["registry"]["equipment_catalog_book"] = [{"at": 0, "code": "ZZQ"}]
+        m["registry"]["spell_catalog_book"] = [{"at": 0, "code": "ZZS", "code2": "ZZS2", "shape": 1}]
+        m["registry"]["rule_set_variant"] = [{"at": 0, "variant": "ZzVar"}]
+        BR.write_manifest(path, m)
+        BR.write(tmp)
+        label = json.dumps(m["campaign"])
+        text = open(os.path.join(tmp, "apps/desktop/src/bookLabels.ts"), encoding="utf-8").read()
+        for key in ("ZZQ", "ZZS", "ZZS2", "ZzVar", "core_rulebook"):
+            self.assertIn(f'  "{key}": {label},', text, key)
+        self.assertEqual(BR.check(tmp), [])
+        with open(os.path.join(tmp, "apps/desktop/src/bookLabels.ts"), "w", encoding="utf-8") as fh:
+            fh.write(text.replace(f'  "ZZQ": {label},', '  "ZZQ": "stale",'))
+        self.assertTrue(any(l.startswith("book_label_equipment:") for l in BR.check(tmp)))
+
+    def test_every_code_the_catalogs_serve_has_a_label(self):
+        ms = BR.manifests(REPO)
+        labels = {n: {k for _b, e in BR.label_entries(BR.LIST_BY_NAME[n], ms) for k in [json.loads(e["key"])]}
+                  for n in ("book_label_equipment", "book_label_spell")}
+        for rust, name in (("equipment_catalog.rs", "book_label_equipment"), ("spell_catalog.rs", "book_label_spell")):
+            with open(os.path.join(REPO, "apps/desktop/src-tauri/src", rust), encoding="utf-8") as fh:
+                served = set(re.findall(r'^\s*(?:pub )?const BOOK_\w+: &str = "(\w+)";', fh.read(), re.M))
+            self.assertEqual(sorted(served - labels[name]), [], f"{rust}: codes with no label")
+
     def test_every_held_folder_has_a_book_json(self):
         corpus = os.path.join(REPO, "data", "corpus")
         missing = [b for b in sorted(os.listdir(corpus)) if not os.path.isfile(os.path.join(corpus, b, "book.json"))]
@@ -54,10 +84,10 @@ class TestBookRegistry(unittest.TestCase):
         tmp = scratch_repo()
         self.addCleanup(shutil.rmtree, tmp)
         book = "zz_new_book"
-        names = {n for spec in BR.LISTS for row in BR.shapes(spec) for n in re.findall(r"\{(\w+)\}", row)}
+        names = {n for spec in BR.LISTS if not spec.source for row in BR.shapes(spec) for n in re.findall(r"\{(\w+)\}", row)}
         fields = {n: f"Zz{n}" for n in names - {"id", "ID", "pcgen_path"}}
-        manifest = {"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
-                    "registry": {spec.name: [dict(fields)] for spec in BR.LISTS}}
+        manifest = {"schema_version": 1, "id": book, "campaign": "Zz Title", "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+                    "registry": {spec.name: [dict(fields)] for spec in BR.LISTS if not spec.source}}
         os.makedirs(os.path.join(tmp, "data", "corpus", book))
         with open(os.path.join(tmp, "data", "corpus", book, "book.json"), "w", encoding="utf-8") as fh:
             json.dump(manifest, fh)
@@ -67,6 +97,8 @@ class TestBookRegistry(unittest.TestCase):
         self.assertEqual(BR.check(tmp), [])
         books = {spec.name: BR.blocks(tmp, spec) for spec in BR.LISTS}
         for spec in BR.LISTS:
+            if spec.source:
+                continue
             row = BR.render_row(spec, BR.Book(book, manifest["pcgen_path"]), fields)
             self.assertIn(row, books[spec.name], spec.name)
 
@@ -77,7 +109,7 @@ class TestBookRegistry(unittest.TestCase):
         path = os.path.join(tmp, "data", "corpus", book, "book.json")
         os.makedirs(os.path.dirname(path))
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+            json.dump({"schema_version": 1, "id": book, "campaign": "Zz Title", "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
                        "kinds": {"feat": {"pcgen": 2, "held": 0, "excluded": {}}}}, fh)
         with mock.patch.dict(os.environ):
             os.environ.pop("PCGEN_CORPUS_ROOT", None)  # no oracle: the .pcc fields (code, date, files) are not derived
@@ -97,7 +129,7 @@ class TestBookRegistry(unittest.TestCase):
         path = os.path.join(tmp, "data", "corpus", book, "book.json")
         os.makedirs(os.path.dirname(path))
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+            json.dump({"schema_version": 1, "id": book, "campaign": "Zz Title", "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
                        "kinds": {"class": {"pcgen": 1, "held": 0, "excluded": {}}}}, fh)
         with mock.patch.dict(os.environ):
             os.environ.pop("PCGEN_CORPUS_ROOT", None)
@@ -138,7 +170,7 @@ class TestBookRegistry(unittest.TestCase):
         path = os.path.join(tmp, "data", "corpus", book, "book.json")
         os.makedirs(os.path.dirname(path))
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+            json.dump({"schema_version": 1, "id": book, "campaign": "Zz Title", "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
                        "kinds": {"monster": {"pcgen": 1, "held": 0, "excluded": {}}}}, fh)
         with mock.patch.dict(os.environ):
             os.environ.pop("PCGEN_CORPUS_ROOT", None)
@@ -169,7 +201,7 @@ class TestBookRegistry(unittest.TestCase):
         path = os.path.join(tmp, "data", "corpus", book, "book.json")
         os.makedirs(os.path.dirname(path))
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+            json.dump({"schema_version": 1, "id": book, "campaign": "Zz Title", "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
                        "kinds": {"monster": {"pcgen": 1, "held": 0, "excluded": {}}},
                        "registry": {"equipment_gap_routing": [{"at": 999, "code": "ZZB"}]}}, fh)
         for table in ("monster_data/MONSTERS", "companion_data/COMPANIONS"):

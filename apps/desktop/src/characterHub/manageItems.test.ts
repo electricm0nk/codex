@@ -3,6 +3,7 @@ import type { CharacterTraitOptionDto } from '../boundary/loadCharacterTraits';
 import type { AlternateTraitRow } from './alternateTraitSelection';
 import type { RacialTraitRow } from './racialTraitsModel';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
+import { FEAT_VARIANT_LABELS } from '../bookLabels';
 import {
   CHARACTER_TRAIT_LIMIT,
   TRAIT_GROUP_LABELS,
@@ -61,7 +62,7 @@ function verifiesFeatItemsCarryTheDraftsVerdicts() {
     feat({ key: 'feat:dodge', name: 'Dodge', eligibility: undefined }),
   ]);
   assertEqual(ok.qualified, true, 'an eligible feat is qualified');
-  assert(ok.label.includes('Power Attack') && ok.label.includes('CRB'), 'label names the feat and its book');
+  assert(ok.label.includes('Power Attack') && ok.label.includes('Core Rulebook') && !ok.label.includes('Crb'), 'label names the feat and its book by title');
   assert((ok.description ?? '').includes('powerful attacks'), 'the description is carried');
   assert((ok.description ?? '').includes('Str 13'), 'with the prerequisites it meets');
   assertEqual(no.qualified, false, 'an ineligible feat is not qualified');
@@ -70,6 +71,14 @@ function verifiesFeatItemsCarryTheDraftsVerdicts() {
   assert((chooser.unqualifiedReason ?? '').includes('target'), 'and says its target is chosen on the sheet');
   assertEqual(plain.qualified, true, 'no verdict means no restriction');
   assertEqual(featItems([feat(), feat()]).length, 1, 'a key listed twice is offered once');
+}
+
+function verifiesEveryFeatSourceTheCorpusServesNamesItsBookByTitle() {
+  for (const [variant, title] of Object.entries(FEAT_VARIANT_LABELS)) {
+    assert(title !== variant && title.length > 0, `variant ${variant} has a title that is not the variant name`);
+    const [item] = featItems([feat({ key: `feat:${variant}`, source: variant } as Partial<FeatCatalogEntryDto>)]);
+    assert(item.label.endsWith(`(${title})`), `${variant} reads as ${title}`);
+  }
 }
 
 function verifiesAlternateTraitsBecomeSelectableItemsAndStandardOnesBecomeInnate() {
@@ -155,4 +164,5 @@ verifiesAnIncompleteDescriptionIsFlagged();
 verifiesTraitBonusSummaries();
 verifiesCharacterTraitsAreAllQualifiedAndCarryTheirNumbers();
 verifiesFeatItemsCarryTheDraftsVerdicts();
+verifiesEveryFeatSourceTheCorpusServesNamesItsBookByTitle();
 console.log('manageItems.test.ts: all assertions passed');
