@@ -1,5 +1,5 @@
 {
-  "$comment": "Timed tab rows, run with `node scripts/ui-smoke/run.mjs --spec tab-timing.json`. Rows have spec.json's shape (see its $comment) plus `op: 'timeTab'` (target, index?, by?, tab? -- the tab that must read selected, default target -- label?, settleMs?): click, wait until the tab is selected, no backend command is pending and no 'Loading' shows (lib/tabTiming.mjs), and print 'TAB-TIMING <row> | <label> | total = commands + screen | each command'. results.json carries each row's `timings`. `{SAMPLE_<n>}` / `{SAMPLE_<n>_NAME}` are the nth .pcg right in $CODEX_TAB_TIMING_SAMPLE_DIR and its CHARACTERNAME, so no path or name of a sample is written here; a row naming one is SKIPPED without the variable.",
+  "$comment": "Timed tab rows, run with `node scripts/ui-smoke/run.mjs --spec tab-timing.json`. Rows have spec.json's shape (see its $comment) plus `op: 'timeTab'` (target, index?, by?, tab? -- the tab that must read selected, default target -- label?, settleMs?, quietMs? -- the quiet window, default 1000: no command may start in it; the Gear step holds 15000 so the first visit's one-time move of loose items is Gear's): click, wait until the tab is selected, no backend command is pending and no 'Loading' shows (lib/tabTiming.mjs), and print 'TAB-TIMING <row> | <label> | total = commands + screen | each command'. results.json carries each row's `timings`. `{SAMPLE_<n>}` / `{SAMPLE_<n>_NAME}` are the nth .pcg right in $CODEX_TAB_TIMING_SAMPLE_DIR and its CHARACTERNAME, so no path or name of a sample is written here; a row naming one is SKIPPED without the variable.",
   "rows": [
     {
       "id": "tab-timing-default-character",
@@ -26,7 +26,9 @@
         },
         {
           "op": "timeTab",
-          "target": "Gear"
+          "target": "Gear",
+          "quietMs": 15000,
+          "settleMs": 3600000
         },
         {
           "op": "timeTab",
@@ -146,7 +148,9 @@
         },
         {
           "op": "timeTab",
-          "target": "Gear"
+          "target": "Gear",
+          "quietMs": 15000,
+          "settleMs": 3600000
         },
         {
           "op": "timeTab",
@@ -266,7 +270,9 @@
         },
         {
           "op": "timeTab",
-          "target": "Gear"
+          "target": "Gear",
+          "quietMs": 15000,
+          "settleMs": 3600000
         },
         {
           "op": "timeTab",
@@ -386,7 +392,9 @@
         },
         {
           "op": "timeTab",
-          "target": "Gear"
+          "target": "Gear",
+          "quietMs": 15000,
+          "settleMs": 3600000
         },
         {
           "op": "timeTab",
@@ -506,7 +514,9 @@
         },
         {
           "op": "timeTab",
-          "target": "Gear"
+          "target": "Gear",
+          "quietMs": 15000,
+          "settleMs": 3600000
         },
         {
           "op": "timeTab",
@@ -626,7 +636,9 @@
         },
         {
           "op": "timeTab",
-          "target": "Gear"
+          "target": "Gear",
+          "quietMs": 15000,
+          "settleMs": 3600000
         },
         {
           "op": "timeTab",

@@ -62,7 +62,7 @@ import {
 } from './lib/probe.mjs';
 import { applyResult, buildResumeState, buildSkeleton, hasNotRun, summaryLine } from './lib/resultsSkeleton.mjs';
 import { selectRows } from './lib/rowSelection.mjs';
-import { expandSamples, formatTiming, SAMPLE_DIR_VAR, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
+import { expandSamples, formatTiming, SAMPLE_DIR_VAR, quietBetween, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // A stray folder is removed only when everything in it is newer than this (lib/folderPickGuard.mjs).
@@ -696,9 +696,10 @@ function timeTab(step) {
     const { snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 500 });
     const state = tabSettled(snapshot, { tab, clickId: ack.id });
     if (state.settled) {
-      sleepMs(TAB_QUIET_MS);
+      // `quietMs` (a step's own quiet window) holds until a screen's own follow-up commands are done too.
+      sleepMs(step.quietMs ?? TAB_QUIET_MS);
       const later = latestSnapshot({ requireFresh: false, timeoutMs: 500 }).snapshot;
-      if (tabSettled(later, { tab, clickId: ack.id }).settled) {
+      if (tabSettled(later, { tab, clickId: ack.id }).settled && quietBetween(snapshot, later)) {
         const split = splitTabTiming(later, later.lastCommand.at);
         const label = step.label ?? tab;
         rowTimings.push({ tab: label, ...split });

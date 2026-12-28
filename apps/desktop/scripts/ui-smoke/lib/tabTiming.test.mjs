@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expandSamples, formatTiming, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
+import { expandSamples, formatTiming, quietBetween, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
 import { ipcCommandOf, recordingFetch } from '../../../src/testSupport/uiProbe.ts';
 
 const CLICK = 1000;
@@ -48,6 +48,21 @@ assert.deepEqual(tabSettled(settledSnapshot, { tab: 'Spells', clickId: 'c1' }), 
 assert.equal(tabSettled({ ...settledSnapshot, lastCommand: { id: 'c1', ok: false, at: CLICK } }, { tab: 'Spells', clickId: 'c1' }).settled, false, 'a click that failed is never settled');
 assert.equal(tabSettled({ ...settledSnapshot, selectedTabs: undefined }, { tab: 'Spells', clickId: 'c1' }).settled, false, 'a snapshot without selectedTabs fails rather than passes');
 assert.equal(tabSettled(null, { tab: 'Spells', clickId: 'c1' }).settled, false, 'no snapshot: not settled');
+
+// --- the quiet window: no command started between two settled snapshots --------------------------
+// A screen may start commands of its own after it first looks settled (the Gear tab's one-time move of
+// loose items: a gear write and a re-read per item); the switch has not settled while that goes on.
+assert.equal(quietBetween(settledSnapshot, settledSnapshot), true, 'the same commands at both ends: quiet');
+{
+  const later = { ...settledSnapshot, commands: [...settledSnapshot.commands, { cmd: 'move_equipment_copy', start: 2500, end: 2600 }] };
+  assert.equal(quietBetween(settledSnapshot, later), false, 'a command that started and ended inside the window: not quiet');
+}
+{
+  // The probe keeps the last 300 records, so the list length alone cannot show a new command.
+  const later = { ...settledSnapshot, commands: [...settledSnapshot.commands.slice(1), { cmd: 'load_saved_character', start: 2700, end: 2800 }] };
+  assert.equal(quietBetween(settledSnapshot, later), false, 'a new command while the oldest record dropped out: not quiet');
+}
+assert.equal(quietBetween(null, settledSnapshot), false, 'no first snapshot: not quiet');
 
 // --- the split: total, command time, remainder -------------------------------------------------
 {

@@ -52,6 +52,14 @@ function verifiesTabTimingRows(rows: SpecRow[]) {
       if (step.op === 'click' && step.target === 'Close report') {
         assert(typeof step.waitMs === 'number' && step.waitMs >= SLOW_STEP_WAIT_MS, `tab-timing row '${row.id}': the import's 'Close report' click needs waitMs >= ${SLOW_STEP_WAIT_MS}`);
       }
+      // The first Gear visit puts loose carried items away, one gear write and one re-read per item, with no
+      // click (gearOneTimeMove.tsx); on an imported character with many loose items that runs past 600 s.
+      // The Gear switch holds a quiet window, so that work is timed as Gear's and not as the next tab's.
+      if (step.op === 'timeTab' && step.target === 'Gear') {
+        const gear = step as { quietMs?: unknown; settleMs?: unknown };
+        assert(typeof gear.quietMs === 'number' && gear.quietMs >= GEAR_QUIET_MS, `tab-timing row '${row.id}': the Gear switch needs quietMs >= ${GEAR_QUIET_MS}`);
+        assert(typeof gear.settleMs === 'number' && gear.settleMs >= GEAR_SETTLE_WAIT_MS, `tab-timing row '${row.id}': the Gear switch needs settleMs >= ${GEAR_SETTLE_WAIT_MS}`);
+      }
       if (step.op === 'timeTab' && step.label === 'open (Load)') {
         assert(typeof step.settleMs === 'number' && step.settleMs >= SLOW_STEP_WAIT_MS, `tab-timing row '${row.id}': the open needs settleMs >= ${SLOW_STEP_WAIT_MS}`);
       }
@@ -60,6 +68,9 @@ function verifiesTabTimingRows(rows: SpecRow[]) {
 }
 
 const SLOW_STEP_WAIT_MS = 600000;
+// The Gear switch: a 15 s quiet window (no command started) and an hour to settle (the one-time move).
+const GEAR_QUIET_MS = 15000;
+const GEAR_SETTLE_WAIT_MS = 3600000;
 
 function verifiesIdsAreUnique(rows: SpecRow[]) {
   const seen = new Set<string>();

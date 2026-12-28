@@ -32,6 +32,16 @@ export function tabSettled(snapshot, { tab, clickId }) {
 }
 
 /**
+ * Quiet: no backend command started between two snapshots taken a quiet window apart (the latest start is
+ * the same in both). The probe keeps only its last records, so the list length cannot show this.
+ */
+export function quietBetween(first, later) {
+  if (!first || !later) return false;
+  const latestStart = (snapshot) => Math.max(-Infinity, ...(snapshot.commands ?? []).map((c) => c.start));
+  return latestStart(first) === latestStart(later);
+}
+
+/**
  * Splits the switch that began at `clickAt`. Settled at the later of the last DOM mutation and the last
  * end of a command that ran after the click. `commandMs` is the union of those commands' intervals from
  * the click on (two at once count once); `screenMs` is the rest. Each command is listed with its whole
