@@ -215,6 +215,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   cards (D-32); CODEX-476 `Done` on E1.1's receipt; CODEX-480, 481, 482 keep `needs-todd` and CODEX-473 gets no card
   (D-31). CODEX-496 and CODEX-497 added to the board.
 
+- 2026-12-28 E3.1 (CODEX-451) run 3, checker attempt 1: verdict partial. The code is landed and meets the criterion: 1009aef3f7c, bfa15dcaf38 and 91c7da58195 plus the receipt commits ed8122f6694, 181c081245b and cd0f68ceb96 are all ancestors of origin/tranche-51. The receipt is not true: its "Commit SHA" line still names c6316f5f8b5, 0ac9242e699 and 713efc6dc54 as "not landed", and none of the three is on tranche-51 (`git merge-base --is-ancestor <sha> origin/tranche-51` fails). It still calls buildCharacterHubListSurface.ts "outside Owns" after D-27. The fix is a receipt-only commit. YouTrack is set back to `In Progress` with the defect commented. Receipt: `artifacts/epic_3/E3.1_cycle_receipt.md`. Found cards: none. The worktree, branch and build folder are already gone.
+
 ## TODO
 
 Every card of the plan, 32 of 32
