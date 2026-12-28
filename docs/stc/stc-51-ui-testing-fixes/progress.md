@@ -118,16 +118,22 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   screen's 71.5 lb; the `encumbrance.rs` change is inside `mod tests`. Nits, none blocking: the red run states no exit
   code; the desktop picked tests did not finish (three broker drops, retro `test-broker-connection-closed`), left to
   the PR check with the reason in the receipt. Card `Done`; worktree, branches and build folder already removed.
+- 2026-12-27 E0.4 (CODEX-443) attempt 2: checker verdict complete. Commits 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d,
+  a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 on `tranche-51`; receipt `artifacts/epic_0/E0.4_cycle_receipt.md`
+  (measure `artifacts/E0/tab-switch-receipt.md`). Found cards: CODEX-473, CODEX-474 (attempt 1; both Open; CODEX-474's
+  cause is the Gear one-time move, for the lead to close as explained or move to E7). 108 of 108 switches; both sample
+  sums and the four committed-row sums re-derived and equal (awk over the tables). Nit, not blocking: the committed rows were
+  not re-run under the new quiet window (the receipt says so). Card `Done`; worktree, branches and build folder already removed.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), E3.3 (done), E4.1, E5.1 (done), E6.1, E6.3 (done).
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (done), E3.3 (done), E4.1, E5.1 (done), E6.1, E6.3 (done).
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -140,7 +146,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E0.1 | CODEX-440 | opus | `Done` | complete (attempt 1) | 126a75ac129, 987d0062efc |
 | E0.2 | CODEX-441 | opus | `Done` | complete (attempt 1) | 93903e2f5be, bb929c35d47, b7ec46d4144 |
 | E0.3 | CODEX-442 | opus | `Done` | complete (attempt 1) | e0998033573, bdb3c017d0a, aec98a946f7 |
-| E0.4 | CODEX-443 | opus | `In Progress` | partial (attempt 1) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618 |
+| E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
 | E1.1 | CODEX-444 | opus | `Open` | not started | — |
 | E1.2 | CODEX-445 | opus | `Open` | not started | — |
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
