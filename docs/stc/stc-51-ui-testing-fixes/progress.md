@@ -80,6 +80,12 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   nits: the red and green runs give no exit codes, only the `test result` lines. Candidate for the lead:
   `body_slots.rs` `worn_slot` still holds an estoc with the pick in both hands; not in the criterion, and no card is
   filed. Card `Done`.
+- 2026-12-27 E4.1 (CODEX-454) attempt 3: checker verdict partial. The agent reported blocked-escalated; no new commit.
+  Commits 0e3fde66383, 8f968345be0 on `tranche-51`; receipt `artifacts/epic_4/E4.1_cycle_receipt.md`. Found cards: none.
+  Not operator-only, so no tag `needs-todd`. `epic-breakdown.md` E8.1 already carries the repair of
+  `sheet-languages-stored-aldric` (its Notes) and the cross-place edit row (its criterion). Only the two-sample rows
+  are missing from E8.1's text. The lead adds them to CODEX-469, or rules under §6 that the card may run a scratch
+  spec outside the repo (`run.mjs --spec <file>`, run.mjs:9-11). Card stays `In Progress`; E4.1 waits for that decision.
 
 ## TODO
 
@@ -113,7 +119,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | E3.1 | CODEX-451 | opus | `Open` | not started | — |
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
-| E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 2) | 0e3fde66383, 8f968345be0 |
+| E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
 | E5.1 | CODEX-455 | sonnet | `In Progress` | partial (attempt 1) | f7162d4fb51, 6360e5c64bd, 76668b65a6a |
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
