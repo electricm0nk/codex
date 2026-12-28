@@ -223,6 +223,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 
 - 2026-12-28 E9.5 (CODEX-475) run 3, checker attempt 1: verdict partial. Only the receipt and the retro events landed: 26779696120 is an ancestor of origin/tranche-51. The red test 74e05034b96 is on `stc51/e9-5` only (`git log origin/tranche-51..stc51/e9-5 --oneline` prints it). No fix landed, so the criterion is not met. The cause is proven on the data and lies outside Owns: the class line's `ABILITY:Class|AUTOMATIC|<Class>` is unresolved for 9 ACG classes, 9 of 3062 entries (`python3 -c "import json,re;d=json.load(open('data/sheet_rules/_defects/unresolved-references.json'));print(sum(1 for x in d if re.match(r'^[a-z_]+:class:[a-z_]+: Class\|',x)))"`). No converted record cites `acg_abilities_globalvar.lst` :11, :13, :496 or :670 (`git grep -l`). Remaining: the converter fix, the card's option A (converter `sheet_rule/`, regenerated `data/sheet_rules`, the 9 fallback rows in `feat_pillar_and_pool_aggregation.rs`, ordered after E9.3); the lead sets the order. Receipt defects: the test panics before it prints skald's answer (the card says print both); the Commit SHA field names no SHA; the red run has no exit code. YouTrack stays `Open`, defects commented. Receipt: `artifacts/epic_9/E9.5_cycle_receipt.md`. Found cards: none. Worktree `stc51-e9-5` and branch kept, because they hold the unmerged red test.
 
+- 2026-12-28 E9.7 (CODEX-487) run 3, checker attempt 1: verdict blocked-escalated. Commit 4ff5ed68e0f (one green test `an_item_level_zero_spell_that_states_no_dc_reads_ten`, the receipt, the retro event; no production change) is an ancestor of origin/tranche-51 and touches only Owns plus the retro event. The card's premise is false: Touch of the Sea is 1st level on 20 of 20 class-list rows (`awk -F'\t' '$2=="Touch of the Sea"{print $3}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/class-spell-lists.tsv | sort | uniq -c` prints `20 1`, re-run by the checker), so Codex's 11 is 10 + 1 + 0; PCGen's export books the item spell at level 0 (checked read-only in the second sample's export). A true level-0 item spell already reads 10, so the stated red does not exist. Making the gate row read 10 would move a 1st-level item DC, which the criterion forbids. Ruling asked on the card (tag `needs-todd`, State `Open`): Q-11 below. Nits: the Commit SHA field names no SHA; the engine-level figure `Some(1)` came from an uncommitted probe. Receipt: `artifacts/epic_9/E9.7_cycle_receipt.md`. Found cards: none. Worktree, branch and build folder already removed; no remote branch.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -289,7 +291,7 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: not started | — |
 | E9.5 | CODEX-475 | opus | `Open` | TODO: attempt 1 partial, converter gap; waits for the lead's order (option A, after E9.3) | 26779696120 |
 | E9.6 | CODEX-488 | opus | `Open` | TODO: not started | — |
-| E9.7 | CODEX-487 | opus | `Open` | TODO: not started | — |
+| E9.7 | CODEX-487 | opus | `Open` | TODO: attempt 1 blocked-escalated, the row is a 1st-level spell; waits for Q-11 | 4ff5ed68e0f |
 | E9.8 | CODEX-477 (also CODEX-478, CODEX-479) | opus | `Open` | TODO: not started | — |
 | E9.9 | CODEX-483 | opus | `Open` | TODO: not started | — |
 | E9.10 | CODEX-494 (also CODEX-484, CODEX-493) | opus | `Open` | TODO: not started | — |
@@ -328,6 +330,13 @@ so its +1 Diplomacy (criterion (2)) cannot be reached from the card's files. (a)
 knowledge_local, sense_motive, +1), the length pin at `trait_effects.rs:2353` 5 -> 6, the picker's count prose (the card
 agent's pick); (b) close E1.2 on the rest and move the +1 to a new engine card; (c) a general engine fold of converted
 trait records into skill totals (a larger engine card). The question is on the card, tag `needs-todd`.
+
+Open 2026-12-28: **Q-11, E9.7 (CODEX-487), rule.** The gate row `spell.magicitem.0.touchofthesea.dc` (PCGen 10 / Codex 11) is a
+1st-level spell an item grants with no stated DC; PCGen reads every such item spell at level 0. (a) by the book: Codex keeps
+11, the row is ruled a PCGen difference and held in the gate's open-work list (the card agent's pick); (b) follow PCGen:
+every item spell with no stated DC reads level 0 (Feather Fall 11 -> 10, Detect Thoughts 13 -> 10, Fly 14 -> 10, Freedom of
+Movement 16 -> 10; the pinned test changes); (c) close with no change, the difference stays open. E7.6 waits on this card.
+The question is on the card, tag `needs-todd`.
 
 Q-8 (the version to `0.51.0`, D-9) is closed: E8.2 owns the version surfaces in `card-plan.json`.
 
