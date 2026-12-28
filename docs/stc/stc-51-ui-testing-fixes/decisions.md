@@ -272,3 +272,28 @@ says it only for this file; this entry says it for all three:
 
 Lead's ruling. The first `Workflow` run dispatches the cards of epics E0 to E7 and the found cards they file. E8
 (closure) starts in a later run, after the lead has read run 1 and dispatched the found cards of E0.3.
+
+## D-22. The exotic wield chain, and CR-1 in the engine (card E2.2, 2026-12-27)
+
+Card E2.2 (CODEX-449), written to D-5 and D-16 (Q-4 "All four weapons", Q-5 "Yes, by the book").
+
+- **The rule.** A weapon whose own sheet-rule record carries a bonus to `weapon wieldcategory` gated on a rules
+  variable at 1 or more (the book's `<weapon>ExoticUse` flag, which the book sets from Exotic Weapon Proficiency in
+  that weapon in an internal line the corpus does not hold) is held that many steps lighter when the character's
+  Exotic Weapon Proficiency names the weapon or the weapon its proficiency names. The engine reads the chain, never a
+  weapon's name (`damage_total::held_wield_category`). It moves the estoc, the bastard sword, the katana and the dwarven
+  waraxe, and the named and magic weapons built on them: 15 corpus records
+  (`grep -rl 'PREVARGTEQ:[A-Za-z]*ExoticUse' data/corpus/*/equipment | wc -l`), 20 sheet-rule chains (the walk of
+  `data/sheet_rules/*/equipment` for a `weapon wieldcategory` target gated on a `Var`, in the card's receipt).
+- **What follows the held category.** Strength on damage (x1 one-handed, x1.5 two-handed), Power Attack's damage,
+  the one-handed damage rules (Slashing Grace), and the light or one-handed piercing test of Swashbuckler Finesse,
+  Swashbuckler Weapon Training and the rules like them.
+- **Finesse (Q-5).** A weapon whose exotic wield chain the character does not meet takes no Weapon Finesse and is not
+  a one-handed piercing weapon for the swashbuckler rules; with the pick it takes both, as its record allows.
+- **CR-1, the damage half.** Slashing Grace picked on the Estoc puts Dexterity in place of Strength on the estoc's
+  damage only when the estoc is held one-handed, that is with Exotic Weapon Proficiency (Estoc). No new damage rule:
+  the Slashing Grace entry already matches its pick by name and refuses a two-handed weapon. The pick-list half of
+  CR-1 is card E2.3's.
+- **Not read.** A wield chain gated on something other than a rules variable (the dorn-dergar's feat, a sword's
+  Strength 18) and the variable's other sources (the tengu's swordtrained trait sets the bastard-sword and katana
+  flags) are not read; such a weapon keeps its record's category.

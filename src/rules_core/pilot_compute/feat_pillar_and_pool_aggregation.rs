@@ -3477,8 +3477,10 @@ pub(crate) fn finesse_attack_ability_modifier(
     let tagged = || {
         crate::rules_core::equipment_types::equipment_types().as_ref().ok().and_then(|types| types.get(weapon.key)).is_some_and(|tags| tags.iter().any(|tag| tag == "Finesseable"))
     };
+    // An estoc takes finesse only with Exotic Weapon Proficiency in it (its record's words), as its wield chain says.
     let finesse = crate::rules_core::feat_effects::holds_weapon_finesse(&effective_character_feats(input))
-        && (weapon_tables::weapon_is_finesseable(weapon) || tagged());
+        && (weapon_tables::weapon_is_finesseable(weapon) || tagged())
+        && !crate::rules_core::damage_total::exotic_wield_withheld_in_hand(input, weapon.key, Some(weapon.key));
     if finesse {
         ability_modifiers.strength.max(ability_modifiers.dexterity)
     } else {

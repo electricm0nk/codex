@@ -2420,6 +2420,18 @@ fn print_pf_blocks_feats_print_text_when_the_rule_label_differs() {
             assert!(row.notes.iter().any(|note| note == words), "{name}: holds its rule's words `{words}`: {:?}", row.notes);
         }
     }
+    // On the printed page itself, each feat's text follows its name (a reader's own look: PRINT_PF_BLOCKS_OUT).
+    let pdf = render(&root, &request(false, false, false));
+    let printed = pdf_text(&pdf);
+    for (name, slug) in [("Combat Expertise", "combat_expertise"), ("Slashing Grace", "slashing_grace")] {
+        let line = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.id.ends_with(&format!(":feat:{slug}"))).expect("the rule's line");
+        let first = line.prose.split('\n').find(|words| !words.trim().is_empty()).expect("a line of text").split_whitespace().collect::<Vec<_>>().join(" ");
+        assert!(printed.contains(&first), "{name}: the printed page holds `{first}`");
+    }
+    if let Ok(out) = std::env::var("PRINT_PF_BLOCKS_OUT") {
+        std::fs::create_dir_all(&out).expect("the output dir is creatable");
+        std::fs::write(Path::new(&out).join("feats-label-differs.pdf"), &pdf).expect("the PDF writes");
+    }
 }
 
 /// E3.1 (`decisions.md §23.4`, section 2): the Class Features block prints in its own look: per held

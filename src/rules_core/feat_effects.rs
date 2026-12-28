@@ -1099,6 +1099,17 @@ pub fn weapon_proficiency_grants_from_feats(
     }
 }
 
+/// The weapons the character's Exotic Weapon Proficiency names, verbatim from each `weapon:<name>`
+/// selection. Empty without the feat or with no recorded target. A weapon whose record makes it
+/// lighter with the feat in it (`damage_total::held_wield_category`) reads this.
+pub fn exotic_weapon_proficiency_targets(selected_feats: &[String], selected_choices: &[SelectedChoice]) -> Vec<String> {
+    if !feat_identity::holds(selected_feats, EXOTIC_WEAPON_PROFICIENCY_FEAT_KEY) {
+        return Vec::new();
+    }
+    let targets = chosen_targets(selected_choices, EXOTIC_WEAPON_PROFICIENCY_TARGET_CHOICE_SET, WEAPON_SELECTION_PREFIX);
+    dedup_targets(targets).into_iter().map(str::to_owned).collect()
+}
+
 /// Weapon Finesse's catalog key. It takes no target: unlike the five
 /// `%LIST` weapon feats, its corpus token names the `Finesseable` weapon
 /// TYPE directly (`BONUS:COMBAT|TOHIT.Finesseable|
