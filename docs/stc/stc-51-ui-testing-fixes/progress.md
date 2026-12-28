@@ -42,6 +42,14 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   equal (143, 125, 139, 179). Remaining: (1) the Racial traits Manage dialog still shows the bare book code
   (`manageItems.ts:58`, `alternateTraitItems` uses `row.alternate.book`, the code from `race_catalog.rs` `book_code`).
   (2) The receipt gives no exit codes. Card back to `In Progress`.
+- 2026-12-27 E0.4 (CODEX-443) attempt 1: checker verdict partial. Commits 9063081b424, 7f4f1fc3331, 3b29895bef9,
+  402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618 on `tranche-51`; receipt `artifacts/epic_0/E0.4_cycle_receipt.md`
+  (measure `artifacts/E0/tab-switch-receipt.md`). Found cards: CODEX-473 (test guest drops lease connections, exit
+  255), CODEX-474 (a gear write no click sent repeats on an imported sample); both re-filed by the checker to §2.6
+  (parent, link, board, `Found in E0.4:`). 93 of 108 switches measured; the four row sums re-derived and equal.
+  Remaining: (1) the first sample's 15 switches, Spells to Weapons, blocked by CODEX-474. (2) The receipt's picker
+  output is E0.1's diff, not E0.4's. (3) The red runs give no exit codes and did not go through the door. The agent
+  force-pushed its card branch (retro incident). Card stays `In Progress`.
 
 ## TODO
 
@@ -55,7 +63,7 @@ E0.1 (CODEX-440), E3.3 (CODEX-453).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 
 ## Status matrix
 
@@ -64,7 +72,7 @@ CODEX-472 (Found in E0.1).
 | E0.1 | CODEX-440 | opus | `Done` | complete (attempt 1) | 126a75ac129, 987d0062efc |
 | E0.2 | CODEX-441 | opus | `Open` | not started | — |
 | E0.3 | CODEX-442 | opus | `Open` | not started | — |
-| E0.4 | CODEX-443 | opus | `Open` | not started | — |
+| E0.4 | CODEX-443 | opus | `In Progress` | partial (attempt 1) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618 |
 | E1.1 | CODEX-444 | opus | `Open` | not started | — |
 | E1.2 | CODEX-445 | opus | `Open` | not started | — |
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
