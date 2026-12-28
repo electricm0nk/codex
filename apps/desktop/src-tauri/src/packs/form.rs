@@ -369,9 +369,43 @@ fn entries<'a>(map: Option<&'a Value>, key: &str) -> impl Iterator<Item = (usize
     map.and_then(|m| m.get(key)).and_then(Value::as_array).into_iter().flatten().enumerate()
 }
 
+/// The marks of a `marks` entry, `count` of its spots, as one locked, printing annotation over
+/// them, drawn in page space (its box is its rectangle): page content, so no field changes.
+fn draw_marks(doc: &mut Document, page: ObjectId, at: &str, spots: &codex_pack::MarkSpots, shape: &str, count: usize) -> Result<(), String> {
+    let r = spots.size / 2.0;
+    let (first, last) = (spots.centres[0], spots.centres[spots.centres.len() - 1]);
+    let bbox: Vec<Object> = vec![(first.0 - r).into(), (first.1 - r).into(), (last.0 + r).into(), (last.1 + r).into()];
+    let op = |name: &str, n: &[f32]| Operation::new(name, n.iter().map(|v| Object::Real(*v)).collect());
+    // A cross's stroke is a sixth of its size; a dot is four Bézier quarters (k = 0.5523).
+    let mut ops = vec![op("g", &[0.0]), op("G", &[0.0]), op("w", &[spots.size / 6.0])];
+    let k = 0.5523 * r;
+    for &(x, y) in spots.centres.iter().take(count) {
+        match shape {
+            "box" => ops.extend([op("re", &[x - r, y - r, spots.size, spots.size]), op("f", &[])]),
+            "cross" => ops.extend([op("m", &[x - r, y - r]), op("l", &[x + r, y + r]), op("m", &[x - r, y + r]), op("l", &[x + r, y - r]), op("S", &[])]),
+            _ => ops.extend([
+                op("m", &[x + r, y]),
+                op("c", &[x + r, y + k, x + k, y + r, x, y + r]),
+                op("c", &[x - k, y + r, x - r, y + k, x - r, y]),
+                op("c", &[x - r, y - k, x - k, y - r, x, y - r]),
+                op("c", &[x + k, y - r, x + r, y - k, x + r, y]),
+                op("f", &[]),
+            ]),
+        }
+    }
+    let content = Content { operations: ops }.encode().map_err(|e| e.to_string())?;
+    let ap = doc.add_object(Stream::new(dictionary! { "Type" => "XObject", "Subtype" => "Form", "BBox" => bbox.clone() }, content));
+    let annotation = doc.add_object(dictionary! {
+        "Type" => "Annot", "Subtype" => "Stamp", "F" => FOOT_FLAGS, "Rect" => bbox, "P" => page,
+        "NM" => lopdf::text_string(at), "AP" => dictionary! { "N" => ap },
+    });
+    annotate(doc, page, annotation)
+}
+
 /// The sheet form filled from the field map (`form/fields.json`, or none) and saved: each `fields`
 /// entry's value and appearance is its engine value; a `widgets` entry draws one widget only and
-/// leaves the field's value alone; a `groups` entry marks its check boxes up to its number. Every
+/// leaves the field's value alone; a `groups` entry marks its check boxes up to its number; a
+/// `marks` entry draws that many marks of its own at its page position, changing no field. Every
 /// page carries the foot line, and the copy sets `NeedAppearances` false so a viewer draws the
 /// appearances written here rather than rebuilding them from the field values.
 pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String, foot_line: &str) -> Result<FilledForm, String> {
@@ -467,13 +501,42 @@ pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String,
             cut.push((first, value, warning));
         }
     }
+    let pages: Vec<ObjectId> = doc.get_pages().into_values().collect();
+    for (i, entry) in entries(map, "marks") {
+        let at = format!("marks/{i}");
+        let spots = codex_pack::mark_spots(entry).ok_or_else(|| format!("form/fields.json::{at}: the entry has no page, place or max."))?;
+        let page = *usize::try_from(spots.page).ok().and_then(|p| pages.get(p.checked_sub(1)?)).ok_or_else(|| format!("form/fields.json::{at}: the sheet form has no page {}.", spots.page))?;
+        let fill = entry.get("fill").unwrap_or(&Value::Null);
+        // A track fills to its current, as a group does.
+        let target = match fill.pointer("/track/name").and_then(Value::as_str) {
+            Some(track) => serde_json::json!({ "row": format!("{track}.current") }),
+            None => fill.clone(),
+        };
+        let value = values(&target);
+        let most = spots.centres.len();
+        // The rule of a group: a number the spot cannot show draws what it can and is never dropped.
+        let (count, shown) = match value.trim().parse::<i64>() {
+            Ok(n) if n < 0 => (0, false),
+            Ok(n) if n as u64 > most as u64 => (most, false),
+            Ok(n) => (n as usize, true),
+            Err(_) => (0, false),
+        };
+        if count > 0 {
+            draw_marks(&mut doc, page, &at, &spots, entry.get("shape").and_then(Value::as_str).unwrap_or("dot"), count)?;
+        }
+        if !shown {
+            let label = format!("{at} (page {})", spots.page);
+            let which = if count == 0 { "no mark is drawn" } else { "every mark is drawn" };
+            let warning = format!("form/fields.json::{label}: the number {value} is not one its {most} marks can show; {which} and the whole value prints on page");
+            cut.push((label, value, warning));
+        }
+    }
     let root = doc.trailer.get(b"Root").and_then(Object::as_reference).map_err(|e| e.to_string())?;
     match doc.get_dictionary(root).map_err(|e| e.to_string())?.get(b"AcroForm").ok().cloned() {
         Some(Object::Reference(acro)) => doc.get_dictionary_mut(acro).map_err(|e| e.to_string())?.set("NeedAppearances", false),
         Some(Object::Dictionary(_)) => doc.get_dictionary_mut(root).and_then(|c| c.get_mut(b"AcroForm")).and_then(Object::as_dict_mut).map_err(|e| e.to_string())?.set("NeedAppearances", false),
         _ => {}
     }
-    let pages: Vec<ObjectId> = doc.get_pages().into_values().collect();
     for page in pages {
         foot(&mut doc, font, page, foot_line)?;
     }

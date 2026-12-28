@@ -1,4 +1,4 @@
-# Sheet layout (rules 1.1)
+# Sheet layout (rules 1.2)
 
 A pack may say how its printed sheet looks, in one member of the pack file: `layout/sheet.json`. The layout lists
 **pages**; each page lists **pieces**, each with a place on a **12-column grid**. The app turns the layout into the
@@ -72,7 +72,7 @@ Added in rules 1.1. A pack may hold **one** PDF form, its printed sheet, at the 
 and a **field map** at `form/fields.json`. A PDF at any other path is refused as a second form (`ReadError::ExtraForm`,
 [safety.md](safety.md)), so a pack never holds two. The map's schema is `schema/form.schema.json`.
 
-The map holds at least one of three shapes: `fields`, `widgets` and `groups`.
+The map holds at least one of four shapes: `fields`, `widgets`, `groups` and (rules 1.2) `marks`.
 
 **`fields`** names form fields, each by its full name in the form, and says what fills each (every widget of the
 field) with **exactly one** of:
@@ -104,6 +104,16 @@ the number is 1 or more. A box names a check box `field` and, optionally, one `w
 widget's state only; without it, the whole field and every widget. A printed box made of two widgets with two names
 is two check box fields: the map names the one it sets, and the other keeps the form's own state.
 
+**`marks`** (added in rules 1.2) is a list of spots where the app draws marks of its own on a page of the form:
+marks that are page content, not form fields, so a form needs no box for them and no field changes. Each entry has
+`page` (from 1), `x` and `y` (the first mark's centre, in points from the page's lower left corner), `shape` (`dot`, a
+filled circle; `box`, a filled square; `cross`), `size` (a mark's width and height in points, 8 when not given),
+`max` (the most marks the spot holds, 1 to 1,000) and `fill` (a `row` or a `track`, never `kinds`). The app draws as
+many marks as the number, the row's value or the track's current, the first at `x`, `y` and each next one 1.5 sizes
+to its right. A number below 0, past `max` or not whole draws no mark (or `max` marks, past it), and the whole value
+prints on the added page with a warning, as for a group. The checker places all `max` marks, so every one the print
+can draw lies on the page.
+
 **The checker refuses**, each at `form/fields.json::<path>` (`widgets/0`, `groups/1/boxes/2`) with a fix:
 
 | Refusal | When |
@@ -113,7 +123,8 @@ is two check box fields: the map names the one it sets, and the other keeps the 
 | `LinkError::FormFieldKind` | a `widgets` entry on a field that is not text; a box that is not a check box, or a check box widget with no single on state in its appearance |
 | `LinkError::FormWidgetTwice` | one widget filled by two entries: a `fields` entry and a `widgets` entry on one field, two `widgets` entries on one widget, one box in two groups or twice in one, a whole-field box and a box naming one of its widgets |
 | `LinkError::FormNoSuchTarget` | a fill naming a row, track or kind the pack does not have |
-| `LinkError::FormMap` | a break of the schema: a group filled from `kinds`, a group with no box, a `widgets` entry with no `widget`, a map with none of the three shapes |
+| `LinkError::FormMarkPlace` | a `marks` entry on a page the form does not have (`marks/0/page`), or one whose marks, all `max` of them, do not lie inside its page (`marks/0`) |
+| `LinkError::FormMap` | a break of the schema: a group filled from `kinds`, a group with no box, a `widgets` entry with no `widget`, a mark with no `max` or a shape other than `dot`, `box` and `cross`, a map with none of the four shapes |
 
 A `fields` entry naming a check box passes the checker, as it always has; the print stops on it (below).
 
@@ -145,6 +156,9 @@ Invented, and checked by the test:
     { "boxes": [ { "field": "Tick 1" }, { "field": "Tick 2" }, { "field": "Pair", "widget": 0 } ],
       "fill": { "track": { "kind": "track", "name": "Oil" } } },
     { "boxes": [ { "field": "Tick 3" } ], "fill": { "row": "Oil.max" } }
+  ],
+  "marks": [
+    { "page": 1, "x": 340, "y": 630, "shape": "dot", "max": 12, "fill": { "row": "Stamina" } }
   ]
 }
 ```

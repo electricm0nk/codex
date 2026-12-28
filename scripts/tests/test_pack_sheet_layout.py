@@ -5,7 +5,7 @@ the print grid's 12 columns (GRID_COLUMNS in the desktop print model); the doc's
 naming a piece the rules do not have is refused at that piece; a piece placed past the grid's last column is refused
 at its span; a layout cannot set the foot line (the app prints it from the manifest); the doc's sheet form section
 names the checker's form and field-map member paths and its example field map passes form.schema.json and uses
-the fields, widgets and groups shapes; the section names every form-map refusal of the checker; a field map entry
+the fields, widgets, groups and marks shapes; the section names every form-map refusal of the checker; a field map entry
 that maps a field to two things is refused at that field; and a group filled from kinds or with no box, a widgets
 entry with no index and an empty map break the schema.
 """
@@ -120,12 +120,13 @@ class PackSheetLayout(unittest.TestCase):
         self.assertTrue(form_map.get("groups"), "the example fills a check box group")
         self.assertTrue(any("widget" in b for g in form_map["groups"] for b in g["boxes"]),
                         "a group box names one widget")
+        self.assertTrue(form_map.get("marks"), "the example draws marks at a page position")
 
     def test_the_doc_sheet_form_section_names_every_form_map_refusal_of_the_checker(self):
         section = doc_section("The sheet form")
-        found = set(re.findall(r"^    (Form(?:Map|NoSuch\w+|FieldKind|WidgetTwice))\b", CHECKER.read_text(), re.M))
+        found = set(re.findall(r"^    (Form(?:Map|NoSuch\w+|FieldKind|WidgetTwice|MarkPlace))\b", CHECKER.read_text(), re.M))
         self.assertEqual(found, {"FormMap", "FormNoSuchField", "FormNoSuchTarget", "FormNoSuchWidget",
-                                 "FormFieldKind", "FormWidgetTwice"})
+                                 "FormFieldKind", "FormWidgetTwice", "FormMarkPlace"})
         for kind in found:
             self.assertIn(f"`LinkError::{kind}`", section, f"'The sheet form' does not name LinkError::{kind}")
 

@@ -2,7 +2,8 @@
 """Builds the example pack's sheet form, docs/packs/example/form/sheet.pdf.
 
 One A4 page of plain boxes and labels in the standard Helvetica font, with one text field in each box, one
-check box, and a row of nine check boxes whose fifth printed box holds two widgets (two fields, one over the other).
+check box, and a row of nine check boxes whose fifth printed box holds two widgets (two fields, one over the other), and the
+label of the spot where the field map's marks go (the app draws them; no field).
 The bytes are the same on every run, so a test can compare a fresh build with the stored file.
 No script, link or embedded file: a pack is data only. Run `python3 scripts/build_example_form.py` to rewrite it.
 
@@ -33,6 +34,8 @@ SINGLE = ("Grit Mark", "Grit marked", 330, 715)
 ROW = [(f"Oil {i + 1}", 340 + 22 * i, 655) for i in range(9)]
 UNDER = ("Oil 5 under", ROW[4][1], ROW[4][2])
 BOXES = [(SINGLE[0], SINGLE[2], SINGLE[3])] + ROW + [UNDER]
+# The spot of the field map's marks (rules 1.2): a label only; the app draws the marks, the form holds no field there.
+MARKS = ("Stamina marks", 344, 630)
 
 
 def build(pad_to: int = 0) -> bytes:
@@ -60,6 +63,7 @@ def build(pad_to: int = 0) -> bytes:
         ops.append(f"{x} {y} {BOX} {BOX} re S")
     ops.append(f"BT /F1 8 Tf {SINGLE[2]} {SINGLE[3] + BOX + 3} Td ({SINGLE[1]}) Tj ET")
     ops.append(f"BT /F1 8 Tf {ROW[0][1]} {ROW[0][2] + BOX + 3} Td (Oil boxes) Tj ET")
+    ops.append(f"BT /F1 8 Tf {MARKS[1] - 4} {MARKS[2] + 8} Td ({MARKS[0]}) Tj ET")
     stream = "\n".join(ops)
     add(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
     add(f"<< /Fields [{refs}] /DR << /Font << /Helv 3 0 R >> >> /DA (/Helv 0 Tf 0 g) >>")

@@ -1,4 +1,4 @@
-# Formulas (rules 1.1)
+# Formulas (rules 1.2)
 
 A formula is a string in a pack record that the `formula-sheet` engine reads to compute a number for the sheet.
 This page is the whole grammar. Every example on it is invented; the test

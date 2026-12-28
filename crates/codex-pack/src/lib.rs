@@ -611,6 +611,62 @@ pub fn form_fields(form: &[u8]) -> std::collections::BTreeMap<String, FormField>
     out
 }
 
+/// The size of a mark, in points, when a `marks` entry gives none.
+pub const MARK_SIZE: f32 = 8.0;
+
+/// Where a `marks` entry draws (docs/packs/sheet-layout.md, "marks"): its page, from 1, the size
+/// of a mark, and the centre of each of its `max` marks, the first at `x`, `y` and each next one
+/// 1.5 sizes to its right. The one definition, read by the checker and the print.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MarkSpots {
+    pub page: u64,
+    pub size: f32,
+    pub centres: Vec<(f32, f32)>,
+}
+
+/// A `marks` entry's spots; `None` for an entry the schema refuses (no page, place or max).
+pub fn mark_spots(entry: &serde_json::Value) -> Option<MarkSpots> {
+    let num = |key: &str| entry.get(key).and_then(|v| v.as_f64()).map(|v| v as f32);
+    let page = entry.get("page").and_then(|v| v.as_u64())?;
+    let max = entry.get("max").and_then(|v| v.as_u64()).filter(|&m| (1..=1000).contains(&m))?;
+    let (x, y) = (num("x")?, num("y")?);
+    let size = num("size").filter(|s| *s > 0.0).unwrap_or(MARK_SIZE);
+    let centres = (0..max).map(|i| (x + i as f32 * 1.5 * size, y)).collect();
+    Some(MarkSpots { page, size, centres })
+}
+
+/// The sheet form's pages in order, each as its box `[x0, y0, x1, y1]` (`/MediaBox`, from the page
+/// or the page tree above it; A4 when none says). A form a PDF reader cannot open has none.
+pub fn form_pages(form: &[u8]) -> Vec<[f32; 4]> {
+    let Ok(doc) = lopdf::Document::load_mem(form) else {
+        return vec![];
+    };
+    let num = |o: &lopdf::Object| match doc.dereference(o).ok()?.1 {
+        lopdf::Object::Integer(i) => Some(*i as f32),
+        lopdf::Object::Real(r) => Some(*r),
+        _ => None,
+    };
+    let media_box = |page: lopdf::ObjectId| {
+        let mut at = Some(page);
+        let mut seen = std::collections::BTreeSet::new();
+        while let Some(id) = at.filter(|id| seen.insert(*id)) {
+            let Ok(dict) = doc.get_dictionary(id) else { break };
+            let n: Vec<f32> = dict
+                .get(b"MediaBox")
+                .ok()
+                .and_then(|b| doc.dereference(b).ok()?.1.as_array().ok())
+                .map(|a| a.iter().filter_map(num).collect())
+                .unwrap_or_default();
+            if n.len() == 4 {
+                return [n[0].min(n[2]), n[1].min(n[3]), n[0].max(n[2]), n[1].max(n[3])];
+            }
+            at = dict.get(b"Parent").ok().and_then(|p| p.as_reference().ok());
+        }
+        [0.0, 0.0, 595.0, 842.0]
+    };
+    doc.get_pages().into_values().map(media_box).collect()
+}
+
 /// The full names (`parent.child`) of the sheet form's fields that hold a value: the
 /// names a field map may use, the keys of `form_fields`.
 pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
@@ -659,7 +715,7 @@ fn check_sha_list(
 /// The member holding the manifest.
 pub const MANIFEST: &str = "MANIFEST.json";
 /// The `major.minor` of the pack rules this checker follows (`docs/packs`, D-5).
-pub const RULES_VERSION: (u64, u64) = (1, 1);
+pub const RULES_VERSION: (u64, u64) = (1, 2);
 
 const MANIFEST_SCHEMA: &str = include_str!("../../../docs/packs/schema/manifest.schema.json");
 
@@ -2231,6 +2287,35 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                             &["groups", &g.to_string(), "fill"],
                             &mut errors,
                         );
+                    }
+                }
+                let pages = pack.members.get(FORM).map(|f| form_pages(f)).unwrap_or_default();
+                for (i, entry) in list("marks") {
+                    let at = format!("marks/{i}");
+                    if let Some(spots) = mark_spots(entry) {
+                        let place = |field: String, reason: String| LinkError::FormMarkPlace { field, reason };
+                        match usize::try_from(spots.page).ok().and_then(|p| pages.get(p.checked_sub(1)?)) {
+                            None => errors.push(place(
+                                format!("{at}/page"),
+                                format!("the sheet form has {} page(s), so no page {}", pages.len(), spots.page),
+                            )),
+                            Some(&[x0, y0, x1, y1]) => {
+                                let r = spots.size / 2.0;
+                                let (first, last) = (spots.centres[0], spots.centres[spots.centres.len() - 1]);
+                                if first.0 - r < x0 || last.0 + r > x1 || first.1 - r < y0 || first.1 + r > y1 {
+                                    errors.push(place(
+                                        at.clone(),
+                                        format!(
+                                            "the marks reach from {}, {} to {}, {}, off page {} ({x0} {y0} {x1} {y1})",
+                                            first.0 - r, first.1 - r, last.0 + r, last.1 + r, spots.page
+                                        ),
+                                    ));
+                                }
+                            }
+                        }
+                    }
+                    if let Some(fill) = entry.get("fill") {
+                        form_targets(&index, &rows, fill, &["marks", &i.to_string(), "fill"], &mut errors);
                     }
                 }
                 let mut all = Vec::new();
