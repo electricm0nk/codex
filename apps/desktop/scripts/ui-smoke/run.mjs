@@ -667,9 +667,10 @@ function restoreWindowSize() {
 // null when it is unset, and a row naming {SAMPLE_<n>} is then recorded 'manual' with a SKIPPED reason.
 const SAMPLES = samplesIn(process.env[SAMPLE_DIR_VAR]);
 
-// A timed tab: how long the screen may take to settle after the click, and how long it must stay settled
+// A timed tab: how long the screen may take to settle after the click (600 s: on a loaded host a sample's reload
+// ran past 180 s), and how long it must stay settled
 // (no new command, still no 'Loading') before the time is read, so a command a render starts late is counted.
-const TAB_SETTLE_WAIT_MS = 180000;
+const TAB_SETTLE_WAIT_MS = 600000;
 const TAB_QUIET_MS = 1000;
 // The current row's id and its timed tabs, attached to its results.json entry (`timings`).
 let currentRowId = '';
