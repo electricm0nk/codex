@@ -1,14 +1,14 @@
 //! The Pathfinder 1e layout file (operator ruling R2; SD-40 `decisions.md §4`): which blocks the
 //! sheet prints, in which order, and where on the 12-column page grid. Page 1 (`technical-design.md
 //! §4`, Letter first) is the operator's round-2 grid (`decisions.md §24.3.1`, E2.18): the portrait box,
-//! two rows tall with the Languages under it, beside the Character Name and Campaign fields (one
+//! two rows tall, beside the Character Name and Campaign fields (one
 //! row, no title above them), then the Armor Class boxes (no heading) and the Speed (Land, Fly, Swim, Climb, 2×2;
 //! SD-41 `decisions.md §34` (6)) beside it; then a left column of the square block (Hit Points, Initiative, Encumbrance,
 //! Conditions, E2.9), the Weapons, the Attack, the Saving Throws, the Resistances (E2.22) and the
 //! Conditional Bonuses box (E2.20; the two swapped by SD-41 `decisions.md §34` (2)), and a right column of one width
 //! holding the Abilities over the Skills (one column, name + total, E2.11). Then the sections
 //! (`decisions.md §24.3.7`, E2.23), each from a new page under its title: Abilities and Feats,
-//! Inventory (Defense, Gear, Money, E3.2), Spellbook, Bio (the details, then the Biography and campaign notes, then
+//! Inventory (Defense, Gear, Money, E3.2), Spellbook, Bio (the Languages, the details, then the Biography and campaign notes, then
 //! ruled lines, E3.4), Progression (the Show Progression drawer level by level, E3.7), Math (the breakdowns page 1 leaves out, then the derivation lines, E3.5), Notes (the Notes tab, E4.1); each prints when its box is ticked (`SECTIONS`, E4.1). The blocks
 //! themselves (`print/blocks/`) read what the Character Sheet reads; nothing here computes a
 //! number (NR-2).
@@ -22,9 +22,8 @@ use crate::print::Section;
 /// Primary (page 1): its blocks, in print order, each under its vocabulary id (`golden/block_vocabulary.json`).
 const SHEET: &[Placed] = &[
     // Row 1 and row 2 (`decisions.md §24.3.1`): the portrait's cell is two rows tall, so the name
-    // row and the AC row sit beside it; the Languages line is stacked in its cell under the box.
+    // row and the AC row sit beside it.
     Placed::at("portrait", blocks::portrait, 0, 3).spanning_rows(2),
-    Placed::under("languages", blocks::languages, 0, 3),
     Placed::at("nameCampaign", blocks::name_campaign, 3, 9),
     Placed::at("armorClass", blocks::armor_class, 3, 6),
     Placed::at("speed", blocks::speed, 9, 3),
@@ -61,7 +60,7 @@ const INVENTORY: &[Placed] = &[
 ];
 const SPELLBOOK: &[Placed] = &[Placed::full("spellbook", blocks::spellbook)];
 // SD-43 E2.4 (`decisions.md §8`): the Rest and Recovery block follows the details page.
-const BIO: &[Placed] = &[Placed::full("characterDetails", blocks::character_details), Placed::full("restAndRecovery", blocks::rest)];
+const BIO: &[Placed] = &[Placed::full("languages", blocks::languages), Placed::full("characterDetails", blocks::character_details), Placed::full("restAndRecovery", blocks::rest)];
 const PROGRESSION: &[Placed] = &[Placed::full("showProgression", progression)];
 const NOTES: &[Placed] = &[Placed::full("notes", blocks::notes)];
 

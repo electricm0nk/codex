@@ -318,3 +318,16 @@ page of their own").
 - **Vocabulary.** `otherWeapons` is a print-only id of `golden/block_vocabulary.json`.
 - **Unchanged.** The Show the math section's Weapons breakdown (`weapons_breakdown`) still lists every weapon row,
   carried ones marked, as before.
+
+## D-24. The languages print in the Bio section, not on page 1 (card E5.4, 2026-12-27)
+
+- **The move.** The `languages` block leaves page 1's list (`layout/pf1e.rs` `SHEET`) and opens the Bio section's
+  list, before the Details form: Bio, Languages, Details, Rest and Recovery. It keeps its block, look and words (the
+  known list as one comma list). This overrides the STC-40 page-1 placement (STC-40 `decisions.md` §24.3.3); that
+  closed file is not edited.
+- **Why before the Details.** The Details look fills the rest of its page with ruled lines, so a block placed after
+  it was pushed onto the Rest and Recovery page (found by the red run of
+  `print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines`). Before it, the ruled lines take what is left.
+- **Default print.** The Bio box is off by default, so a default print carries no languages (Q-1, D-16).
+- **Pins moved.** `PAGE_ONE_BLOCKS` 13 to 12; the golden headings of the six Pathfinder cases; the vocabulary text;
+  the proof case that prints seven languages now ticks the Bio box (`aldric-languages7-<paper>-bio.pdf`).

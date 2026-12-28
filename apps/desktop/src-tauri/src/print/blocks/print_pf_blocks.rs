@@ -22,17 +22,15 @@ const ELOWEN_ID: &str = "00000000-0000-0000-0000-000000000002";
 const TOMAS_ID: &str = "00000000-0000-0000-0000-000000000003";
 const AT: &str = "2026-11-05T00:00:00Z";
 
-/// The 25 blocks every Pathfinder sheet prints, in the layout file's order: the Combat block split
+/// The 24 blocks every Pathfinder sheet prints, in the layout file's order: the Combat block split
 /// along the screen's boxes (SD-40 `decisions.md §8`), page 1 laid out on the round-2 grid (E2.18,
 /// `decisions.md §24.3.1`: the AC boxes with no heading, then Speed; the left column, then the
-/// Abilities over the Skills), the Hit Points and Initiative one square block (E2.9), the Languages
-/// under the portrait (E2.13), the Resistances block under the Saving Throws (E2.22), the
+/// Abilities over the Skills), the Hit Points and Initiative one square block (E2.9), the Resistances block under the Saving Throws (E2.22), the
 /// Conditional Bonuses box under it (E2.20; swapped by SD-41 `decisions.md §34` (2)); then the sections, each under its title (E2.23,
 /// `decisions.md §24.3.7`): Abilities and Feats, Inventory (Armor and Shields, Gear, Money, E3.2): the
 /// first-time sections, 1 + 2 + 3 (E4.1, `decisions.md §23.4`; Bio is its own box since E4.1).
-const BASE_HEADINGS: [&str; 25] = [
+const BASE_HEADINGS: [&str; 24] = [
     "",
-    "Languages",
     "Character Name",
     "",
     "Speed",
@@ -131,7 +129,7 @@ fn print_pf_blocks_every_block_heading_prints_in_layout_order() {
         let headings: Vec<&str> = document.blocks.iter().map(|block| block.heading.as_str()).collect();
         // Every option: the Spellbook section before Bio, the Bio notes inside its details (E3.4), the Math section last.
         let mut expected: Vec<&str> = BASE_HEADINGS.to_vec();
-        expected.extend(["Spellbook", SPELLBOOK, "Bio", "Details", "Rest and Recovery", "Progression", "", "Math", "Initiative Breakdown", "Saving Throw Breakdown", "Skill Breakdown", "Weapon Breakdown", MATH]);
+        expected.extend(["Spellbook", SPELLBOOK, "Bio", "Languages", "Details", "Rest and Recovery", "Progression", "", "Math", "Initiative Breakdown", "Saving Throw Breakdown", "Skill Breakdown", "Weapon Breakdown", MATH]);
         assert_eq!(headings, expected, "{tag}: the 40 blocks and titles, in the layout file's order (E3.5: the Math section's four breakdowns; E3.7: the Progression section, its block untitled under its title)");
         let full = render(&root, &all);
         // The PDF's text reads the portrait's two-row cell after the name row (E2.18, `print_order`).
@@ -172,7 +170,7 @@ fn print_pf_blocks_each_option_adds_pages() {
         // The Bio section prints on every sheet (E2.23); its notes join its details, on its pages, when
         // asked (E3.4: the seeds hold no Biography and the request no campaign, so nothing joins here;
         // `print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines` prints both).
-        assert!(bio >= basic && pdf_text(&bio_pdf).contains("Bio Details"), "{tag}: Bio on prints the Bio section ({basic} -> {bio})");
+        assert!(bio >= basic && pdf_text(&bio_pdf).contains("Bio Languages"), "{tag}: Bio on prints the Bio section ({basic} -> {bio})");
         assert!(full > spellbook && full > math && full > bio, "{tag}: full is longer than any one option ({full})");
     }
 }
@@ -254,7 +252,7 @@ fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
         let loaded = load_saved_character_at_root(&root).expect("the seed loads");
         let text = pdf_text(&render(&root, &request(false, false, true)));
         // E2.18: the Skills close page 1's right column; the Bio details print after them (E3.4), Bio ticked (E4.1).
-        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Details").expect("Bio Details")];
+        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Languages").expect("Bio Languages")];
         let ranked: Vec<_> = loaded.skill_allocations.iter().filter(|allocation| allocation.ranks > 0).collect();
         assert!(ranked.len() >= 7, "{tag}: the seed holds ranks in at least 7 skills: {ranked:?}");
         for allocation in ranked {
@@ -285,7 +283,7 @@ fn print_pf_blocks_every_skills_panel_total_prints_ranked_or_not() {
         let root = seeded(tag, id);
         let loaded = load_saved_character_at_root(&root).expect("the seed loads");
         let text = pdf_text(&render(&root, &request(false, false, true)));
-        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Details").expect("Bio Details")];
+        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Languages").expect("Bio Languages")];
         let totals: Vec<_> = loaded.explanations.iter().filter(|row| row.id.starts_with("skill.total.")).collect();
         assert_eq!(totals.len(), 35, "{tag}: one total per Skills panel row");
         for row in totals {
@@ -310,11 +308,11 @@ fn print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them() {
     let race = roster.races.iter().find(|race| race.race_id == loaded.summary.race_id).expect("the seed's race is on the roster");
     let text = pdf_text(&render(&root, &request(false, false, true)));
     // The details are the Bio section's, the sheet's last with Bio ticked (E2.23, E3.4, E4.1).
-    let identity = &text[text.find("Bio Details").expect("the Bio section opens with the details")..];
+    let identity = &text[text.find("Bio Languages").expect("the Bio section opens with the details")..];
     assert!(identity.contains(&format!("Size {}", race.size)), "Size {}: {identity}", race.size);
     assert!(identity.contains(&format!("Vision {}", race.vision)), "Vision {}: {identity}", race.vision);
     // Each coin's label is over its value in its box; the text extraction runs the two together.
-    let coins: String = text_between(&text, "Money PP", "Bio Details").split_whitespace().collect();
+    let coins: String = text_between(&text, "Money PP", "Bio Languages").split_whitespace().collect();
     for (label, value) in [("PP", money.platinum), ("GP", money.gold), ("SP", money.silver), ("CP", money.copper)] {
         assert!(coins.contains(&format!("{label}{value}")), "{label} {value}: {coins}");
     }
@@ -1077,7 +1075,7 @@ fn assert_page_one_whole(tag: &str, document: &crate::print::model::SheetDocumen
 
 /// Page 1 (operator ruling R5, SD-40 `technical-design.md §4`, `decisions.md §23.3`, E2.4): on
 /// Letter and on A4, the first page holds its twelve blocks (portrait, Character Name and Campaign,
-/// square block, abilities, armor class, attack, speed, saves, weapons, skills, languages), each
+/// square block, abilities, armor class, attack, speed, saves, weapons, skills; no Languages), each
 /// whole (`assert_page_one_whole`), for the three seeds; with three weapons in hand too.
 #[test]
 #[ignore = "slow"]
@@ -1324,11 +1322,11 @@ fn print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign() {
         let name = document.title.clone();
         // E2.18: the portrait's cell is two rows tall, so the PDF's text reads it after the name row.
         assert!(one.starts_with("Character Name"), "{paper:?}: page 1's text opens with the name row: {one}");
-        assert_in_order(&one, &["Character Name", &name, "Campaign", "Languages"]);
+        assert_in_order(&one, &["Character Name", &name, "Campaign"]);
         assert_eq!(one.matches(name.as_str()).count(), 1, "{paper:?}: the name prints once on page 1: {one}");
         assert!(!one.contains("Identity"), "{paper:?}: page 1 holds no Identity block: {one}");
         let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
-        assert_eq!(&ids[..3], ["portrait", "languages", "nameCampaign"], "{paper:?}: the top band's blocks lead the sheet (the Languages line under the portrait, E2.13)");
+        assert_eq!(&ids[..2], ["portrait", "nameCampaign"], "{paper:?}: the top band's blocks lead the sheet (no Languages line, it prints in the Bio section)");
         let next = document.blocks.iter().position(|block| block.new_page).expect("a block opens page 2");
         assert!(document.blocks[..next].iter().all(|block| block.id != "characterDetails"), "{paper:?}: the details print in the Bio section only, never on page 1");
     }
@@ -1799,10 +1797,21 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
     assert_eq!(printed_acs[2], printed_acs[0] + 1, "the worn ring prints one more AC, in Deflection");
 }
 
-/// E2.13 (`decisions.md §23.1` item 6, §23.7 Q1 "Known + one blank line"): page 1's `languages`
-/// block (the Skills panel's Languages line) prints the load response's `languages.known` as one
-/// comma list with no write-in line (re-pinned by E2.16, `decisions.md §24.3.3`): no bonus-slot
-/// count, whatever the character's Intelligence (Aldric the fighter, Elowen the wizard). Letter and A4.
+/// The Bio box ticked on top of the first-time sections: the document, page 1's text and the whole
+/// PDF's text, so a test can ask where a block prints.
+fn bio_ticked_text(root: &Path, paper: Paper) -> (crate::print::model::SheetDocument, String, String) {
+    let printed = PrintRequest { paper, ..request(false, false, true) };
+    let document = sheet_document_at_root(root, &printed).expect("the document builds");
+    let pdf = render(root, &printed);
+    let text = pdf_text(&pdf);
+    let one = crate::print::print_golden::page_one(&text, &document.title, page_count(&pdf)).unwrap_or_else(|| panic!("page 1's footer prints: {text}")).to_owned();
+    (document, one, text)
+}
+
+/// The languages block prints in the Bio section (item 14; the operator's ruling Q-1): the load
+/// response's `languages.known` as one comma list under the heading `Languages`, with no write-in
+/// line, on the Bio page only. Page 1 holds no Languages; with the Bio box off (the default) no
+/// languages print at all. Aldric the fighter, Elowen the wizard; Letter and A4.
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
@@ -1812,21 +1821,27 @@ fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
         let known = loaded.languages.known.join(", ");
         assert!(known.contains("Common"), "{tag}: the engine's known list holds Common: {known}");
         for paper in [Paper::Letter, Paper::A4] {
-            let (document, one, _) = page_one_text(&root, paper, Vec::new());
-            let block = document.blocks.iter().find(|block| block.id == "languages").unwrap_or_else(|| panic!("{tag} {paper:?}: a languages block prints"));
+            let (document, one, text) = bio_ticked_text(&root, paper);
+            let block = document.blocks.iter().find(|block| block.id == "languages").unwrap_or_else(|| panic!("{tag} {paper:?}: a languages block prints with the Bio box ticked"));
             assert_eq!(block.heading, "Languages", "{tag} {paper:?}: the heading is the Skills panel's word");
             let values: Vec<&String> = block.rows.iter().flat_map(|row| &row.values).collect();
             assert_eq!(values, [&known], "{tag} {paper:?}: the comma list and no write-in line (E2.16, decisions.md §24.3.3)");
-            let at = one.find("Languages").unwrap_or_else(|| panic!("{tag} {paper:?}: page 1 holds `Languages`: {one}"));
-            assert!(one[at..].starts_with(&format!("Languages {known}")), "{tag} {paper:?}: the list prints under its heading on page 1: {}", &one[at..]);
-            assert!(!one.contains("bonus language"), "{tag} {paper:?}: no bonus-slot count prints: {one}");
+            assert!(!one.contains("Languages"), "{tag} {paper:?}: page 1 holds no Languages block: {one}");
+            let bio = &text[text.find("Bio Languages").unwrap_or_else(|| panic!("{tag} {paper:?}: the Bio page prints: {text}"))..];
+            let at = bio.find("Languages").unwrap_or_else(|| panic!("{tag} {paper:?}: the Bio page holds `Languages`: {bio}"));
+            assert!(bio[at..].starts_with(&format!("Languages {known}")), "{tag} {paper:?}: the list prints under its heading: {}", &bio[at..]);
+            assert!(!text.contains("bonus language"), "{tag} {paper:?}: no bonus-slot count prints: {text}");
+            // The default print (Bio box off) carries no languages (Q-1).
+            let (default_document, default_one, _) = page_one_text(&root, paper, Vec::new());
+            assert!(default_document.blocks.iter().all(|block| block.id != "languages"), "{tag} {paper:?}: no languages block without the Bio box");
+            assert!(!default_one.contains("Languages"), "{tag} {paper:?}: page 1 of a default print holds no Languages");
         }
     }
 }
 
-/// E2.16 (`decisions.md §24.3.3`): Aldric with seven languages stored through the bio save path
-/// (E2.27) prints every name on page 1 after `Languages`, whole, on Letter and A4: one comma list,
-/// no write-in row, no Typst warning (`render` asserts it).
+/// E2.16 (`decisions.md §24.3.3`), moved to the Bio section: Aldric with seven languages stored
+/// through the bio save path (E2.27) prints every name after `Languages` on the Bio page, whole, on
+/// Letter and A4: one comma list, no write-in row, no Typst warning (`render` asserts it).
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
@@ -1836,12 +1851,13 @@ fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
     save_character_bio_at_root(&root, &bio).expect("the seven languages save");
     assert_eq!(load_saved_character_at_root(&root).expect("Aldric loads").languages.known, seven, "the load response reads the stored list");
     for paper in [Paper::Letter, Paper::A4] {
-        let (document, one, _) = page_one_text(&root, paper, Vec::new());
+        let (document, one, text) = bio_ticked_text(&root, paper);
         let block = document.blocks.iter().find(|block| block.id == "languages").unwrap_or_else(|| panic!("{paper:?}: a languages block prints"));
         let values: Vec<&String> = block.rows.iter().flat_map(|row| &row.values).collect();
         assert_eq!(values, [&seven.join(", ")], "{paper:?}: one comma list and no write-in row");
-        let at = one.find("Languages").unwrap_or_else(|| panic!("{paper:?}: page 1 holds `Languages`: {one}"));
-        assert_in_order(&one[at..], &seven);
+        assert!(!one.contains("Languages"), "{paper:?}: page 1 holds no Languages: {one}");
+        let at = text.find("Languages").unwrap_or_else(|| panic!("{paper:?}: the Bio page holds `Languages`: {text}"));
+        assert_in_order(&text[at..], &seven);
     }
 }
 
@@ -1857,7 +1873,6 @@ fn print_pf_blocks_page_one_follows_the_round_two_grid() {
     let place = |x: u8, span: u8, under: bool, rows: u8| serde_json::json!({ "x": x, "span": span, "under": under, "row_span": rows });
     let grid = [
         ("portrait", place(0, 3, false, 2)),
-        ("languages", place(0, 3, true, 1)),
         ("nameCampaign", place(3, 9, false, 1)),
         ("armorClass", place(3, 6, false, 1)),
         ("speed", place(9, 3, false, 1)),
@@ -1882,7 +1897,7 @@ fn print_pf_blocks_page_one_follows_the_round_two_grid() {
             assert_eq!(one.matches("Armor Class").count(), 1, "{tag} {paper:?}: `Armor Class` prints once, as the AC box's label: {one}");
             assert_in_order(
                 &one,
-                &["Character Name", "Campaign", "Languages", "Armor Class", "Touch", "Flat-Footed", "Speed", "Land", "Fly", "Swim", "Climb", "Hit Points", "Weapons", "Attack", "Saving Throws", "Resistances", "Conditional Bonuses", "Abilities", "Skills"],
+                &["Character Name", "Campaign", "Armor Class", "Touch", "Flat-Footed", "Speed", "Land", "Fly", "Swim", "Climb", "Hit Points", "Weapons", "Attack", "Saving Throws", "Resistances", "Conditional Bonuses", "Abilities", "Skills"],
             );
         }
     }
@@ -2258,7 +2273,7 @@ fn print_pf_blocks_each_section_starts_a_page_under_its_title() {
             ("Abilities and Feats", vec!["feats", "chosenAbilities", "classFeatures", "actions", "spells", "custom", "pets"]),
             ("Inventory", vec!["defense", "gear", "money"]),
             ("Spellbook", vec!["spellbook"]),
-            ("Bio", vec!["characterDetails", "restAndRecovery"]),
+            ("Bio", vec!["languages", "characterDetails", "restAndRecovery"]),
             ("Progression", vec!["showProgression"]),
             ("Math", vec!["initiativeMath", "savesMath", "skillsMath", "weaponsMath", "math"]),
         ];
@@ -3750,13 +3765,13 @@ fn print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines() {
         let printed = PrintRequest { paper, campaigns: vec![campaign.clone()], ..request(false, false, true) };
         let document = sheet_document_at_root(&root, &printed).expect("the document builds");
         let at = document.blocks.iter().position(|block| block.id == "characterDetails").expect("the details print");
-        assert_eq!(document.blocks[at - 1].id, "bioTitle", "{tag}: the details open the Bio section");
+        assert_eq!(document.blocks[at - 2].id, "bioTitle", "{tag}: the Languages line, then the details, open the Bio section");
         assert_eq!(document.blocks[at].look.name(), "bio", "{tag}: the details print in the bio look");
         let pdf = render(&root, &printed);
         let pages = page_count(&pdf);
         let on_pages = pages_text(&pdf_text(&pdf), &document.title, pages);
         // SD-43 E2.4: the Rest and Recovery block follows on the page after the details page.
-        let at = on_pages.iter().position(|page| page.starts_with("Bio Details")).unwrap_or_else(|| panic!("{tag}: a page opens with the details: {on_pages:?}"));
+        let at = on_pages.iter().position(|page| page.starts_with("Bio Languages")).unwrap_or_else(|| panic!("{tag}: a page opens with the details: {on_pages:?}"));
         assert!(on_pages.last().is_some_and(|last| last.starts_with("Rest and Recovery")), "{tag}: the rest block is the last page: {on_pages:?}");
         let page = &on_pages[at];
         let values = [
@@ -3813,11 +3828,11 @@ fn print_pf_blocks_no_identity_block_before_the_bio() {
         assert!(document.blocks.iter().all(|block| block.heading != "Identity" && block.id != "bioNotes"), "{tag}: no Identity or bioNotes block");
         let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
         let title = ids.iter().position(|id| *id == "bioTitle").expect("the Bio section prints");
-        assert_eq!(ids.iter().position(|id| *id == "characterDetails"), Some(title + 1), "{tag}: the details are the Bio section's first block: {ids:?}");
+        assert_eq!(ids.iter().position(|id| *id == "characterDetails"), Some(title + 2), "{tag}: the details follow the Languages, the Bio section's first blocks: {ids:?}");
         assert_eq!(ids.iter().filter(|id| **id == "characterDetails").count(), 1, "{tag}: the details print once");
         let text = pdf_text(&render(&root, &printed));
         assert!(!text.contains("Identity"), "{tag}: no Identity heading prints: {text}");
-        let before = &text[..text.find("Bio Details").expect("the Bio section opens with the details")];
+        let before = &text[..text.find("Bio Languages").expect("the Bio section opens with the details")];
         for label in ["Alignment", "Deity", "Player", "Vision"] {
             assert!(!before.contains(label), "{tag}: `{label}` prints only on the Bio page");
         }
@@ -4117,13 +4132,13 @@ fn with_notes(root: &Path, notes: &str) {
 fn print_pf_blocks_each_section_is_a_list() {
     let root = seeded("section-lists", ALDRIC_ID);
     with_notes(&root, ALDRIC_NOTES);
-    let page_one = ["portrait", "languages", "nameCampaign", "armorClass", "speed", "squareBlock", "weapons", "attack", "saves", "resistances", "conditionalBonuses", "abilities", "skills"];
+    let page_one = ["portrait", "nameCampaign", "armorClass", "speed", "squareBlock", "weapons", "attack", "saves", "resistances", "conditionalBonuses", "abilities", "skills"];
     let expected: [(Section, Option<&str>, Vec<&str>); 8] = [
         (Section::Main, None, page_one.to_vec()),
         (Section::Feats, Some("Abilities and Feats"), vec!["feats", "chosenAbilities", "classFeatures", "actions", "spells", "custom", "pets"]),
         (Section::Inventory, Some("Inventory"), vec!["defense", "gear", "money"]),
         (Section::Spellbook, Some("Spellbook"), vec!["spellbook"]),
-        (Section::Bio, Some("Bio"), vec!["characterDetails", "restAndRecovery"]),
+        (Section::Bio, Some("Bio"), vec!["languages", "characterDetails", "restAndRecovery"]),
         (Section::Progression, Some("Progression"), vec!["showProgression"]),
         (Section::Math, Some("Math"), vec!["initiativeMath", "savesMath", "skillsMath", "weaponsMath", "math"]),
         (Section::Notes, Some("Notes"), vec!["notes"]),
@@ -4513,8 +4528,8 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
     let printed = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Bio)), campaigns: Vec::new() };
     let document = sheet_document_at_root(&root, &printed).expect("the document builds");
     let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
-    assert_eq!(ids, ["bioTitle", "characterDetails", "restAndRecovery"], "the rest block closes the Bio section");
-    let rest = &document.blocks[2];
+    assert_eq!(ids, ["bioTitle", "languages", "characterDetails", "restAndRecovery"], "the rest block closes the Bio section");
+    let rest = &document.blocks[3];
     assert_eq!(rest.heading, "Rest and Recovery");
     let rows: Vec<(&str, Vec<&str>)> = rest.rows.iter().map(|row| (row.label.as_str(), row.notes.iter().map(String::as_str).collect())).collect();
     assert_eq!(
@@ -4535,7 +4550,7 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
     }
     let pages = page_count(&pdf);
     let on_pages = pages_text(&pdf_text(&pdf), &document.title, pages);
-    let details = on_pages.iter().position(|page| page.starts_with("Bio Details")).expect("the details page");
+    let details = on_pages.iter().position(|page| page.starts_with("Bio Languages")).expect("the details page");
     let after = on_pages.iter().position(|page| page.starts_with("Rest and Recovery")).unwrap_or_else(|| panic!("a page opens with the rest block: {on_pages:?}"));
     assert!(after > details, "the rest block prints after the bio page");
     assert!(on_pages[after].contains("Core Rulebook, p.218"), "{}", on_pages[after]);
