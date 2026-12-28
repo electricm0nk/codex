@@ -221,6 +221,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 
 - 2026-12-28 E1.2 (CODEX-445) run 3, checker attempt 1: verdict complete. Commits b72eb84397c (red test), 92730132cb5 (World Traveler row in `SKILL_CHOICE_TRAIT_BONUSES`, length check 5 -> 6, picker count 56 + 17) and f21b9a76611 (receipt) are ancestors of origin/tranche-51, with runs 1 and 2's 2c88ab53484, 5e42b11a61a, 37d4aca43f1. The run-3 diff touches only the D-28 files and the stock-parts test; the row's description matches `data/corpus/advanced_players_guide/ability/world_traveler.json` with the `%1` written out; §7 greps and the name guard on the six card commits are clean (`name-terms: stdin 646 lines, 0 hits`). Nits: the run-3 red line has a test-result line but no exit code; no screen evidence for parts (3) and (5), stated in the receipt and left to E8.1. Receipt: `artifacts/epic_1/E1.2_cycle_receipt.md`. Found cards: none. Card `Done`; worktree, branch and build folder already removed.
 
+- 2026-12-28 E9.5 (CODEX-475) run 3, checker attempt 1: verdict partial. Only the receipt and the retro events landed: 26779696120 is an ancestor of origin/tranche-51. The red test 74e05034b96 is on `stc51/e9-5` only (`git log origin/tranche-51..stc51/e9-5 --oneline` prints it). No fix landed, so the criterion is not met. The cause is proven on the data and lies outside Owns: the class line's `ABILITY:Class|AUTOMATIC|<Class>` is unresolved for 9 ACG classes, 9 of 3062 entries (`python3 -c "import json,re;d=json.load(open('data/sheet_rules/_defects/unresolved-references.json'));print(sum(1 for x in d if re.match(r'^[a-z_]+:class:[a-z_]+: Class\|',x)))"`). No converted record cites `acg_abilities_globalvar.lst` :11, :13, :496 or :670 (`git grep -l`). Remaining: the converter fix, the card's option A (converter `sheet_rule/`, regenerated `data/sheet_rules`, the 9 fallback rows in `feat_pillar_and_pool_aggregation.rs`, ordered after E9.3); the lead sets the order. Receipt defects: the test panics before it prints skald's answer (the card says print both); the Commit SHA field names no SHA; the red run has no exit code. YouTrack stays `Open`, defects commented. Receipt: `artifacts/epic_9/E9.5_cycle_receipt.md`. Found cards: none. Worktree `stc51-e9-5` and branch kept, because they hold the unmerged red test.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -285,7 +287,7 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E9.2 | CODEX-474 | opus | `Open` | TODO: not started | — |
 | E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `Open` | TODO: not started | — |
 | E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: not started | — |
-| E9.5 | CODEX-475 | opus | `Open` | TODO: not started | — |
+| E9.5 | CODEX-475 | opus | `Open` | TODO: attempt 1 partial, converter gap; waits for the lead's order (option A, after E9.3) | 26779696120 |
 | E9.6 | CODEX-488 | opus | `Open` | TODO: not started | — |
 | E9.7 | CODEX-487 | opus | `Open` | TODO: not started | — |
 | E9.8 | CODEX-477 (also CODEX-478, CODEX-479) | opus | `Open` | TODO: not started | — |
