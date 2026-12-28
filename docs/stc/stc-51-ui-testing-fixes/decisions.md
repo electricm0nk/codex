@@ -309,7 +309,9 @@ page of their own").
   built by one function (`gear::weapon_lines`) over the same rows, so the numbers are the engine's in both.
 - **Where it prints.** With Abilities and Feats ticked: the first block under that section's title, the top of
   page 2. Not ticked: a page of its own right after page 1 (and, with Primary not ticked, the first page). With
-  neither Primary nor Abilities and Feats ticked it does not print: the box that holds a weapon is not wanted.
+  neither Primary nor Abilities and Feats ticked it still prints, on a page of its own ahead of the other ticked
+  sections (corrected by the checker of run 2: the first reading, "it does not print", went against Q-3). A print needs
+  one ticked box (`print.no_sections`), so the weapons never print alone.
   A character with no such weapon prints no block and no empty page.
 - **Stashed.** A weapon left Not Carried has no engine weapon row, so it prints on no weapons block; the Inventory
   section still lists it under Not Carried. Nothing new in the engine.
