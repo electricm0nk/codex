@@ -10628,6 +10628,7 @@ pub fn list_level_up_class_options(
     app: tauri::AppHandle,
     request: ListLevelUpClassOptionsRequest,
 ) -> Result<LevelUpClassOptionsResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let envelope = SavedCharacterStore::load(&root).map_err(|err| err.message)?;
     build_level_up_class_options(&envelope.character_input)
