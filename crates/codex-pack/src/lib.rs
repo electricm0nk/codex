@@ -1125,6 +1125,8 @@ pub enum LinkError {
     FormFieldKind { field: String, reason: String },
     /// One widget filled by two entries of the map; `first` is the entry that fills it first.
     FormWidgetTwice { field: String, first: String },
+    /// A `marks` entry on a page the sheet form does not have, or with a mark off its page.
+    FormMarkPlace { field: String, reason: String },
     /// A whole string that is a web address: the app would follow it.
     Url {
         member: String,
@@ -1259,6 +1261,10 @@ impl std::fmt::Display for LinkError {
             Self::FormWidgetTwice { field, first } => write!(
                 f,
                 "{FORM_MAP}::{field}: this widget is already filled by {first}. Fix: fill each widget once: remove one of the two entries."
+            ),
+            Self::FormMarkPlace { field, reason } => write!(
+                f,
+                "{FORM_MAP}::{field}: {reason}. Fix: name a page the form has (from 1) and place the marks inside it: x and y are the first mark's centre in points from the page's lower left corner, each next mark is 1.5 sizes to its right, up to max."
             ),
             Self::Url {
                 member,

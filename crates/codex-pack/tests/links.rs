@@ -889,3 +889,56 @@ fn links_one_widget_filled_by_two_entries_is_refused_form_widget_twice() {
         "groups/0/boxes/2",
     );
 }
+
+/// `all_shapes` with two `marks` entries on the widget form's two A4 pages (595 by 842 points).
+fn with_marks() -> Value {
+    let mut map = all_shapes();
+    map["marks"] = json!([
+        { "page": 1, "x": 40, "y": 40, "shape": "dot", "max": 10, "fill": { "row": "Grit" } },
+        { "page": 2, "x": 500, "y": 800, "shape": "cross", "size": 12, "max": 4,
+          "fill": { "track": { "kind": "track", "name": "Oil" } } }
+    ]);
+    map
+}
+
+#[test]
+fn a_mark_off_the_page_and_a_mark_on_a_missing_page_are_refused() {
+    assert_eq!(check_links(&widget_pack(with_marks())), Ok(()));
+    let mut only = json!({});
+    only["marks"] = with_marks()["marks"].clone();
+    assert_eq!(check_links(&widget_pack(only)), Ok(()), "marks alone are a map");
+
+    let place = |plant: &dyn Fn(&mut Value), at: &str, says: &str| {
+        let mut map = with_marks();
+        plant(&mut map);
+        let got = widget_errors(map);
+        assert!(
+            matches!(&got[..], [LinkError::FormMarkPlace { field, .. }] if field == at),
+            "{at}: {got:?}"
+        );
+        one_at(&got, at);
+        assert!(got[0].to_string().contains(says), "{}", got[0]);
+    };
+    // Off the page: the first mark past the left edge, the last of a row past the right edge (560 +
+    // 3 * 18 + 6 = 620 > 595), a mark past the top (840 + 6 > 842).
+    place(&|m| m["marks"][0]["x"] = json!(2), "marks/0", "off page 1");
+    place(&|m| m["marks"][1]["x"] = json!(560), "marks/1", "off page 2");
+    place(&|m| m["marks"][1]["y"] = json!(840), "marks/1", "off page 2");
+    // A page the form does not have.
+    place(&|m| m["marks"][1]["page"] = json!(3), "marks/1/page", "2 page(s)");
+    // With no form at all, every page is missing.
+    let mut files = good();
+    let mut map = json!({});
+    map["marks"] = with_marks()["marks"].clone();
+    files.insert(FORM_MAP, map);
+    let got = errors(&files);
+    assert_eq!(got.len(), 2, "{got:?}");
+    assert!(got.iter().all(|e| matches!(e, LinkError::FormMarkPlace { .. })), "{got:?}");
+    // A fill naming nothing, and a shape the schema lacks.
+    let mut map = with_marks();
+    map["marks"][0]["fill"] = json!({ "row": "Luck" });
+    assert!(matches!(&widget_errors(map)[..], [LinkError::FormNoSuchTarget { field, .. }] if field == "marks/0/fill/row"));
+    let mut map = with_marks();
+    map["marks"][0]["shape"] = json!("star");
+    assert!(matches!(&widget_errors(map)[..], [LinkError::FormMap { field, .. }] if field == "marks/0/shape"));
+}

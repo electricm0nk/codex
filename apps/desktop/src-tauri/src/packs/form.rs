@@ -805,6 +805,68 @@ pub(crate) mod tests {
         assert_cannot_show(&fill_group("5"), "5", true);
     }
 
+    /// The drawing operations of each mark annotation (`/NM` `marks/<i>`) on page `page`, by entry.
+    fn mark_ops(pdf: &[u8], page: u32) -> BTreeMap<String, Vec<Operation>> {
+        let doc = Document::load_mem(pdf).unwrap();
+        let id = doc.get_pages()[&page];
+        doc.get_page_annotations(id)
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|a| {
+                let name = lopdf::decode_text_string(a.get(b"NM").ok()?).ok()?;
+                let ap = a.get(b"AP").ok()?.as_dict().ok()?.get(b"N").ok()?.as_reference().ok()?;
+                let ops = Content::decode(&doc.get_object(ap).ok()?.as_stream().ok()?.content).ok()?.operations;
+                Some((name, ops))
+            })
+            .collect()
+    }
+
+    fn paints(ops: &[Operation]) -> usize {
+        ops.iter().filter(|o| o.operator == "f" || o.operator == "S").count()
+    }
+
+    #[test]
+    fn fill_with_a_marks_entry_draws_that_many_marks_at_its_position_and_changes_no_field() {
+        let form = test_form(&[("Box 1", [10, 700, 100, 720], 0)]);
+        let map = |shape: &str, fill: Value| serde_json::json!({"fields": {"Box 1": {"row": "Grit"}}, "marks": [{"page": 2, "x": 100, "y": 200, "shape": shape, "size": 10, "max": 6, "fill": fill}]});
+        let rows = [row("Grit", "4"), row("Wounds", "4"), row("Oil.current", "2"), row("Oil.max", "5")];
+        let values = |t: &Value| field_text(t, &rows, &[], &BTreeMap::new());
+        let filled = fill(&form, Some(&map("box", serde_json::json!({"row": "Wounds"}))), values, "f").unwrap();
+        assert!(filled.warnings.is_empty(), "{:?}", filled.warnings);
+        let ops = mark_ops(&filled.pdf, 2);
+        let boxes: Vec<Vec<f32>> = ops["marks/0"].iter().filter(|o| o.operator == "re").map(|o| o.operands.iter().map(|n| n.as_float().unwrap()).collect()).collect();
+        let want: Vec<Vec<f32>> = (0..4).map(|i| vec![95.0 + 15.0 * i as f32, 195.0, 10.0, 10.0]).collect();
+        assert_eq!(boxes, want, "4 marks for the row's 4: the first centred at 100, 200, each next 1.5 sizes to the right");
+        assert_eq!(paints(&ops["marks/0"]), 4);
+        assert!(mark_ops(&filled.pdf, 1).is_empty(), "no mark on page 1");
+        let bare = fill(&form, Some(&serde_json::json!({"fields": {"Box 1": {"row": "Grit"}}})), values, "f").unwrap();
+        assert_eq!(read_back(&filled.pdf), read_back(&bare.pdf), "the marks change no field");
+        assert_eq!(Document::load_mem(&filled.pdf).unwrap().get_pages().len(), 2, "no page added");
+
+        // Every shape draws one mark per point; a track fills to its current.
+        for shape in ["dot", "box", "cross"] {
+            let got = fill(&form, Some(&map(shape, serde_json::json!({"track": {"kind": "track", "name": "Oil"}}))), values, "f").unwrap();
+            assert_eq!(paints(&mark_ops(&got.pdf, 2)["marks/0"]), 2, "{shape}: Oil's current, 2");
+        }
+        // A row of 0 draws none.
+        let none = fill(&form, Some(&map("box", serde_json::json!({"row": "Grit"}))), |_| "0".into(), "f").unwrap();
+        assert!(mark_ops(&none.pdf, 2).values().all(|o| paints(o) == 0) && none.warnings.is_empty());
+        // A number the spot cannot show draws what it can and prints whole on an added page.
+        for (value, drawn) in [("9", 6), ("-1", 0), ("not computed", 0)] {
+            let over = fill(&form, Some(&map("box", serde_json::json!({"row": "Wounds"}))), |_| value.into(), "f").unwrap();
+            assert_eq!(mark_ops(&over.pdf, 2).values().map(|o| paints(o)).sum::<usize>(), drawn, "{value}");
+            assert_eq!(over.warnings.len(), 1, "{value}: {:?}", over.warnings);
+            assert!(over.warnings[0].contains("marks/0") && over.warnings[0].contains("page 3"), "{}", over.warnings[0]);
+            let doc = Document::load_mem(&over.pdf).unwrap();
+            assert!(stream_text(&doc.get_page_content(doc.get_pages()[&3]).unwrap()).contains(value), "{value}");
+        }
+        // A page the form does not have stops the print, named.
+        let mut off = map("box", serde_json::json!({"row": "Wounds"}));
+        off["marks"][0]["page"] = 3.into();
+        let err = fill(&form, Some(&off), values, "f").err().expect("refused");
+        assert!(err.contains("marks/0") && err.contains("page 3"), "{err}");
+    }
+
     #[test]
     fn the_filled_form_sets_need_appearances_false() {
         let mut doc = Document::load_mem(&group_form()).unwrap();
