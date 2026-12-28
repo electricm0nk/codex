@@ -692,6 +692,7 @@ function timeTab(step) {
   }
   const deadline = Date.now() + (step.settleMs ?? TAB_SETTLE_WAIT_MS);
   let why = [];
+  let last = null;
   for (;;) {
     const { snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 500 });
     const state = tabSettled(snapshot, { tab, clickId: ack.id });
@@ -708,9 +709,12 @@ function timeTab(step) {
       }
     } else {
       why = state.why;
+      last = snapshot;
     }
     if (Date.now() >= deadline) {
-      throw new Error(`timeTab '${tab}': not settled ${step.settleMs ?? TAB_SETTLE_WAIT_MS} ms after the click: ${why.join('; ')}`);
+      // The last records name what the screen waited on (or that no command was recorded since the click).
+      const tail = (last?.commands ?? []).slice(-4).map((c) => `${c.cmd} ${c.end == null ? 'pending' : `${c.end - c.start} ms`}${c.start < (last?.lastCommand?.at ?? 0) ? ' (before the click)' : ''}`);
+      throw new Error(`timeTab '${tab}': not settled ${step.settleMs ?? TAB_SETTLE_WAIT_MS} ms after the click: ${why.join('; ')}; last commands: ${tail.join(', ') || 'none'}`);
     }
     sleepMs(100);
   }
