@@ -62,6 +62,11 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   its text (`uiProbe.ts:126-129`). Remaining, all in spec.json (E8.1's file): (1) rows for both samples, wrapped, and
   for the cross-place edit; (2) repair of the row this card broke. Another dispatch of E4.1 cannot close these. The
   lead rules that E8.1 carries them, or grants spec.json to E4.1. Card stays `In Progress`.
+- 2026-12-27 E0.2 (CODEX-441) attempt 1: checker verdict complete. Commits 93903e2f5be, bb929c35d47, b7ec46d4144 on
+  `tranche-51`; receipt `artifacts/epic_0/E0.2_cycle_receipt.md`. Found cards: none. Diff is the 3 Owns files plus the
+  receipt (`git diff --name-only 925aca52e59 b7ec46d4144`); both re-made operator exports hold both keys, 7 and 5
+  languages, equal to the `.pcg` LANGUAGE tags. Receipt nits (not fixed): title is E0's, not the card's; its Commit SHA
+  is the pre-rebase 32e18b5efcf; the desktop red states no exit code. Card `Done`.
 
 ## TODO
 
@@ -71,7 +76,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2, E3.3 (d
 
 ## DONE
 
-E0.1 (CODEX-440), E3.3 (CODEX-453), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E3.3 (CODEX-453), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -82,7 +87,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | Card | YouTrack | Tier | State | Receipt | Commit |
 |---|---|---|---|---|---|
 | E0.1 | CODEX-440 | opus | `Done` | complete (attempt 1) | 126a75ac129, 987d0062efc |
-| E0.2 | CODEX-441 | opus | `Open` | not started | — |
+| E0.2 | CODEX-441 | opus | `Done` | complete (attempt 1) | 93903e2f5be, bb929c35d47, b7ec46d4144 |
 | E0.3 | CODEX-442 | opus | `Open` | not started | — |
 | E0.4 | CODEX-443 | opus | `In Progress` | partial (attempt 1) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618 |
 | E1.1 | CODEX-444 | opus | `Open` | not started | — |
