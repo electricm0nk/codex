@@ -193,7 +193,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 
 ## Open blockers
 
-None. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
+Q-9 (below the table) is open. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
 `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing (read 2026-12-27).
 
 | # | Question, short | Answer (operator, 2026-12-27) | Card |
