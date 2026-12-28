@@ -2968,9 +2968,35 @@ impl FactGranted {
 }
 
 pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts) -> HeldSet {
+    #[cfg(test)]
+    held_set_builds::record(seed, facts);
     let held = held_set_skipping(package, seed, facts, &BTreeSet::new());
     let replaced = replaced_joins(package, seed, facts, &held);
     if replaced.is_empty() { held } else { held_set_skipping(package, seed, facts, &replaced) }
+}
+
+/// Test-only: the held sets built on this thread between [`held_set_builds::start`] and
+/// [`held_set_builds::take`], as their (seed, facts).
+#[cfg(test)]
+pub(crate) mod held_set_builds {
+    use super::{CharacterFacts, HeldSeed};
+    use std::cell::RefCell;
+    std::thread_local! {
+        static BUILDS: RefCell<Option<Vec<(HeldSeed, CharacterFacts)>>> = const { RefCell::new(None) };
+    }
+    pub(crate) fn record(seed: &HeldSeed, facts: &CharacterFacts) {
+        BUILDS.with(|b| {
+            if let Some(builds) = b.borrow_mut().as_mut() {
+                builds.push((seed.clone(), facts.clone()));
+            }
+        });
+    }
+    pub(crate) fn start() {
+        BUILDS.with(|b| *b.borrow_mut() = Some(Vec::new()));
+    }
+    pub(crate) fn take() -> Vec<(HeldSeed, CharacterFacts)> {
+        BUILDS.with(|b| b.borrow_mut().take().unwrap_or_default())
+    }
 }
 
 /// The rules the computation's class-feature explanations join to (`HeldSeed::class_features`) whose converted
@@ -4966,6 +4992,33 @@ mod evaluate_tests {
             let rounds = line.also.iter().find(|(printed, _)| printed.contains("rounds")).map(|(_, v)| v.clone());
             assert_eq!(rounds, Some(SheetLineValue::Resolved(expected)), "bard {level}: {:?}", line.also);
         }
+    }
+
+    /// One sheet compute of a multiclass caster (the chassis with its casting rows, the sheet lines, the
+    /// unprinted lines, the held-record rows) asks for the same held set from many readers; each distinct
+    /// (seed, facts) it asks for is built once and every later reader is handed that one.
+    #[test]
+    fn one_compute_builds_the_held_set_once() {
+        let package = package();
+        let text = "case_id=held-set-once\nsource_package_id=pf1.core_rulebook\nrace_id=race:human\n\
+                    class_level=class:bard:5\nclass_level=class:wizard:3\n\
+                    ability=strength:10\nability=dexterity:14\nability=constitution:12\nability=intelligence:16\nability=wisdom:10\nability=charisma:16\n\
+                    choice=choice:human_ability_bonus:ability:charisma\n";
+        let input = load_character_input_fixture(text).character_input.expect("the multiclass caster loads");
+        held_set_builds::start();
+        let computation = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &[]);
+        let unprinted = computation.held_unprinted_lines(&input, package, &[]);
+        let _rows = computation.held_record_rows(&input, package, &[]);
+        let builds = held_set_builds::take();
+        assert!(!computation.sheet_lines.is_empty() && !unprinted.is_empty(), "the compute read the held set");
+        let mut distinct: Vec<&(HeldSeed, CharacterFacts)> = Vec::new();
+        for build in &builds {
+            if !distinct.contains(&build) {
+                distinct.push(build);
+            }
+        }
+        eprintln!("held-set builds in one compute: {} of {} distinct inputs", builds.len(), distinct.len());
+        assert_eq!(builds.len(), distinct.len(), "a held set was built more than once for the same seed and facts");
     }
 
     /// SD-36 Epic F1-2 (review finding 1): `Effect::GatedFactGrant` is a NEW variant, never a
