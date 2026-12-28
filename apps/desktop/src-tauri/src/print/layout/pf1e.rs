@@ -123,13 +123,11 @@ pub fn layout(sources: &SheetSources) -> SheetDocument {
     }
     // The other weapons (equipped or in a pack, not in hand): the top of the page after page 1. With
     // Abilities and Feats ticked that is its page, under its title; otherwise a page of their own.
-    if ticked.main || ticked.feats {
-        if let Some(other) = blocks::other_weapons(sources) {
-            let other = other.with_id("otherWeapons").at(Place::FULL);
-            match sheet.iter().position(|block| block.id == "abilitiesAndFeatsTitle") {
-                Some(title) => sheet.insert(title + 1, other),
-                None => sheet.insert(page_one, SheetBlock { new_page: true, ..other }),
-            }
+    if let Some(other) = blocks::other_weapons(sources) {
+        let other = other.with_id("otherWeapons").at(Place::FULL);
+        match sheet.iter().position(|block| block.id == "abilitiesAndFeatsTitle") {
+            Some(title) => sheet.insert(title + 1, other),
+            None => sheet.insert(page_one, SheetBlock { new_page: true, ..other }),
         }
     }
     if !ticked.main {
