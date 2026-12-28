@@ -8,9 +8,9 @@
 //! the engine does not otherwise hold (the line makes no record either way, so nothing of it is
 //! applied from the line); a trait whose skill pick names a skill the trait does not offer; a
 //! region line read after the file's own `REGION` line names another region (the `REGION` line
-//! wins); an eqmod that carries charges under another name than `Charged Item`. A trait the engine
-//! holds only as a converted record (World Traveler) is held with its pick, but its skill bonus does
-//! not reach the skill totals: the engine's skill fold reads `trait_effects`' tables only.
+//! wins); an eqmod that carries charges under another name than `Charged Item`; a trait the engine
+//! holds only as a converted record (its skill bonus does not reach the skill totals: the engine's
+//! skill fold reads `trait_effects`' tables only).
 
 use std::path::{Path, PathBuf};
 
@@ -69,13 +69,11 @@ SKILL:Knowledge (Nature)|OUTPUTORDER:3|CLASSBOUGHT:[CLASS:Paladin|RANKS:1.0|COST
     let chosen = &file.character_input.chosen;
     assert_eq!(chosen.selected_traits, ["trait:trait_world_traveler", "trait:trait_devotee_of_the_green", "trait:trait_charming"]);
     let picks: Vec<(&str, &str)> = chosen.selected_choices.iter().map(|c| (c.choice_set_id.as_str(), c.selection_id.as_str())).collect();
-    assert!(picks.contains(&("advanced_players_guide:trait:trait_world_traveler", "skill:diplomacy")), "{picks:?}");
+    assert!(picks.contains(&("trait_choice:trait_world_traveler", "skill:diplomacy")), "{picks:?}");
     assert!(picks.contains(&("advanced_players_guide:trait:trait_devotee_of_the_green", "skill:knowledge_nature")), "{picks:?}");
     // The engine's trait column (a skill with ranks): each skill a table trait names carries its +1.
-    // World Traveler is held only as a converted record, which the engine's skill fold does not read,
-    // so its Diplomacy +1 is not asserted here (see the module doc).
     let modifiers = sheet_skill_trait_modifiers(&character_input_of(&file));
-    for skill in ["skill:knowledge_geography", "skill:knowledge_nature"] {
+    for skill in ["skill:diplomacy", "skill:knowledge_geography", "skill:knowledge_nature"] {
         assert_eq!(modifiers.get(skill).copied(), Some(1), "{skill}: {modifiers:?}");
     }
 }
