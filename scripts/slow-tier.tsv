@@ -380,3 +380,4 @@ desktop	unittests src/main.rs [codex_desktop]	pcg_sample_dir_import::every_commi
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons	100
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_stashed_weapon_does_not_print	100
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::rest::tests::the_rest_text_from_the_saved_file_equals_the_rest_text_from_a_full_load	70
