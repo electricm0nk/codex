@@ -49,7 +49,7 @@
 #let column-of(rows) = layout(size => grid(
   columns: (1fr, total-width),
   column-gutter: gutter,
-  rows: (0.32cm,) * rows.len() + (auto,),
+  rows: (0.32cm,) * rows.len(),
   inset: (x: pad, y: 0pt),
   align: (x, y) => if x == 0 { left + horizon } else { right + horizon },
   fill: (x, y) => if y < rows.len() and is-shaded(y) { luma(shade-level) },
@@ -57,7 +57,6 @@
     fitted(r.label, size.width - total-width - gutter - 2 * pad),
     text(size: name-size, weight: "bold", r.values.at(0)),
   )).flatten(),
-  [], caption[Total],
 )) + [#metadata((shade: shade-level, lines: rows.len(), shaded: range(rows.len()).filter(is-shaded).len())) <skills-look>]
 
 // The list the overflow rule may split: each skill line, as `(row: <the row>)`; then each line under

@@ -278,7 +278,16 @@ pub fn spellbook(sources: &SheetSources) -> SheetBlock {
     let catalog = codex::rules_core::spell_resolver::spell_catalog_rows();
     let mut rows = Vec::new();
     for (spell, _, classes) in held_spells(sources) {
-        let line = sources.loaded.sheet_lines.iter().find(|line| matches!(line.kind.as_str(), "spell" | "power") && line.label.eq_ignore_ascii_case(&spell));
+        // By the rule's id first (`<book>:spell:<slug>`): a rule's label can carry a suffix the name lacks.
+        let (spell_tail, power_tail) = (format!(":spell:{}", super::feats::feat_slug(&spell)), format!(":power:{}", super::feats::feat_slug(&spell)));
+        let is_spell_line = |line: &&crate::character_hub::SheetLineDto| matches!(line.kind.as_str(), "spell" | "power");
+        let line = sources
+            .loaded
+            .sheet_lines
+            .iter()
+            .filter(is_spell_line)
+            .find(|line| line.id.ends_with(&spell_tail) || line.id.ends_with(&power_tail))
+            .or_else(|| sources.loaded.sheet_lines.iter().filter(is_spell_line).find(|line| line.label.eq_ignore_ascii_case(&spell)));
         let record = catalog.iter().find(|row| row.key.eq_ignore_ascii_case(&spell));
         let power = crate::spell_catalog::power_entries().iter().find(|row| row.key.eq_ignore_ascii_case(&spell));
         let mut fields: Vec<String> = vec![String::new(); CARD_FIELDS.len()];

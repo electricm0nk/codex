@@ -23,6 +23,25 @@ pub(super) fn feat_label(feat: &str) -> String {
     }
 }
 
+/// `Point-Blank Shot` reads `point_blank_shot`: the id slug of a feat saved by name (an apostrophe is
+/// swallowed, any other mark splits), as the engine's `slugify_id_segment` makes it.
+pub(super) fn feat_slug(name: &str) -> String {
+    let mut slug = String::new();
+    let mut split = false;
+    for c in name.chars().filter(|c| !matches!(c, '\'' | '\u{2019}')) {
+        if c.is_ascii_alphanumeric() {
+            if split && !slug.is_empty() {
+                slug.push('_');
+            }
+            split = false;
+            slug.push(c.to_ascii_lowercase());
+        } else {
+            split = true;
+        }
+    }
+    slug
+}
+
 /// A sheet line's printed value and its other numbers: `+2`, `1d8`, `6/day`.
 fn line_values(line: &SheetLineDto) -> Vec<String> {
     let mut values: Vec<String> = Vec::new();
@@ -61,10 +80,15 @@ pub fn feats(sources: &SheetSources) -> SheetBlock {
                 .find(|chosen| &chosen.feat_id == feat && !chosen.targets.is_empty())
                 .map(|chosen| format!(" ({})", chosen.targets.join(", ")))
                 .unwrap_or_default();
+            // By the rule's id (`<book>:feat:<slug>`), since a rule's label is not always the saved
+            // name (`Combat Expertise (AC)`); a name with no such rule falls back to its label.
+            let slug = feat.strip_prefix("feat:").map_or_else(|| feat_slug(feat), str::to_owned);
+            let id_tail = format!(":feat:{slug}");
             let words = loaded
                 .sheet_lines
                 .iter()
-                .find(|line| line.kind == "feat" && line.label == label)
+                .find(|line| line.kind == "feat" && line.id.ends_with(&id_tail))
+                .or_else(|| loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.label == label))
                 .map(|line| line.prose.split('\n').map(str::to_owned).collect::<Vec<_>>())
                 .unwrap_or_default();
             SheetRow::new(format!("{label}{targets}"), Vec::<String>::new())

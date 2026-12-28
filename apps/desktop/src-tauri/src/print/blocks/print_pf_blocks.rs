@@ -2381,7 +2381,8 @@ fn print_pf_blocks_feats_print_name_target_and_text() {
                 let name = format!("{label}{target}");
                 let row = block.rows.iter().find(|row| row.label == name).unwrap_or_else(|| panic!("{tag}: `{name}` is a row: {:?}", block.rows));
                 assert!(feats.contains(&name), "{tag} {paper:?}: `{name}` prints: {feats}");
-                let words = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.label == label).map(|line| line.prose.clone()).unwrap_or_default();
+                let id_tail = format!(":feat:{}", feat.strip_prefix("feat:").unwrap_or(feat).to_lowercase().replace([' ', '-'], "_"));
+                let words = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && (line.id.ends_with(&id_tail) || line.label == label)).map(|line| line.prose.clone()).unwrap_or_default();
                 for line in words.split('\n').filter(|line| !line.trim().is_empty()) {
                     assert!(row.notes.iter().any(|note| note == line), "{tag}: `{name}` holds its rule's words `{line}`");
                     let flat = line.split_whitespace().collect::<Vec<_>>().join(" ");
