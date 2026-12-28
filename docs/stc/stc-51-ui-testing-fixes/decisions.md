@@ -297,3 +297,22 @@ Card E2.2 (CODEX-449), written to D-5 and D-16 (Q-4 "All four weapons", Q-5 "Yes
 - **Not read.** A wield chain gated on something other than a rules variable (the dorn-dergar's feat, a sword's
   Strength 18) and the variable's other sources (the tengu's swordtrained trait sets the bastard-sword and katana
   flags) are not read; such a weapon keeps its record's category.
+
+## D-23. The other weapons: page 2, or a page of their own (card E5.3, 2026-12-27)
+
+Card E5.3 (CODEX-457), written to D-16 (Q-2 "If it's equipped or in the pack. Not items that are stashed"; Q-3 "A
+page of their own").
+
+- **The split.** Page 1's Weapons block lists the weapon rows the engine flags in hand: each weapon in hand, the
+  Unarmed strike, natural and class-feature attacks. Every other weapon row (equipped or carried in a pack, not in
+  hand) prints with its numbers in the `otherWeapons` block, its line marked "(carried)" as before. The two blocks are
+  built by one function (`gear::weapon_lines`) over the same rows, so the numbers are the engine's in both.
+- **Where it prints.** With Abilities and Feats ticked: the first block under that section's title, the top of
+  page 2. Not ticked: a page of its own right after page 1 (and, with Primary not ticked, the first page). With
+  neither Primary nor Abilities and Feats ticked it does not print: the box that holds a weapon is not wanted.
+  A character with no such weapon prints no block and no empty page.
+- **Stashed.** A weapon left Not Carried has no engine weapon row, so it prints on no weapons block; the Inventory
+  section still lists it under Not Carried. Nothing new in the engine.
+- **Vocabulary.** `otherWeapons` is a print-only id of `golden/block_vocabulary.json`.
+- **Not done.** The Show the math section's Weapons breakdown still lists the weapons in hand only; the carried
+  weapons' derivations are not printed there (not in the card's criterion).
