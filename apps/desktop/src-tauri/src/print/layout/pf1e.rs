@@ -16,7 +16,7 @@
 use crate::character_ledger::ProgressionLedgerDto;
 use crate::print::blocks::{self, SheetSources};
 use crate::print::layout::Placed;
-use crate::print::model::{Look, SheetBlock, SheetDocument};
+use crate::print::model::{Look, Place, SheetBlock, SheetDocument};
 use crate::print::Section;
 
 /// Primary (page 1): its blocks, in print order, each under its vocabulary id (`golden/block_vocabulary.json`).
@@ -120,6 +120,17 @@ pub fn layout(sources: &SheetSources) -> SheetDocument {
             placed(list)
         };
         section(&mut sheet, id, words, blocks);
+    }
+    // The other weapons (equipped or in a pack, not in hand): the top of the page after page 1. With
+    // Abilities and Feats ticked that is its page, under its title; otherwise a page of their own.
+    if ticked.main || ticked.feats {
+        if let Some(other) = blocks::other_weapons(sources) {
+            let other = other.with_id("otherWeapons").at(Place::FULL);
+            match sheet.iter().position(|block| block.id == "abilitiesAndFeatsTitle") {
+                Some(title) => sheet.insert(title + 1, other),
+                None => sheet.insert(page_one, SheetBlock { new_page: true, ..other }),
+            }
+        }
     }
     if !ticked.main {
         sheet.drain(..page_one);

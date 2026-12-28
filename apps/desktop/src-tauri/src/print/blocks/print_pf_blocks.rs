@@ -2853,7 +2853,8 @@ fn a_stashed_weapon_does_not_print() {
     assert!(document.blocks.iter().all(|block| block.id != "otherWeapons"), "no weapon is carried but the one in hand: nothing to list");
     assert!(!document.blocks.iter().any(|block| block.id == "weapons" && block.rows.iter().any(|row| row.label.contains("Shortbow"))));
     let text = pdf_text(&render(&root, &request(false, false, false)));
-    assert!(!text.contains("Shortbow") && !text.contains("Other Weapons"), "the stashed bow prints nowhere");
+    // The Inventory lists it under Not Carried; the weapons blocks do not.
+    assert!(!text_between(&text, "Weapons Weapon", "Saving Throws").contains("Shortbow") && !text.contains("Other Weapons"), "the stashed bow is on no weapons block");
 }
 
 /// With Abilities and Feats not ticked the other weapons print on a page of their own.

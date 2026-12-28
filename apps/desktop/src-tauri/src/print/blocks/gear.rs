@@ -179,8 +179,26 @@ fn critical(weapon: &WeaponDamageDto) -> String {
 /// fifth value, its count's words (`decisions.md §23`); the `weapons` look prints its 20 tick boxes
 /// under it. Only these lines print: no blank line, no empty box (SD-41 `decisions.md §34` (5)).
 pub fn weapons(sources: &SheetSources) -> SheetBlock {
+    let mut block = weapon_lines(sources, "Weapons", true);
+    if block.rows.len() == 1 {
+        block.rows.push(SheetRow::new("No weapon is wielded.", Vec::<String>::new()));
+    }
+    block
+}
+
+/// The Other Weapons block (the top of page 2): every weapon that is equipped or carried in a pack
+/// but not in hand, with its numbers, its line marked "(carried)". A weapon left Not Carried has no
+/// engine row, so it prints nowhere. `None` when the character has no such weapon.
+pub fn other_weapons(sources: &SheetSources) -> Option<SheetBlock> {
+    let block = weapon_lines(sources, "Other Weapons", false);
+    (block.rows.len() > 1).then_some(block)
+}
+
+/// One of the two Weapons blocks: the weapons whose in-hand flag is `in_hand`. Every weapon's rows
+/// are marked placed either way, so the other block's rows are never taken for strays.
+fn weapon_lines<'a>(sources: &'a SheetSources, title: &str, in_hand: bool) -> SheetBlock {
     let mut rows = vec![SheetRow::new("Weapon", ["Attack", "Damage", "Critical", "Range"].map(str::to_owned))];
-    let mut placed: Vec<&str> = Vec::new();
+    let mut placed: Vec<&'a str> = Vec::new();
     for weapon in &sources.loaded.weapon_damage {
         let record_name = item_name(sources, &weapon.weapon_item_id, weapon.weapon_record_key.as_deref());
         let key = weapon_line(weapon, &weapon_row_key(weapon.weapon_record_key.as_deref().unwrap_or(&record_name)));
@@ -196,7 +214,7 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
             placed.extend(WEAPON_ROWS.iter().filter_map(|(prefix, _)| weapon_row(sources, prefix, &second_line(&key, suffix)).map(|row| row.id.as_str())));
         }
         // A copy no attack row states (a buckler: no bash, CRB p.152) prints no line.
-        if found[0].1.is_none() {
+        if found[0].1.is_none() || weapon.in_hand != in_hand {
             continue;
         }
         let range = weapon.range_increment.map_or_else(|| NO_VALUE.to_owned(), |feet| format!("{feet} ft."));
@@ -210,7 +228,7 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
         let line = SheetRow::new(marked(name, weapon), values).with_notes(notes).derived(found.iter().filter_map(|(_, row)| row.map(derivation)).collect());
         rows.push(if weapon.uses_ammunition { line.of_kind("ammunition") } else { line });
     }
-    for row in &sources.loaded.explanations {
+    for row in sources.loaded.explanations.iter().filter(|_| in_hand) {
         if placed.contains(&row.id.as_str()) {
             continue;
         }
@@ -220,10 +238,7 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
             }
         }
     }
-    if rows.len() == 1 {
-        rows.push(SheetRow::new("No weapon is wielded.", Vec::<String>::new()));
-    }
-    SheetBlock::new("Weapons", rows).in_look(Look::Weapons)
+    SheetBlock::new(title, rows).in_look(Look::Weapons)
 }
 
 /// Show the math's Weapons breakdown (SD-40 E3.5, `decisions.md §23.1` item 4): a line per weapon in
