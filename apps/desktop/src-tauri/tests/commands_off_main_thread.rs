@@ -1,0 +1,154 @@
+//! The commands a sheet tab or a sheet write calls run off the main thread, and the character
+//! commands that read or write a saved character hold the character-files lock.
+//!
+//! A sync `#[tauri::command]` runs on the main thread: while it computes, the window cannot repaint
+//! or take a tab click. `#[tauri::command(async)]` runs the same body on the async runtime. Once two
+//! commands can run at once, two of them on one save could interleave a read-modify-write or a
+//! `.tmp` rename, so every command that resolves a character root locks first
+//! (`character_hub::lock_character_files`).
+//!
+//! This test reads the source, as `every_character_root_writer_mirrors.rs` does, and fails naming
+//! each listed command that is not async and each character command that resolves a root unlocked.
+
+use std::fs;
+use std::path::PathBuf;
+
+/// The commands the sheet tabs call when they open, as the tab-switch timing record lists them
+/// (each tab's `TAB-TIMING` line), with the file that defines each.
+const TAB_COMMANDS: &[(&str, &str)] = &[
+    ("src/character_hub.rs", "load_saved_character"),
+    ("src/character_hub.rs", "list_held_equipment"),
+    ("src/character_hub.rs", "list_feat_levels"),
+    ("src/character_hub.rs", "list_race_creation_roster"),
+    ("src/character_hub.rs", "list_class_creation_roster"),
+    ("src/character_hub.rs", "load_character_bio"),
+    ("src/character_hub.rs", "load_character_money"),
+    ("src/character_hub.rs", "load_character_portrait"),
+    ("src/character_hub.rs", "list_feats_for_character"),
+    ("src/character_hub.rs", "list_progression_ledger"),
+    ("src/character_hub.rs", "describe_held_equipment"),
+    ("src/character_custom.rs", "load_character_custom"),
+    ("src/abilities.rs", "list_ability_options"),
+    ("src/feat_catalog.rs", "list_feats"),
+    ("src/spell_catalog.rs", "list_spells"),
+    ("src/class_spell_levels.rs", "list_class_spell_levels"),
+    ("src/trait_picker.rs", "list_available_character_traits"),
+    ("src/class_feature_descriptions.rs", "list_class_feature_descriptions"),
+    ("src/class_feature_feat_bridge.rs", "list_class_feature_feat_bridge_descriptions"),
+    ("src/print/blocks/rest.rs", "load_rest_text"),
+    ("src/equipment_catalog.rs", "list_equipment_catalog"),
+    ("src/class_facts.rs", "list_class_facts"),
+];
+
+/// The writes the Pathfinder sheet sends (its `apps/desktop/src/boundary` callers).
+const SHEET_WRITE_COMMANDS: &[(&str, &str)] = &[
+    ("src/character_hub.rs", "add_equipment_selection"),
+    ("src/character_hub.rs", "add_feat_selection"),
+    ("src/character_hub.rs", "add_spell_selection"),
+    ("src/character_hub.rs", "add_trait_selection"),
+    ("src/character_hub.rs", "adjust_character_money"),
+    ("src/character_hub.rs", "attach_equipment_modifier"),
+    ("src/character_hub.rs", "delete_character_portrait"),
+    ("src/character_hub.rs", "discard_equipment_copy"),
+    ("src/character_hub.rs", "level_up_character"),
+    ("src/character_hub.rs", "move_equipment_copy"),
+    ("src/character_hub.rs", "purchase_custom_equipment"),
+    ("src/character_hub.rs", "purchase_equipment"),
+    ("src/character_hub.rs", "record_and_prepare_spell_selection"),
+    ("src/character_hub.rs", "remove_equipment_selection"),
+    ("src/character_hub.rs", "remove_feat_selection"),
+    ("src/character_hub.rs", "remove_spell_selection"),
+    ("src/character_hub.rs", "remove_trait_selection"),
+    ("src/character_hub.rs", "rename_equipment_copy"),
+    ("src/character_hub.rs", "save_character_portrait"),
+    ("src/character_hub.rs", "set_character_campaigns"),
+    ("src/character_hub.rs", "set_equipment_active_state"),
+    ("src/character_hub.rs", "set_skill_allocations"),
+    ("src/character_hub.rs", "update_character_bio"),
+    ("src/abilities.rs", "add_ability_selection"),
+    ("src/abilities.rs", "remove_ability_selection"),
+    ("src/character_custom.rs", "create_custom_item"),
+    ("src/character_custom.rs", "save_character_custom"),
+];
+
+/// The files whose commands resolve a character root (`resolve_character_root(`) and so must lock.
+const LOCKING_FILES: &[&str] = &["src/character_hub.rs", "src/character_custom.rs", "src/abilities.rs", "src/print/blocks/rest.rs"];
+
+fn source(relative: &str) -> String {
+    fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(relative)).unwrap_or_else(|err| panic!("{relative}: {err}"))
+}
+
+/// The text before the file's test module.
+fn live_lines(text: &str) -> Vec<&str> {
+    let lines: Vec<&str> = text.lines().collect();
+    let end = (1..lines.len()).find(|&i| lines[i - 1].trim() == "#[cfg(test)]" && lines[i].trim_start().starts_with("mod ")).unwrap_or(lines.len());
+    lines[..end].to_vec()
+}
+
+fn is_fn_line(line: &str, name: &str) -> bool {
+    let trimmed = line.trim_start();
+    ["pub fn ", "pub async fn ", "pub(crate) fn ", "fn "].iter().any(|prefix| trimmed.strip_prefix(prefix).is_some_and(|rest| rest.starts_with(&format!("{name}(")) || rest.starts_with(&format!("{name}<"))))
+}
+
+/// The attribute and doc lines just above line `i`.
+fn attributes_above<'a>(lines: &[&'a str], i: usize) -> Vec<&'a str> {
+    lines[..i].iter().rev().take_while(|l| l.trim().starts_with("#[") || l.trim().starts_with("///")).copied().collect()
+}
+
+/// Whether `name` in `relative` is an async command; `None` when no such command is found.
+fn command_is_async(relative: &str, name: &str) -> Option<bool> {
+    let text = source(relative);
+    let lines = live_lines(&text);
+    let i = (0..lines.len()).find(|&i| is_fn_line(lines[i], name) && attributes_above(&lines, i).iter().any(|a| a.trim().starts_with("#[tauri::command")))?;
+    Some(lines[i].contains("async fn ") || attributes_above(&lines, i).iter().any(|a| a.trim() == "#[tauri::command(async)]"))
+}
+
+#[test]
+fn every_tab_and_sheet_write_command_is_async() {
+    let mut sync = Vec::new();
+    for (relative, name) in TAB_COMMANDS.iter().chain(SHEET_WRITE_COMMANDS) {
+        match command_is_async(relative, name) {
+            Some(true) => {}
+            Some(false) => sync.push(format!("{relative}: {name} is a sync command (main thread)")),
+            None => sync.push(format!("{relative}: no #[tauri::command] fn {name}")),
+        }
+    }
+    assert!(sync.is_empty(), "{} of {} listed commands are not async:\n{}", sync.len(), TAB_COMMANDS.len() + SHEET_WRITE_COMMANDS.len(), sync.join("\n"));
+}
+
+/// Each command (a `#[tauri::command` fn) whose body resolves a character root, with its body.
+fn root_commands(relative: &str) -> Vec<(String, Vec<String>)> {
+    let text = source(relative);
+    let lines = live_lines(&text);
+    let mut commands: Vec<(String, Vec<String>, bool)> = Vec::new();
+    for (i, line) in lines.iter().enumerate() {
+        let trimmed = line.trim_start();
+        let name = ["pub fn ", "pub async fn ", "pub(crate) fn ", "fn "].iter().find_map(|prefix| trimmed.strip_prefix(prefix)).and_then(|rest| rest.split(['(', '<']).next());
+        if let Some(name) = name {
+            let is_command = attributes_above(&lines, i).iter().any(|a| a.trim().starts_with("#[tauri::command"));
+            commands.push((name.to_owned(), Vec::new(), is_command));
+        } else if let Some((_, body, _)) = commands.last_mut() {
+            body.push((*line).to_owned());
+        }
+    }
+    commands.into_iter().filter(|(_, body, is_command)| *is_command && body.iter().any(|l| l.contains("resolve_character_root("))).map(|(name, body, _)| (name, body)).collect()
+}
+
+#[test]
+fn every_character_command_locks_the_character_files_before_it_resolves_the_root() {
+    let mut found = 0;
+    let mut unlocked = Vec::new();
+    for relative in LOCKING_FILES {
+        for (name, body) in root_commands(relative) {
+            found += 1;
+            let lock = body.iter().position(|l| l.contains("lock_character_files()"));
+            let resolve = body.iter().position(|l| l.contains("resolve_character_root(")).expect("filtered on it");
+            if !lock.is_some_and(|lock| lock < resolve) {
+                unlocked.push(format!("{relative}: {name} resolves a character root without lock_character_files() first"));
+            }
+        }
+    }
+    // Reach floor: the scan must still see the commands (`grep -c 'resolve_character_root(' <file>`).
+    assert!(found >= 40, "the scan found only {found} character commands; it no longer reads the commands");
+    assert!(unlocked.is_empty(), "{} of {found} character commands do not lock:\n{}", unlocked.len(), unlocked.join("\n"));
+}
