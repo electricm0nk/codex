@@ -726,6 +726,24 @@ fn pcg_import_fixtures_a_material_that_lightens_an_item_is_a_modifier_the_engine
     assert_eq!(row("Chain Shirt").eqmods, ["Material ~ Mithril ~ Armor / Light"], "the Buy Custom part is kept");
 }
 
+/// PCGen writes a resized magic item's own `EQMOD` list again in its customisation: the record
+/// already holds those parts (Celestial Armor folds its own +3), so the line adds none of them a
+/// second time and keeps none as text. A plain base keeps the +1 the line adds.
+#[test]
+fn pcg_import_fixtures_an_items_own_eqmods_are_not_attached_a_second_time() {
+    let text = format!(
+        "{ONE_FIGHTER}EQUIPNAME:Celestial Armor (Small)|OUTPUTORDER:0|COST:22400.0|WT:10.0|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Celestial Armor|DATA:NAME=Celestial Armor (Small)$KEY=AUTOSIZESCelestial Armor$SIZE=S$EQMOD=Material ~ Steel.Special Ability ~ +3 ~ Armor.Special Ability ~ Enhancement Cost&pipe;13100]\n\
+         EQUIPNAME:+1 mithral chain shirt|CUSTOMIZATION:[BASEITEM:Chain Shirt|DATA:NAME=+1 mithral chain shirt$EQMOD=Material ~ Mithril ~ Armor / Light.Special Ability ~ +1 ~ Armor]|OUTPUTORDER:1|QUANTITY:1.0\n"
+    );
+    let file = convert(&text, "inline.pcg", catalog()).unwrap();
+    let row = |item: &str| file.character_input.chosen.equipment_selections.iter().find(|row| row.item_id == item).unwrap_or_else(|| panic!("{item}"));
+    assert!(row("Celestial Armor").applied_modifiers.is_empty(), "{:?}", row("Celestial Armor").applied_modifiers);
+    assert!(row("Celestial Armor").eqmods.is_empty(), "{:?}", row("Celestial Armor").eqmods);
+    assert!(!file.bio.notes.contains("Enhancement Cost"), "{}", file.bio.notes);
+    assert!(!file.report.warnings.iter().any(|warning| warning.contains("Celestial Armor")), "{:?}", file.report.warnings);
+    assert_eq!(row("Chain Shirt").applied_modifiers, ["Special Ability ~ +1 ~ Armor", "Material ~ Mithril ~ Armor / Light"]);
+}
+
 /// A Starfinder pick goes under the class's own core slot when a core rule offers it: a mechanic
 /// trick is the Mechanic Trick class feature's pick, not the pick of another book's trick that also
 /// offers tricks (Technological Innovator), which the character does not hold.
