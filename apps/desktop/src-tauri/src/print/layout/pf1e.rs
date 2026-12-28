@@ -8,7 +8,7 @@
 //! Conditional Bonuses box (E2.20; the two swapped by SD-41 `decisions.md §34` (2)), and a right column of one width
 //! holding the Abilities over the Skills (one column, name + total, E2.11). Then the sections
 //! (`decisions.md §24.3.7`, E2.23), each from a new page under its title: Abilities and Feats,
-//! Inventory (Defense, Gear, Money, E3.2), Spellbook, Bio (the Languages, the details, then the Biography and campaign notes, then
+//! Inventory (Defense, Gear, Money), Spellbook, Bio (the Languages, the details, then the Biography and campaign notes, then
 //! ruled lines, E3.4), Progression (the Show Progression drawer level by level, E3.7), Math (the breakdowns page 1 leaves out, then the derivation lines, E3.5), Notes (the Notes tab, E4.1); each prints when its box is ticked (`SECTIONS`, E4.1). The blocks
 //! themselves (`print/blocks/`) read what the Character Sheet reads; nothing here computes a
 //! number (NR-2).

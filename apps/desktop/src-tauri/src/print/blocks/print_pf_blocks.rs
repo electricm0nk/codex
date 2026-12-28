@@ -25,7 +25,7 @@ const AT: &str = "2026-11-05T00:00:00Z";
 /// The 24 blocks every Pathfinder sheet prints, in the layout file's order: the Combat block split
 /// along the screen's boxes (SD-40 `decisions.md §8`), page 1 laid out on the round-2 grid (E2.18,
 /// `decisions.md §24.3.1`: the AC boxes with no heading, then Speed; the left column, then the
-/// Abilities over the Skills), the Hit Points and Initiative one square block (E2.9), the Resistances block under the Saving Throws (E2.22), the
+/// Abilities over the Skills), the Hit Points and Initiative one square block, the Resistances block under the Saving Throws, the
 /// Conditional Bonuses box under it (E2.20; swapped by SD-41 `decisions.md §34` (2)); then the sections, each under its title (E2.23,
 /// `decisions.md §24.3.7`): Abilities and Feats, Inventory (Armor and Shields, Gear, Money, E3.2): the
 /// first-time sections, 1 + 2 + 3 (E4.1, `decisions.md §23.4`; Bio is its own box since E4.1).
