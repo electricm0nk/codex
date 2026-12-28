@@ -67,6 +67,12 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   receipt (`git diff --name-only 925aca52e59 b7ec46d4144`); both re-made operator exports hold both keys, 7 and 5
   languages, equal to the `.pcg` LANGUAGE tags. Receipt nits (not fixed): title is E0's, not the card's; its Commit SHA
   is the pre-rebase 32e18b5efcf; the desktop red states no exit code. Card `Done`.
+- 2026-12-27 E6.1 (CODEX-459) attempt 2: checker verdict partial. Commit 58d44506171 on `stc51/e6-1`, not yet on
+  `tranche-51`; receipt `artifacts/epic_6/E6.1_cycle_receipt.md`. Found cards: none. The code closes defect 1: the
+  race-trait Manage rows map the code to its title, and all 11 `race_catalog.rs` `BOOK_` codes have a label. Remaining:
+  (1) land 58d44506171. (2) The receipt is unchanged; the "Attempt 2" line the report names does not exist, so the exit
+  codes are still missing. (3) "Does not cover (1)" is stale. (4) The TS assertion was never seen red. (5) The
+  typecheck did not run (exit 127). Card stays `In Progress`.
 
 ## TODO
 
@@ -105,7 +111,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
-| E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 1) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9 |
+| E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 2) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171 (stc51/e6-1) |
 | E6.2 | CODEX-460 | opus | `Open` | not started | — |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
 | E7.1 | CODEX-462 | sonnet | `Open` | not started | — |
