@@ -124,6 +124,16 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   cause is the Gear one-time move, for the lead to close as explained or move to E7). 108 of 108 switches; both sample
   sums and the four committed-row sums re-derived and equal (awk over the tables). Nit, not blocking: the committed rows were
   not re-run under the new quiet window (the receipt says so). Card `Done`; worktree, branches and build folder already removed.
+- 2026-12-27 E5.3 (CODEX-457) attempt 1: checker verdict partial. Commits c1acade21fc, 2632f17bacc, 615be9b2193,
+  109b0f4f579, 3cb4f8b92ce, 725fe63393c, c5873f5d797 on `tranche-51`; receipt `artifacts/epic_5/E5.3_cycle_receipt.md`.
+  Found cards: none. Remaining: (1) the two `print_pf_blocks_weapons_print_each_*` tests that failed in run 1 were never
+  shown green; the receipt says run 2 passed them, but its filters match 4 other tests; (2) four tests that read the
+  Weapons block or its look matched no run's filters (`a_base_attack_sixteen_...`, `print_pf_blocks_page1_weapons_has_no_blank_rows`,
+  `print_pf_blocks_custom_record_...`, `print_pf_blocks_page1_skills_alternate_rows_shaded`); (3) with neither Primary
+  nor Abilities and Feats ticked the other weapons do not print (`pf1e.rs` `ticked.main || ticked.feats`), against Q-3,
+  with no ruling; (4) the receipt names the SHAs from before the rebase and gives a summary of the audits, not the
+  outputs. My audit re-run over the range is clean. Card set back to `In Progress`. The worktree and build folder were
+  already removed.
 
 ## TODO
 
@@ -160,7 +170,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
 | E5.1 | CODEX-455 | sonnet | `Done` | complete (attempt 2) | f7162d4fb51, 6360e5c64bd, 76668b65a6a, 49c28196f71, 1068711e9d3 |
 | E5.2 | CODEX-456 | opus | `Done` | complete (attempt 1) | e4a6e48fdb5, 55bb47794f9, 880b58c2010, 6321bf10671, 4fd5786c41c, 15065c372f6 |
-| E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
+| E5.3 | CODEX-457 | sonnet | `In Progress` | partial (attempt 1) | c1acade21fc, 2632f17bacc, 615be9b2193, 109b0f4f579, 3cb4f8b92ce, 725fe63393c, c5873f5d797 |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
