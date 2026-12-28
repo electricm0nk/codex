@@ -377,3 +377,6 @@ desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::pr
 desktop	unittests src/main.rs [codex_desktop]	character_custom::tests::custom_item_long_name_prints_whole_and_wrapped	66.91
 root	unittests src/lib.rs [codex]	rules_core::pilot_compute::feat_skill_bonus_sheet_rules::tests::worn_bracers_add_perception_three_once_for_every_census_class	653.67
 desktop	unittests src/main.rs [codex_desktop]	pcg_sample_dir_import::every_committed_character_imports_with_no_import_errors	2207.30
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_stashed_weapon_does_not_print	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own	100
