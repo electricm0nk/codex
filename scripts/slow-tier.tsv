@@ -381,4 +381,4 @@ desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_stashed_weapon_does_not_print	100
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own	100
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::rest::tests::the_rest_text_from_the_saved_file_equals_the_rest_text_from_a_full_load	70
-desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::with_neither_primary_nor_abilities_and_feats_the_other_weapons_print_alone	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::with_neither_primary_nor_abilities_and_feats_the_other_weapons_print_on_their_own_page	100
