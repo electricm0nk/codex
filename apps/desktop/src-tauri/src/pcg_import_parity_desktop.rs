@@ -453,14 +453,6 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
         let mut put = |field: String, value: String| {
             out.entry(field).or_insert(value);
         };
-        // A special ability the sheet holds: a class feature's, a race's or a multiclass row's id names
-        // it in one of its segments (`class_feature.untabled.aegis.corpus_record.astral_repair`). A row
-        // the engine words as "correctly absent" at the character's level is a feature not held.
-        if ["class_feature.", "race.", "multiclass."].iter().any(|prefix| id.starts_with(prefix)) && !row.detail.contains("correctly absent") {
-            for segment in id.split('.').skip(1) {
-                put(format!("ability.{}", ability_name(segment)), "held".to_owned());
-            }
-        }
         // A race's senses: the row's value is the darkvision range and its words name low-light vision;
         // PCGen prints `Darkvision (60 ft.), Low-Light Vision`. `none`: the race grants neither.
         if id.starts_with("race.") && id.ends_with(".senses") {
@@ -484,6 +476,47 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
         if let Some((slug, n)) = id.strip_prefix("combat.weapon_iterative_attack.").and_then(|rest| rest.rsplit_once('.')) {
             if let (Some(weapon), Ok(n @ 2..)) = (weapons.get(slug), n.parse::<usize>()) {
                 put(format!("{weapon}.attack.{}", n - 1), row.value.to_string());
+            }
+        }
+    }
+    let later = feature_ability_view(&sheet.explanations).into_iter().chain(perform_stand_in_view(&sheet.sheet_lines, &out)).collect::<Vec<_>>();
+    for (field, value) in later {
+        out.entry(field).or_insert(value);
+    }
+    out
+}
+
+/// A special ability the sheet holds: a class feature's, a race's or a multiclass row's id names it in one
+/// of its segments (`class_feature.untabled.aegis.corpus_record.astral_repair`). A row the engine words as
+/// "correctly absent" at the character's level is a feature not held. The Class Features list shows a
+/// feature's row under its magnitude's name (`derring_do_uses_per_day`, `deed.kip_up_grant`): the
+/// feature is that name less the magnitude's words, the name PCGen prints (`Derring-Do`, `Kip-Up`).
+fn feature_ability_view(rows: &[ExplanationDto]) -> BTreeMap<String, String> {
+    const MAGNITUDE_WORDS: [&str; 6] = ["_uses_per_day", "_dodge_bonus", "_critical_damage", "_damage", "_grant", "_bonus"];
+    let mut out = BTreeMap::new();
+    for row in rows.iter().filter(|row| ["class_feature.", "race.", "multiclass."].iter().any(|prefix| row.id.starts_with(prefix)) && !row.detail.contains("correctly absent")) {
+        for segment in row.id.split('.').skip(1) {
+            out.insert(format!("ability.{}", ability_name(segment)), "held".to_owned());
+            if let Some(feature) = MAGNITUDE_WORDS.iter().find_map(|words| segment.strip_suffix(words)).filter(|feature| !feature.is_empty()) {
+                out.insert(format!("ability.{}", fold(feature)), "held".to_owned());
+            }
+        }
+    }
+    out
+}
+
+/// A skill used through a Perform skill (Versatile Performance): the sheet's line words it as
+/// `... (ranks in Bluff (Perform (Sing)))`, and PCGen prints that skill as its own line,
+/// `Bluff (Perform (Sing))`, with the Perform skill's numbers. `view` holds the Perform skill's fields.
+fn perform_stand_in_view(lines: &[SheetLineDto], view: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for line in lines {
+        let Some(stand_in) = line.label.split_once("(ranks in ").and_then(|(_, rest)| rest.strip_suffix(')')) else { continue };
+        let Some((_, perform)) = stand_in.split_once(" (Perform (") else { continue };
+        let (stand_in, perform) = (fold(stand_in), fold(&format!("Perform ({perform}")));
+        for part in ["", ".rank", ".abmod", ".misc", ".acheck"] {
+            if let Some(value) = view.get(&format!("skill.{perform}{part}")) {
+                out.insert(format!("skill.{stand_in}{part}"), value.clone());
             }
         }
     }
@@ -961,7 +994,8 @@ struct Compared {
 }
 
 /// Compares one build and applies its rulings. With `PCG_PARITY_OUT` set, writes the build's
-/// difference rows (`<build>.differences.tsv`) and every engine row of its sheet (`<build>.rows.tsv`).
+/// difference rows (`<build>.differences.tsv`), every engine row of its sheet (`<build>.rows.tsv`) and
+/// every sheet line (`<build>.lines.tsv`).
 fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
     let (mut pcgen, unread) = pcgen_view(export);
     let imported = imported(pcg, build);
@@ -995,6 +1029,8 @@ fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
         std::fs::write(Path::new(&dir).join(format!("{build}.differences.tsv")), lines(out.differences.iter().cloned().collect())).expect("writes");
         let engine_rows = sheet.iter().flat_map(|sheet| &sheet.explanations).map(|row| format!("{}\t{}\t{}", row.id, row.value, row.detail.replace(['\t', '\n'], " "))).collect();
         std::fs::write(Path::new(&dir).join(format!("{build}.rows.tsv")), lines(engine_rows)).expect("writes");
+        let sheet_lines = sheet.iter().flat_map(|sheet| &sheet.sheet_lines).map(|line| format!("{}\t{}\t{}\t{}", line.id, line.kind, line.label, line.value)).collect();
+        std::fs::write(Path::new(&dir).join(format!("{build}.lines.tsv")), lines(sheet_lines)).expect("writes");
     }
     out
 }
@@ -1489,6 +1525,37 @@ fn pcg_import_parity_desktop_reads_the_special_ability_lines_of_the_sheet() {
     let view = special_ability_view(&lines, pool_of);
     assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.evasion", "ability.trapsense"]);
     assert!(view.values().all(|v| v == "held"));
+}
+
+/// A class feature the Class Features list shows under its magnitude's row is the ability PCGen prints:
+/// a multiclass swashbuckler's Derring-Do uses row and its Kip-Up grant row are `ability.derringdo` and
+/// `ability.kipup`. A row worded "correctly absent" is no ability.
+#[test]
+fn pcg_import_parity_desktop_a_class_features_magnitude_row_is_the_ability_pcgen_prints() {
+    let rows = [
+        row("multiclass.swashbuckler.class_feature.acg.swashbuckler.derring_do_uses_per_day", 6, "x"),
+        row("multiclass.swashbuckler.class_feature.acg.swashbuckler.deed.kip_up_grant", 0, "x"),
+        row("multiclass.swashbuckler.class_feature.acg.swashbuckler.precise_strike_critical_damage", 20, "x"),
+        row("class_feature.acg.swashbuckler.deed.superior_feint_grant", 0, "correctly absent at level 3"),
+    ];
+    let view = feature_ability_view(&rows);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("ability.derringdo"), field("ability.kipup"), field("ability.precisestrike")], ["held"; 3], "{view:?}");
+    assert_eq!(field("ability.superiorfeint"), "absent");
+}
+
+/// A skill used through a Perform skill: the sheet's Versatile Performance line names the skill and its
+/// Perform skill, and PCGen's line for it (`Bluff (Perform (Sing))`) has the Perform skill's numbers.
+#[test]
+fn pcg_import_parity_desktop_a_perform_stand_in_the_sheet_states_is_the_perform_skills_line() {
+    let line = |label: &str| SheetLineDto { id: "x".to_owned(), kind: "class_feature".to_owned(), label: label.to_owned(), form: "words".to_owned(), value: "+1".to_owned(), also: Vec::new(), prose: String::new(), condition: None };
+    let lines = [line("Skald Versatile Performance (Sing) (ranks in Bluff (Perform (Sing)))"), line("Skald Versatile Performance (Sing)")];
+    let view: BTreeMap<String, String> = [("skill.performsing", "6"), ("skill.performsing.rank", "1"), ("skill.performsing.abmod", "5"), ("skill.performsing.misc", "0"), ("skill.performsing.acheck", "NONE")].into_iter().map(|(k, v)| (k.to_owned(), v.to_owned())).collect();
+    let stand_in = perform_stand_in_view(&lines, &view);
+    assert_eq!(
+        stand_in.into_iter().collect::<Vec<_>>(),
+        [("skill.bluffperformsing", "6"), ("skill.bluffperformsing.abmod", "5"), ("skill.bluffperformsing.acheck", "NONE"), ("skill.bluffperformsing.misc", "0"), ("skill.bluffperformsing.rank", "1")].map(|(k, v)| (k.to_owned(), v.to_owned()))
+    );
 }
 
 /// PCGen lists a trait among the special abilities; the sheet holds it as a selected trait, keyed
