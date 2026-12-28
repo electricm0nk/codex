@@ -2787,6 +2787,13 @@ fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
     assert_in_order(&bare, &["Backpack", "Sack", "Rope(50ft.)", "Sack×3"]);
 }
 
+/// Page 1's Weapons block with the Other Weapons block's lines after them: every weapon line the sheet prints.
+fn all_weapons(document: &crate::print::model::SheetDocument) -> crate::print::model::SheetBlock {
+    let mut all = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block").clone();
+    all.rows.extend(document.blocks.iter().filter(|block| block.id == "otherWeapons").flat_map(|block| block.rows[1..].iter().cloned()));
+    all
+}
+
 /// Page 1's Weapons block lists the weapons in hand, then the Unarmed strike last, marked
 /// "(nonlethal)" when it is; a weapon carried but not in hand is on the Other Weapons block, marked
 /// "(carried)". Aldric (longsword in hand) carrying a Dagger, with a Shortbow left Not Carried.
@@ -2891,10 +2898,10 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     let bow_attack = loaded.explanations.iter().find(|row| row.id == "combat.weapon_attack_bonus.longbow").expect("the carried bow's attack row");
     let words = format!("{}: 60 carried", bow.ammunition_family.as_deref().unwrap_or("Ammunition"));
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let lines: Vec<_> = weapons.rows[1..].iter().filter(|row| row.values.len() >= 4 && !row.values[1].is_empty()).collect();
-    for (line, weapon) in lines.iter().zip(&loaded.weapon_damage) {
-        if weapon.uses_ammunition {
+    for line in &lines {
+        if line.label.starts_with("Longbow") {
             assert_eq!((line.kind, line.values.get(4)), ("ammunition", Some(&words)), "the bow's boxes and count: {line:?}");
             assert_eq!(line.values[0], format!("{:+}", bow_attack.value), "the bow's Attack cell is the engine's signed total: {line:?}");
         } else {
@@ -2903,8 +2910,10 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
         }
     }
     assert_eq!(lines.iter().filter(|line| line.kind == "ammunition").count(), 1, "boxes under the bow only: {lines:?}");
-    let fact = look_fact(&document, "weapons-look");
-    assert_eq!((fact["ammunition"].as_u64(), fact["boxes"].as_u64()), (Some(1), Some(20)), "one row of 20 boxes: {fact}");
+    // One `weapons-look` fact per Weapons block (page 1's and the Other Weapons'): one boxed row in all.
+    let facts = crate::print::typst::look_metadata(&document, "weapons-look").expect("the sheet typesets");
+    let total = |key: &str| facts.iter().filter_map(|fact| fact[key].as_u64()).sum::<u64>();
+    assert_eq!((total("ammunition"), facts.iter().filter(|fact| fact["ammunition"].as_u64() == Some(1)).map(|fact| fact["boxes"].as_u64()).next()), (1, Some(Some(20))), "one row of 20 boxes: {facts:?}");
     let look = include_str!("../../../resources/print/looks/weapons.typ");
     assert_eq!(look.matches("\"Ammunition\"").count(), 0, "no global Ammunition row in the look");
     let pdf = render(&root, &request(false, false, false));
@@ -2942,7 +2951,7 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
     let find = |id: &str| loaded.explanations.iter().find(|row| row.id == id);
     let opening = |row: &crate::character_hub::ExplanationDto| row.detail.split_once(':').map_or(row.detail.clone(), |(printed, _)| printed.to_owned());
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
     for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox"), ("Longsword", "longsword")] {
         let attacks: Vec<String> = rows_of(&format!("combat.weapon_iterative_attack.{key}.")).iter().map(|row| format!("{:+}", row.value)).collect();
@@ -3027,7 +3036,7 @@ fn print_pf_blocks_weapons_print_each_band_as_distance_and_value() {
     assert!(pistol.starts_with(&format!("Range: 20 ft. {:+} vs touch AC, 40 ft. {:+}, ", first.value, first.value - 2)), "the pistol's first bands: {pistol}");
     let dagger = expected("daggerthrown");
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
     for (name, words) in [("Pistol", &pistol), ("Dagger", &dagger)] {
         let bands: Vec<&String> = line(name).notes.iter().filter(|note| note.starts_with("Range") || note.starts_with("Band ")).collect();
@@ -3105,7 +3114,7 @@ fn print_pf_blocks_gear_properties() {
     let carried = &sections.iter().find(|(title, _)| *title == "Carried").expect("Carried").1;
     let dagger = carried.iter().find(|row| row.label.starts_with("Dagger")).unwrap_or_else(|| panic!("the dagger: {carried:?}"));
     assert_eq!(dagger.notes, ["Keen edge", "Glows faintly"], "the properties, under the line, as written");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let line = weapons.rows.iter().find(|row| row.label.starts_with("Dagger")).unwrap_or_else(|| panic!("the dagger's line: {:?}", weapons.rows));
     assert!(line.values[1].starts_with("2d4"), "the copy's die: {line:?}");
     let pdf = render(&root, &request(false, false, false));
@@ -3113,7 +3122,7 @@ fn print_pf_blocks_gear_properties() {
     let text = pdf_text(&pdf);
     let gear: String = text_between(&text, "Gear Item", "Money PP").split_whitespace().collect();
     assert!(gear.contains("Dagger1lbKeenedgeGlowsfaintly"), "the properties under the dagger: {gear}");
-    let weapons_text: String = text_between(&text, "Weapons Weapon", "Saving Throws").split_whitespace().collect();
+    let weapons_text: String = text[text.find("Other Weapons").expect("the Other Weapons block prints")..].split_whitespace().collect();
     assert!(weapons_text.contains("2d4"), "{weapons_text}");
 }
 
@@ -3139,7 +3148,7 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     let totals: Vec<_> = loaded.explanations.iter().filter(|row| row.id.starts_with("combat.weapon_damage_total.longsword")).map(|row| row.id.as_str()).collect();
     assert_eq!(totals, ["combat.weapon_damage_total.longsword", "combat.weapon_damage_total.longsword.1"], "a row per copy whose total differs");
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let damage: Vec<&str> = weapons.rows.iter().filter(|row| row.label.starts_with("Longsword")).map(|row| row.values[1].as_str()).collect();
     assert_eq!(damage.len(), 2, "one line per sword: {:?}", weapons.rows);
     assert!(damage[0].starts_with("1d8") && damage[1].starts_with("2d4"), "each sword its own die: {damage:?}");
@@ -3148,7 +3157,8 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     let breakdown = math.blocks.iter().find(|block| block.id == "weaponsMath").expect("the Weapon Breakdown block");
     let dice: Vec<&str> = breakdown.rows.iter().filter(|row| row.label.starts_with("Longsword")).map(|row| row.values[1].as_str()).collect();
     assert_eq!(dice, ["1d8", "2d4"], "Show the math's Dice cell per copy");
-    let text: String = text_between(&pdf_text(&render(&root, &request(false, false, false))), "Weapons Weapon", "Saving Throws").split_whitespace().collect();
+    let printed = pdf_text(&render(&root, &request(false, false, false)));
+    let text: String = text_between(&printed, "Weapons Weapon", "Saving Throws").split_whitespace().chain(printed[printed.find("Other Weapons").expect("the Other Weapons block prints")..].split_whitespace()).collect();
     assert!(text.contains("1d8") && text.contains("2d4"), "{text}");
 }
 
