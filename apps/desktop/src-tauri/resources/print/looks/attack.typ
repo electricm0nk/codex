@@ -1,5 +1,8 @@
 // The `attack` look (SD-40 E2.1; E2.3 two to a line): Base Attack Bonus, Melee, Ranged (SD-42 E4.20), CMB and CMD,
 // each a labelled box, the label first. It formats strings it is given; it computes nothing (NR-2).
+// A box is sized for an attack set of four values of two digits (`+20/+15/+10/+5`) on one line; a set
+// prints a size smaller than a single value. The look states each set's measured width against its
+// box (`attack-look`), so a test sees a set that would not fit.
 
 #import "/looks/section-title.typ": section-title
 
@@ -12,6 +15,10 @@
 )
 
 #let caption(t) = text(size: 8pt, fill: luma(60), t)
+
+// The box's width, and the size a value prints at: an attack set (`+21/+16/+11/+6`) one size smaller.
+#let box-width = 1.1cm
+#let size-of(v) = 11pt
 
 // A row's notes (a rule's words, a condition), under the boxes.
 #let notes-of(b) = {
@@ -27,7 +34,7 @@
 // beside Melee (Base Attack Bonus; Melee, Ranged; CMB, CMD).
 #let look(b) = {
   let n = b.value_columns
-  let pair = (1fr,) + (1.1cm,) * n
+  let pair = (1fr,) + (box-width,) * n
   block(breakable: false, width: 100%, above: 1em, below: 0.6em)[
     #heading-of(b)
     #grid(
@@ -39,12 +46,20 @@
         for (i, r) in two.enumerate() {
           if i > 0 { cells.push([]) }
           cells.push(align(horizon, text(size: 9pt, weight: "bold", r.label)))
-          cells += r.values.map(v => value-box(v, height: 0.6cm))
+          cells += r.values.map(v => value-box(v, height: 0.6cm, size: size-of(v)))
         }
         if two.len() == 1 { cells += ([],) * (1 + 1 + n) }
         cells
       }).flatten(),
     )
     #notes-of(b)
+    #context {
+      let sets = b.rows.map(r => r.values).flatten().filter(v => v.contains("/"))
+      let measured = sets.map(v => {
+        let width = measure(text(size: size-of(v), weight: "bold", v)).width
+        (text: v, width: width / 1pt, room: box-width / 1pt, fits: width <= box-width)
+      })
+      [#metadata((sets: measured)) <attack-look>]
+    }
   ]
 }

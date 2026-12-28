@@ -2989,7 +2989,7 @@ fn print_pf_blocks_weapons_print_each_band_as_distance_and_value() {
 /// Each box that holds an attack set (the Attack block's Melee and Ranged, a weapon's Attack cell)
 /// is sized for four values of two digits: a Fighter 16 (base attack +16, four attacks) prints each
 /// set on one line inside its box, as the looks measure it at their own font (`attack-look`,
-/// `weapons-look`: the set's width against the box's room). Letter and A4.
+/// `weapons-look-sets`: the set's width against the box's room). Letter and A4.
 #[test]
 fn a_base_attack_sixteen_character_prints_each_attack_set_inside_its_box() {
     use codex::rules_core::character_input::CharacterClassLevel;
@@ -3011,7 +3011,7 @@ fn a_base_attack_sixteen_character_prints_each_attack_set_inside_its_box() {
         let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
         let cells: Vec<&String> = weapons.rows.iter().skip(1).filter_map(|row| row.values.first()).filter(|cell| four(cell)).collect();
         assert!(cells.len() >= 2, "{paper:?}: the longsword and the longbow print four attacks in their Attack cells: {:?}", weapons.rows);
-        let boxes: Vec<serde_json::Value> = ["attack-look", "weapons-look"]
+        let boxes: Vec<serde_json::Value> = ["attack-look", "weapons-look-sets"]
             .iter()
             .flat_map(|label| crate::print::typst::look_metadata(&document, label).expect("the sheet typesets"))
             .flat_map(|fact| fact["sets"].as_array().cloned().unwrap_or_default())
