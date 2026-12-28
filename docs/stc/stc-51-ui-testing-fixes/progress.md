@@ -178,6 +178,13 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   Nits: the receipt names the pre-rebase SHAs 6064974edf5 and 60e257e6ea9; the red line carries a test-result line but no
   exit code; no screen evidence (stated, left to E8.1). Card `Open` with `needs-todd`; worktree, branch and build folder
   already removed.
+- 2026-12-27 E7.1 (CODEX-462) attempt 2: checker verdict complete. Commits de02d94cc01, 06ebddfc00c, 318977a58e9,
+  3f2d81978a6, 4628b883bda, f2265034aa0 on `tranche-51`; receipt `artifacts/epic_7/E7.1_cycle_receipt.md`. Found cards: none.
+  The five defects of attempt 1 are closed: E0.4's release measure shows Biography `load_rest_text` 0 / 0 ms after for all
+  three characters (before as in `artifacts/E0/tab-switch-receipt.md`); the name guard on the card diff gives 0 hits; the
+  final-code green ran through `scripts/run_tests.sh`, exit 0. Nit: the receipt's inventory count 1462 predates the rebase
+  (`git show 3f2d81978a6:docs/testing/test-inventory.tsv | awk 'NR>1{n++} END{print n}'` gives 1463; the extra row is E1.2's).
+  Card `Done`; worktree and build folder removed (no remote branch).
 
 ## TODO
 
@@ -187,7 +194,7 @@ wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462).
 
 ## Discovered
 
@@ -219,7 +226,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E6.1 | CODEX-459 | sonnet | `In Progress` | partial (attempt 3) | 1651bc6c3ba, 68b0d584cd4, 59563a1c8b9; 58d44506171, 65694a872e3 (stc51/e6-1, to land) |
 | E6.2 | CODEX-460 | opus | `Done` | complete (attempt 1) | 581911506a6, fbd92637a61 |
 | E6.3 | CODEX-461 | opus | `Done` | complete (attempt 1) | b01fee7e10b, db4cb3657e6, a6e1c8f8425, ef163a6af8e, b8236f93fae |
-| E7.1 | CODEX-462 | sonnet | `In Progress` | partial (attempt 1) | de02d94cc01, 06ebddfc00c, 318977a58e9 |
+| E7.1 | CODEX-462 | sonnet | `Done` | complete (attempt 2) | de02d94cc01, 06ebddfc00c, 318977a58e9, 3f2d81978a6, 4628b883bda, f2265034aa0 |
 | E7.2 | CODEX-463 | sonnet | `Open` | not started | — |
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
 | E7.4 | CODEX-465 | opus | `Open` | not started | — |
