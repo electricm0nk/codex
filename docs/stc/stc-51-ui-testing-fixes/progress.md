@@ -86,16 +86,21 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   `sheet-languages-stored-aldric` (its Notes) and the cross-place edit row (its criterion). Only the two-sample rows
   are missing from E8.1's text. The lead adds them to CODEX-469, or rules under §6 that the card may run a scratch
   spec outside the repo (`run.mjs --spec <file>`, run.mjs:9-11). Card stays `In Progress`; E4.1 waits for that decision.
+- 2026-12-27 E5.1 (CODEX-455) attempt 2: checker verdict complete. Commits f7162d4fb51, 6360e5c64bd, 76668b65a6a,
+  49c28196f71, 1068711e9d3 on `tranche-51`; receipt `artifacts/epic_5/E5.1_cycle_receipt.md`. Found cards: none.
+  The diff is the four Owns files and the receipt. The printed PDF shows the feat text under Combat Expertise and
+  Slashing Grace, and 0 'Total'. The counts reproduce: feat 4080/510/608, class 229/23/23, spell 3630/546/681. Receipt
+  nit: it names the pre-rebase 955960700a7 for 49c28196f71 (same print files). Card `Done`.
 
 ## TODO
 
 Every card of the plan, 32 of 32
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Ready at go, because they
-wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), E3.3 (done), E4.1, E5.1, E6.1, E6.3 (done).
+wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4, E2.2 (done), E3.3 (done), E4.1, E5.1 (done), E6.1, E6.3 (done).
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E2.2 (CODEX-449), E3.3 (CODEX-453), E6.3 (CODEX-461).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E6.3 (CODEX-461).
 
 ## Discovered
 
@@ -120,7 +125,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4).
 | E3.2 | CODEX-452 | sonnet | `Open` | not started | — |
 | E3.3 | CODEX-453 | sonnet | `Done` | complete (attempt 1) | da7c18c93f3 |
 | E4.1 | CODEX-454 | sonnet | `In Progress` | partial (attempt 3) | 0e3fde66383, 8f968345be0 |
-| E5.1 | CODEX-455 | sonnet | `In Progress` | partial (attempt 1) | f7162d4fb51, 6360e5c64bd, 76668b65a6a |
+| E5.1 | CODEX-455 | sonnet | `Done` | complete (attempt 2) | f7162d4fb51, 6360e5c64bd, 76668b65a6a, 49c28196f71, 1068711e9d3 |
 | E5.2 | CODEX-456 | opus | `Open` | not started | — |
 | E5.3 | CODEX-457 | sonnet | `Open` | not started | — |
 | E5.4 | CODEX-458 | sonnet | `Open` | not started | — |
