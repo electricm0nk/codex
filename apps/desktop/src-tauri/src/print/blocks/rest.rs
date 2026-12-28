@@ -72,26 +72,18 @@ fn rest_text_of(summary: &CharacterSummaryDto, alternate_trait_keys: &[String], 
 /// The summary is built as each adapter's load builds it.
 pub fn rest_text_at_root(root: &Path) -> Result<RestTextDto, String> {
     let game_system = codex::saved_character::local_store::peek_game_system(root).map_err(|err| err.message)?;
-    if game_system == codex::rules_core::game_system::GameSystem::CyberpunkRed.id() {
-        // A Cyberpunk RED character has no race, class levels or alternate traits (its adapter's summary).
-        let summary = CharacterSummaryDto {
-            character_id: String::new(),
-            display_label: String::new(),
-            game_system,
-            schema_version: 0,
-            saved_at: String::new(),
-            race_id: String::new(),
-            class_summary: String::new(),
-        };
-        return rest_text_of(&summary, &[], &CharacterCustomDto::default());
-    }
     if game_system == crate::sf_adapter::STARFINDER_RULE_SYSTEM_ID {
         let envelope = crate::sf_adapter::load_starfinder(root)?;
         return rest_text_of(&crate::sf_adapter::summary_dto(&envelope), &[], &CharacterCustomDto::default());
     }
-    let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
-    let custom = if envelope.game_system == "pf1" { custom_or_empty(root) } else { CharacterCustomDto::default() };
-    rest_text_of(&summarize_envelope(&envelope), &read_alternate_trait_keys(&envelope.character_input), &custom)
+    if game_system == "pf1" {
+        let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+        let custom = custom_or_empty(root);
+        return rest_text_of(&summarize_envelope(&envelope), &read_alternate_trait_keys(&envelope.character_input), &custom);
+    }
+    // shortcut: any other game system still loads the whole character, its summary being that adapter's; give it its own read when its text gets slow.
+    let loaded = crate::rule_system_adapter::load_saved_character_via_envelope(root)?;
+    rest_text(&loaded, &CharacterCustomDto::default())
 }
 
 /// The Biography tab's read (E2.5): the same text the print block prints.
