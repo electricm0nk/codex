@@ -956,7 +956,7 @@ fn print_pf_blocks_skills_print_every_panel_row_in_one_column() {
             let name = line.rsplit_once(' ').map(|(name, _)| name).unwrap_or_default();
             assert!(page.contains(name), "{tag}: `{name}` prints on the Skills' Letter page: {page}");
         }
-        for caption in ["Tot.", "Abil.", "Rk.", "key ability modifier", "class skill", "armor check penalty"] {
+        for caption in ["Total", "Tot.", "Abil.", "Rk.", "key ability modifier", "class skill", "armor check penalty"] {
             assert!(!block.contains(caption), "{tag}: no breakdown caption `{caption}`: {block}");
         }
     }
@@ -2391,6 +2391,32 @@ fn print_pf_blocks_feats_print_name_target_and_text() {
             if tag == "aldric" {
                 assert!(feats.contains("Weapon Focus (longsword)"), "{tag} {paper:?}: the target prints in brackets: {feats}");
             }
+        }
+    }
+}
+
+/// A feat whose converted rule is labelled differently from its saved name (`Combat Expertise` is
+/// the rule `Combat Expertise (AC)`, `Slashing Grace` the rule `chosen weapon damage`) still prints
+/// its rule's text: the text is found by the rule id (`<book>:feat:<slug>`), not by the label.
+#[test]
+fn print_pf_blocks_feats_print_text_when_the_rule_label_differs() {
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("feats-label-differs", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    for feat in ["Combat Expertise", "Slashing Grace", "Point-Blank Shot"] {
+        envelope.character_input.chosen.selected_feats.push(feat.to_owned());
+    }
+    SavedCharacterStore::save(&envelope, &root).expect("the character saves");
+    let loaded = load_saved_character_at_root(&root).expect("the character loads");
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let block = document.blocks.iter().find(|block| block.id == "feats").expect("the Feats block");
+    for (name, slug) in [("Combat Expertise", "combat_expertise"), ("Slashing Grace", "slashing_grace"), ("Point-Blank Shot", "point_blank_shot")] {
+        let id_tail = format!(":feat:{slug}");
+        let line = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.id.ends_with(&id_tail)).unwrap_or_else(|| panic!("{name}: the rule's line"));
+        assert!(!line.prose.trim().is_empty(), "{name}: the rule states text");
+        let row = block.rows.iter().find(|row| row.label == name).unwrap_or_else(|| panic!("{name} is a row: {:?}", block.rows));
+        for words in line.prose.split('\n').filter(|words| !words.trim().is_empty()) {
+            assert!(row.notes.iter().any(|note| note == words), "{name}: holds its rule's words `{words}`: {:?}", row.notes);
         }
     }
 }
