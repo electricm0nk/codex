@@ -695,7 +695,7 @@ pub fn build_equipment_catalog() -> EquipmentCatalogResponse {
     EquipmentCatalogResponse { entries, types_error }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_equipment_catalog() -> EquipmentCatalogResponse {
     build_equipment_catalog()
 }

@@ -87,8 +87,9 @@ pub fn rest_text_at_root(root: &Path) -> Result<RestTextDto, String> {
 }
 
 /// The Biography tab's read (E2.5): the same text the print block prints.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_rest_text(app: tauri::AppHandle, request: RestTextRequest) -> Result<RestTextDto, String> {
+    let _files = crate::character_hub::lock_character_files();
     rest_text_at_root(&resolve_character_root(&app, &request.character_id)?)
 }
 

@@ -265,8 +265,9 @@ pub struct AbilityOptionsDto {
     pub selected: Vec<String>,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_ability_options(app: tauri::AppHandle, request: ListAbilityOptionsRequest) -> Result<AbilityOptionsDto, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_ability_options_at_root(&root, &request.subtab)
 }
@@ -321,8 +322,9 @@ pub struct AbilitySelectionRequest {
 
 /// Adds the pick when the engine's budget has room and the character qualifies; otherwise `Err`
 /// with the engine's reason, leaving the saved character untouched.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_ability_selection(app: tauri::AppHandle, request: AbilitySelectionRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_ability_selection_at_root(&root, &request.subtab, &request.option_id, &request.saved_at)
 }
@@ -493,8 +495,9 @@ fn admitted_rows(id: &str, flags: &[OverrideFlag]) -> Vec<AdmittedRecordDto> {
 }
 
 /// Removes a held pick; `Err` when the character does not hold it.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_ability_selection(app: tauri::AppHandle, request: AbilitySelectionRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_ability_selection_at_root(&root, &request.subtab, &request.option_id, &request.saved_at)
 }

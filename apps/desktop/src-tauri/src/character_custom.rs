@@ -1000,8 +1000,9 @@ pub(crate) fn create_custom_item_at_root(root: &Path, request: &CreateCustomItem
     Ok(CreateCustomItemResponse::Created { custom: Box::new(custom), money, copy })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn create_custom_item(app: tauri::AppHandle, request: CreateCustomItemRequest) -> Result<CreateCustomItemResponse, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     create_custom_item_at_root(&root, &request)
 }
@@ -1098,12 +1099,14 @@ pub struct ImportCustomItemsRequest {
 
 #[tauri::command]
 pub fn export_custom_items(app: tauri::AppHandle, request: ExportCustomItemsRequest) -> Result<usize, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     export_custom_items_at_root(&root, &request.item_ids, Path::new(&request.path))
 }
 
 #[tauri::command]
 pub fn import_custom_items(app: tauri::AppHandle, request: ImportCustomItemsRequest) -> Result<ImportedCustomItemsDto, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     import_custom_items_at_root(&root, Path::new(&request.path), &request.saved_at)
 }
@@ -1122,14 +1125,16 @@ pub struct SaveCharacterCustomRequest {
     pub saved_at: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_custom(app: tauri::AppHandle, request: CharacterCustomRequest) -> Result<CharacterCustomDto, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     load_character_custom_at_root(&root)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn save_character_custom(app: tauri::AppHandle, request: SaveCharacterCustomRequest) -> Result<CharacterCustomDto, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = crate::character_hub::resolve_character_root(&app, &request.character_id)?;
     save_character_custom_at_root(&root, &request.custom, &request.saved_at)?;
     Ok(request.custom)

@@ -1057,7 +1057,7 @@ pub(crate) fn ability_budget_rows(input: &CharacterInput, custom: &CharacterCust
 
 /// The character levels that grant a feat, for the level lists (the sheet's Progression, Create's
 /// per-level lines, the Level Up dialog's question of whether to ask for a feat).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feat_levels() -> Vec<u8> {
     codex::rules_core::feat_budget::levels_granting_a_feat(CHARACTER_LEVEL_CAP)
 }
@@ -2413,6 +2413,7 @@ pub fn create_character(
     app: tauri::AppHandle,
     request: CreateCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     create_character_at_root(&root, &request, app.package_info().version.to_string())
 }
@@ -2436,6 +2437,7 @@ pub fn clone_character(
     app: tauri::AppHandle,
     request: CloneCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let source_root = resolve_character_root(&app, &request.character_id)?;
     let new_root = resolve_character_root(&app, &request.new_character_id)?;
     clone_character_at_roots(&source_root, &new_root, &request, &app.package_info().version.to_string())
@@ -3044,11 +3046,12 @@ pub fn list_saved_characters(
 
 /// Loads through the adapter the character's own envelope names
 /// (`rule_system_adapter::load_saved_character_via_envelope`).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_saved_character(
     app: tauri::AppHandle,
     request: LoadSavedCharacterRequest,
 ) -> Result<LoadSavedCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     crate::rule_system_adapter::load_saved_character_via_envelope(&root)
 }
@@ -4532,11 +4535,12 @@ pub struct LevelUpCharacterRequest {
 /// records any additional level-up choices (hit-die roll, feat picks) and
 /// an optional skill-allocation update, recomputes via the real engine, and
 /// re-saves — see `level_up_character_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn level_up_character(
     app: tauri::AppHandle,
     request: LevelUpCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let additional_choices = request
         .additional_choices
@@ -4752,6 +4756,7 @@ pub fn preview_level_up(
     app: tauri::AppHandle,
     request: PreviewLevelUpRequest,
 ) -> Result<PreviewLevelUpResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     preview_level_up_at_root(&root, &request.class_id)
 }
@@ -4887,11 +4892,12 @@ pub struct AddEquipmentSelectionRequest {
 /// Loads the saved character, appends the requested equipment selection,
 /// recomputes via the real engine, and re-saves — see
 /// `add_equipment_selection_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_equipment_selection(
     app: tauri::AppHandle,
     request: AddEquipmentSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_equipment_selection_at_root(
         &root,
@@ -5531,8 +5537,9 @@ pub struct PurchaseCustomEquipmentRequest {
 }
 
 /// Buys custom copies: see [`purchase_custom_equipment_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn purchase_custom_equipment(app: tauri::AppHandle, request: PurchaseCustomEquipmentRequest) -> Result<PurchaseEquipmentResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let deal = Deal { bonus: None, quantity: request.quantity, negotiated_copper: request.negotiated_price_copper };
     purchase_custom_equipment_at_root(&root, &request.build, deal, &request.saved_at, request.price_mode)
@@ -5777,11 +5784,12 @@ pub struct AttachEquipmentModifierRequest {
 /// See `attach_equipment_modifier_at_root` for the full transaction-shape
 /// reasoning (the `+N` charge, free-attach on unknown cost, target/modifier
 /// validation before any charge).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn attach_equipment_modifier(
     app: tauri::AppHandle,
     request: AttachEquipmentModifierRequest,
 ) -> Result<AttachEquipmentModifierResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     attach_equipment_modifier_priced_at_root(
         &root,
@@ -5820,11 +5828,12 @@ pub struct PurchaseEquipmentRequest {
 /// the cost from the persisted money balance — or applies none of it and
 /// returns a `Blocked` diagnostic. See `purchase_equipment_at_root` for the
 /// full transaction-shape reasoning.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn purchase_equipment(
     app: tauri::AppHandle,
     request: PurchaseEquipmentRequest,
 ) -> Result<PurchaseEquipmentResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let deal = Deal { bonus: request.bonus, quantity: request.quantity, negotiated_copper: request.negotiated_price_copper };
     purchase_equipment_deal_at_root(&root, &request.item_id, request.active_state.into(), &request.saved_at, request.price_mode, deal)
@@ -5880,11 +5889,12 @@ pub struct AddSpellSelectionRequest {
 /// Loads the saved character, appends the requested spell selection,
 /// recomputes via the real engine, and re-saves — see
 /// `add_spell_selection_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_spell_selection(
     app: tauri::AppHandle,
     request: AddSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     crate::pf1_adapter::add_spell_selection_by_way_at_root(
         &root,
@@ -5924,11 +5934,12 @@ pub struct RecordAndPrepareSpellSelectionRequest {
 /// Use this once, for the character's first spell. After that, the plain
 /// `add_spell_selection` (either mode) works normally for every subsequent
 /// spell — this command is not a general replacement for it.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn record_and_prepare_spell_selection(
     app: tauri::AppHandle,
     request: RecordAndPrepareSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     crate::pf1_adapter::record_and_prepare_spell_selection_by_way_at_root(
         &root,
@@ -5963,11 +5974,12 @@ pub struct AddFeatSelectionRequest {
 /// **SD-27: this now refuses a feat whose real corpus prerequisites the
 /// character does not meet.** See
 /// `add_feat_selection_enforcing_prerequisites_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_feat_selection(
     app: tauri::AppHandle,
     request: AddFeatSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_feat_selection_enforcing_prerequisites_at_root(
         &root,
@@ -6062,11 +6074,12 @@ pub struct ListFeatsForCharacterRequest {
 /// with its reason — not that it disappears. A picker that silently dropped
 /// the rows would tell a player nothing about why their build cannot take
 /// Improved Two-Weapon Fighting.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feats_for_character(
     app: tauri::AppHandle,
     request: ListFeatsForCharacterRequest,
 ) -> Result<crate::feat_catalog::FeatCatalogResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_feats_for_character_at_root(&root, &request.filter)
 }
@@ -7116,8 +7129,9 @@ fn copy_name_and_bonus(selection: &EquipmentSelection) -> (String, u8) {
 
 /// What the character holds, for the Market's Sell list and the Equipment control; see
 /// [`list_held_equipment_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_held_equipment(app: tauri::AppHandle, request: ListHeldEquipmentRequest) -> Result<Vec<HeldEquipmentCopyDto>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_held_equipment_stacks_at_root(&root)
 }
@@ -7132,6 +7146,7 @@ pub struct ListProgressionLedgerRequest {
 /// compute a level, so it stays off the main thread.
 #[tauri::command(async)]
 pub fn list_progression_ledger(app: tauri::AppHandle, request: ListProgressionLedgerRequest) -> Result<ProgressionLedgerDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_progression_ledger_at_root(&root)
 }
@@ -7158,11 +7173,12 @@ pub struct RemoveFeatSelectionRequest {
 /// `add_feat_selection`. See `remove_feat_selection_at_root` for the
 /// refusals and `feat_removal_dependency_refusal` for the prerequisite-chain
 /// guard.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_feat_selection(
     app: tauri::AppHandle,
     request: RemoveFeatSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_feat_selection_at_root(
         &root,
@@ -7201,11 +7217,12 @@ pub struct SetEquipmentActiveStateRequest {
 /// (`EquippedActive` worn/wielded, `SelectedInactive` stowed, `Absent`),
 /// recomputes via the real engine, and re-saves. See
 /// `set_equipment_active_state_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_equipment_active_state(
     app: tauri::AppHandle,
     request: SetEquipmentActiveStateRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     set_held_copy_state_at_root(
         &root,
@@ -7376,8 +7393,9 @@ pub struct MoveEquipmentCopyRequest {
 
 /// Moves a copy (or `quantity` pieces of its stack) to `location` in the active set; see
 /// [`move_equipment_copy_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn move_equipment_copy(app: tauri::AppHandle, request: MoveEquipmentCopyRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     move_equipment_copy_at_root(&root, &request.copy, request.location, request.quantity, &request.saved_at)
 }
@@ -7410,24 +7428,28 @@ pub struct EquipmentSetRequest {
 
 #[tauri::command]
 pub fn create_equipment_set(app: tauri::AppHandle, request: CreateEquipmentSetRequest) -> Result<EquipmentSetsSummaryDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     create_equipment_set_at_root(&root, &request.name, request.copy_active)
 }
 
 #[tauri::command]
 pub fn rename_equipment_set(app: tauri::AppHandle, request: RenameEquipmentSetRequest) -> Result<EquipmentSetsSummaryDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     rename_equipment_set_at_root(&root, &request.from, &request.to)
 }
 
 #[tauri::command]
 pub fn delete_equipment_set(app: tauri::AppHandle, request: EquipmentSetRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     delete_equipment_set_at_root(&root, &request.name, &request.saved_at)
 }
 
 #[tauri::command]
 pub fn activate_equipment_set(app: tauri::AppHandle, request: EquipmentSetRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     activate_equipment_set_at_root(&root, &request.name, &request.saved_at)
 }
@@ -7789,11 +7811,12 @@ pub struct AddTraitSelectionRequest {
 /// skill choice, if any, under the engine's own `trait_choice:` set id),
 /// recomputes via the real engine, and re-saves. See
 /// `add_trait_selection_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_trait_selection(
     app: tauri::AppHandle,
     request: AddTraitSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_trait_selection_at_root(
         &root,
@@ -7814,11 +7837,12 @@ pub struct RemoveTraitSelectionRequest {
 /// Loads the saved character, removes the named trait together with any
 /// skill choice recorded for it, recomputes, and re-saves -- the inverse
 /// of `add_trait_selection`. See `remove_trait_selection_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_trait_selection(
     app: tauri::AppHandle,
     request: RemoveTraitSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_trait_selection_at_root(&root, &request.trait_id, &request.saved_at)
 }
@@ -7965,11 +7989,12 @@ pub struct RemoveSpellSelectionRequest {
 /// acquisition mode, recomputes via the real engine, and re-saves — the
 /// inverse of `add_spell_selection` / `record_and_prepare_spell_selection`.
 /// See `remove_spell_selection_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_spell_selection(
     app: tauri::AppHandle,
     request: RemoveSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_spell_selection_at_root(
         &root,
@@ -8013,11 +8038,12 @@ pub struct RemoveEquipmentSelectionRequest {
 /// re-saves — the inverse of `add_equipment_selection` / `purchase_equipment`.
 /// Sells the item back under the request's price mode (`Standard` 50%, `CharacterBuild` 100%,
 /// `Cashless` nothing); see `sell_equipment_copy_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_equipment_selection(
     app: tauri::AppHandle,
     request: RemoveEquipmentSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     sell_requested_copy_at_root(&root, &request)
 }
@@ -8048,8 +8074,9 @@ pub struct DiscardEquipmentCopyRequest {
 
 /// Discards pieces of a held stack for no money (`decisions.md §27`); see
 /// [`discard_equipment_copy_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn discard_equipment_copy(app: tauri::AppHandle, request: DiscardEquipmentCopyRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     discard_equipment_copy_at_root(&root, &request.copy, request.quantity, request.empty_first, &request.saved_at)
 }
@@ -8064,8 +8091,9 @@ pub struct RenameEquipmentCopyRequest {
 }
 
 /// Names one held copy; see [`rename_equipment_copy_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn rename_equipment_copy(app: tauri::AppHandle, request: RenameEquipmentCopyRequest) -> Result<Vec<HeldEquipmentCopyDto>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     rename_equipment_copy_at_root(&root, &request.copy, &request.name)
 }
@@ -8214,6 +8242,7 @@ pub struct DescribeMarketEntryRequest {
 /// The Market's description box for one row; see [`describe_market_entry_at_root`].
 #[tauri::command]
 pub fn describe_market_entry(app: tauri::AppHandle, request: DescribeMarketEntryRequest) -> Result<MarketEntryDetailDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     describe_market_entry_at_root(&root, &request.item_id, request.bonus)
 }
@@ -8229,6 +8258,7 @@ pub struct DescribeHeldEquipmentRequest {
 /// the sheet, so it stays off the main thread (SD-43 E1.15: the Sell window could not paint).
 #[tauri::command(async)]
 pub fn describe_held_equipment(app: tauri::AppHandle, request: DescribeHeldEquipmentRequest) -> Result<HeldEquipmentDetailDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     describe_held_equipment_at_root(&root, &request.copy)
 }
@@ -8250,11 +8280,12 @@ pub struct SetSkillAllocationsRequest {
 /// `set_skill_allocations_at_root` for the full semantics. Replaces rather
 /// than appends because `SkillAllocationDialog.onAccept` always sends its
 /// complete draft allocation, not an incremental change.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_skill_allocations(
     app: tauri::AppHandle,
     request: SetSkillAllocationsRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let skill_allocations = request
         .skill_allocations
@@ -8317,6 +8348,41 @@ pub(crate) fn resolve_character_root(
     Ok(resolve_characters_root(app)?.join(character_id))
 }
 
+// ----- One command at a time on the character files -----
+//
+// The sheet's commands run off the main thread (`#[tauri::command(async)]`), so two can run at once.
+// Every command that resolves a character root holds this lock for its whole body, so one command's
+// load-change-save and its `.tmp` rename never interleave with another's on the same save
+// (`tests/commands_off_main_thread.rs` holds each command to it). A command body is sync and runs on
+// one thread; a command that calls another command's function on that thread does not lock again.
+
+static CHARACTER_FILES: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+thread_local! {
+    static HOLDS_CHARACTER_FILES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Held for a command's body; releases the lock when it drops (an inner guard holds nothing).
+pub(crate) struct CharacterFilesGuard(Option<std::sync::MutexGuard<'static, ()>>);
+
+impl Drop for CharacterFilesGuard {
+    fn drop(&mut self) {
+        if self.0.take().is_some() {
+            HOLDS_CHARACTER_FILES.with(|holds| holds.set(false));
+        }
+    }
+}
+
+/// Waits until no other command holds the character files, then holds them until the guard drops.
+pub(crate) fn lock_character_files() -> CharacterFilesGuard {
+    if HOLDS_CHARACTER_FILES.with(std::cell::Cell::get) {
+        return CharacterFilesGuard(None);
+    }
+    let guard = CHARACTER_FILES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    HOLDS_CHARACTER_FILES.with(|holds| holds.set(true));
+    CharacterFilesGuard(Some(guard))
+}
+
 const PORTRAIT_FILE_NAME: &str = "portrait.png";
 // The frontend crops/resizes to a small fixed square before ever sending
 // bytes here; this is a defensive backstop against a buggy or malicious
@@ -8334,11 +8400,12 @@ pub struct SaveCharacterPortraitRequest {
 /// Persists a character portrait as `portrait.png` alongside the character's
 /// existing envelope/input files. Requires the character to already be
 /// saved — a portrait is never the first write to a character directory.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn save_character_portrait(
     app: tauri::AppHandle,
     request: SaveCharacterPortraitRequest,
 ) -> Result<(), String> {
+    let _files = lock_character_files();
     let bytes = base64::engine::general_purpose::STANDARD
         .decode(request.image_base64.as_bytes())
         .map_err(|err| format!("invalid base64 image data: {err}"))?;
@@ -8390,11 +8457,12 @@ pub struct LoadCharacterPortraitRequest {
 
 /// Returns the character's portrait as a `data:image/png;base64,...` URL, or
 /// `None` if no portrait has been uploaded for this character.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_portrait(
     app: tauri::AppHandle,
     request: LoadCharacterPortraitRequest,
 ) -> Result<Option<String>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let Some(bytes) = load_character_portrait_bytes_at_root(&root)? else {
         return Ok(None);
@@ -8424,11 +8492,12 @@ pub struct DeleteCharacterPortraitRequest {
     pub character_id: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_character_portrait(
     app: tauri::AppHandle,
     request: DeleteCharacterPortraitRequest,
 ) -> Result<(), String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let path = root.join(PORTRAIT_FILE_NAME);
     if path.exists() {
@@ -8535,8 +8604,9 @@ pub(crate) fn set_character_campaigns_at_root(root: &Path, memberships: &[Member
     Ok(after_write(root))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_character_campaigns(app: tauri::AppHandle, request: SetCharacterCampaignsRequest) -> Result<Vec<String>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     set_character_campaigns_at_root(&root, &request.memberships)
 }
@@ -8665,6 +8735,7 @@ pub fn load_character_hit_points(
     app: tauri::AppHandle,
     request: LoadCharacterHitPointsRequest,
 ) -> Result<CharacterHitPointsDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     load_character_hit_points_at_root(&root)
 }
@@ -8775,11 +8846,12 @@ pub struct UpdateCharacterBioRequest {
 /// saved. Always the character's *complete* bio (not a delta) -- the
 /// frontend's bio editor already holds every field's current value, so it
 /// always sends the full set on save.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn update_character_bio(
     app: tauri::AppHandle,
     request: UpdateCharacterBioRequest,
 ) -> Result<(), String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     save_character_bio_at_root(&root, &request.bio)
 }
@@ -8796,11 +8868,12 @@ pub struct LoadCharacterBioRequest {
 /// reading a bio file that isn't there is the same "nothing saved yet"
 /// case either way, so this command does not separately error on a missing
 /// character the way the mutation commands do).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_bio(
     app: tauri::AppHandle,
     request: LoadCharacterBioRequest,
 ) -> Result<CharacterBioDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     load_character_bio_at_root(&root)
 }
@@ -8903,11 +8976,12 @@ pub struct LoadCharacterMoneyRequest {
     pub character_id: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_money(
     app: tauri::AppHandle,
     request: LoadCharacterMoneyRequest,
 ) -> Result<CharacterMoneyDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     load_character_money_at_root(&root)
 }
@@ -8922,11 +8996,12 @@ pub struct AdjustCharacterMoneyRequest {
     pub delta_copper: i64,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn adjust_character_money(
     app: tauri::AppHandle,
     request: AdjustCharacterMoneyRequest,
 ) -> Result<CharacterMoneyDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     adjust_character_money_at_root(&root, request.delta_copper)
 }
@@ -8982,6 +9057,7 @@ pub fn delete_character(
     app: tauri::AppHandle,
     request: DeleteCharacterRequest,
 ) -> DeleteCharacterResponse {
+    let _files = lock_character_files();
     let root = match resolve_character_root(&app, &request.character_id) {
         Ok(root) => root,
         Err(err) => return DeleteCharacterResponse {
@@ -9426,6 +9502,7 @@ pub fn import_character(
     app: tauri::AppHandle,
     request: ImportCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let contents = std::fs::read_to_string(&request.file_path)
         .map_err(|err| format!("{}: {err}", request.file_path))?;
 
@@ -9927,6 +10004,7 @@ pub struct ExportCharacterRequest {
 /// from the real on-disk envelope, so what it writes is always importable.
 #[tauri::command]
 pub fn export_character(app: tauri::AppHandle, request: ExportCharacterRequest) -> Result<(), String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let contents = export_character_to_json(&root)?;
 
@@ -10168,7 +10246,7 @@ pub fn build_race_creation_roster() -> RaceCreationRosterResponse {
 
 /// Serves the corpus-derived race roster the creation form builds its race
 /// picker from.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_race_creation_roster() -> RaceCreationRosterResponse {
     build_race_creation_roster()
 }
@@ -22810,6 +22888,7 @@ mod tests {
             for _ in 0..8 {
                 scope.spawn(|| {
                     for _ in 0..25 {
+                        let _files = lock_character_files();
                         adjust_character_money_at_root(&root, 1).expect("each adjustment should not error");
                         let saved = SavedCharacterStore::load(&root).expect("the save loads between commands");
                         save_and_mirror(&saved, &root).expect("each re-save should not error");
@@ -22821,6 +22900,17 @@ mod tests {
         assert_eq!(load_character_money_at_root(&root).expect("reload").total_copper, 200, "no overlapping change may be lost");
         assert_eq!(SavedCharacterStore::load(&root).expect("the save still loads").character_id, envelope.character_id);
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A command that calls another command's function on its own thread does not wait on itself.
+    #[test]
+    fn a_nested_lock_on_the_same_thread_does_not_wait() {
+        let outer = lock_character_files();
+        let inner = lock_character_files();
+        drop(inner);
+        drop(outer);
+        let again = std::thread::spawn(|| drop(lock_character_files()));
+        again.join().expect("the lock is free once the outer guard drops");
     }
 
     // ----- No hit-point tracking (SD-40 E2.29, decisions.md §24.8) -----

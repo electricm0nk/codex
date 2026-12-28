@@ -512,7 +512,7 @@ fn filter_feat_catalog_for(
 
 /// Returns the all-book feat catalog narrowed by `filter` — see
 /// `FeatCatalogFilter`'s own doc comment for the supported fields.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feats(filter: FeatCatalogFilter) -> FeatCatalogResponse {
     filter_feat_catalog(&filter)
 }

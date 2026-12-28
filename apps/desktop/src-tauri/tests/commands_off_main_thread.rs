@@ -71,6 +71,11 @@ const SHEET_WRITE_COMMANDS: &[(&str, &str)] = &[
     ("src/character_custom.rs", "save_character_custom"),
 ];
 
+/// Commands that resolve a root and do not lock: `import_pcg` writes only a fresh root (a new id no
+/// other command can name until it returns), and its conversion takes minutes that would hold every
+/// other character command.
+const UNLOCKED_FRESH_ROOT_COMMANDS: &[&str] = &["import_pcg"];
+
 /// The files whose commands resolve a character root (`resolve_character_root(`) and so must lock.
 const LOCKING_FILES: &[&str] = &["src/character_hub.rs", "src/character_custom.rs", "src/abilities.rs", "src/print/blocks/rest.rs"];
 
@@ -78,11 +83,22 @@ fn source(relative: &str) -> String {
     fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(relative)).unwrap_or_else(|err| panic!("{relative}: {err}"))
 }
 
-/// The text before the file's test module.
+/// The file's lines less each top-level `#[cfg(test)] mod … { … }` (live code may follow one).
 fn live_lines(text: &str) -> Vec<&str> {
+    let mut live = Vec::new();
+    let mut in_test_module = false;
     let lines: Vec<&str> = text.lines().collect();
-    let end = (1..lines.len()).find(|&i| lines[i - 1].trim() == "#[cfg(test)]" && lines[i].trim_start().starts_with("mod ")).unwrap_or(lines.len());
-    lines[..end].to_vec()
+    for (i, line) in lines.iter().enumerate() {
+        if !in_test_module && line.starts_with("mod ") && i > 0 && lines[i - 1].trim() == "#[cfg(test)]" {
+            in_test_module = true;
+            live.pop();
+        } else if in_test_module {
+            in_test_module = *line != "}";
+        } else {
+            live.push(*line);
+        }
+    }
+    live
 }
 
 fn is_fn_line(line: &str, name: &str) -> bool {
@@ -141,6 +157,9 @@ fn every_character_command_locks_the_character_files_before_it_resolves_the_root
     for relative in LOCKING_FILES {
         for (name, body) in root_commands(relative) {
             found += 1;
+            if UNLOCKED_FRESH_ROOT_COMMANDS.contains(&name.as_str()) {
+                continue;
+            }
             let lock = body.iter().position(|l| l.contains("lock_character_files()"));
             let resolve = body.iter().position(|l| l.contains("resolve_character_root(")).expect("filtered on it");
             if !lock.is_some_and(|lock| lock < resolve) {

@@ -175,7 +175,7 @@ fn skill_display_name(skill_id: &str) -> String {
 /// (`INITIATIVE_TRAIT_BONUSES`/`CONCENTRATION_TRAIT_BONUSES` merged into
 /// `other_pillars`, `ABILITY_DIFF_SKILL_TRAIT_BONUSES` into
 /// `ability_substitution`), closing the gap for all 7.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_available_character_traits() -> Vec<CharacterTraitOptionDto> {
     let flat = FLAT_SKILL_TRAIT_BONUSES.iter().map(|entry| CharacterTraitOptionDto {
         id: entry.trait_id.to_owned(),
