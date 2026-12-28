@@ -219,6 +219,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 
 - 2026-12-28 E7.2 (CODEX-463) run 3, checker attempt 1: verdict partial. Commits 50686ad669e (code and test), 5a53394d6ef and ea6363c919b (receipt) are ancestors of origin/tranche-51. Sentences 1 and 2 of the criterion are met: the open's mount skips its second read, and each gear write or sale handler has one `republishFromDisk` and no second read (9 removed: `git diff 50686ad669e~1 50686ad669e -- apps/desktop/src/characterHub/CharacterSheet.tsx | awk '/^-.*await refreshEngineRecords\(\);/{n++} END{print n}'`). Remaining: sentence 3, E0.4's measure of the command count before and after for an open and for a gear move (only the open after is measured; the before count is read from the code; no gear move measured), and receipt evidence (red and green not through `scripts/run_tests.sh`, no exit codes, §7 audit output not pasted). YouTrack is set back from `Done` to `In Progress` with the defects commented. Receipt: `artifacts/epic_7/E7.2_cycle_receipt.md`. Found cards: none. Worktree `stc51-e7-2` kept for attempt 2.
 
+- 2026-12-28 E1.2 (CODEX-445) run 3, checker attempt 1: verdict complete. Commits b72eb84397c (red test), 92730132cb5 (World Traveler row in `SKILL_CHOICE_TRAIT_BONUSES`, length check 5 -> 6, picker count 56 + 17) and f21b9a76611 (receipt) are ancestors of origin/tranche-51, with runs 1 and 2's 2c88ab53484, 5e42b11a61a, 37d4aca43f1. The run-3 diff touches only the D-28 files and the stock-parts test; the row's description matches `data/corpus/advanced_players_guide/ability/world_traveler.json` with the `%1` written out; §7 greps and the name guard on the six card commits are clean (`name-terms: stdin 646 lines, 0 hits`). Nits: the run-3 red line has a test-result line but no exit code; no screen evidence for parts (3) and (5), stated in the receipt and left to E8.1. Receipt: `artifacts/epic_1/E1.2_cycle_receipt.md`. Found cards: none. Card `Done`; worktree, branch and build folder already removed.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -226,13 +228,13 @@ Every card of the plan, 32 of 32
 wait for nothing and carry no tag `needs-todd`: E0.1 (done), E0.4 (done), E2.2 (done), E3.3 (done), E4.1 (done), E5.1 (done), E6.1 (done), E6.3 (done).
 
 Run 3 (2026-12-28, D-32). The plan now holds 45 cards (the same command prints 45): the 13 cards of E9 are added.
-Open plan cards: E1.2, E1.3, E1.4, E2.1, E2.3, E3.1, E3.2, E7.2, E7.6, E7.7, and E8.1 to E8.3 (closure, after run 3).
+Open plan cards: E1.3, E1.4, E2.1, E2.3, E3.1, E3.2, E7.2, E7.6, E7.7, and E8.1 to E8.3 (closure, after run 3).
 Open found cards: E9.1 to E9.13. Ready at the start of run 3, because every wait is met: E1.2, E3.1, E7.2, E9.1, E9.3,
 E9.5, E9.7, E9.8, E9.9, E9.11, E9.12, E9.13. Not in run 3: CODEX-480, CODEX-481, CODEX-482 (tag `needs-todd`), CODEX-473.
 
 ## DONE
 
-E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465), E6.1 (CODEX-459), E4.1 (CODEX-454).
+E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465), E6.1 (CODEX-459), E4.1 (CODEX-454), E1.2 (CODEX-445).
 
 ## Discovered
 
@@ -252,7 +254,7 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E0.3 | CODEX-442 | opus | `Done` | complete (attempt 1) | e0998033573, bdb3c017d0a, aec98a946f7 |
 | E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
 | E1.1 | CODEX-444 | opus | `Done` | complete (attempt 1) | d5bd4d4c143, a7c76fb626b, f30d00a2c57, dee41f185b7 |
-| E1.2 | CODEX-445 | opus | `In Progress` | blocked-escalated (attempt 1); unblocked by D-28 | 2c88ab53484, 5e42b11a61a, 37d4aca43f1 |
+| E1.2 | CODEX-445 | opus | `Done` | complete (run 3, after D-28) | 2c88ab53484, 5e42b11a61a, 37d4aca43f1; b72eb84397c, 92730132cb5, f21b9a76611 |
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
 | E1.4 | CODEX-447 | opus | `Open` | not started | — |
 | E2.1 | CODEX-448 | sonnet | `Open` | not started | — |
