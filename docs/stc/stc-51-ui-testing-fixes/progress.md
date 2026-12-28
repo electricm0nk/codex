@@ -169,6 +169,15 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
   landed code equals the tested 901a08d9403 (`git diff 901a08d9403 4200eec47db -- src/rules_core/sheet_rule.rs` empty).
   Nits: red/green lines carry test-result lines but no exit codes; the scratch debug commit 05bd11d5643 is not in the
   object store, so its 0 mismatches was not re-checked. Card `Done`; worktree, branches and build folder already removed.
+- 2026-12-27 E1.2 (CODEX-445) attempt 1: checker verdict blocked-escalated. Commits 2c88ab53484, 5e42b11a61a,
+  37d4aca43f1 on `tranche-51`; receipt `artifacts/epic_1/E1.2_cycle_receipt.md`. Found cards: none. Criterion parts (1),
+  (3), (4), (5) and the Knowledge +1 of (2) are landed in `map.rs` and asserted inline; the second sample's World Traveler
+  +1 Diplomacy does not reach the skill totals (the engine reads trait bonuses only from `trait_effects`' tables;
+  `git grep -n -i world_traveler origin/tranche-51 -- src apps/desktop/src-tauri/src` prints nothing), a fix outside the
+  card's Owns: Q-10. The diff touches only the Owns, the receipt and the retro file; name and stub greps on it are clean.
+  Nits: the receipt names the pre-rebase SHAs 6064974edf5 and 60e257e6ea9; the red line carries a test-result line but no
+  exit code; no screen evidence (stated, left to E8.1). Card `Open` with `needs-todd`; worktree, branch and build folder
+  already removed.
 
 ## TODO
 
@@ -193,7 +202,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 | E0.3 | CODEX-442 | opus | `Done` | complete (attempt 1) | e0998033573, bdb3c017d0a, aec98a946f7 |
 | E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
 | E1.1 | CODEX-444 | opus | `Done` | complete (attempt 1) | d5bd4d4c143, a7c76fb626b, f30d00a2c57, dee41f185b7 |
-| E1.2 | CODEX-445 | opus | `Open` | not started | — |
+| E1.2 | CODEX-445 | opus | `Open` | blocked-escalated (attempt 1) | 2c88ab53484, 5e42b11a61a, 37d4aca43f1 |
 | E1.3 | CODEX-446 | opus | `Open` | not started | — |
 | E1.4 | CODEX-447 | opus | `Open` | not started | — |
 | E2.1 | CODEX-448 | sonnet | `Open` | not started | — |
@@ -223,7 +232,7 @@ CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CO
 
 ## Open blockers
 
-Q-9 (below the table) is open. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
+Q-9 and Q-10 (below the table) are open. Q-1 to Q-7 are answered (operator, 2026-12-27, D-16); the query
 `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing (read 2026-12-27).
 
 | # | Question, short | Answer (operator, 2026-12-27) | Card |
@@ -242,6 +251,14 @@ together; a core row on the screen carries only a date label, built in `apps/des
 (card's Reads, owned by no card). (a) add that file to E3.1's Owns and land `stc51/e3-1` as it is (3 lines, commit
 713efc6dc54; the card agent's pick); (b) name another source for each core row's save time; (c) sort the two kinds as
 separate blocks (breaks "one sort order"). The question is on the card, tag `needs-todd`.
+
+Open, 2026-12-27: **Q-10, E1.2 (CODEX-445), write scope.** World Traveler (the second sample's trait) is held only as a
+converted record, and the engine adds trait bonuses to skill totals only from `src/rules_core/trait_effects.rs`' tables,
+so its +1 Diplomacy (criterion (2)) cannot be reached from the card's files. (a) add `src/rules_core/trait_effects.rs` and
+`apps/desktop/src-tauri/src/trait_picker.rs` to E1.2's Owns: one `SKILL_CHOICE_TRAIT_BONUSES` row (diplomacy,
+knowledge_local, sense_motive, +1), the length pin at `trait_effects.rs:2353` 5 -> 6, the picker's count prose (the card
+agent's pick); (b) close E1.2 on the rest and move the +1 to a new engine card; (c) a general engine fold of converted
+trait records into skill totals (a larger engine card). The question is on the card, tag `needs-todd`.
 
 Q-8 (the version to `0.51.0`, D-9) is closed: E8.2 owns the version surfaces in `card-plan.json`.
 
