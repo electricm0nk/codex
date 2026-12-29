@@ -96,6 +96,9 @@ The talk so far (2026-12-29):
 7. **Count first, then pick the one language (operator, 2026-12-29: "1").** The first job of STC-52: take a small
    Pathfinder book, a parked system, and a game that is not of that family, and list every rule the pack language
    cannot say today. The lead's estimate: about one day. The pick between the two languages is made with that list.
+8. **The rest of what STC-51 pushes forward is sorted by the two goals (operator, 2026-12-29: "1"; item 5).** A row
+   joins STC-52 only if a Pathfinder player sees it, or if it helps sessions run alone. Every other row goes on the
+   STC-53 list. The lead sorts each row (item 5, column "Where"); the operator corrects the sort.
 
 ## Items
 
@@ -105,7 +108,7 @@ The talk so far (2026-12-29):
 | 2 | Four held books | In or out, per book, after the operator reads each permission sentence | Ruled: ruling 2. All four stay out. |
 | 3 | The private repo for the private-deal books | Build it in STC-52 or later? | Ruled: ruling 3. Later, no date. |
 | 4 | Windows signing | Stay unsigned, try another free path, or pay? | Ruled: ruling 5. Unsigned. |
-| 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | **OPEN** |
+| 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | Ruled: rulings 6 and 8. Sorted below; read again when STC-51 closes. |
 | 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | **OPEN** |
 | 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | **OPEN** |
 
@@ -159,23 +162,23 @@ the STC-51 run is complete (operator, 2026-12-29).
 From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `later_package`, and
 `docs/stc/stc-51-ui-testing-fixes/forward-scope-register.md`, "Candidates":
 
-| # | What | Note |
+| # | What | Where (lead's sort, ruling 8) |
 |---|---|---|
-| 5.1 | Pack sameness level 2: one save store and one set of commands for core and rule-pack characters | STC-51 intake ruling 1 |
-| 5.2 | Pack sameness level 3: one build screen, one sheet view, one print path | STC-51 intake ruling 1 |
-| 5.3 | The engine split: rule-pack characters are computed by another engine | none of the three levels covers it |
-| 5.4 | Campaigns hold only core characters (likely, not proven) | level 2 or 3 |
-| 5.5 | A portrait for a rule-pack character | operator, 2026-12-27: "Later package" |
-| 5.6 | The rest of the sync commands off the main thread | |
-| 5.7 | Re-export of the committed characters with the new export keys | a long run |
-| 5.8 | A record for the gnome knowledge choice | |
-| 5.9 | Do the two other built-in rule systems count as packs under ruling 1? | never asked |
-| 5.10 | The save guard for skill and school chooser feats; a wider feat pick list | STC-51 `decisions.md` D-19 |
-| 5.11 | CODEX-193: frozen-book class features that are `.MOD` rescues | tag `next-package-intake`, open |
-| 5.12 | CODEX-101: monster, kit and racial-hit-dice classes past the first three | tag `next-package-intake`, open |
-| 5.13 | CODEX-178: the Python script tests run in no gate | tags `STC-49-intake`, `todd-review` |
-| 5.14 | The other open STC-50 todo cards (converter, tools, test time) | `project: CODEX tag: STC-50-todo #Unresolved` |
-| 5.15 | STC-50 retrospective section 8: join recipe, one pull request per package, card Done at merge, split the root slow tier | tools, not screens |
+| 5.1 | Pack sameness level 2: one save store and one set of commands for core and rule-pack characters | plan in STC-52, build in STC-53 (ruling 6) |
+| 5.2 | Pack sameness level 3: one build screen, one sheet view, one print path | plan in STC-52, build in STC-53 (ruling 6) |
+| 5.3 | The engine split: rule-pack characters are computed by another engine | plan in STC-52, build in STC-53 (ruling 6) |
+| 5.4 | Campaigns hold only core characters (likely, not proven) | plan in STC-52, build in STC-53 (ruling 6) |
+| 5.5 | A portrait for a rule-pack character | STC-53 list: pack screen work, goes with 5.1 to 5.4 |
+| 5.6 | The rest of the sync commands off the main thread | STC-53 list; joins STC-52 only if the operator's testing shows a slow action |
+| 5.7 | Re-export of the committed characters with the new export keys | STC-53 list: a long run, no player sees it |
+| 5.8 | A record for the gnome knowledge choice | **STC-52**: a Pathfinder player sees it |
+| 5.9 | Do the two other built-in rule systems count as packs under ruling 1 of STC-51? | **STC-52**, as a question the plan answers |
+| 5.10 | The save guard for skill and school chooser feats; a wider feat pick list (STC-51 `decisions.md` D-19) | **STC-52**: a Pathfinder player sees it |
+| 5.11 | CODEX-193: frozen-book class features that are `.MOD` rescues | STC-53 list: converter work |
+| 5.12 | CODEX-101: monster, kit and racial-hit-dice classes past the first three | STC-53 list: new content |
+| 5.13 | CODEX-178: the Python script tests run in no gate | **STC-52**: a session that runs alone needs its checks in a gate |
+| 5.14 | The other open STC-50 todo cards (`project: CODEX tag: STC-50-todo #Unresolved`) | sorted card by card at package build, by the same rule; STC-53 list where the rule does not put it in |
+| 5.15 | STC-50 retrospective section 8: join recipe, one pull request per package, card Done at merge, split the root slow tier | **STC-52**: they help sessions run alone |
 
 - YouTrack `project: CODEX tag: next-package-intake`, read 2026-12-29: 4 cards. CODEX-150 and CODEX-135 are `Done`
   (STC-51 took them). CODEX-193 and CODEX-101 are open.
