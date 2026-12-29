@@ -61,6 +61,13 @@ STC-51 run is complete. The STC-51 session answers status questions (local sessi
    alone, in a cloud session, with no need for the host (`hermes`); (b) the documents say how, well enough that a
    fresh cloud session can start from them; (c) speed of one session does not count, the number of sessions does.
    This sets what "the first cut" of ruling 1 must reach.
+5. **The Windows installer stays unsigned (operator, 2026-12-29: "stay unsigned"; item 4).** The lead offered: (1)
+   stay unsigned in STC-52; (2) plan the Microsoft Store path; (3) pay for Microsoft's signing service. The operator
+   picked 1. No money is spent. Facts looked up on 2026-12-29 (Microsoft's pages on code signing options and on
+   Store distribution): a signature alone does not remove the first-download warning; Microsoft signs for free only
+   an MSIX package in its Store; its signing service costs about 10 US dollars a month (an estimate from its page)
+   and takes single persons only from the USA and Canada. Not looked up: the Store sign-up fee, and a cheaper
+   certificate for open-source projects.
 
 ## Items
 
@@ -69,7 +76,7 @@ STC-51 run is complete. The STC-51 session answers status questions (local sessi
 | 1 | Other game systems in the app | Does STC-52 teach the app one of these systems, and which one first? | Ruled: ruling 1. No system is wired. The plan and the first cut. |
 | 2 | Four held books | In or out, per book, after the operator reads each permission sentence | Ruled: ruling 2. All four stay out. |
 | 3 | The private repo for the private-deal books | Build it in STC-52 or later? | Ruled: ruling 3. Later, no date. |
-| 4 | Windows signing | Stay unsigned, try another free path, or pay? | **OPEN** |
+| 4 | Windows signing | Stay unsigned, try another free path, or pay? | Ruled: ruling 5. Unsigned. |
 | 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | **OPEN** |
 | 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | **OPEN** |
 | 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | **OPEN** |
