@@ -41,13 +41,18 @@ STC-51 run is complete. The STC-51 session answers status questions (local sessi
 
 ## Rulings of this intake
 
-None yet.
+1. **The plan, plus the first real cut (operator, 2026-12-29: "1"; item 1).** The lead offered: (1) STC-52 writes the
+   plan and builds the tool that says which files belong to which game system and to which part of Pathfinder first
+   edition, with a check that stops a session that writes outside its part; (2) the plan only; (3) the plan, the cut,
+   and one small system as a pack in the app. The operator picked 1. STC-52 wires no new game system into the app.
+   The aim: STC-53 starts with several sessions on its first day. How hard the cut is: not known at this ruling; a
+   read-only scout reads the code for it (started 2026-12-29).
 
 ## Items
 
 | # | Item | Question for the operator | State |
 |---|---|---|---|
-| 1 | Other game systems in the app | Does STC-52 teach the app one of these systems, and which one first? | **OPEN** |
+| 1 | Other game systems in the app | Does STC-52 teach the app one of these systems, and which one first? | Ruled: ruling 1. No system is wired. The plan and the first cut. |
 | 2 | Four held books | In or out, per book, after the operator reads each permission sentence | **OPEN** |
 | 3 | The private repo for the private-deal books | Build it in STC-52 or later? | **OPEN** |
 | 4 | Windows signing | Stay unsigned, try another free path, or pay? | **OPEN** |
