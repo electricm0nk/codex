@@ -813,7 +813,20 @@ fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -
         .filter(|(f, p, _)| !(f.ends_with(".proficiency") && p == "absent"))
         // An export made before the template held the language list (the committed ones) has none to compare.
         .filter(|(f, p, _)| !(f == "languages" && p == "absent"))
+        .filter(|(f, p, _)| !(p == "absent" && is_not_carried_gear(f)))
         .collect()
+}
+
+/// A Not Carried gear line or its weight (`gear.<item>@notcarried`, `.weight`). Codex keeps Not Carried
+/// gear on import; PCGen's export lists only the set's entries, so a line it lacks is kept and not compared.
+fn is_not_carried_gear(field: &str) -> bool {
+    field.starts_with("gear.") && (field.ends_with("@notcarried") || field.ends_with("@notcarried.weight"))
+}
+
+/// How many of Codex's Not Carried gear lines [`compare`] leaves out (PCGen's export lacks them); a
+/// line's weight row is left out with it and not counted again.
+fn not_carried_left_out(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -> usize {
+    codex.keys().filter(|f| f.starts_with("gear.") && f.ends_with("@notcarried") && !pcgen.contains_key(*f)).count()
 }
 
 /// A language list as both sides are compared: each name trimmed, sorted, joined by `, ` (PCGen's
@@ -833,6 +846,8 @@ struct Compared {
     fields: usize,
     equal: usize,
     ruled: usize,
+    /// Not Carried gear lines PCGen's export lacks, left out of the comparison ([`not_carried_left_out`]).
+    not_carried: usize,
     /// Every difference no ruling covers: a `build, field, pcgen, codex` row of the committed list.
     differences: Vec<String>,
     /// An export key nothing reads; a ruled row that covers no difference.
@@ -866,7 +881,7 @@ fn gate(build: &str, pcg: &str, folder: &Path, export: &str, rows: &[Explained])
     }
     let mine: Vec<&Explained> = rows.iter().filter(|row| row.build == build).collect();
     let mut used = vec![false; mine.len()];
-    let mut out = Compared { fields: compared.len(), failures: unread.iter().map(|key| format!("{build}: the export's `{key}` is read by no arm of pcgen_view")).collect(), ..Compared::default() };
+    let mut out = Compared { fields: compared.len(), not_carried: not_carried_left_out(&pcgen, &codex), failures: unread.iter().map(|key| format!("{build}: the export's `{key}` is read by no arm of pcgen_view")).collect(), ..Compared::default() };
     for (field, pcgen, codex) in &compared {
         if pcgen == codex {
             out.equal += 1;
@@ -943,7 +958,7 @@ fn pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down() {
         };
         let export = std::fs::read_to_string(&export_path).unwrap_or_else(|e| panic!("{}: {e}; run run.sh", export_path.display()));
         let result = gate(&build, &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
-        println!("{build}: fields compared {}, equal {}, ruled {}, differences {}", result.fields, result.equal, result.ruled, result.differences.len());
+        println!("{build}: fields compared {}, equal {}, ruled {}, differences {}, Not Carried gear lines kept and not compared {}", result.fields, result.equal, result.ruled, result.differences.len(), result.not_carried);
         measured.extend(result.differences);
         failures.extend(result.failures);
         compared.insert(build);
@@ -983,14 +998,15 @@ fn operator_file(failures: &mut Vec<String>) {
         let result = gate(&sample.label, &String::from_utf8_lossy(&bytes), sample.pcg.parent().unwrap_or(Path::new(".")), &export, &[]);
         let verdict = operator_samples::operator_verdict(&sample.label, &result.differences, &rows);
         println!(
-            "{}: fields compared {}, equal {}, differences {}, ruled {}, open work rows {}, failing {}",
+            "{}: fields compared {}, equal {}, differences {}, ruled {}, open work rows {}, failing {}, Not Carried gear lines kept and not compared {}",
             sample.label,
             result.fields,
             result.equal,
             result.differences.len(),
             verdict.explained,
             verdict.open,
-            result.differences.len() - verdict.explained
+            result.differences.len() - verdict.explained,
+            result.not_carried
         );
         failures.extend(result.failures);
         failures.extend(verdict.failures);
@@ -1144,6 +1160,8 @@ fn pcg_import_parity_a_not_carried_gear_line_is_kept_and_not_compared() {
     let codex = view(&[("gear.mule@notcarried", "1"), ("gear.rod@notcarried", "1"), ("gear.rod@notcarried.weight", "5"), ("gear.rope@carried", "1")]);
     let differing: Vec<String> = compare(&pcgen, &codex).into_iter().filter(|(_, p, c)| p != c).map(|(f, _, _)| f).collect();
     assert_eq!(differing, ["gear.rope@carried"], "only the Carried line PCGen lacks differs");
+    // One line left out (its weight row goes with it); the mule both sides hold is compared.
+    assert_eq!(not_carried_left_out(&pcgen, &codex), 1);
 }
 
 #[test]
