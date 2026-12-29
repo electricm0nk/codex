@@ -105,6 +105,11 @@ The talk so far (2026-12-29):
    ancestor of this branch: `git merge-base --is-ancestor origin/docs/stc50-intake HEAD`); put a note at the top of
    `docs/stc/stc-50-system-lanes-handoff.md` that the work is done. The handoff file stays, because three documents
    under `docs/stc/system-lanes/` point to it (`git grep -l 'stc-50-system-lanes-handoff'`).
+10. **The run record is one file per package with a strict player part (operator, 2026-12-29: "1"; item 8).** The
+    lead offered: (1) keep `release-notes.md` per package and fix one part in it, "What changed for a player", in a
+    form a program can read (what changed, which game system, since which build), made a must at the close by the
+    template and the skills; (2) one running list for the whole repo; (3) both, the list built by a tool. The
+    operator picked 1. A tool that builds one list from the files can follow later with no loss.
 
 ## Items
 
@@ -117,7 +122,7 @@ The talk so far (2026-12-29):
 | 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | Ruled: rulings 6 and 8. Sorted below; read again when STC-51 closes. |
 | 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | Ruled and done: ruling 9. |
 | 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | Closed: done already (operator, 2026-12-29). Another session updates the public site. |
-| 8 | A fixed form for the record of a run, so that the agent of the public site reads it and works from it | Which form? | **OPEN** |
+| 8 | A fixed form for the record of a run, so that the agent of the public site reads it and works from it | Which form? | Ruled: ruling 10. |
 
 ### Item 1: other game systems
 
@@ -264,8 +269,8 @@ Each figure is the scout's, with its command. The package build derives them aga
 
 ## Open questions
 
-1. What else the operator wants in STC-52, beside the goal above.
-2. Items 1 to 7, one at a time.
+1. The Pathfinder first edition display and usability problems of the first goal: none is listed yet.
+2. What else the operator wants in STC-52.
 
 ## Not done at intake
 
