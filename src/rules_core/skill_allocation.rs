@@ -1710,6 +1710,17 @@ mod meticulous_drawback_tests {
         assert_eq!(with.totals["skill:swim"].misc_modifier, -2, "folded into the misc modifier");
     }
 
+    /// Two traits' bonuses of one type on a skill do not stack: Ease of Faith's and Friend in Every
+    /// Town's +1 Trait bonuses on Diplomacy count +1 (the type is each trait's converted record's).
+    /// Acrobat's untyped +1 beside Reckless's +1 Trait bonus on Acrobatics count +2.
+    #[test]
+    fn two_trait_bonuses_of_one_type_on_a_skill_count_the_higher() {
+        let misc = |traits: &[&str], skill: &str| allocate_skill_ranks(&fighter(&[(skill, 1)], traits)).totals[skill].misc_modifier;
+        assert_eq!(misc(&["trait:trait_ease_of_faith"], "skill:diplomacy"), 1);
+        assert_eq!(misc(&["trait:trait_ease_of_faith", "trait:trait_friend_in_every_town"], "skill:diplomacy"), 1, "two Trait bonuses: the higher");
+        assert_eq!(misc(&["trait:trait_acrobat", "trait:trait_reckless"], "skill:acrobatics"), 2, "an untyped and a Trait bonus: both");
+    }
+
     #[test]
     fn another_drawback_changes_no_skill_total() {
         let allocations = [("skill:climb", 1), ("skill:swim", 0)];
