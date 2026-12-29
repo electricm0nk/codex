@@ -825,3 +825,20 @@ check is the one of D-41. On 2026-12-29 it printed `18 open cards; 31 pairs shar
 - The plan now holds 51 cards:
   `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
   prints `found_cards` 19 and `all` 51, and the command of D-32 prints `19 27 3`.
+
+## D-53. An awarded language the LANGUAGE line holds makes no pick: Codex rule CR-4 (card E1.3, on the lead's ruling D-46, 2026-12-29)
+
+D-46 took option (A) for `Add Language`: the import saves a Misc `gm_awards` pick only for a language the `LANGUAGE`
+line lacks. On the second sample (Swashbuckler 10 / Gunslinger 1) that saves no pick, because PCGen writes each awarded
+language on the `LANGUAGE` line too: the award names Dwarven, Sylvan and Catfolk, and the `LANGUAGE` line holds all
+three (`grep -n -E '^LANGUAGE|KEY:Add Language' "<the second sample>.pcg"` in the samples folder). So the sheet holds no
+`Add Language` line, and the desktop gate's row `ability.addlanguagecatfolkdwarvensylvan` (PCGen held, Codex absent)
+cannot close by (A). The card takes (B), as D-46 says.
+
+- **Codex rule CR-4** is this rule: an awarded language that is already on the `LANGUAGE` line is held as a language
+  only; it makes no `Add Language` record and no sheet line. The name is the card's (the next free CR number); the
+  rule rests on the lead's ruling D-46, not on an operator ruling.
+- The gate holds the row as a `codex-rule` row of the second sample's desktop list outside the repo, decision text
+  `CR-4, decisions.md D-53: ...` (written under the lock of D-52, with the `.pre-e1-3` copy kept).
+- A language the line lacks is still a pick with the language as its target (the import test
+  `a_gm_award_language_the_language_line_lacks_is_added_once`).
