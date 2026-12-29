@@ -162,6 +162,49 @@ From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `l
   the public website for gamers", state `Done`, made 2026-12-23.
 - The public site lives in another repo (`electricm0nk/codex-web`), not here.
 
+## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
+
+Each figure is the scout's, with its command. The package build derives them again. Nothing was built or run.
+
+- **By game system the repo splits mostly by path today.** Data folders are one system each
+  (`git ls-files <dir> | wc -l`): `data/sheet_rules` 77,871, `data/corpus` 68,925, `data/rules_tables` 693,
+  `data/class_feature_grants` 569 (Pathfinder); `data/pcgen-systems` 72,138 (the 10 parked systems);
+  `data/starfinder-1e` 17,821; the data folder of the third built-in system 55. Code folders are mixed: `src` 633, `apps/desktop/src` 659,
+  `apps/desktop/src-tauri/src` 109, `crates/codex-ingest` 299, `scripts` 383, `tests` 1,002.
+- **Starfinder shares the Pathfinder engine.** Its own files: `src/rules_core/pilot_compute/sf_*.rs`,
+  `apps/desktop/src-tauri/src/sf_*.rs`, `apps/desktop/src-tauri/src/print/layout/sf1e.rs`. The third built-in system
+  is compiled into the app (its own folder under `src/rules_core/`); it is not a rule pack. `rules_core` has branches per system
+  (`src/rules_core/game_system.rs`).
+- **The pack system:** a `.codexpack` is a gzip tar of JSON records, never code. Checker `crates/codex-pack`, engine
+  `crates/formula-sheet`, app code `apps/desktop/src-tauri/src/packs/` and `apps/desktop/src/packs/`. Documents:
+  `docs/architecture/rule-packs.md`, `docs/packs/`.
+- **The plan to move core into packs is an ordered list, not a design.**
+  `docs/stc/stc-46-rule-packs/forward-scope-register.md`, L-1 to L-4: packs on packs; Pathfinder and Starfinder as
+  bundled packs with the folder move; game modes as packs, after a measure of how much of the engine is
+  Pathfinder-only; the second pack on the pack path. The folder move (one data folder per game system) is not done.
+- **Pathfinder by book: clean for `data/corpus/<book>`, not for `data/sheet_rules/<book>`.** The sheet-rule
+  converter has no book option and rewrites the whole tree. Shape that works today: record lanes side by side, then
+  one owner for the join.
+- **Shared files that are still edited by hand per book:** `BOOK_INPUTS` in
+  `crates/codex-ingest/src/bin/gen_equipment_gap_tables.rs` and `gen_feat_gap_tables.rs`; `BookSpec` in
+  `crates/codex-ingest/src/pcgen_import/cache_gen/feat_gap.rs`; `BOOK_SOURCES` in
+  `crates/codex-ingest/src/bin/ingest_race_traits.rs`; `RACE_CORPUS_BOOKS` in `src/rules_core/race_resolver.rs`; the
+  book list in `src/rules_core/rules_catalog/feats_all.rs`; `HAND_CODES` in `scripts/book_registry.py`;
+  `docs/governance/license-matrix.md`. `scripts/book_registry.py` writes the other lists (45 marked lists in 24
+  files: `git grep -c 'BEGIN GENERATED book_registry' -- '*.rs' '*.ts' '*.tsx' | awk -F: '{s+=$2;n++} END{print s,n}'`).
+- **Files every cut collides on** (commits since 2026-12-01 per file, of 2,465:
+  `git log --since=2026-12-01 --name-only --pretty=format: | sort | uniq -c | sort -rn | head -40`; lines by `wc -l`):
+  `docs/testing/test-inventory.md` 213 and `docs/testing/test-inventory.tsv` 203;
+  `apps/desktop/src-tauri/src/character_hub.rs` 115 commits, 29,149 lines (the largest single obstacle);
+  `src/rules_core/sheet_rule.rs` 69; `apps/desktop/scripts/ui-smoke/spec.json` 62. A count of commits shows
+  traffic, not conflicts.
+- **A tool to build on exists.** `scripts/receipt_return_check.py` refuses a changed file outside a card's
+  `files_you_own.txt`. It takes exact paths only and is tied to receipts. There is no CODEOWNERS file. Generators
+  write through the shell, so the check must read the git diff, not the edit tool.
+- **Not found out:** how many tests belong to each system; whether `data/sheet_rules/_vars` and `_tokens` can be
+  split per book; how much engine code is Pathfinder-only; whether a part builds in a cloud session without the
+  host (ruling 4). The scout read names and paths; it ran no trial join and no cloud build.
+
 ## Open questions
 
 1. What else the operator wants in STC-52, beside the goal above.
