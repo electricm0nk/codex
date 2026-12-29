@@ -1102,12 +1102,16 @@
             "E1.3",
             "E9.15",
             "E9.16",
-            "E9.19"
+            "E9.19",
+            "E9.20",
+            "E9.21",
+            "E9.22",
+            "E9.23"
           ],
           "parallel": "no",
           "tier": "opus",
           "size": "large",
-          "notes": "A stale cache is a wrong number on a sheet. Every file the compute reads must be in the key, or every writer must clear it: custom records, the biography, the ledger, equipment sets and campaign copies do not all go through one save call. Last in the character_hub.rs and main.rs orders. The first step is the re-measure; the build is not started if it is not needed. Lead rulings 2026-12-28 (D-29, D-30, D-32): the re-measure runs on the code the alpha will hold, so the card also waits for every card that changes the engine, the importer or the sheet's screen code (E1.4, E9.1 to E9.7, E9.10), and for E9.12, which writes every_character_root_writer_mirrors.rs first. Lead ruling D-39 (2026-12-28): this card no longer waits for E9.7 (one save DC row; it changes no tab's compute path). It waits for E9.14 (the regenerated data changes what a compute reads). Lead rulings D-46, D-49, D-50 and D-52 (2026-12-29): this card also waits for E1.3 (the prepared lines in `character_hub.rs`), E9.15 (the open's reads), E9.16 (`abilities.rs`) and E9.19 (what an import saves). It does not wait for E9.7, E9.17 or E9.18: they change a list outside the repo or a test, no path a tab's compute takes."
+          "notes": "A stale cache is a wrong number on a sheet. Every file the compute reads must be in the key, or every writer must clear it: custom records, the biography, the ledger, equipment sets and campaign copies do not all go through one save call. Last in the character_hub.rs and main.rs orders. The first step is the re-measure; the build is not started if it is not needed. Lead rulings 2026-12-28 (D-29, D-30, D-32): the re-measure runs on the code the alpha will hold, so the card also waits for every card that changes the engine, the importer or the sheet's screen code (E1.4, E9.1 to E9.7, E9.10), and for E9.12, which writes every_character_root_writer_mirrors.rs first. Lead ruling D-39 (2026-12-28): this card no longer waits for E9.7 (one save DC row; it changes no tab's compute path). It waits for E9.14 (the regenerated data changes what a compute reads). Lead rulings D-46, D-49, D-50 and D-52 (2026-12-29): this card also waits for E1.3 (the prepared lines in `character_hub.rs`), E9.15 (the open's reads), E9.16 (`abilities.rs`) and E9.19 (what an import saves). It does not wait for E9.7, E9.17 or E9.18: they change a list outside the repo or a test, no path a tab's compute takes. Lead ruling D-59 (2026-12-29): waits for E9.20, E9.21, E9.22 and E9.23 too (`character_hub.rs`, `abilities.rs`, `character_ledger.rs`; it measures last)."
         },
         {
           "id": "E7.7",
@@ -1868,6 +1872,168 @@
           "size": "small",
           "notes": "Operator ruling D-44 (2026-12-28); card by lead ruling D-50. The operator's words: \"ioun stones don't take up a slot, there is no limit.\" The reading is the lead's: the equipment set's count stands, Codex shows 2 as PCGen does. Last in the `map.rs`, `fixtures_tests.rs`, `pcg_import_stock_parts.rs` and `pcg-import.md` orders (after E9.10), and last in the root list's order (after E9.17). E7.6 waits on this card: it changes what an import saves. A slot rule or limit found in a file outside Owns is taken by the claim rule. A list outside the repo is edited only under the lock and with a `.pre-<key>` copy kept (workflow-instruction.md §2.2 step 9a, D-52). A cause proven in a file outside Owns: the card may claim the file when no other open card owns it (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card, and the lead sets the order.",
           "also_closes": []
+        },
+        {
+          "id": "E9.20",
+          "title": "Engine: bonuses of one named type on a skill do not stack; only the highest counts, over every source",
+          "youtrack": "CODEX-502",
+          "items": [
+            "CODEX-502",
+            "ruling 2"
+          ],
+          "criterion": "For every skill row of the sheet, the bonuses the sheet adds are folded once by type over every source: a feat, a trait, a racial trait, a class feature, an item-granted ability, a worn item's stated bonus and a custom item. Of the bonuses of one named type that does not stack, only the highest counts; a penalty, an untyped bonus and the types the game mode lets stack all sum (`bonus_always_counts`, `stacking_types`). This is the book's stacking rule, for every such type and every skill, not for Competence and not for one skill. Today each source folds alone and the sheet adds the results: the feat fold (`FeatSkillBonuses`, the feat term of `skill.total`), the racial and class fold (`push_racial_and_class_skill_rows`), the trait modifier, and the worn items (`WornItemBonuses::skill_row_adds`, which since E9.6 folds only against the row's racial-trait, class-feature and item-granted lines: E9.6's receipt, \"Does not cover\"). The card first lists, with file and line, every place a skill bonus enters a `skill.total.<skill>` row and whether it carries a type. After the fix `skill.total.<skill>` and `skill.trait_modifier.<skill>` hold the folded value, and the row's words name each bonus and say which one does not count and why, so the named parts add up to the value. The Skills panel and the printed skills table read those rows. On the second sample (Swashbuckler 10 / Gunslinger 1) Diplomacy stays 21 and Bluff 16, PCGen's totals, and the desktop operator gate shows no new difference on either sample. The wire shape of `feat_skill_bonuses` does not change.",
+          "owned_files": [
+            "src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs",
+            "src/rules_core/skill_allocation.rs (only the trait modifier's lines, if the proof names them)",
+            "apps/desktop/src-tauri/src/character_hub.rs (only the skill rows: `push_racial_and_class_skill_rows`, `push_skill_total_rows`, `folded_feat_skill_bonus` and their tests)",
+            "apps/desktop/src-tauri/src/character_custom.rs (the worn items' skill lines)",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.20_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.6_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.5_cycle_receipt.md",
+            "src/rules_core/equipment_effects.rs",
+            "src/rules_core/sheet_rule.rs",
+            "src/rules_core/trait_effects.rs",
+            "apps/desktop/src-tauri/src/print/blocks/skills.rs",
+            "apps/desktop/src/characterHub/skillsModel.ts"
+          ],
+          "tests_first": "In `src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs`, beside `the_fold_stacks_by_bonus_type`: one fold over the lines of two sources (a feat's +2 Competence and a worn item's +3 Competence on one skill) gives +3; the same pair with no type gives +5; a +2 and a -1 of one type give +1. In `apps/desktop/src-tauri/src/character_hub.rs`: a character with a feat line and a worn item of one type on one skill has a `skill.total` row with the higher only, and words that name the one left out. Red: both sum today.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::pilot_compute::feat_skill_bonus_sheet_rules:: rules_core::skill_allocation::",
+            "LEASE_TARGET=desktop ~/.local/bin/stc50-lease cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- character_custom:: skill",
+            "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host: it reads the samples; once, after green)"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Lead ruling D-54 (2026-12-29): CODEX-502, found by E9.5. E9.6 closed the sample's row in the desktop crate (`68fba44b11b`); this card is the general rule in the engine's fold, so the next pair of same-type bonuses from two other sources does not stack either. No ruling is needed: it is the book's rule. First in `character_hub.rs` among the open cards (E9.21, then E7.6); first in `skill_allocation.rs` (E9.21 after). `character_custom.rs` was claimed by E9.6, which is Done. The screen and print proof is a row E8.1 writes: name it in the receipt; do not edit spec.json. A cause proven in a file outside Owns: the card may claim the file when no other open card owns it (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card, and the lead sets the order.",
+          "also_closes": []
+        },
+        {
+          "id": "E9.21",
+          "title": "Engine: a +1 Skill Bonus GM award is a bonus, not a rank; a -1 Skill Rank award takes a rank away",
+          "youtrack": "CODEX-503",
+          "items": [
+            "CODEX-503",
+            "item 9"
+          ],
+          "criterion": "A GM award `+1 Skill Bonus` or `-1 Skill Bonus` with a skill target adds its value to that skill's total as an untyped bonus: the skill's ranks, its max-rank limit and the trained class-skill +3 do not move. A `+1 Skill Rank` award still adds a rank under the max-rank rule, and a `-1 Skill Rank` award takes a rank away, also when it is the skill's only pick (never below 0 ranks). The record says which of the two an award is: PCGen writes `BONUS:SKILLRANK|%LIST|n` for a rank and `BONUS:SKILL|%LIST|n` for a bonus, and the converter gives both the same record shape today (target `Chosen(<own id>)`, a constant value, a Skills offer), so `misc_pick_skill_ranks` reads all four award records as ranks (`grep -n '\"SKILLRANK\" =>' -A3 crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs`; the records are `ls data/sheet_rules/core_rulebook/ability/ | grep -E '^1_skill_(rank|bonus)__'`). The fix is in the converter and the record, never a match on the award's name. The tree `data/sheet_rules/` is regenerated whole by the converter and not edited by hand; the receipt gives the number of record files that changed, with its command, and names every record other than the four whose target moved. The bonus reaches `skill.total.<skill>` through the fold of E9.20, with the award's name in the row's words. The import and the Misc sub-tab keep saving the same pick.",
+          "owned_files": [
+            "crates/codex-ingest/src/pcgen_import/sheet_rule/",
+            "src/rules_core/sheet_rule.rs (only the new target or field)",
+            "data/sheet_rules/ (regenerated whole by the converter, never edited by hand)",
+            "src/rules_core/skill_allocation.rs",
+            "src/rules_core/ability_budget.rs (only where an award's choice is read from the record's target)",
+            "apps/desktop/src-tauri/src/abilities.rs (the same lines)",
+            "apps/desktop/src-tauri/src/character_hub.rs (only the lines that add an award's ranks or bonus to the skill rows)",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.21_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.16_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.14_cycle_receipt.md",
+            "crates/codex-ingest/src/pcg_import/map.rs",
+            "docs/architecture/rules-engine.md"
+          ],
+          "tests_first": "In `src/rules_core/skill_allocation.rs`: a `+1 Skill Bonus` pick on `skill:bluff` gives no rank and a +1 bonus; a `-1 Skill Rank` pick on a skill with three bought ranks gives two ranks. Red: the first is a rank today and the second is dropped. In the converter's tests: `BONUS:SKILLRANK|%LIST|1` and `BONUS:SKILL|%LIST|1` make records that differ in what the fold reads. Red: the two records are the same shape.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::skill_allocation:: rules_core::ability_budget::",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex-ingest --lib -- pcgen_import::sheet_rule::",
+            "LEASE_TARGET=desktop ~/.local/bin/stc50-lease cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- abilities:: skill"
+          ],
+          "depends_on": [
+            "E9.20",
+            "E9.22"
+          ],
+          "parallel": "yes-after-E9.22",
+          "tier": "opus",
+          "size": "large",
+          "notes": "Lead ruling D-55 (2026-12-29): CODEX-503, found by E9.16. Waits for E9.20 (`character_hub.rs`, `skill_allocation.rs`, and the fold the bonus goes through) and for E9.22 (`ability_budget.rs`, `abilities.rs`). Read E9.20's receipt first (it exists when this card starts). E7.6 waits on this card. `data/sheet_rules/` and the converter folder were E9.14's alone (D-35); E9.14 is Done, and this card is their one writer now. The picker may answer FULL for the regenerated tree, as it did for E9.14: tell the lead, and do not set RUN_TESTS_WIDE_REASON yourself. E9.14's receipt names the files a regeneration moved beside the tree (a count in `docs/architecture/rules-engine.md`, a wire fixture, `scripts/slow-tier.tsv`): they go by the claim rule. The receipt says whether a saved character that holds one of the four awards reads the same after the change. A cause proven in a file outside Owns: the card may claim the file when no other open card owns it (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card, and the lead sets the order.",
+          "also_closes": []
+        },
+        {
+          "id": "E9.22",
+          "title": "Screen and print: a held pick that names a target shows the pick's name and the target's name, not a saved id",
+          "youtrack": "CODEX-504",
+          "items": [
+            "CODEX-504",
+            "CODEX-505",
+            "item 9"
+          ],
+          "criterion": "A held GM award with a skill target reads `+1 Skill Rank (Bluff)` in the Misc sub-tab's Selected list (today `+1 Skill Rank (skill:bluff)`, CODEX-504), and prints as `+1 Skill Rank (Diplomacy)`, with the award's text under it, in the abilities list of the printed sheet (today the saved id `gm_awards:<record>|skill:diplomacy` prints, CODEX-505). One source gives both their words: the backend serves, for each held pick, its label with the target's printed name (a skill's name from the skill record, a language's name, a class feature's parameter as it reads today), and the screen model and the print block read that label; neither builds words from an id. A pick whose record or target is no longer known shows words that say so, never a bare id. The saved pick does not change: `skill:<slug>` stays the target the import writes and the rank fold reads. Proof on the built app and on the printed page of the second sample (Swashbuckler 10 / Gunslinger 1): `pdftotext -layout <the printed PDF> - | awk '/gm_awards:/' | wc -l` prints 0, and each skill award prints by its name and its skill's name.",
+          "owned_files": [
+            "src/rules_core/ability_budget.rs",
+            "apps/desktop/src-tauri/src/abilities.rs",
+            "apps/desktop/src-tauri/src/character_ledger.rs (only the held picks' ids and labels)",
+            "apps/desktop/src-tauri/src/print/blocks/abilities.rs",
+            "apps/desktop/src/boundary/abilities.ts",
+            "apps/desktop/src/characterHub/abilitySubTabModel.ts",
+            "apps/desktop/src/characterHub/abilitySubTabModel.test.ts",
+            "apps/desktop/src/characterHub/AbilitySubTab.tsx",
+            "apps/desktop/src/characterHub/AbilitiesTab.test.ts",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.22_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.16_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.5_cycle_receipt.md",
+            "src/rules_core/skill_allocation.rs",
+            "apps/desktop/src/characterHub/CharacterSheet.tsx"
+          ],
+          "tests_first": "In `apps/desktop/src-tauri/src/print/blocks/abilities.rs`: a selected id `gm_awards:<record>|skill:diplomacy` prints `+1 Skill Rank (Diplomacy)` and the award's text. Red: the id prints today. In `abilitySubTabModel.test.ts`: the Selected row of that pick reads `+1 Skill Rank (Bluff)`. Red: `(skill:bluff)`. In `apps/desktop/src-tauri/src/abilities.rs`: the options answer carries the held pick's label.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "~/.local/bin/stc50-lease cargo test --locked -p codex --lib -- rules_core::ability_budget::",
+            "LEASE_TARGET=desktop ~/.local/bin/stc50-lease cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- abilities:: print::blocks::abilities::",
+            "the frontend test command affected_tests.py prints for abilitySubTabModel.test.ts and AbilitiesTab.test.ts",
+            "npm run typecheck (apps/desktop)",
+            "one screen run on this host with a scratch spec outside the repo (`run.mjs --spec <file>`), as E9.5 did: import the second sample, open it, save the PDF from Print"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Lead ruling D-56 (2026-12-29): CODEX-504 (found by E9.16) and CODEX-505 (seen in E9.5's printed page, filed by the lead) are one card, because one fix serves both: the held pick's label. CODEX-505 is set `Done` with CODEX-504. First in `ability_budget.rs` and `abilities.rs` among the open cards (E9.21 after, then E7.6 for `abilities.rs` and `character_ledger.rs`). `CharacterSheet.tsx` is E9.23's in this run: read it, do not write it. The screen-test row is E8.1's: name it in the receipt; do not edit spec.json. A cause proven in a file outside Owns: the card may claim the file when no other open card owns it (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card, and the lead sets the order.",
+          "also_closes": [
+            "CODEX-505"
+          ]
+        },
+        {
+          "id": "E9.23",
+          "title": "Screen: the Skills panel shows the ranks the total counts, a GM award's rank included",
+          "youtrack": "CODEX-506",
+          "items": [
+            "CODEX-506",
+            "item 9"
+          ],
+          "criterion": "On the Skills panel each skill's rank figure is the engine row's (`skill.ranks.<skill>`), the same number `skill.total.<skill>` counts and the printed skills table prints. On the second sample (Swashbuckler 10 / Gunslinger 1) Bluff reads 7 ranks beside its +16; today it reads `(6)`, because the panel prints the ranks bought with skill points (`grep -n 'props.allocation\\[skill.name\\]' apps/desktop/src/characterHub/CharacterSheet.tsx`) and leaves out the GM award's rank. A skill with no rank row shows no rank figure, never a guessed one. The dialog that spends skill points keeps showing bought ranks, and the points-left line does not move. The card first checks, with file and line, that every panel row has a `skill.ranks` row (the family rows and the specialties too) and what a worn item's ranks do to it; a panel row that lacks one is named to the lead, not patched in the panel.",
+          "owned_files": [
+            "apps/desktop/src/characterHub/skillsModel.ts",
+            "apps/desktop/src/characterHub/skillsModel.test.ts",
+            "apps/desktop/src/characterHub/CharacterSheet.tsx (only the Skills panel's rank figure)",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.23_cycle_receipt.md (new)"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.6_cycle_receipt.md",
+            "apps/desktop/src-tauri/src/character_hub.rs",
+            "apps/desktop/src-tauri/src/print/blocks/skills.rs",
+            "apps/desktop/src/characterHub/SkillAllocationDialog.tsx"
+          ],
+          "tests_first": "In `skillsModel.test.ts`: a reader beside `sheetSkillTotal` gives a skill's ranks from the explanation rows: the value of the row `skill.ranks.bluff`, whatever the bought ranks are, and null with no row. Red: there is no such reader.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "the frontend test command affected_tests.py prints for skillsModel.test.ts",
+            "npm run typecheck (apps/desktop)",
+            "one screen run on this host with a scratch spec outside the repo (`run.mjs --spec <file>`), as E9.6 did: the second sample's Skills panel text"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "sonnet",
+          "size": "small",
+          "notes": "Lead ruling D-57 (2026-12-29): CODEX-506, seen by E9.6 (its receipt, \"Does not cover\") and filed by the lead. The panel's ranks and the engine's rows disagree (the panel leaves out the award's rank), so it is a card and not a ruling. Tier sonnet: one reader and one line of the panel, with the row already there. Last in `CharacterSheet.tsx` and `skillsModel.test.ts` (their earlier cards are Done). The screen-test row is E8.1's: name it in the receipt; do not edit spec.json. A cause proven in a file outside Owns: the card may claim the file when no other open card owns it (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card, and the lead sets the order.",
+          "also_closes": []
         }
       ]
     },
@@ -1933,12 +2099,16 @@
             "E9.16",
             "E9.17",
             "E9.18",
-            "E9.19"
+            "E9.19",
+            "E9.20",
+            "E9.21",
+            "E9.22",
+            "E9.23"
           ],
           "parallel": "no",
           "tier": "opus",
           "size": "medium",
-          "notes": "The only card that writes spec.json, so no work card waits on it. This is the one long local run of the package (AGENTS.md rule 10: the screen tests are what no workflow runs). Rows that break by design before this card: pack-load-character-opens-pack-character, sheet-weapons-rifle-attacks-and-range-bands, sheet-languages-stored-aldric, sheet-gear-enter-on-worn-item. Count the rows with python, not by hand. Lead ruling 2026-12-28 (D-26): the two sample rows of the languages come from E4.1. A sample row reads the sample from a folder outside the repo, given by an environment variable as the timing rows do (`CODEX_TAB_TIMING_SAMPLE_DIR`); spec.json holds no name and no content of a sample, and the row is skipped where the folder is absent. The card waits for every E9 card too (D-32). Lead ruling D-34 (2026-12-28): this card carries E9.1's screen and print evidence: the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page, and an estoc held in both hands with Exotic Weapon Proficiency sits in the both-hands slot of the Gear screen. It also waits for E9.14 (D-35). Lead ruling D-51 (2026-12-29): this card is in run 5 and waits on every other card of that run (E1.3, E1.4, E7.6, E7.7, E9.4 to E9.7, E9.10, E9.14 to E9.19). Its scan (`workflow-instruction.md` §11) may return, beside the closure cards, only CODEX-501 (E8.2 closes it, D-49) and CODEX-473 (no card, D-31). Rows named for this card by run 4, each listed in that card's receipt: E2.3 (its screen-test rows), E9.3 (its screen-test row), E9.13 (the picker's title), E9.1 (D-34)."
+          "notes": "The only card that writes spec.json, so no work card waits on it. This is the one long local run of the package (AGENTS.md rule 10: the screen tests are what no workflow runs). Rows that break by design before this card: pack-load-character-opens-pack-character, sheet-weapons-rifle-attacks-and-range-bands, sheet-languages-stored-aldric, sheet-gear-enter-on-worn-item. Count the rows with python, not by hand. Lead ruling 2026-12-28 (D-26): the two sample rows of the languages come from E4.1. A sample row reads the sample from a folder outside the repo, given by an environment variable as the timing rows do (`CODEX_TAB_TIMING_SAMPLE_DIR`); spec.json holds no name and no content of a sample, and the row is skipped where the folder is absent. The card waits for every E9 card too (D-32). Lead ruling D-34 (2026-12-28): this card carries E9.1's screen and print evidence: the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page, and an estoc held in both hands with Exotic Weapon Proficiency sits in the both-hands slot of the Gear screen. It also waits for E9.14 (D-35). Lead ruling D-51 (2026-12-29): this card is in run 5 and waits on every other card of that run (E1.3, E1.4, E7.6, E7.7, E9.4 to E9.7, E9.10, E9.14 to E9.19). Its scan (`workflow-instruction.md` §11) may return, beside the closure cards, only CODEX-501 (E8.2 closes it, D-49) and CODEX-473 (no card, D-31). Rows named for this card by run 4, each listed in that card's receipt: E2.3 (its screen-test rows), E9.3 (its screen-test row), E9.13 (the picker's title), E9.1 (D-34). Lead ruling D-59 (2026-12-29): waits for E9.20, E9.21, E9.22 and E9.23 too, and takes the rows their receipts name."
         },
         {
           "id": "E8.2",
@@ -2100,9 +2270,10 @@
         "E2.1",
         "E2.3",
         "E9.15",
-        "E9.16"
+        "E9.16",
+        "E9.23"
       ],
-      "order": "E4.1 -> E7.2 -> E9.2 -> E2.1 -> E2.3 -> E9.15 -> E9.16 (D-49)"
+      "order": "E4.1 -> E7.2 -> E9.2 -> E2.1 -> E2.3 -> E9.15 -> E9.16 (D-49) -> E9.23 (the Skills panel's rank figure only, D-57)"
     },
     {
       "file": "apps/desktop/src-tauri/src/character_hub.rs",
@@ -2112,9 +2283,11 @@
         "E9.3",
         "E2.3",
         "E1.3",
-        "E7.6"
+        "E7.6",
+        "E9.20",
+        "E9.21"
       ],
-      "order": "E7.4 -> E9.1 -> E9.3 -> E2.3 -> E1.3 (the prepared lines only, D-46) -> E7.6 (D-34)"
+      "order": "E7.4 -> E9.1 -> E9.3 -> E2.3 -> E1.3 (the prepared lines only, D-46) -> E9.20 (the skill rows only, D-54) -> E9.21 (D-55) -> E7.6 (D-34)"
     },
     {
       "file": "apps/desktop/src-tauri/src/main.rs",
@@ -2140,9 +2313,11 @@
       "cards": [
         "E7.4",
         "E9.16",
-        "E7.6"
+        "E7.6",
+        "E9.22",
+        "E9.21"
       ],
-      "order": "E7.4 -> E9.16 -> E7.6 (D-49)"
+      "order": "E7.4 -> E9.16 -> E9.22 (D-56) -> E9.21 (D-55) -> E7.6 (D-49)"
     },
     {
       "file": "apps/desktop/src-tauri/src/print/blocks/rest.rs",
@@ -2216,9 +2391,12 @@
         "E9.6",
         "E9.7",
         "E9.14",
-        "E9.16"
+        "E9.16",
+        "E9.20",
+        "E9.21",
+        "E9.22"
       ],
-      "order": "E2.2 and E6.2 own different files and may run together; E7.5 runs after both. After E7.5 the open cards own different files and may run together, except the orders below (damage_total.rs, trait_effects.rs, feat_pillar_and_pool_aggregation.rs, class_skill_sheet_rules.rs, feat_skill_bonus_sheet_rules.rs); E9.16 owns ability_budget.rs alone (D-49); E9.4 owns no file of the folder since D-47"
+      "order": "E2.2 and E6.2 own different files and may run together; E7.5 runs after both. After E7.5 the open cards own different files and may run together, except the orders below (damage_total.rs, trait_effects.rs, feat_pillar_and_pool_aggregation.rs, class_skill_sheet_rules.rs, feat_skill_bonus_sheet_rules.rs); E9.16 owns ability_budget.rs alone (D-49); E9.4 owns no file of the folder since D-47; E9.20 then E9.21 in skill_allocation.rs, E9.22 then E9.21 in ability_budget.rs, E9.21 alone in sheet_rule.rs (D-59)"
     },
     {
       "file": "apps/desktop/scripts/ui-smoke/spec.json",
@@ -2339,9 +2517,10 @@
       "file": "src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs",
       "cards": [
         "E1.3",
-        "E9.6"
+        "E9.6",
+        "E9.20"
       ],
-      "order": "E1.3 (only if the rank fold proves to belong there, D-33) -> E9.6"
+      "order": "E1.3 (only if the rank fold proves to belong there, D-33) -> E9.6 -> E9.20 (D-54)"
     },
     {
       "file": "apps/desktop/src/characterHub/weaponsTabModel.ts",
@@ -2354,17 +2533,19 @@
     {
       "file": "data/sheet_rules/ and crates/codex-ingest/src/pcgen_import/sheet_rule/",
       "cards": [
-        "E9.14"
+        "E9.14",
+        "E9.21"
       ],
-      "order": "E9.14 only (D-35): the tree is regenerated whole, never edited by hand; every other card reads it"
+      "order": "E9.14 only (D-35), then E9.21 (D-55): the tree is regenerated whole, never edited by hand; every other card reads it"
     },
     {
       "file": "apps/desktop/src/characterHub/skillsModel.test.ts",
       "cards": [
         "E9.14",
-        "E1.4"
+        "E1.4",
+        "E9.23"
       ],
-      "order": "E9.14 (the lines of one test only, D-48) -> E1.4"
+      "order": "E9.14 (the lines of one test only, D-48) -> E1.4 -> E9.23 (D-57)"
     },
     {
       "file": "apps/desktop/src/characterHub/characterSheetRefresh.ts",
@@ -2378,9 +2559,11 @@
       "file": "src/rules_core/ability_budget.rs",
       "cards": [
         "E7.5",
-        "E9.16"
+        "E9.16",
+        "E9.22",
+        "E9.21"
       ],
-      "order": "E7.5 -> E9.16"
+      "order": "E7.5 -> E9.16 -> E9.22 (D-56) -> E9.21 (D-55)"
     },
     {
       "file": "scripts/oracle_harness/pcg_import_parity/explained.tsv",
@@ -2414,6 +2597,31 @@
         "E8.2"
       ],
       "order": "each card writes its own receipt; E8.2, last, changes only the lines the name guard names (D-49)"
+    },
+    {
+      "file": "src/rules_core/skill_allocation.rs",
+      "cards": [
+        "E1.3",
+        "E9.20",
+        "E9.21"
+      ],
+      "order": "E1.3 (D-33) -> E9.20 (the trait modifier's lines only, D-54) -> E9.21 (D-55)"
+    },
+    {
+      "file": "apps/desktop/src-tauri/src/character_custom.rs",
+      "cards": [
+        "E9.6",
+        "E9.20"
+      ],
+      "order": "E9.6 (claimed, D-40) -> E9.20 (D-54)"
+    },
+    {
+      "file": "apps/desktop/src-tauri/src/character_ledger.rs",
+      "cards": [
+        "E9.22",
+        "E7.6"
+      ],
+      "order": "E9.22 (D-56) -> E7.6"
     }
   ],
   "rulings_needed": [
@@ -2532,9 +2740,9 @@
   "items_without_card_note": "Answer 6 (no graph refresh) orders no work; it is carried as a rule of E8.3. Answer 4 is carried by E8.3.",
   "card_count": {
     "work_cards": 29,
-    "found_cards": 19,
+    "found_cards": 23,
     "closure_cards": 3,
-    "all": 51
+    "all": 55
   },
   "found_cards_not_planned": [
     {

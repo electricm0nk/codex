@@ -9,7 +9,7 @@ date: 2026-12-27
 
 YouTrack holds the status; this file holds the map. Server `https://trantor.youtrack.cloud`, project `CODEX`
 (project id `0-2`). Made by REST on 2026-12-27 by the second package author; every step worked (two needed a workaround, §5). The card set is
-`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7), E9.14 the same day (D-35), and E9.15 to E9.19 on 2026-12-29 (D-49, D-50; 51 cards now)
+`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7), E9.14 the same day (D-35), E9.15 to E9.19 on 2026-12-29 (D-49, D-50), and E9.20 to E9.23 the same day after run 5 (D-54 to D-57; 55 cards now)
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`).
 
 ## 1. What was made
@@ -157,6 +157,10 @@ set `Done` with it.
 | E9.17 | CODEX-480 | — | E9.18 | opus |
 | E9.18 | CODEX-481 | — | — | opus |
 | E9.19 | CODEX-482 | — | E9.10, E9.17 | opus |
+| E9.20 | CODEX-502 | — | — | opus |
+| E9.21 | CODEX-503 | — | E9.20, E9.22 (D-55) | opus |
+| E9.22 | CODEX-504 | CODEX-505 | — | opus |
+| E9.23 | CODEX-506 | — | — | sonnet |
 
 Not planned:
 
@@ -211,3 +215,34 @@ with the MCP tools only (no REST login in this step).
   lead's reconcile, step 3, checks it by REST.
 - **E8.1's scan** (`subtask of: CODEX-439 State: -Done, -Verified`) may return, beside the closure cards, only
   CODEX-501 and CODEX-473 (D-51).
+
+**Run 6 (lead rulings D-54 to D-59, 2026-12-29).** The lead's reconcile and planning step after run 5
+(wf_ebe3a0b6-c54), done by REST and the MCP tools.
+
+- **Reconcile.** The Epic has 67 subtasks, 52 `Done` and 15 not, read after CODEX-505 and CODEX-506 were filed
+  (`curl -s -H "Authorization: Bearer $YT" "https://trantor.youtrack.cloud/api/issues?query=subtask%20of:%20CODEX-439%20State:%20Done&fields=idReadable&\$top=200" | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))'`
+  prints 52, and 15 with `State:%20-Done`; the key is in the shell variable only). Every card whose run-5 receipt is
+  `complete` is `Done`: CODEX-446, 447, 475, 480, 481, 487, 488, 491, 492, 498, 499 and 500. CODEX-493 (merged into
+  E9.10) was `In Progress` with no live agent; it is `Open` again (comment 7-3130, D-58).
+- **Found cards placed.** CODEX-502, CODEX-503 and CODEX-504 went from `Submitted` to `Open` and are cards E9.20, E9.21
+  and E9.22. Two findings the run saw and did not file were filed by the lead, `Task`, subtask of CODEX-439, `Open`:
+  CODEX-505 (the printed sheet shows a GM award's saved id; held by E9.22, set `Done` with CODEX-504) and CODEX-506
+  (the Skills panel's ranks; card E9.23). Both were added to the board
+  (`POST /api/agiles/218-22/sprints/233-18/issues`).
+- **Card text.** The description of each of CODEX-502 to CODEX-506 is now the card from `epic-breakdown.md` §3, with
+  the finding as filed below a line. The descriptions the run-5 step left stale are rewritten from §3: CODEX-446,
+  CODEX-447, CODEX-467, CODEX-469, CODEX-470, CODEX-499 and CODEX-482 (the last two keep the finding below a line).
+- **Links.** New `depends on`: CODEX-503 on CODEX-502 and CODEX-504; CODEX-467 and CODEX-469 each on CODEX-502,
+  CODEX-503, CODEX-504 and CODEX-506. New `relates to`: CODEX-503 and CODEX-504 to CODEX-500; CODEX-505 to CODEX-475
+  and CODEX-504; CODEX-506 to CODEX-488. No link was removed.
+- **Comments:** 7-3125 (CODEX-502), 7-3126 (CODEX-503), 7-3127 (CODEX-504), 7-3128 (CODEX-505), 7-3129 (CODEX-506),
+  7-3130 (CODEX-493), 7-3131 (CODEX-467), 7-3132 (CODEX-469), 7-3133 (CODEX-482).
+- **Read back by REST on 2026-12-29.** The board (`GET /api/agiles/218-22?fields=sprints(id,issues(idReadable))`)
+  holds 68 issues in sprint `233-18`: the Epic and its 67 subtasks. CODEX-480, 481, 482, 498, 500, 501, 502, 503, 504,
+  505 and 506 are all on it. Its columns are `Open`, `In Progress`, `Done` and `Verified`
+  (`GET /api/agiles/218-22?fields=columnSettings(columns(fieldValues(name)))`), so a `Submitted` card shows in no
+  column: none of the eleven is `Submitted` now (480, 481, 498, 500 `Done`; the other seven `Open`). `depends on`
+  links read back: 24 on CODEX-467 and 35 on CODEX-469, equal to the plan
+  (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};print(len(c['E7.6']['depends_on']), len(c['E8.1']['depends_on']))"`
+  prints `24 35`), and 2 on CODEX-503.
+- **Waiting for the operator:** `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns CODEX-494 only (Q-17).

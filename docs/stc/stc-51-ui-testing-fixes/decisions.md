@@ -842,3 +842,114 @@ cannot close by (A). The card takes (B), as D-46 says.
   `CR-4, decisions.md D-53: ...` (written under the lock of D-52, with the `.pre-e1-3` copy kept).
 - A language the line lacks is still a pick with the language as its target (the import test
   `a_gm_award_language_the_language_line_lacks_is_added_once`).
+
+## D-54. CODEX-502 is card E9.20: bonuses of one named type on a skill do not stack, over every source (lead, 2026-12-29)
+
+Lead's ruling, at the planning step after run 5. CODEX-502 was found by E9.5: on the second sample (Swashbuckler 10 /
+Gunslinger 1) two Competence bonuses on Diplomacy summed. E9.6 closed that row in the desktop crate
+(`68fba44b11b`, `WornItemBonuses::skill_row_adds`), and its receipt says what the fix does not cover: a worn item's
+typed bonus beside a feat's line or a trait's line of the same type still sums.
+
+- **The card is the rule, not the row.** The book's stacking rule holds for every skill and for every named type that
+  does not stack: only the highest counts. A penalty, an untyped bonus and the types the game mode lets stack sum
+  (`grep -n 'pub fn bonus_always_counts' src/rules_core/equipment_effects.rs`,
+  `grep -n 'pub fn stacking_types' src/rules_core/sheet_rule.rs`). The fold is one fold in the engine over every source
+  of a skill bonus, not one fold per source with the results added.
+- **No operator ruling is needed.** It is the book's rule, and PCGen follows it on the sample.
+- **Owns:** the engine's skill bonus fold (`feat_skill_bonus_sheet_rules.rs`), the trait modifier's lines of
+  `skill_allocation.rs`, the skill rows of `character_hub.rs`, and `character_custom.rs` (claimed by E9.6, which is
+  `Done`). Tier opus. It waits for nothing; E9.21 and E7.6 wait on it.
+- CODEX-502 goes from `Submitted` to `Open`. Its sample row is already closed; the card closes when the fold does.
+
+## D-55. CODEX-503 is card E9.21: a Skill Bonus award is a bonus, and a -1 Skill Rank award is kept (lead, 2026-12-29)
+
+Lead's ruling. CODEX-503 was found by E9.16: the rank fold reads a `+1 Skill Bonus` GM award as a skill rank, and drops
+a `-1 Skill Rank` award that is a skill's only pick.
+
+- **Cause, read in the converter:** PCGen writes `BONUS:SKILLRANK|%LIST|1` for the rank award and `BONUS:SKILL|%LIST|1`
+  for the bonus award, and the converter gives both one record shape
+  (`grep -n '"SKILLRANK" =>' -A3 crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs`), so the engine cannot
+  tell them apart. The card adds the difference to the record. A match on the award's name is not allowed.
+- **The record tree is regenerated whole.** `data/sheet_rules/` and the converter folder were E9.14's alone (D-35).
+  E9.14 is `Done`; E9.21 is their one writer in this run.
+- **Waits for** E9.20 (`character_hub.rs`, `skill_allocation.rs`; the bonus goes through E9.20's fold) and E9.22
+  (`ability_budget.rs`, `abilities.rs`). Tier opus, size large. E7.6 waits on it.
+- CODEX-503 goes from `Submitted` to `Open`.
+
+## D-56. CODEX-504 and the printed saved id (CODEX-505) are one card, E9.22 (lead, 2026-12-29)
+
+Lead's ruling. Two findings, one cause: nothing serves the display words of a held pick that names a target.
+
+- **CODEX-504** (found by E9.16): the Misc sub-tab's Selected row reads `+1 Skill Rank (skill:bluff)`.
+- **CODEX-505** (seen on E9.5's printed page, not filed by the run; filed by the lead on 2026-12-29): the printed
+  sheet lists such an award as its saved id, `gm_awards:<record>|skill:diplomacy`. On the second sample's printed page
+  `pdftotext -layout <the printed PDF> - | awk '/gm_awards:/' | wc -l` prints 3, of the 3 skill awards that sample
+  holds. The print looks the held id up in the option list, and an id with a target is no option's id.
+- **One fix serves both:** the backend serves each held pick's label with its target's printed name, and the screen
+  model and the print block read it. So one card: E9.22 is CODEX-504, and CODEX-505 is set `Done` with it.
+- **The print shows the award's name and its target's name:** `+1 Skill Rank (Diplomacy)`.
+- Tier opus (engine, backend, print and screen in one change). It waits for nothing; E9.21 and E7.6 wait on it.
+- CODEX-504 goes from `Submitted` to `Open`; CODEX-505 is filed `Open`.
+
+## D-57. The Skills panel's ranks without the award's rank are a defect: CODEX-506, card E9.23 (lead, 2026-12-29)
+
+Lead's ruling, after reading E9.6's receipt ("Does not cover") and the code. The question was: card, or ruled as it is.
+
+- **The panel and the engine disagree, so it is a card.** On the second sample the panel reads Bluff `+16` and `(6)`.
+  The engine row `skill.total.bluff` says 7 ranks, the printed table reads the row `skill.ranks.bluff`, and PCGen's
+  export says `RANK=7.0` (E9.6's receipt). The panel prints the bought ranks
+  (`grep -n 'props.allocation\[skill.name\]' apps/desktop/src/characterHub/CharacterSheet.tsx`), and the total beside
+  it counts one more.
+- **The fix:** the panel reads the engine's rank row, like the print. The dialog that spends skill points keeps
+  showing bought ranks.
+- Filed as CODEX-506 on 2026-12-29, `Open`. Card E9.23, tier sonnet: one reader and one line of the panel, and the row
+  is already there. It waits for nothing; E7.6 and E8.1 wait on it.
+
+## D-58. E9.10 is not in run 6; its checker's note stays with its next attempt (lead, 2026-12-29)
+
+Lead's ruling.
+
+- **E9.10 (CODEX-494) waits for the operator's answer to Q-17** (the coin shot's damage; tag `needs-todd`;
+  `progress.md` "Open blockers"). It is not dispatched in run 6, and the cards that wait on it wait too.
+- **The checker's note of attempt 3 is not a card.** The import test's line follows a sample's line figure for
+  figure, with the name changed. The next attempt of E9.10 writes that line with made-up figures; the file
+  (`pcg_import_stock_parts.rs`) is E9.10's.
+- **CODEX-493** (merged into E9.10) was left `In Progress` with no live agent. It is set back to `Open`
+  (`workflow-instruction.md` §2.4) and is set `Done` with CODEX-494.
+
+## D-59. The waits of run 6; E9.19 is not in it (lead, 2026-12-29)
+
+Lead's ruling, after D-54 to D-58. The check is the one of D-41. On 2026-12-29 it printed
+`11 open cards; 15 pairs share a file; 0 without a wait`, run from the repo root as
+`python3 docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f' docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+This table replaces the table of D-52.
+
+| Card | In run 6 | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|---|
+| E9.20 | yes | nothing | first in `character_hub.rs`, `skill_allocation.rs` and the fold (D-54) |
+| E9.22 | yes | nothing | first in `ability_budget.rs`, `abilities.rs`, `character_ledger.rs` (D-56) |
+| E9.23 | yes | nothing | `CharacterSheet.tsx`, `skillsModel.ts` and its test; no other open card owns them (D-57) |
+| E9.21 | yes | E9.20, E9.22 | `character_hub.rs`, `skill_allocation.rs`; `ability_budget.rs`, `abilities.rs` (D-55) |
+| E9.10 | no | the operator's answer to Q-17 | tag `needs-todd` (D-58) |
+| E9.19 | no | E9.10 | `map.rs`, `fixtures_tests.rs`, `pcg_import_stock_parts.rs`, `pcg-import.md` |
+| E7.6 | no | E9.10, E9.19, E9.20, E9.21, E9.22, E9.23 | it measures last; `character_hub.rs`, `abilities.rs`, `character_ledger.rs` |
+| E7.7 | no | E7.6 | the limit is set on the last measure |
+| E8.1 | no | every card above | closure (D-51) |
+| E8.2 | no | E8.1 | closure |
+
+- **E9.19 (CODEX-482) is not in run 6.** The check asked for was: does it share a file with E9.10. It shares four files
+  inside the repo (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};f=lambda k:{o.split(' (')[0] for o in c[k]['owned_files']};print(sorted(f('E9.10')&f('E9.19')))"`
+  prints `map.rs`, `fixtures_tests.rs`, `pcg_import_stock_parts.rs` and `pcg-import.md` with their paths). The shared
+  files are not a list outside the repo, so the lock of D-52 does not cover them and the wait stays. E9.10's next
+  attempt writes at least `pcg_import_stock_parts.rs` (D-58). E9.17, its other wait, is `Done`.
+- **E7.6 and E8.1 wait on the four new cards too.** E7.6: `character_hub.rs` (E9.20, E9.21), `abilities.rs` (E9.21,
+  E9.22), `character_ledger.rs` (E9.22), and E9.23 changes what the Skills panel reads, which E7.6 measures. E8.1 waits
+  on every card. E7.7 and E8.2 keep their waits.
+- **Run 6 dispatches** E9.20, E9.21, E9.22 and E9.23. Ready at its start: E9.20, E9.22 and E9.23 (three lanes,
+  `workflow-instruction.md` §2.1). The longest chain of the run is E9.20 -> E9.21.
+- **After run 6** the package still needs the operator's answer to Q-17, then E9.10 -> E9.19 -> E7.6 -> E7.7 -> E8.1 ->
+  E8.2, and E8.3 by the lead (D-51).
+- The plan now holds 55 cards:
+  `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 23 and `all` 55.
+- **E8.1's scan** (D-51) is unchanged: beside the closure cards it may return only CODEX-501 and CODEX-473.
