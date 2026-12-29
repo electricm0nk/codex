@@ -1,0 +1,132 @@
+# STC-52 intake
+
+Items for the requirements intake of the STC-52 package. The operator opened the intake on 2026-12-29. Nothing here is
+built yet. Open questions are marked **OPEN**. The package folder and the branch `tranche-52` are made at package
+build, not here.
+
+## Goal
+
+**OPEN.** The operator has not named the goal yet.
+
+## Rulings that stand (operator; not asked again)
+
+- A name that PCGen ships unflagged is OK, also when another book flags the same word (R1, 2026-12-25).
+- A name that PCGen flags is hidden in its own record only (2026-12-26).
+- Private-deal books stay out of the public repo (R4).
+- No brand names of other publishers in new public work. Pathfinder and Starfinder are OK (2026-12-05).
+- `starfinder` and `pathfinder_2e` are skipped in the PCGen system conversion.
+- Codex is always free. A paid service needs the operator's explicit yes (2026-12-05).
+
+## Rulings of this intake
+
+None yet.
+
+## Items
+
+| # | Item | Question for the operator | State |
+|---|---|---|---|
+| 1 | Other game systems in the app | Does STC-52 teach the app one of these systems, and which one first? | **OPEN** |
+| 2 | Four held books | In or out, per book, after the operator reads each permission sentence | **OPEN** |
+| 3 | The private repo for the private-deal books | Build it in STC-52 or later? | **OPEN** |
+| 4 | Windows signing | Stay unsigned, try another free path, or pay? | **OPEN** |
+| 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | **OPEN** |
+| 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | **OPEN** |
+| 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | **OPEN** |
+
+### Item 1: other game systems
+
+- The data: 207 book folders in 10 systems under `data/pcgen-systems/<system>/corpus/<book id>/`
+  (`git ls-files data/pcgen-systems | awk -F/ '{print $3"/"$5}' | sort -u | wc -l`). Per system
+  (`for s in data/pcgen-systems/*/; do echo "$(ls $s/corpus | wc -l) $s"; done`): 35e 82, 3e 68, modern 42,
+  deadlands 5, 5e 2, darwins_world_2 2, sidewinder 2, spycraft 2, gaslight 1, sagaborn_rpg 1.
+- It is data only. No engine, sheet or app code reads it
+  (`git grep -n pcgen-systems -- apps crates .github scripts/verify.sh` prints nothing). Source:
+  `docs/stc/system-lanes/README.md`.
+- Every book's check is green or yellow, none red. A green check proves the records were written and counted. It
+  does not prove that a rules engine can compute a character from them (AGENTS.md rule 7).
+- Related rulings: STC-50 intake ruling 3 (books as real packs that the app loads: "a later package") and ruling 6
+  (every pack acts like core).
+
+### Item 2: four held books
+
+Source: `docs/stc/system-lanes/more-books-receipt.md` M3 and the `<S>-status.md` rows
+(`grep -h '^| <id> ' docs/stc/system-lanes/*-status.md`).
+
+| Book | Why held |
+|---|---|
+| `35e_itck` | Its own permission sentence, line 25 of its `.pcc`: proper names used with the author's permission |
+| `3e_hallowedmight` | Its own permission sentence, line 21 of its `.pcc`, the same shape |
+| `modern_moderndispatch075` | Its own permission sentence, line 31 of its `.pcc`; it also needs the held book `modern_blood_and_secrets` |
+| `35e_forgedmagic` | It needs `35e_playersguidetoarcanis`, a private-deal book (`ISLICENSED:YES`). It follows item 3. |
+
+The lead shows each sentence to the operator in plain words when this item comes up.
+
+### Item 3: the private repo
+
+- 69 private-deal books: 35e 49, 3e 9, modern 10, fantasy_craft 1
+  (`for S in 35e 3e modern fantasy_craft; do awk 'NR>3' docs/stc/system-lanes/$S-private-repo.tsv | wc -l; done`).
+- None of them is written anywhere. The private repo does not exist.
+- Nothing reads these books until item 1 gives their system an engine.
+
+### Item 4: Windows signing
+
+- SignPath refused the project (operator, in the STC-52 intake brief of 2026-12-29: they want more community
+  adoption first). The Windows installer is unsigned.
+- Not looked up yet: the other free paths and the price of the paid ones.
+
+### Item 5: what STC-51 pushes forward
+
+Not final until STC-51 closes. The package build reads the sources again.
+
+From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `later_package`, and
+`docs/stc/stc-51-ui-testing-fixes/forward-scope-register.md`, "Candidates":
+
+| # | What | Note |
+|---|---|---|
+| 5.1 | Pack sameness level 2: one save store and one set of commands for core and rule-pack characters | STC-51 intake ruling 1 |
+| 5.2 | Pack sameness level 3: one build screen, one sheet view, one print path | STC-51 intake ruling 1 |
+| 5.3 | The engine split: rule-pack characters are computed by another engine | none of the three levels covers it |
+| 5.4 | Campaigns hold only core characters (likely, not proven) | level 2 or 3 |
+| 5.5 | A portrait for a rule-pack character | operator, 2026-12-27: "Later package" |
+| 5.6 | The rest of the sync commands off the main thread | |
+| 5.7 | Re-export of the committed characters with the new export keys | a long run |
+| 5.8 | A record for the gnome knowledge choice | |
+| 5.9 | Do the two other built-in rule systems count as packs under ruling 1? | never asked |
+| 5.10 | The save guard for skill and school chooser feats; a wider feat pick list | STC-51 `decisions.md` D-19 |
+| 5.11 | CODEX-193: frozen-book class features that are `.MOD` rescues | tag `next-package-intake`, open |
+| 5.12 | CODEX-101: monster, kit and racial-hit-dice classes past the first three | tag `next-package-intake`, open |
+| 5.13 | CODEX-178: the Python script tests run in no gate | tags `STC-49-intake`, `todd-review` |
+| 5.14 | The other open STC-50 todo cards (converter, tools, test time) | `project: CODEX tag: STC-50-todo #Unresolved` |
+| 5.15 | STC-50 retrospective section 8: join recipe, one pull request per package, card Done at merge, split the root slow tier | tools, not screens |
+
+- YouTrack `project: CODEX tag: next-package-intake`, read 2026-12-29: 4 cards. CODEX-150 and CODEX-135 are `Done`
+  (STC-51 took them). CODEX-193 and CODEX-101 are open.
+- Cards found during STC-51 (`progress.md`, section "Discovered"): CODEX-472 to CODEX-507. All are planned as
+  STC-51 cards except CODEX-473 (retrospective item, not a package item) and CODEX-501 (docs only). None is pushed
+  to STC-52 as of 2026-12-29. Read again when STC-51 closes.
+
+### Item 6: old leftovers
+
+- Branch `docs/stc50-intake` (local and `origin`) is fully in this branch
+  (`git merge-base --is-ancestor origin/docs/stc50-intake HEAD` exits 0). Its worktree:
+  `.worktrees/stc50-intake`.
+- `docs/stc/stc-50-system-lanes-handoff.md` describes the cloud lanes as work to do. That work is done
+  (`docs/stc/system-lanes/README.md`). Its "next steps" are out of date.
+
+### Item 7: CODEX-368
+
+- Found by the query `project: CODEX tag: STC-52-intake` on 2026-12-29: one card, CODEX-368, "STC-52 intake: refresh
+  the public website for gamers", state `Done`, made 2026-12-23.
+- The public site lives in another repo (`electricm0nk/codex-web`), not here.
+
+## Open questions
+
+1. The goal of STC-52.
+2. What else the operator wants in STC-52.
+3. Items 1 to 7, one at a time.
+
+## Not done at intake
+
+- The package folder `docs/stc/stc-52-<description>/` and the branch `tranche-52` are made at package build.
+- No pull request before `tranche-51` is merged into `develop`. After that merge: merge `develop` into
+  `docs/stc52-intake` first, then open the pull request.
