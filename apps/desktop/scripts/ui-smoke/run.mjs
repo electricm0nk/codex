@@ -62,7 +62,7 @@ import {
 } from './lib/probe.mjs';
 import { applyResult, buildResumeState, buildSkeleton, hasNotRun, summaryLine } from './lib/resultsSkeleton.mjs';
 import { selectRows } from './lib/rowSelection.mjs';
-import { expandSamples, formatTiming, SAMPLE_DIR_VAR, quietBetween, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
+import { expandSamples, formatTiming, judgeTabLimits, SAMPLE_DIR_VAR, quietBetween, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // A stray folder is removed only when everything in it is newer than this (lib/folderPickGuard.mjs).
@@ -139,7 +139,7 @@ function parseArgs(argv) {
 function loadSpec() {
   const parsed = JSON.parse(readFileSync(SPEC_PATH, 'utf8'));
   const byId = new Map(parsed.rows.map((row) => [row.id, row]));
-  return { rows: parsed.rows, byId };
+  return { rows: parsed.rows, byId, limit: parsed.limit };
 }
 
 /**
@@ -720,6 +720,29 @@ function timeTab(step) {
   }
 }
 
+/**
+ * A `limited` row (spec `limit: {ms, clicks}`): after its first pass, every timed tab is clicked again until it
+ * has been clicked `clicks` times (a step with `once` -- the open -- is not repeated), then the worst click of
+ * each tab must be at most `ms` (lib/tabTiming.mjs's judgeTabLimits). A tab over it fails the row.
+ */
+function judgeRowLimit(row, limit) {
+  const timed = (row.steps ?? []).filter((s) => s.op === 'timeTab');
+  for (const t of rowTimings) t.round = 1;
+  for (let round = 2; round <= limit.clicks; round += 1) {
+    for (const step of timed.filter((s) => !s.once)) {
+      const before = rowTimings.length;
+      timeTab(step);
+      for (const t of rowTimings.slice(before)) t.round = round;
+    }
+  }
+  const once = new Set(timed.filter((s) => s.once).map((s) => s.label ?? s.tab ?? s.target));
+  const exempt = new Set(timed.filter((s) => s.firstExempt).map((s) => s.label ?? s.tab ?? s.target));
+  const judged = rowTimings.map((t) => ({ ...t, exempt: once.has(t.tab) || (exempt.has(t.tab) && t.round === 1) })).filter((t) => !once.has(t.tab));
+  const verdict = judgeTabLimits(judged, { limitMs: limit.ms, clicks: limit.clicks });
+  console.log(`TAB-LIMIT ${row.id} | ${verdict.ok ? 'ok' : 'OVER'} | limit ${limit.ms} ms, ${limit.clicks} clicks, worst click decides${verdict.over.map((o) => ` | ${o.tab} ${o.worstMs} ms${o.clicks ? ` (${o.clicks} clicks)` : ''}`).join('')}`);
+  if (!verdict.ok) throw new Error(`tab switch over ${limit.ms} ms (worst of ${limit.clicks} clicks): ${verdict.over.map((o) => `${o.tab} ${o.worstMs} ms`).join(', ')}`);
+}
+
 function runStep(step) {
   switch (step.op) {
     case 'resize':
@@ -1103,6 +1126,7 @@ function runRow(row, spec, outDir) {
       if (setupRow.settleMs) waitForRowSettled(setupRow, setupRow.settleMs);
     }
     runSteps(row.steps ?? []);
+    if (row.limited) judgeRowLimit(row, spec.limit);
   } catch (cause) {
     if (cause instanceof TargetNotFoundError) {
       const stalled = latestSnapshot().snapshot;

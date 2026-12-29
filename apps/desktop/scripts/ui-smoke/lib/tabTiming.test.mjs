@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expandSamples, formatTiming, quietBetween, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
+import { expandSamples, formatTiming, judgeTabLimits, quietBetween, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
 import { ipcCommandOf, recordingFetch } from '../../../src/testSupport/uiProbe.ts';
 
 const CLICK = 1000;
@@ -171,6 +171,20 @@ assert.equal(samplesIn(''), null, 'the variable empty: no samples');
   const failing = recordingFetch(() => Promise.reject(new Error('protocol refused')), log, () => { ends += 1; });
   await assert.rejects(failing('ipc://localhost/list_feats_for_character'), /protocol refused/, 'a failed request still fails for its caller');
   assert.ok(log[1].end != null && ends === 2, 'a failed request ends its record, so it never stays pending');
+}
+
+// --- a_row_over_its_limit_fails_and_a_row_under_it_passes: the worst of N clicks decides -------------
+{
+  const clicks = (tab, ...ms) => ms.map((totalMs, i) => ({ tab, totalMs, round: i + 1 }));
+  const under = [...clicks('Spells', 400, 900, 1000), ...clicks('Pets', 30, 40, 35)];
+  assert.deepEqual(judgeTabLimits(under, { limitMs: 1000, clicks: 3 }), { ok: true, over: [] }, 'every click at or under 1000 ms: the row passes');
+  const oneSlow = [...clicks('Spells', 400, 1001, 300), ...clicks('Pets', 30, 40, 35)];
+  const verdict = judgeTabLimits(oneSlow, { limitMs: 1000, clicks: 3 });
+  assert.equal(verdict.ok, false, 'one slow click of three fails the row, though the best and the mean are under');
+  assert.deepEqual(verdict.over, [{ tab: 'Spells', worstMs: 1001 }], 'the failure names the tab and its worst click');
+  const exempt = [{ tab: 'Gear', totalMs: 60000, round: 1, exempt: true }, ...clicks('Gear', 0, 200).slice(1)];
+  assert.equal(judgeTabLimits(exempt, { limitMs: 1000, clicks: 2 }).ok, true, 'the first Gear visit (the one-time move) is not judged');
+  assert.equal(judgeTabLimits(clicks('Spells', 10), { limitMs: 1000, clicks: 3 }).ok, false, 'fewer clicks than the spec states: the row fails, a short run proves nothing');
 }
 
 console.log('tabTiming.test.mjs: ok');

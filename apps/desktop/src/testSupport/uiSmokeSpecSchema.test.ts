@@ -160,6 +160,12 @@ function main() {
   verifiesNoDuplicateStepOrderIsMalformed(timingRows);
   verifiesLayoutKeysAreWellFormed(timingRows);
   verifiesTabTimingRows(timingRows);
+  // The limit of a tab switch (D-7): 1000 ms, the worst of at least 3 clicks, on the default character, a committed
+  // character and the heavy committed multiclass character.
+  const { limit } = JSON.parse(readFileSync(TAB_TIMING_PATH, 'utf8')) as { limit?: { ms?: number; clicks?: number } };
+  assert(limit?.ms === 1000 && Number.isInteger(limit.clicks) && (limit.clicks as number) >= 3, 'tab-timing.json states the limit: 1000 ms, at least 3 clicks');
+  const limited = timingRows.filter((row) => (row as { limited?: boolean }).limited).map((row) => row.id).sort();
+  assert(limited.join() === 'tab-timing-committed-character,tab-timing-default-character,tab-timing-heavy-oracle', `the limited rows: ${limited.join()}`);
 }
 
 main();

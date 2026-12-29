@@ -102,3 +102,19 @@ export function expandSamples(text, samples) {
     return isName ? sample.name : sample.path;
   });
 }
+
+/**
+ * The limit on a tab switch: each tab's worst click decides (not the best, not the mean). `timings` are a row's
+ * timed switches ({tab, totalMs, round, exempt?}); an exempt click (the first Gear visit's one-time move) is not
+ * judged. Fewer judged clicks of a tab than `clicks` fails the row: a short run proves nothing.
+ */
+export function judgeTabLimits(timings, { limitMs, clicks }) {
+  const byTab = new Map();
+  for (const t of timings.filter((x) => !x.exempt)) byTab.set(t.tab, [...(byTab.get(t.tab) ?? []), t.totalMs]);
+  const over = [];
+  for (const [tab, times] of byTab) {
+    const worstMs = Math.max(...times);
+    if (worstMs > limitMs || times.length < clicks - (timings.some((x) => x.exempt && x.tab === tab) ? 1 : 0)) over.push({ tab, worstMs, ...(worstMs > limitMs ? {} : { clicks: times.length }) });
+  }
+  return { ok: over.length === 0, over };
+}
