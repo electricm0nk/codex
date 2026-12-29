@@ -5,3 +5,5 @@ tests/fixtures/desktop_wire/class-facts-wire.json	E9.14	2026-12-29
 scripts/slow-tier.tsv	E9.14	2026-12-29
 apps/desktop/src-tauri/src/character_custom.rs	E9.6	2026-12-29
 src/rules_core/damage_total.rs	E9.10	2026-12-29
+src/rules_core/sheet_rule_catalog.rs	E9.21	2026-12-29
+schemas/rules/sheet_rule.schema.json	E9.21	2026-12-29
