@@ -3531,16 +3531,14 @@ fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
     let rows = sheet_skill_row_ids_and(specialties);
     for skill_id in rows {
         let skill = skill_id.trim_start_matches("skill:");
-        let value = folded_feat_skill_bonus(&folded, skill);
-        if value == 0 {
+        // One fold by type with the feat lines `skill.total` already counts: this row adds what is left.
+        let lines = folded.lines_on(skill);
+        let (value, left_out) = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::skill_lines_add(&sheet.feat_skill_bonuses.lines_on(skill), &lines);
+        let value = i16::try_from(value).unwrap_or(0);
+        if value == 0 && left_out.is_empty() {
             continue;
         }
-        let sources: Vec<String> = folded
-            .contributions
-            .iter()
-            .filter(|c| c.skill == skill || (c.group && skill.strip_prefix(c.skill.as_str()).is_some_and(|rest| rest.starts_with('_'))))
-            .map(|c| format!("{} {:+}", c.label, c.value))
-            .collect();
+        let sources: Vec<String> = lines.iter().map(|c| format!("{} {:+}", c.label, c.value)).chain(left_out).collect();
         let id = format!("skill.trait_modifier.{skill}");
         let words = format!("racial traits and class features: {}", sources.join(", "));
         match sheet.explanations.iter_mut().find(|row| row.id == id) {
@@ -3832,17 +3830,12 @@ fn skill_total(terms: SkillTotalTerms) -> i16 {
     terms.ability_modifier + terms.ranks + if terms.class_skill && terms.ranks > 0 { 3 } else { 0 } + terms.feat_bonus + terms.armor_check_penalty
 }
 
-/// The feat bonus the engine folded for a skill (`knowledge_local`): its own total plus every family
-/// total it belongs to (`knowledge`), the class-skill family rule (`ClassSkillView::contains`).
+/// The feat bonus the engine folded for a skill (`knowledge_local`): one fold by type over its own
+/// lines and every family line it belongs to (`knowledge`), the class-skill family rule
+/// (`ClassSkillView::contains`).
 fn folded_feat_skill_bonus(bonuses: &codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses, skill: &str) -> i16 {
-    let own = bonuses.skills.get(skill).copied().unwrap_or(0);
-    let families: i32 = bonuses
-        .groups
-        .iter()
-        .filter(|(family, _)| skill == family.as_str() || skill.strip_prefix(family.as_str()).is_some_and(|rest| rest.starts_with('_')))
-        .map(|(_, value)| *value)
-        .sum();
-    i16::try_from(own + families).unwrap_or(0)
+    let (total, _) = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::fold_skill_lines(&bonuses.lines_on(skill));
+    i16::try_from(total).unwrap_or(0)
 }
 
 /// One `skill.total.<skill>` row per Skills panel row: the one total the panel and the printed
@@ -13964,12 +13957,24 @@ mod tests {
         assert_eq!(skill_total(terms(4, 0, true, 0)), 4, "a class skill with no rank takes no +3");
         assert_eq!(skill_total(terms(-1, 2, false, 0)), 1, "a cross-class skill adds no +3");
         assert_eq!(skill_total(terms(1, 0, false, 2)), 3, "Perception: Wis +1, 0 ranks, Alertness +2");
+        let line = |skill: &str, group: bool, value: i32, bonus_type: Option<&str>| codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution {
+            skill: skill.to_owned(),
+            group,
+            value,
+            rule_id: String::new(),
+            label: String::new(),
+            bonus_type: bonus_type.map(str::to_owned),
+        };
         let bonuses = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses {
-            skills: [("knowledge_local".to_owned(), 1)].into_iter().collect(),
-            groups: [("knowledge".to_owned(), 2)].into_iter().collect(),
+            contributions: vec![line("knowledge_local", false, 1, None), line("knowledge", true, 2, None)],
             ..Default::default()
         };
         assert_eq!(folded_feat_skill_bonus(&bonuses, "knowledge_local"), 3, "the family +2 and the exact +1 add");
+        let typed = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses {
+            contributions: vec![line("knowledge_local", false, 1, Some("Insight")), line("knowledge", true, 2, Some("Insight"))],
+            ..Default::default()
+        };
+        assert_eq!(folded_feat_skill_bonus(&typed, "knowledge_local"), 2, "one type: the family +2 only");
         assert_eq!(folded_feat_skill_bonus(&bonuses, "knowledge_arcana"), 2, "the family only");
         assert_eq!(folded_feat_skill_bonus(&bonuses, "linguistics"), 0, "not a member");
         assert_eq!(sheet_skill_row_ids().len(), 35, "the Skills panel's 35 rows");

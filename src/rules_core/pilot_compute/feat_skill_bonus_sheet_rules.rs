@@ -94,19 +94,63 @@ fn skill_target(target: Option<&BonusTarget>) -> Option<(String, bool)> {
 
 /// Folds `contributions` by bonus type (see the module doc).
 fn fold(contributions: &[&FeatSkillContribution]) -> i32 {
-    let mut summed = 0;
-    let mut typed_max: BTreeMap<&str, i32> = BTreeMap::new();
-    for c in contributions {
-        match c.bonus_type.as_deref() {
-            None => summed += c.value,
-            Some(name) if c.value < 0 || STACKING_TYPES.contains(&name) => summed += c.value,
+    fold_skill_lines(contributions).0
+}
+
+/// The one fold of a skill's bonuses over the lines of every source (feats, traits, racial traits,
+/// class features, item-granted abilities, worn items): a penalty, an untyped bonus and the types
+/// the game mode lets stack (`STACKING_TYPES`) sum; of any other type only the highest counts (the
+/// first of equal ones). Returns the total and, for each line left out, why, in the sheet's words.
+pub fn fold_skill_lines(lines: &[&FeatSkillContribution]) -> (i32, Vec<String>) {
+    fn non_stacking(c: &FeatSkillContribution) -> Option<&str> {
+        c.bonus_type.as_deref().filter(|name| c.value >= 0 && !STACKING_TYPES.contains(name))
+    }
+    let mut highest: BTreeMap<&str, &FeatSkillContribution> = BTreeMap::new();
+    let mut total = 0;
+    for c in lines.iter().copied() {
+        match non_stacking(c) {
+            None => total += c.value,
             Some(name) => {
-                let e = typed_max.entry(name).or_insert(c.value);
-                *e = (*e).max(c.value);
+                let best = highest.entry(name).or_insert(c);
+                if c.value > best.value {
+                    *best = c;
+                }
             }
         }
     }
-    summed + typed_max.values().sum::<i32>()
+    total += highest.values().map(|c| c.value).sum::<i32>();
+    let left_out = lines
+        .iter()
+        .filter_map(|c| {
+            let name = non_stacking(c)?;
+            let best = highest[name];
+            (!std::ptr::eq(*c, best)).then(|| {
+                format!("{} {:+} {name} does not count: {} {:+} is the higher {name} bonus, and {name} bonuses do not stack", c.label, c.value, best.label, best.value)
+            })
+        })
+        .collect();
+    (total, left_out)
+}
+
+/// What the `added` lines add to a skill beside the `held` lines already counted in another term
+/// of its total, in one fold over both: the fold of both less the fold of `held`. The words are
+/// the lines the fold of both leaves out that the fold of `held` alone did not.
+pub fn skill_lines_add(held: &[&FeatSkillContribution], added: &[&FeatSkillContribution]) -> (i32, Vec<String>) {
+    let (before, held_left_out) = fold_skill_lines(held);
+    let both: Vec<&FeatSkillContribution> = held.iter().chain(added).copied().collect();
+    let (after, left_out) = fold_skill_lines(&both);
+    (after - before, left_out.into_iter().filter(|words| !held_left_out.contains(words)).collect())
+}
+
+impl FeatSkillBonuses {
+    /// The folded lines that apply to `skill` (`knowledge_local`): its own, and every family line
+    /// it belongs to (`knowledge`), the class-skill family rule.
+    pub fn lines_on(&self, skill: &str) -> Vec<&FeatSkillContribution> {
+        self.contributions
+            .iter()
+            .filter(|c| if c.group { skill == c.skill || skill.strip_prefix(c.skill.as_str()).is_some_and(|rest| rest.starts_with('_')) } else { c.skill == skill })
+            .collect()
+    }
 }
 
 /// The feat skill-bonus fold over a character's rendered `lines`, and beside it

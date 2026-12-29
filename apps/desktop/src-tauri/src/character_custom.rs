@@ -35,7 +35,7 @@ use codex::rules_core::character_input::{AbilityScores, ActiveState, CharacterIn
 use codex::rules_core::pilot_compute::GRANTED_SPELLS_KNOWN_CHOICE_ID;
 use codex::rules_core::pilot_view_model::PilotSnapshot;
 use codex::rules_core::pilot_compute::ArmorClassPart;
-use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{FeatSkillBonuses, FeatSkillNotFolded};
+use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{skill_lines_add, FeatSkillContribution, FeatSkillNotFolded};
 use codex::rules_core::equipment_effects::{bonus_always_counts, worn_item_stated_bonuses, WornItemStatedBonuses, NOT_AGAINST_TOUCH};
 use codex::rules_core::source_content::SourcePackageContent;
 use codex::rules_core::skill_allocation::SHEET_SKILL_IDS;
@@ -553,33 +553,26 @@ impl WornItemBonuses {
     }
 
     /// What the worn items' bonuses on `target` add to the `skill.trait_modifier` row of `skill`, beside
-    /// `held`, the racial-trait, class-feature and item-granted lines already in that row. One type on
-    /// one skill takes the higher across both ([`bonus_always_counts`]): the ring's +2 Competence beside
-    /// the cracked mulberry pentacle's +1 Competence adds 1.
-    fn skill_row_adds(&self, target: &str, skill: &str, held: Option<&FeatSkillBonuses>) -> i16 {
-        let held: Vec<(i16, Option<&str>)> = held
-            .into_iter()
-            .flat_map(|held| &held.contributions)
-            .filter(|c| c.skill == skill || (c.group && skill.strip_prefix(c.skill.as_str()).is_some_and(|rest| rest.starts_with('_'))))
-            .map(|c| (c.value.clamp(-MAX_BONUS_VALUE, MAX_BONUS_VALUE) as i16, c.bonus_type.as_deref()))
+    /// `held`, the lines already counted in that skill's total (its feat lines, and the racial-trait,
+    /// class-feature and item-granted lines of the row): one fold by type over both
+    /// (`skill_lines_add`). The ring's +2 Competence beside the cracked mulberry pentacle's +1
+    /// Competence adds 1. The words name each line the fold leaves out, and why.
+    fn skill_row_adds(&self, target: &str, held: &[&FeatSkillContribution]) -> (i16, Vec<String>) {
+        let worn: Vec<FeatSkillContribution> = self
+            .0
+            .iter()
+            .filter(|bonus| bonus.target == target)
+            .map(|bonus| FeatSkillContribution {
+                skill: target.trim_start_matches("skill:").to_owned(),
+                group: false,
+                value: i32::from(bonus.value),
+                rule_id: bonus.item_id.clone(),
+                label: bonus.item_name.clone(),
+                bonus_type: Some(bonus.bonus_type.clone()).filter(|word| word != UNTYPED),
+            })
             .collect();
-        let worn = self.0.iter().filter(|bonus| bonus.target == target).map(|bonus| (bonus.value, Some(bonus.bonus_type.as_str()).filter(|word| *word != UNTYPED)));
-        let fold = |rows: &[(i16, Option<&str>)]| {
-            let mut typed_max: BTreeMap<&str, i16> = BTreeMap::new();
-            let mut summed = 0;
-            for &(value, bonus_type) in rows {
-                match bonus_type {
-                    Some(name) if !bonus_always_counts(value, bonus_type) => {
-                        let most = typed_max.entry(name).or_insert(value);
-                        *most = (*most).max(value);
-                    }
-                    _ => summed += value,
-                }
-            }
-            summed + typed_max.values().sum::<i16>()
-        };
-        let both: Vec<(i16, Option<&str>)> = held.iter().copied().chain(worn).collect();
-        fold(&both) - fold(&held)
+        let (adds, left_out) = skill_lines_add(held, &worn.iter().collect::<Vec<_>>());
+        (adds.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16, left_out)
     }
 
     /// `+1 Deflection (Ring of Hats), -1 Untyped (Curse)`, for a row's detail.
@@ -670,7 +663,10 @@ impl WornItemBonuses {
                 }
             } else if let Some(skill) = skill {
                 let id = format!("skill.trait_modifier.{skill}");
-                let adds = self.skill_row_adds(target, skill, sheet.feat_skill_bonuses.racial_and_class.as_deref());
+                let racial_and_class = sheet.feat_skill_bonuses.racial_and_class.as_deref().map(|folded| folded.lines_on(skill)).unwrap_or_default();
+                let held: Vec<&FeatSkillContribution> = sheet.feat_skill_bonuses.lines_on(skill).into_iter().chain(racial_and_class).collect();
+                let (adds, left_out) = self.skill_row_adds(target, &held);
+                let sources = std::iter::once(sources.clone()).chain(left_out).collect::<Vec<_>>().join("; ");
                 match sheet.explanations.iter_mut().find(|row| row.id == id) {
                     Some(row) => {
                         row.value += adds;
@@ -1215,20 +1211,23 @@ pub(crate) mod tests {
     }
 
     /// A worn ring's +2 Competence on Bluff beside an item-granted ability's +1 Competence already in
-    /// Bluff's row: one type on one skill takes the higher, so the ring adds 1 and the row reads 2,
-    /// not 3. An untyped held line and a Circumstance ring still add whole.
+    /// Bluff's total: one type on one skill takes the higher, so the ring adds 1 and the total reads
+    /// 2, not 3, and the words name the +1 as left out. An untyped held line and a Circumstance ring
+    /// still add whole.
     #[test]
     fn a_worn_items_skill_bonus_takes_the_higher_of_its_type_beside_the_rows_held_lines() {
         let ring = WornItemBonuses(vec![worn_skill_bonus("Ring", "bluff", "Competence", 2)]);
-        let held = FeatSkillBonuses { contributions: vec![held_skill_line("Stone", "bluff", Some("Competence"), 1)], ..Default::default() };
-        assert_eq!(ring.skill_row_adds("skill:bluff", "bluff", Some(&held)), 1, "Competence +1 and +2 count +2");
-        let untyped = FeatSkillBonuses { contributions: vec![held_skill_line("Knack", "bluff", None, 1)], ..Default::default() };
-        assert_eq!(ring.skill_row_adds("skill:bluff", "bluff", Some(&untyped)), 2, "an untyped line stacks");
-        let on_diplomacy = FeatSkillBonuses { contributions: vec![held_skill_line("Stone", "diplomacy", Some("Competence"), 1)], ..Default::default() };
-        assert_eq!(ring.skill_row_adds("skill:bluff", "bluff", Some(&on_diplomacy)), 2, "a line on another skill does not fold");
+        let stone = held_skill_line("Stone", "bluff", Some("Competence"), 1);
+        let (adds, left_out) = ring.skill_row_adds("skill:bluff", &[&stone]);
+        assert_eq!(adds, 1, "Competence +1 and +2 count +2");
+        assert_eq!(left_out, ["Stone +1 Competence does not count: Ring +2 is the higher Competence bonus, and Competence bonuses do not stack"]);
+        let knack = held_skill_line("Knack", "bluff", None, 1);
+        assert_eq!(ring.skill_row_adds("skill:bluff", &[&knack]), (2, Vec::new()), "an untyped line stacks");
         let circumstance = WornItemBonuses(vec![worn_skill_bonus("Ring", "bluff", "Circumstance", 2)]);
-        assert_eq!(circumstance.skill_row_adds("skill:bluff", "bluff", Some(&held)), 2, "another type adds whole");
-        assert_eq!(ring.skill_row_adds("skill:bluff", "bluff", None), 2, "no held lines: the ring whole");
+        assert_eq!(circumstance.skill_row_adds("skill:bluff", &[&stone]).0, 2, "another type adds whole");
+        assert_eq!(ring.skill_row_adds("skill:bluff", &[]), (2, Vec::new()), "no held lines: the ring whole");
+        let curse = WornItemBonuses(vec![worn_skill_bonus("Curse", "bluff", "Untyped", -1)]);
+        assert_eq!(curse.skill_row_adds("skill:bluff", &[&stone]).0, -1, "a penalty adds whole");
     }
 
     /// A Perform specialty the character holds ranks in has its own Skills panel row, so a worn item's
