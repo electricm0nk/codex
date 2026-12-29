@@ -30,13 +30,15 @@
 //! adapter and a Starfinder one as a held record (E6.4, [`add_starfinder_pick_at_root`]); they refuse another
 //! system's character by name ([`pathfinder_character`]).
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use codex::rules_core::ability_budget::{
-    ability_budget, ability_budget_in, ability_options, award_target, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, AbilityOption,
+    ability_budget, ability_budget_in, ability_options, award_target, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, target_label, AbilityOption,
     SubTab, FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, FAVORED_CLASS_POOL,
 };
 use codex::rules_core::ability_prereqs;
+use codex::rules_core::sheet_rule::SheetRulePackage;
 use codex::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID;
 use codex::rules_core::character_input::AbilitySelection;
 use codex::rules_core::game_system::GameSystem;
@@ -263,17 +265,33 @@ pub struct AbilityOptionsDto {
     pub options: Vec<AbilityOptionDto>,
     /// The option ids the character holds, in saved order (Class Features: `<pool>:<record id>`).
     pub selected: Vec<String>,
-    /// The words each held pick reads by.
-    pub held_labels: std::collections::BTreeMap<String, String>,
+    /// The words each held id reads by on the Selected list and on the printed sheet, one source for both
+    /// ([`held_labels`]): `+1 Skill Rank (Bluff)`, never the saved id.
+    pub held_labels: BTreeMap<String, String>,
 }
 
-/// The words each held pick reads by.
-pub(crate) fn held_labels(
-    _package: Option<&codex::rules_core::sheet_rule::SheetRulePackage>,
-    _options: &[AbilityOptionDto],
-    selected: &[String],
-) -> std::collections::BTreeMap<String, String> {
-    selected.iter().map(|id| (id.clone(), id.clone())).collect()
+/// The words each held pick reads by: its option's label, with the printed name of the target it names
+/// (`+1 Skill Rank (Bluff)`: a skill by its skill record's name, a language or a class feature's parameter as saved) or
+/// the level a favored class bonus is charged to. A pick whose record or target the loaded rules no longer list says so.
+pub(crate) fn held_labels(package: Option<&SheetRulePackage>, options: &[AbilityOptionDto], selected: &[String]) -> BTreeMap<String, String> {
+    let label_of = |id: &str| options.iter().find(|option| option.id == id).map(|option| option.label.clone());
+    let words = |id: &str| -> String {
+        if let Some(label) = label_of(id) {
+            return label;
+        }
+        if let Some(label) = favored_pick_of(id).and_then(|(record, level)| Some(format!("{} (level {level})", label_of(&format!("{FAVORED_BONUS_POOL}:{record}"))?))) {
+            return label;
+        }
+        let (base, target) = split_target(id);
+        match (label_of(base), target) {
+            (Some(name), Some(target)) => match package.map_or_else(|| Some(target.to_owned()), |package| target_label(package, target)) {
+                Some(target) => format!("{name} ({target})"),
+                None => format!("{name} ({target}, not in the loaded rules)"),
+            },
+            _ => format!("{id} (no longer in the loaded rules)"),
+        }
+    };
+    selected.iter().map(|id| (id.clone(), words(id))).collect()
 }
 
 #[tauri::command(async)]

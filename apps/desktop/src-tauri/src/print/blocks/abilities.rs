@@ -38,8 +38,9 @@ pub(crate) fn chosen_abilities_at_root(root: &Path) -> Result<Vec<ChosenAbilitie
         .collect()
 }
 
-/// Each held pick once, at its first place, by its Selected name and rule text; a repeatable pick held more than
-/// once carries its count the way the sub-tab's Selected row does (`Minor Magic x2`).
+/// Each held pick once, at its first place, by the words the engine serves for it (`held_labels`, the words its
+/// Selected row reads: `+1 Skill Rank (Diplomacy)`) and its option's rule text; a repeatable pick held more than once
+/// carries its count the way the sub-tab's Selected row does (`Minor Magic x2`).
 fn held_picks(listed: &crate::abilities::AbilityOptionsDto) -> Vec<(String, Option<String>)> {
     let mut held: Vec<(&String, usize)> = Vec::new();
     for id in &listed.selected {
@@ -50,10 +51,11 @@ fn held_picks(listed: &crate::abilities::AbilityOptionsDto) -> Vec<(String, Opti
     }
     held.into_iter()
         .map(|(id, copies)| {
-            let (name, text) = match listed.options.iter().find(|option| &option.id == id) {
-                Some(option) => (option.label.clone(), option.description.clone()),
-                None => (id.clone(), None),
-            };
+            let name = listed.held_labels.get(id).cloned().unwrap_or_else(|| format!("{id} (no longer in the loaded rules)"));
+            // A pick naming a target (`<option id>|<target>`) or a level (`<option id>@<level>`) carries its option's text.
+            let base = codex::rules_core::ability_budget::split_target(id).0;
+            let base = codex::rules_core::ability_budget::favored_pick_of(base).map_or_else(|| base.to_owned(), |(record, _)| format!("{}:{record}", codex::rules_core::ability_budget::FAVORED_BONUS_POOL));
+            let text = listed.options.iter().find(|option| &option.id == id || option.id == base).and_then(|option| option.description.clone());
             (if copies > 1 { format!("{name} x{copies}") } else { name }, text)
         })
         .collect()

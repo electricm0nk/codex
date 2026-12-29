@@ -69,7 +69,7 @@ export function buildAbilitySubTabModel(input: {
   budget: ReadonlyArray<{ id: string; value: number; detail?: string }>;
   options: readonly AbilityOptionDto[];
   selectedIds: readonly string[];
-  /** The words each held pick reads by. */
+  /** The words the engine serves for each held id (`heldLabels` of the options answer): the Selected row's label. */
   heldLabels?: Readonly<Record<string, string>>;
   search: string;
   qualifiedOnly: boolean;
@@ -118,13 +118,17 @@ export function buildAbilitySubTabModel(input: {
   for (const id of input.selectedIds) copies.set(id, (copies.get(id) ?? 0) + 1);
   const selected = [...copies].map(([id, count]): AbilitySelectedRow => {
     const option = input.options.find((candidate) => candidate.id === id);
+    // The label is the engine's words for the held id; this model builds none from the id itself.
+    const served = input.heldLabels?.[id];
     if (option === undefined && id.includes(TARGET_SEPARATOR)) {
-      // A pick naming a parameter (E3.26) is held as `<option id>|<value>`.
-      const at = id.indexOf(TARGET_SEPARATOR);
-      const base = input.options.find((candidate) => candidate.id === id.slice(0, at));
-      if (base !== undefined) return { id, label: `${base.label} (${id.slice(at + 1)})`, pool: base.pool, category: base.category, copies: count, addBlockedBy: notRepeatable(base.label) };
+      // A pick naming a parameter (E3.26) is held as `<option id>|<value>`: it keeps its option's pool and category.
+      const base = input.options.find((candidate) => candidate.id === id.slice(0, id.indexOf(TARGET_SEPARATOR)));
+      if (base !== undefined) {
+        const label = served ?? `${base.label} (choice not named by the engine)`;
+        return { id, label, pool: base.pool, category: base.category, copies: count, addBlockedBy: notRepeatable(base.label) };
+      }
     }
-    const label = option?.label ?? id;
+    const label = served ?? option?.label ?? `${id} (no longer in the loaded rules)`;
     const addBlockedBy = option?.repeatable === true ? blockedBy(option) : notRepeatable(label);
     return { id, label, pool: option?.pool ?? null, category: option?.category ?? null, copies: count, addBlockedBy };
   });

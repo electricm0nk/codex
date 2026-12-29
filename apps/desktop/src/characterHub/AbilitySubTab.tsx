@@ -250,6 +250,7 @@ export function AbilitySubTab(props: {
     budget: listed?.budget ?? [],
     options: listed?.options ?? [],
     selectedIds: props.selectedIds ?? listed?.selected ?? [],
+    heldLabels: listed?.heldLabels,
     search,
     qualifiedOnly,
     allowUnqualified: overridable && overrides.abilitiesWithoutPrerequisites,

@@ -650,9 +650,14 @@ pub fn award_target(package: &SheetRulePackage, record_key: &str, value: &str) -
     }
 }
 
-/// The printed words of a held pick's saved `target`.
-pub fn target_label(_package: &SheetRulePackage, target: &str) -> Option<String> {
-    Some(target.to_owned())
+/// The printed words of a held pick's saved `target` (the inverse of [`award_target`]): a skill id (`skill:bluff`) as
+/// its skill's name, any other target (a language, a class feature's parameter) as saved. `None` when it names a skill
+/// the package does not hold.
+pub fn target_label(package: &SheetRulePackage, target: &str) -> Option<String> {
+    match target.strip_prefix("skill:") {
+        Some(slug) => crate::rules_core::level_up_option_filter::skill_label(package, slug),
+        None => Some(target.to_owned()),
+    }
 }
 
 /// The values an offer lists ([`parameter_choice`]).
