@@ -628,9 +628,6 @@ fn is_trained_only_skill(skill_id: &str) -> bool {
         || PROFESSION_SKILL_IDS.contains(&skill_id)
 }
 
-/// The character's total level across every class (PF1's "character
-/// level" for skill-rank-cap purposes — the sum, not any single class's
-/// level).
 /// The ranks the saved Misc sub-tab picks add (a GM award's `+1 Skill Rank`, a record whose target is the skill its pick
 /// names): its value in that skill once per saved pick. "Won't exceed max ranks": the bought ranks and these together
 /// stop at the Hit Dice. A skill they add nothing to is not listed. The ranks are not bought, so they spend no skill
@@ -663,6 +660,9 @@ pub fn misc_pick_skill_ranks(input: &CharacterInput) -> BTreeMap<SkillId, u8> {
         .collect()
 }
 
+/// The character's total level across every class (PF1's "character
+/// level" for skill-rank-cap purposes — the sum, not any single class's
+/// level).
 fn character_level(input: &CharacterInput) -> u16 {
     input
         .chosen
