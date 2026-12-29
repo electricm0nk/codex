@@ -107,7 +107,7 @@ function verifiesAnAboveCastableLevelSpellIsStillOfferedBecauseScribingItIsLegal
   );
   assertEqual(
     row?.detail,
-    'APG · Conjuration · Wizard level 9',
+    "Advanced Player's Guide · Conjuration · Wizard level 9",
     'and the row must say plainly that it is a 9th-level wizard spell'
   );
 }
@@ -116,7 +116,7 @@ function verifiesTheLevelShownIsTheClassLevelNotTheRecordMinimum() {
   const row = offering('class:wizard').find((entry) => entry.key === 'Hideous Laughter');
   assertEqual(
     row?.detail,
-    'CRB · Enchantment · Wizard level 2',
+    'Core Rulebook · Enchantment · Wizard level 2',
     "the record's own level is 1 (Bard's), but a Wizard learns Hideous Laughter at 2 — the " +
       'picker must show the class level, never the minimum across classes'
   );
@@ -128,7 +128,7 @@ function verifiesADifferentClassGetsItsOwnList() {
   assertEqual(entries[0].key, 'Cure Light Wounds', 'and it is the one on the cleric list');
   assertEqual(
     entries[0].detail,
-    'CRB · Conjuration · Cleric level 1',
+    'Core Rulebook · Conjuration · Cleric level 1',
     "the row is labelled with the cleric's own level"
   );
 }
@@ -144,7 +144,7 @@ function verifiesAClassWithNoIngestedListIsNotNarrowed() {
   const row = result.find((entry) => entry.key === 'Hideous Laughter');
   assertEqual(
     row?.detail,
-    'CRB · Enchantment · Lowest class level 1',
+    'Core Rulebook · Enchantment · Lowest class level 1',
     "an unnarrowed row keeps the honest 'Lowest class level' label rather than claiming the " +
       "record's number is this class's"
   );
@@ -162,7 +162,7 @@ function verifiesASchoolIsNeverFabricatedForACorpusGapRow() {
   const row = offering('class:wizard').find((entry) => entry.key === 'Corpus Gap Spell');
   assertEqual(
     row?.detail,
-    'APG · Wizard level 4',
+    "Advanced Player's Guide · Wizard level 4",
     'a corpus row with no SCHOOL: token omits the school rather than inventing one, while ' +
       'still carrying the class level the class list does state'
   );

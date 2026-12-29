@@ -1,4 +1,5 @@
 import { knownClass } from './classCatalog';
+import { SPELL_BOOK_LABELS } from '../bookLabels';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import type { SpellSelectionDto } from '../boundary/loadSavedCharacterDetail';
@@ -597,7 +598,7 @@ export function buildSpellPickerOffering(
       // The class's own level replaces the record's minimum-across-classes
       // one; `school` is still omitted rather than defaulted when the
       // corpus row genuinely lacks it (a real `apg_spells.lst` gap).
-      detail: [entry.book, entry.school, `${className} level ${classLevel}`]
+      detail: [SPELL_BOOK_LABELS[entry.book] ?? entry.book, entry.school, `${className} level ${classLevel}`]
         .filter((part): part is string => part !== null)
         .join(' · '),      facets: spellFacets(classLevel, entry.school, domainsFor(sourceClassId.replace(/^class:/, ''), entry)),
     });
@@ -624,7 +625,7 @@ export function buildSpellPickerOffering(
 export function describeSpellSchoolAndLevel(entry: ResolvedSpellEntry): string | null {
   const parts: string[] = [];
   if (entry.book !== null) {
-    parts.push(entry.book);
+    parts.push(SPELL_BOOK_LABELS[entry.book] ?? entry.book);
   }
   if (entry.school !== null) {
     parts.push(entry.school);
