@@ -2079,7 +2079,17 @@ fn build_create_input(
     }
 
     let mut unclaimed_seeds = DISPLACEABLE_SEEDED_FEATS.to_vec();
+    // The Exotic Weapon Proficiency picks of this creation, which open Slashing Grace's estoc.
+    let exotic_picks: Vec<String> = request
+        .selected_feats
+        .iter()
+        .filter(|feat| codex::rules_core::feat_identity::same(&feat.feat_id, "Exotic Weapon Proficiency"))
+        .filter_map(|feat| feat.target.clone())
+        .collect();
     for feat in &request.selected_feats {
+        if let Some(message) = crate::feat_catalog::weapon_target_refusal(&feat.feat_id, feat.target.as_deref(), &exotic_picks) {
+            return Err(vec![create_diagnostic("create.feat_target", message)]);
+        }
         let target_choice = crate::pf1_adapter::resolve_feat_target_choice(&feat.feat_id, feat.target.as_deref())
             .map_err(|message| vec![create_diagnostic("create.feat_target", message)])?;
         // A pick naming a seeded default takes its place: the screen does not show the seed, so this
@@ -6153,7 +6163,8 @@ pub(crate) fn list_feats_for_character_at_root(
 /// * **The error names the reason.** A refusal a player cannot act on is
 ///   as bad as no refusal at all.
 ///
-/// A feat already held is refused first, since making room would not let it in. The feat budget
+/// A weapon feat with no weapon, or one off its own list, is refused before anything else
+/// (`feat_catalog::weapon_target_refusal`). A feat already held is refused next, since making room would not let it in. The feat budget
 /// comes next: a character with no room is told about the room, whichever new feat it asked for.
 pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     root: &Path,
@@ -6162,6 +6173,11 @@ pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
     let (envelope, facts) = character_prereq_facts_at_root(root)?;
+    let chosen = &envelope.character_input.chosen;
+    let exotic_picks = feat_effects::exotic_weapon_proficiency_targets(&chosen.selected_feats, &chosen.selected_choices);
+    if let Some(refusal) = crate::feat_catalog::weapon_target_refusal(feat_id, target, &exotic_picks) {
+        return Err(refusal);
+    }
     let package = sheet_rule_package().as_ref().map_err(Clone::clone)?;
     if let Some(refusal) = duplicate_feat_refusal(package, &envelope.character_input, feat_id, target) {
         return Err(refusal);
@@ -19161,6 +19177,8 @@ mod tests {
             input.chosen.selected_choices.push(SelectedChoice { choice_set_id: contract.choice_set_id.to_owned(), selection_id: format!("{}Estoc", contract.selection_prefix) });
         }
         SavedCharacterStore::save(&envelope, &root).unwrap();
+        // The seed's longsword holds the main hand; it goes to the pack so the estoc can be held.
+        set_equipment_active_state_at_root(&root, "item:longsword", ActiveState::SelectedInactive, "2026-11-02T00:00:00Z").expect("stow the longsword");
         assert_worn(&slot_conflict_wear(&root, "Estoc"));
         let mut sets = equipment_sets::load(&root).unwrap().expect("the sets file");
         let active = sets.sets.iter_mut().find(|set| set.name == sets.active).expect("the active set");

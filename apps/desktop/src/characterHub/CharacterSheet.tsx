@@ -126,9 +126,10 @@ import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
 import { listHeldEquipment, sellableCopies, type CopyKeyDto, type HeldEquipmentCopyDto, type PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import { listMarket, type MarketCategory } from '../boundary/listMarket';
-import { listWeaponTargets } from '../boundary/listWeaponTargets';
+import { listWeaponTargetsForFeat } from '../boundary/listWeaponTargets';
 import type { AdmittedRecordDto, ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
 import {
+  exoticWeaponPicks,
   featTargetPickerTitle,
   powerTargetOptions,
   skillTargetOptions,
@@ -2676,10 +2677,12 @@ export function CharacterSheet(props: {
   const [hideUnmetFeats, setHideUnmetFeatsState] = useState(() => getHideUnmetFeats());
   // Set between the two steps of adding a chooser feat: the feat has been
   // picked, and the picker has reopened for the thing it names.
+  // `levelUp` is set when the feat is a level-up's pick: the level-up waits for the target too.
   const [pendingFeatTarget, setPendingFeatTarget] = useState<{
     featKey: string;
     featName: string;
     targetKind: string;
+    levelUp?: { classId: string; newClassLevel: number; hitPointEntry?: number };
   } | null>(null);
   // Set only while a level-up that grants a feat is waiting on the user to
   // pick one via the reused feat `ItemPickerModal` (see `handleLevelUpAccept`/
@@ -2967,12 +2970,28 @@ export function CharacterSheet(props: {
    * error rather than silently dropped or rolled back (there is nothing to
    * roll back; the level-up already happened).
    */
-  async function handleLevelUpFeatPick(entry: ItemPickerEntry) {
+  function handleLevelUpFeatPick(entry: ItemPickerEntry) {
     const pending = pendingFeatLevelUp;
     setPendingFeatLevelUp(null);
     if (!pending) {
       return;
     }
+    // A chooser feat names its target first (a weapon feat's save refuses it without one), and the
+    // level-up waits for that pick, so a cancelled target step levels nothing.
+    if (entry.chooserTargetKind) {
+      setPendingFeatTarget({ featKey: entry.key, featName: entry.name, targetKind: entry.chooserTargetKind, levelUp: pending });
+      setItemPickerOpen('featTarget');
+      return;
+    }
+    void completeLevelUpFeatPick(pending, entry.key, null);
+  }
+
+  /** The level-up, then its feat (with the target a chooser feat named). */
+  async function completeLevelUpFeatPick(
+    pending: { classId: string; newClassLevel: number; hitPointEntry?: number },
+    featId: string,
+    target: string | null
+  ) {
     setMutationError(null);
     try {
       const outcome = await levelUpCharacter({
@@ -2997,12 +3016,13 @@ export function CharacterSheet(props: {
 
       const featOutcome = await addFeatSelection({
         characterId: props.row.characterId,
-        featId: entry.key,
+        featId,
+        target,
         savedAt: new Date().toISOString(),
       });
       const featRefresh = toCharacterMutationRefresh(
         featOutcome,
-        [...(props.detail?.selectedFeats ?? []), entry.key],
+        [...(props.detail?.selectedFeats ?? []), featId],
         refresh.detail.spellsSelected
       );
       if (featRefresh.kind === 'blocked') {
@@ -3244,6 +3264,10 @@ export function CharacterSheet(props: {
       return;
     }
     setPendingFeatTarget(null);
+    if (pending.levelUp) {
+      void completeLevelUpFeatPick(pending.levelUp, pending.featKey, entry.key);
+      return;
+    }
     void commitFeatSelection(pending.featKey, entry.key, pending.targetKind);
   }
 
@@ -4043,8 +4067,9 @@ export function CharacterSheet(props: {
       ),
     loadFeatTargets: () => {
       const kind = pendingFeatTarget?.targetKind ?? null;
-      if (kind === 'Weapon') {
-        return listWeaponTargets().then(weaponTargetOptions);
+      if (kind === 'Weapon' && pendingFeatTarget) {
+        // The feat's own list: Slashing Grace's reads the character's Exotic Weapon Proficiency picks.
+        return listWeaponTargetsForFeat(pendingFeatTarget.featKey, exoticWeaponPicks(props.detail?.chosenFeatTargets ?? [])).then(weaponTargetOptions);
       }
       if (kind === 'Skill') {
         return Promise.resolve(skillTargetOptions());
@@ -4708,7 +4733,13 @@ export function CharacterSheet(props: {
             : undefined
         }
         onClose={() => {
-          setItemPickerOpen(null);
+          // The picker closes after every pick; a pick that opened the next step (a feat's target)
+          // has already moved `itemPickerOpen` on, so only the picker that is closing is cleared.
+          const closing = itemPickerOpen;
+          setItemPickerOpen((open) => (open === closing ? null : open));
+          if (closing === 'featTarget') {
+            setPendingFeatTarget(null);
+          }
           setPendingFeatLevelUp(null);
           setPendingModifierAttachment(null);
         }}

@@ -28,3 +28,21 @@ export async function listWeaponTargets(): Promise<WeaponTargetDto[]> {
     throw new Error(`Failed to list weapon targets: ${formatError(cause)}`);
   }
 }
+
+/**
+ * The weapons one weapon feat may name (Exotic Weapon Proficiency: the exotic weapons of the
+ * loaded books; Slashing Grace: the estoc only beside Exotic Weapon Proficiency (Estoc)).
+ * `exoticPicks` are the character's Exotic Weapon Proficiency weapons, on the sheet or chosen so
+ * far at creation. The save checks the same list.
+ */
+export async function listWeaponTargetsForFeat(featId: string, exoticPicks: readonly string[]): Promise<WeaponTargetDto[]> {
+  if (!hasTauriRuntime()) {
+    throw new Error('Tauri runtime not available for listing weapon targets');
+  }
+
+  try {
+    return await invoke<WeaponTargetDto[]>('list_weapon_targets_for_feat', { request: { featId, exoticPicks } });
+  } catch (cause: unknown) {
+    throw new Error(`Failed to list weapon targets: ${formatError(cause)}`);
+  }
+}

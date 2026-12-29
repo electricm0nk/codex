@@ -22,9 +22,11 @@ export interface AddFeatSelectionRequest {
    * prefix. The backend reads the prefix and choice-set id from the feat's
    * own contract, so callers never assemble selection ids.
    *
-   * Omit for feats that take no target. Omitting it for a chooser feat is
-   * also legitimate and records the feat as untargeted; supplying one for a
-   * feat that takes none is rejected rather than silently dropped.
+   * Omit for feats that take no target. A weapon feat (Weapon Focus, Exotic
+   * Weapon Proficiency, Slashing Grace and the rest) needs a weapon on its own
+   * list: none, or one off the list, is refused. A skill or school feat may
+   * still be saved untargeted. Supplying a target for a feat that takes none
+   * is rejected rather than silently dropped.
    */
   target?: string | null;
   savedAt: string;

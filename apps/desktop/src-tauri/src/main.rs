@@ -111,7 +111,7 @@ use encounter_rating::rate_encounter;
 use class_spell_levels::list_class_spell_levels;
 use corpus_ingest_diagnostic::corpus_ingest_diagnostic;
 use equipment_catalog::{list_equipment, list_equipment_catalog, list_market};
-use feat_catalog::{list_feat_catalog, list_feats, list_weapon_targets};
+use feat_catalog::{list_feat_catalog, list_feats, list_weapon_targets, list_weapon_targets_for_feat};
 use companion_catalog::list_companion_catalog;
 use reference_library_catalog::list_reference_library_catalog;
 use intelligent_item_catalog::list_intelligent_item_catalog;
@@ -481,6 +481,7 @@ fn main() {
             character_custom::export_custom_items,
             character_custom::import_custom_items,
             list_weapon_targets,
+            list_weapon_targets_for_feat,
             list_class_catalog,
             list_class_spell_levels,
             list_race_catalog,
