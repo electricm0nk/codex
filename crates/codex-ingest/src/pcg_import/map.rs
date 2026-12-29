@@ -1494,11 +1494,14 @@ impl<'a> Importer<'a> {
 
     fn read_skill(&mut self, line: &Line) {
         let name = line.value().to_owned();
+        // A skill bought in two classes is `CLASSBOUGHT:[..]CLASSBOUGHT:[..]` with no `|` between, so the
+        // tag splitter keeps both in one value: split that value again into one entry per class.
         let ranks: f32 = line
             .tags
             .iter()
             .filter(|tag| tag.key == "CLASSBOUGHT")
-            .flat_map(Tag::nested)
+            .flat_map(|tag| tag.value.split("]CLASSBOUGHT:[").map(|part| Tag { key: tag.key.clone(), value: format!("[{}]", part.trim().trim_start_matches('[').trim_end_matches(']')) }).collect::<Vec<_>>())
+            .flat_map(|entry| entry.nested())
             .filter(|tag| tag.key == "RANKS")
             .filter_map(|tag| tag.value.trim().parse::<f32>().ok())
             .sum();

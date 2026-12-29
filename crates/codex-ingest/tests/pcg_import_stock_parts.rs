@@ -191,3 +191,16 @@ fn a_gm_award_language_the_language_line_lacks_is_added_once() {
         assert_eq!(picks, [("misc", "core_rulebook:ability:add_language", Some("Dwarven"))], "only the language the line lacks");
     }
 }
+
+/// A skill bought in two classes is one `SKILL` line with two `CLASSBOUGHT` entries written back to back, with no `|`
+/// between them (`]CLASSBOUGHT:[`). The saved rank is the sum of both entries, so the skill points left match PCGen's.
+#[test]
+fn a_skill_bought_in_two_classes_saves_the_ranks_of_both() {
+    let file = import(
+        "SKILL:Diplomacy|OUTPUTORDER:1|CLASSBOUGHT:[CLASS:Paladin|RANKS:4.0|COST:1|CLASSSKILL:Y]CLASSBOUGHT:[CLASS:Fighter|RANKS:6.0|COST:1|CLASSSKILL:Y]\n\
+SKILL:Ride|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:1.0|COST:1|CLASSSKILL:Y]\n",
+    );
+    let ranks: Vec<(&str, u8)> =
+        file.character_input.chosen.skill_allocations.iter().map(|skill| (skill.skill_id.as_str(), skill.ranks)).collect();
+    assert_eq!(ranks, [("skill:diplomacy", 10), ("skill:ride", 1)], "both classes' ranks of a skill line are saved");
+}
