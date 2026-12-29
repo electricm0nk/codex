@@ -1152,3 +1152,120 @@ replaces the table of D-59.
 - **No question is open for the operator.** The query `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns
   nothing (read 2026-12-29).
 - **After run 7:** E8.3, by the lead.
+
+## D-67. CODEX-508 is card E7.8: the first click of every tab is under the limit (lead, 2026-12-29)
+
+Lead's ruling, after run 7 (wf_0c5b585d-d43). E7.7 landed the guard and stayed partial: on its three limited rows the
+worst of 3 clicks is over 1000 ms on Class Features, Spells and Traits, and on the heavy row on Background and Misc too
+(`grep -a TAB-LIMIT $HOME/smoke-e7-7.log`, a log on this host: for example Class Features 9357 ms and Spells 6146 ms on
+the heavy row; denominator 3 rows, 3 clicks of each tab). E7.7 filed the cause as CODEX-508.
+
+- **CODEX-508 is a card of run 8: E7.8, tier opus, State `Open`.** It is in epic E7, because it is speed work of
+  intake item 11.
+- **It owns the code its finding names:** `list_ability_options` (`apps/desktop/src-tauri/src/abilities.rs`),
+  `list_progression_ledger` (`apps/desktop/src-tauri/src/character_hub.rs`,
+  `apps/desktop/src-tauri/src/character_ledger.rs`), the kept answers
+  (`apps/desktop/src-tauri/src/sheet_compute_cache.rs`), the Traits screen work, and the screen files of the tabs
+  E7.7's receipt names (Spells, Background, Misc, Class Features). The full list is the card's Owns line in
+  `epic-breakdown.md` §3.
+- **Criterion.** On the three limited rows, every tab is under the limit on its worst click, the first click
+  included. The limit is the spec's:
+  `python3 -c "import json;print(json.load(open('apps/desktop/scripts/ui-smoke/tab-timing.json'))['limit'])"` prints
+  `{'ms': 1000, 'clicks': 3}`. No tab that only shows data starts a new engine compute.
+- **Order of work.** The card measures first: which command, how many ms, on which click. Then it fixes the cause it
+  proved, test first. Then it measures again with the same commands.
+- **One card, not two.** No other open card owns one of its files, so one writer holds each file (the check of D-41,
+  run for D-70). A split by file would put two cards on one measure and gain nothing.
+- **The guard is not changed.** `tab-timing.json` and the guard's code stay E7.7's. The guard does not judge the open
+  or the first Gear visit (`firstExempt`: the one-time move, E9.2). E7.8 writes the first Gear visit's time on its
+  page and changes nothing for it. Whether that visit is under this ruling is the lead's to say (`progress.md`,
+  cycle log of this step).
+- **Why E7.6 did not close it.** E7.6 keeps each answer per saved state, so a second ask is served. The first ask of
+  each sub-tab still computes, and the worst click is the first (`artifacts/E7/tab-switch-guard.md`).
+
+## D-68. The desktop gate's 25 lines that no card owned are card E9.25 (lead, 2026-12-29)
+
+Lead's ruling. E9.10's last run of the desktop operator gate exits 101 on lines that are not E9.10's. Its count:
+25 (`awk '/does not hold|no longer measured/{n++} END{print n}' <log>`, in E9.10's receipt, "Attempt 4"; the log was
+in that card's scratch folder, so E9.25 counts again). Nothing was run for this ruling. The package rule stands: every
+difference on an operator sample is open work until it is fixed or ruled.
+
+Each group is a found card on the board, filed by the lead on 2026-12-29 as "Found in E9.10". The three are one card
+of run 8, **E9.25** (CODEX-509, which also closes CODEX-510 and CODEX-511), tier opus. One card, because all three
+are lines of one gate run and rows of one list outside the repo: one writer holds the list, and the desktop crate is
+built once.
+
+| Group | YouTrack | Lines in E9.10's run | What E9.25 does |
+|---|---|---|---|
+| `spell.knownspells.*.times`, first sample | CODEX-510 | 18 | `ruled` rows, under the ruling below |
+| `ability.*`, second sample | CODEX-509 | 4 | measures first; then fixes, or rules under an operator ruling that exists, or asks |
+| old rows marked `fixable`, second sample | CODEX-511 | 3 | deletes them, under the lock of D-52 |
+
+- **The known spells' times rows are ruled PCGen differences.** No new operator ruling is needed, because one exists:
+  the operator's answer 1 of 2026-12-10, "keep our numbers if pcgen looks to be incorrect"
+  (`docs/stc/stc-47-pcgen-import/decisions.md` §7.11). The committed list already holds this shape as ruled rows under
+  that answer: `awk -F'\t' '$2 ~ /knownspells.*\.times$/' scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | wc -l`
+  prints 34. The reason those rows give: a spell that is only known has no number of uses of its own, and PCGen prints
+  TIMES 1 for it. E9.8 proved the same for the first sample (its receipt, kind 2) and left the rows for the lead. Each
+  row of E9.25 names §7.11 answer 1, this entry, and the book rule with its page. **A limit, stated:** the operator's
+  words are general and name no spell row; this entry applies them, as D-47 did. It is a lead's ruling.
+- **The four ability rows have no proven cause.** E9.10 named them: `gritpanacheluck`, `noracialsubtype`,
+  `precisestrikelight`, `precisestrikeonehanded`. E9.8 wrote that the sheet has one Precise Strike row where PCGen
+  prints a line for each weapon kind, and no line named for the grit, panache and luck line; that is a reading, not a
+  proof. So the card measures first, and takes for each row the first that is true: the sheet states the rule under
+  another name (the gate reads it); the book gives something the sheet lacks (a fix); PCGen departs from the printed
+  rule (a ruled row under §7.11 answer 1 and D-47, with the book rule and its page); none of these (a question for
+  the operator, by prefix step 18). No row is ruled without a printed rule that PCGen departs from.
+- **The three old rows are deleted.** The operator ruled on old list rows on 2026-12-28: delete them (D-45). The
+  rows are marked `fixable`: `awk -F'\t' '$5=="fixable"' "$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv" | wc -l`
+  prints 3 (read 2026-12-29). The card first shows that each covers no difference now.
+- **No operator question is open from this ruling.** One may come from the ability rows after the measure.
+
+## D-69. A card never rebases a pushed branch and never pushes with a force flag (lead, 2026-12-29)
+
+Lead's ruling. In run 7 a card pushed its branch with `--force-with-lease` after a rebase (the E9.24 checker's line in
+`progress.md`; the card logged it as a retro incident). The prefix already said "Never force-push", and it also told
+every card to rebase: the two do not fit once a branch is pushed, and a card pushes its branch before its turn ends.
+
+- **New line 20 of the dispatch prefix** (`workflow-instruction.md` §2.2): a card never rebases a branch it has
+  pushed and never pushes with a force flag (`--force`, `--force-with-lease`, `-f`, a `+` refspec). To take in
+  `tranche-51` it merges `origin/tranche-51` into its branch.
+- **The cause is removed, not only warned about.** Prefix step 5a and §5 (landing) no longer say "rebase": both now
+  say `git merge origin/tranche-51`. A landing is `git fetch origin && git merge origin/tranche-51 && git push origin
+  HEAD:tranche-51`, which is a fast-forward of `tranche-51` and needs no force.
+- The history of `tranche-51` gets merge commits from here on. That is accepted: the pull request into `develop`
+  reads the content.
+
+## D-70. The waits of run 8; closure in run 8 (lead, 2026-12-29)
+
+Lead's ruling, after D-67 to D-69. It carries D-65 to run 8, and this table replaces the table of D-66. The check is
+the one of D-41. On 2026-12-29 it printed `6 open cards; 4 pairs share a file; 0 without a wait`, run from the repo
+root as `python3
+docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f'
+docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+
+| Card | In run 8 | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|---|
+| E7.8 | yes | nothing | CODEX-508 (D-67); no other open card owns one of its files |
+| E9.25 | yes | nothing | the desktop gate's lines (D-68); `pcg_import_parity_desktop.rs` and the desktop list outside the repo |
+| E7.7 | yes | E7.8, E9.25 | it measures last and pins the limit |
+| E8.1 | yes | E7.8, E9.25, E7.7 | closure: every other card of the run |
+| E8.2 | yes | E8.1 | closure |
+| E8.3 | no | E8.2 | the lead does it (D-51, D-65) |
+
+- **Run 8 dispatches** E7.8, E9.25, E7.7, E8.1 and E8.2. Ready at its start: E7.8 and E9.25 (two lanes of the three,
+  `workflow-instruction.md` §2.1). The longest chain is E7.8 -> E7.7 -> E8.1 -> E8.2.
+- **E7.8 and E9.25 share no file,** so they run side by side. If E9.25 proves a cause in a file E7.8 owns, it stops
+  and the lead sets the order (prefix step 5).
+- **E7.7 runs again, and only measures and pins the limit.** It runs the three limited rows once on the code that
+  holds E7.8 and E9.25, and writes the numbers. It waits on E9.25 by the rule of D-39 and D-52: the measure waits for
+  every card that may change what a tab's compute reads, and a fix of an ability row may. If a tab is still over the
+  limit, E7.7 fixes nothing: it stays partial and tells the lead.
+- **E8.1's scan** (`workflow-instruction.md` §11) is unchanged. Its row list is the list of D-65, plus the rows the
+  receipts of E7.8 and E9.25 hand to it.
+- **No question is open for the operator.** The query `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns
+  nothing (read by REST on 2026-12-29).
+- **After run 8:** E8.3, by the lead.
+- The plan now holds 58 cards:
+  `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 26 and `all` 58, and the command of D-32 prints `25 36 3`.

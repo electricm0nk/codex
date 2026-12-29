@@ -17,7 +17,8 @@ date: 2026-12-27
 ## 0. Package at a glance
 
 - **Branch:** `tranche-51`, cut from `origin/develop`. Cards land on it; the lead merges it into `develop` at closure.
-- **Board:** `Codex STC-51` (agile `218-22`), Epic CODEX-439, work cards CODEX-440 to CODEX-471 (`youtrack.md`).
+- **Board:** `Codex STC-51` (agile `218-22`), Epic CODEX-439, work cards CODEX-440 to CODEX-471 and the found cards
+  from CODEX-472 on (`youtrack.md` §7).
 - **Cards:** 29 work cards and 3 closure cards in 9 epics
   (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count'])"`).
 - **Map:** `epic-breakdown.md` §1 (waits and tiers) and §2 (files with more than one owner, and their order).
@@ -88,7 +89,7 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §9.
         git push origin HEAD:tranche-51. A rejected push means: git fetch origin, git reset --hard origin/tranche-51
         (in that claim tree only), read claims.tsv again, and if another card now claims the file, wait for that
         card or stop; else append and push again. Never force-push. Then git worktree remove the claim tree and
-        rebase your card branch on origin/tranche-51.
+        merge origin/tranche-51 into your card branch (step 20).
     Your receipt lists each claimed file. Never claimable, whatever (i) says: a file most tests read (the book loader,
     Cargo.toml, Cargo.lock, scripts/verify.sh, a shared fixture). For those, and for a file another open card owns,
     stop and report.
@@ -142,6 +143,8 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §9.
 18. A ruling needed: comment on your card the context in 3 sentences, at most 3 options and your pick; add tag
     needs-todd; set State back to Open; write the receipt as blocked-escalated; end.
 19. Wait for slow work inside your turn. Never end the turn waiting to be woken. Commit and push before you end.
+20. Never rebase a branch you have pushed, and never push with a force flag (--force, --force-with-lease, -f, a '+'
+    refspec). To take in tranche-51: git fetch origin && git merge origin/tranche-51, in your card branch (D-69).
 ```
 
 ### 2.3 Script shape
@@ -229,11 +232,12 @@ runs and runs that are not cargo stay on this host through the door.
 
 ## 5. Landing a card on `tranche-51`
 
-- The card agent lands its own branch: `git fetch origin && git rebase origin/tranche-51 && git push origin HEAD:tranche-51`.
+- The card agent lands its own branch: `git fetch origin && git merge origin/tranche-51 && git push origin HEAD:tranche-51`
+  (a merge, never a rebase: the branch is already pushed; prefix step 20, D-69).
   On a rejected push, repeat up to 5 times; then stop and report `CLAIM-EXISTS`. Never force-push.
 - Files with more than one owner land in the plan's order (`epic-breakdown.md` §2). The waits make that order: the
   next owner is not dispatched before the last one is `Done`.
-- `docs/testing/test-inventory.tsv`: after the rebase, keep both sides' rows, then
+- `docs/testing/test-inventory.tsv`: after the merge, keep both sides' rows, then
   `python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check` before the push. Never merge
   `test-inventory.md` by hand.
 - `decisions.md`: E2.2, E5.3 and E5.4 append below D-15, in landing order (D-15).
@@ -273,7 +277,7 @@ files, the files it claimed (prefix step 5a; each is a line of `artifacts/claims
 ## 8. Receipt
 
 Path: `docs/stc/stc-51-ui-testing-fixes/artifacts/epic_<n>/<card id>_cycle_receipt.md` (`<n>` = the epic digit,
-`epic_0` to `epic_8`). A card that also owns a named receipt (E0.3, E0.4, E7.6, E7.7: under `artifacts/E0/` and `artifacts/E7/`,
+`epic_0` to `epic_8`). A card that also owns a named receipt (E0.3, E0.4, E7.6, E7.7, E7.8: under `artifacts/E0/` and `artifacts/E7/`,
 folders those cards make) writes that one too. The `epic_<n>` folders are made by the first card of each epic.
 
 ```markdown

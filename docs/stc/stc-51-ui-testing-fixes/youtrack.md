@@ -60,8 +60,8 @@ card.
 | E7.4 | CODEX-465 | E0.4, E7.1 | CODEX-150 |
 | E7.5 | CODEX-466 | E0.4, E2.2, E6.2 | CODEX-411, CODEX-412 |
 | E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.10, E9.12, E9.14 (E9.7 removed, D-39), E1.3, E9.15, E9.16, E9.19 (D-52) | CODEX-150 |
-| E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2 | — |
-| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14, E1.3, E7.6, E9.15 to E9.19 (D-51) | CODEX-150 |
+| E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2, E7.8, E9.25 (D-70) | — |
+| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14, E1.3, E7.6, E9.15 to E9.19 (D-51), E9.20 to E9.24, E7.8, E9.25 (D-70) | CODEX-150 |
 | E8.2 | CODEX-470 (also closes CODEX-501, D-49) | E8.1 | CODEX-135 |
 | E8.3 | CODEX-471 | E8.2 | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
 
@@ -162,6 +162,8 @@ set `Done` with it.
 | E9.22 | CODEX-504 | CODEX-505 | — | opus |
 | E9.23 | CODEX-506 | — | — | sonnet |
 | E9.24 | CODEX-507 | — | — | opus |
+| E9.25 | CODEX-509 | CODEX-510, CODEX-511 | — | opus |
+| E7.8 (epic E7) | CODEX-508 | — | — | opus |
 
 Not planned:
 
@@ -274,4 +276,34 @@ planning step after run 6 (wf_a7acbfc9-514), done by REST and the MCP tools.
   57 and `Open` 12 (the `Open` cards above and the Epic). Both are columns of the board, so every card is in a column.
 - **Seen and left:** the Epic CODEX-439 reads `Open`, though §6 says it goes to `In Progress` with the first card. Its
   state at closure is E8.3's.
+- **Waiting for the operator:** nothing. `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns no card.
+
+**Run 8 (lead rulings D-67 to D-70, all of 2026-12-29).** The lead's reconcile and planning step after run 7
+(wf_0c5b585d-d43), done by REST and the MCP tools.
+
+- **Reconcile.** Read by State before the changes, the Epic's subtasks were `Done` 62, `Open` 6 and `Submitted` 1
+  (CODEX-508), with none `In Progress` (the command of "Run 7" above; the key is in the shell variable only). The
+  cards of run 7 are `Done`: CODEX-494 with CODEX-484 and CODEX-493, CODEX-482, CODEX-507 and CODEX-467. CODEX-468
+  (E7.7) is `Open`: its receipt is partial.
+- **Found cards placed.** CODEX-508 (found by E7.7) is card E7.8 (D-67); it went from `Submitted` to `Open`. The lead
+  filed three cards for the desktop gate's lines that no card owned, `Task`, subtask of CODEX-439, `Open`, summary
+  "Found in E9.10": CODEX-509 (the ability rows), CODEX-510 (the known spells' times rows) and CODEX-511 (the old list
+  rows). The three are card E9.25 (D-68): CODEX-509 holds the card, and CODEX-510 and CODEX-511 are set `Done` with
+  it. All three were added to the board (`POST /api/agiles/218-22/sprints/233-18/issues`).
+- **Card text.** The descriptions of CODEX-508 and CODEX-509 are the card from `epic-breakdown.md` §3, with the
+  finding as filed below a line. The descriptions of CODEX-468, CODEX-469 and CODEX-470 are not rewritten: each has
+  the ruling as a comment, and `epic-breakdown.md` §3 holds the full card.
+- **Links.** New `depends on`: CODEX-468 and CODEX-469 each on CODEX-508 and CODEX-509. New `relates to`: CODEX-509,
+  CODEX-510 and CODEX-511 to CODEX-494; CODEX-510 and CODEX-511 to CODEX-509. No link was removed. Read back
+  (`GET /api/issues/<id>/links?fields=direction,linkType(name),issues(idReadable)`, counting `Depend` links of
+  direction `INWARD`): 9 on CODEX-468 and 38 on CODEX-469, equal to the plan
+  (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};print(len(c['E7.7']['depends_on']), len(c['E8.1']['depends_on']))"`
+  prints `9 38`).
+- **Comments:** 7-3195 (CODEX-508), 7-3196 (CODEX-509), 7-3197 (CODEX-510), 7-3198 (CODEX-511), 7-3199 (CODEX-468),
+  7-3200 (CODEX-469), 7-3201 (CODEX-470).
+- **Read back by REST on 2026-12-29, after the changes.** By State the Epic's subtasks read `Done` 62 and `Open` 10
+  (72 in all), with none `In Progress` or `Submitted`; the `Open` ones are CODEX-468 to CODEX-471, CODEX-473,
+  CODEX-501 and CODEX-508 to CODEX-511. The board
+  (`GET /api/agiles/218-22?fields=sprints(id,issues(idReadable,customFields(name,value(name))))`) holds 73 issues in
+  sprint `233-18`: the Epic and the 72, with none missing; by State `Done` 62 and `Open` 11.
 - **Waiting for the operator:** nothing. `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns no card.
