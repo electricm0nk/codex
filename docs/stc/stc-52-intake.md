@@ -68,6 +68,16 @@ STC-51 run is complete. The STC-51 session answers status questions (local sessi
    an MSIX package in its Store; its signing service costs about 10 US dollars a month (an estimate from its page)
    and takes single persons only from the USA and Canada. Not looked up: the Store sign-up fee, and a cheaper
    certificate for open-source projects.
+6. **Pack sameness levels 2 and 3 and the engine split go into the STC-52 plan and are built in STC-53 (operator,
+   2026-12-29: "option 1"; item 5, rows 5.1 to 5.4).** The lead offered: (1) STC-52 designs them as one piece with
+   the split by game system, no screen code this week; (2) build level 2 in STC-52; (3) leave them out of both. The
+   operator picked 1.
+
+### Under discussion, not ruled: what a pack carries
+
+Operator, 2026-12-29: *"I'm of the opinion that the packs should come to some degree with their own plan for rending
+character sheets, both on screen and in physical print. They might also need to include customer logic on the
+character build. We are collaborating here though, so don't take that as an order - let's talk"*
 
 ## Items
 
