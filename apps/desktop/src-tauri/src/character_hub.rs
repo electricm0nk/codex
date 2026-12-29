@@ -19093,6 +19093,88 @@ mod tests {
         assert!(matches!(outcome, CreateCharacterResponse::Saved { .. }), "{feat} {target:?}: {outcome:?}");
     }
 
+    /// A weapon feat names a weapon from its own list on the sheet and at level-up (both send the
+    /// same add): no weapon, or one off that feat's list, is refused and writes nothing.
+    #[test]
+    fn a_weapon_chooser_feat_with_no_target_is_refused() {
+        let root = tempdir("weapon-chooser-no-target");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
+        for (feat, target) in [
+            ("Exotic Weapon Proficiency", None),
+            ("Exotic Weapon Proficiency", Some("Longsword")),
+            ("Weapon Focus", None),
+            ("Slashing Grace", Some("Estoc")),
+        ] {
+            let before = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            let error = add_feat_guarded(&root, feat, target).expect_err(&format!("{feat} {target:?} is refused"));
+            assert!(error.contains("weapon"), "{feat} {target:?}: {error}");
+            let after = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            assert_eq!((after.selected_feats, after.selected_choices), (before.selected_feats, before.selected_choices), "a refused add writes nothing");
+        }
+        duplicate_allowed(&root, "Exotic Weapon Proficiency", Some("Estoc"));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The guard is for the weapon feats only: a skill feat with no target saves as before.
+    #[test]
+    fn a_skill_chooser_feat_with_no_target_still_saves() {
+        let root = tempdir("skill-chooser-no-target");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
+        duplicate_allowed(&root, "Skill Focus", None);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Creation refuses a weapon feat with no weapon or with one off its list, and saves the pick.
+    #[test]
+    fn a_weapon_chooser_feat_with_no_target_is_refused_at_creation() {
+        let root = tempdir("create-weapon-chooser-no-target");
+        let mut request = request_for_class("race:human", "class:fighter", 1);
+        for target in [None, Some("Longsword")] {
+            request.selected_feats = vec![CreateFeatDto { feat_id: "Exotic Weapon Proficiency".to_owned(), target: target.map(str::to_owned) }];
+            let response = create_character_at_root(&root, &request, "test-version".to_owned()).expect("create");
+            let CreateCharacterResponse::Blocked { diagnostics } = response else { panic!("{target:?} must be refused") };
+            assert!(diagnostics.iter().any(|d| d.id == "create.feat_target" && d.message.contains("weapon")), "{target:?}: {diagnostics:?}");
+            assert!(SavedCharacterStore::load(&root).is_err(), "nothing saved");
+        }
+        request.selected_feats = vec![CreateFeatDto { feat_id: "Exotic Weapon Proficiency".to_owned(), target: Some("Estoc".to_owned()) }];
+        let response = create_character_at_root(&root, &request, "test-version".to_owned()).expect("create");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        let saved = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+        assert_eq!(feat_effects::exotic_weapon_proficiency_targets(&saved.selected_feats, &saved.selected_choices), vec!["Estoc".to_owned()]);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// With Exotic Weapon Proficiency (Estoc) and Slashing Grace (Estoc), an estoc held in one hand
+    /// reads Dexterity in place of Strength on its damage, the row the Weapons tab prints.
+    #[test]
+    fn both_estoc_picks_put_dexterity_on_the_estocs_damage() {
+        let root = slot_conflict_character("estoc-slashing-grace", &["Estoc"]);
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        let input = &mut envelope.character_input;
+        input.ability_scores.dexterity = 18;
+        input.ability_scores.strength = 10;
+        for feat in ["Exotic Weapon Proficiency", "Weapon Finesse", "Slashing Grace"] {
+            input.chosen.selected_feats.push(feat.to_owned());
+        }
+        for feat in ["Exotic Weapon Proficiency", "Slashing Grace"] {
+            let contract = feat_effects::chooser_contract_for_feat(feat).unwrap();
+            input.chosen.selected_choices.push(SelectedChoice { choice_set_id: contract.choice_set_id.to_owned(), selection_id: format!("{}Estoc", contract.selection_prefix) });
+        }
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        assert_worn(&slot_conflict_wear(&root, "Estoc"));
+        let mut sets = equipment_sets::load(&root).unwrap().expect("the sets file");
+        let active = sets.sets.iter_mut().find(|set| set.name == sets.active).expect("the active set");
+        let estoc = sets_key("Estoc", 0);
+        active.locations.retain(|entry| entry.copy != estoc);
+        active.locations.push(equipment_sets::SetEntry { copy: estoc, location: Location::Slot { slot: BodySlot::WieldMain } });
+        save_sets(&root, &sets).unwrap();
+        let sheet = load_saved_character_at_root(&root).unwrap();
+        let row = sheet.explanations.iter().find(|row| row.id == "combat.weapon_damage_bonus.estoc").expect("the estoc's damage row");
+        assert_eq!(row.value, 4, "Dexterity +4 in place of Strength +0: {}", row.detail);
+        assert!(row.detail.contains("Slashing Grace"), "{}", row.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     #[test]
     fn feat_duplicate_toughness_twice_is_refused_in_every_id_shape() {
         let root = tempdir("feat-duplicate-toughness");

@@ -1394,9 +1394,53 @@ pub fn list_weapon_targets() -> Vec<WeaponTargetDto> {
     build_weapon_target_list()
 }
 
+/// The weapons one weapon chooser feat may name, for a character whose Exotic Weapon Proficiency
+/// picks are `exotic_picks`. `None` for a feat that takes no weapon.
+pub fn weapon_targets_for_feat(feat_id: &str, exotic_picks: &[String]) -> Option<Vec<WeaponTargetDto>> {
+    let _ = exotic_picks;
+    let contract = codex::rules_core::feat_effects::chooser_contract_for_feat(feat_id)?;
+    (contract.target_kind == codex::rules_core::feat_effects::ChooserTargetKind::Weapon).then(build_weapon_target_list)
+}
+
 #[cfg(test)]
 mod weapon_target_tests {
     use super::*;
+
+    fn keys(feat: &str, exotic_picks: &[&str]) -> Vec<String> {
+        let picks: Vec<String> = exotic_picks.iter().map(|pick| (*pick).to_owned()).collect();
+        weapon_targets_for_feat(feat, &picks).expect("a weapon chooser feat").into_iter().map(|target| target.key).collect()
+    }
+
+    /// Exotic Weapon Proficiency picks from the exotic weapons of the loaded books: the estoc (Melee
+    /// Tactics Toolbox), the CRB's bastard sword, and no weapon typed martial and not exotic.
+    #[test]
+    fn the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon() {
+        let list = keys("Exotic Weapon Proficiency", &[]);
+        for exotic in ["Estoc", "Sword (Bastard)", "Chain (Spiked)", "Katana"] {
+            assert!(list.iter().any(|key| key == exotic), "{exotic} is an exotic weapon: {list:?}");
+        }
+        let types = codex::rules_core::equipment_types::equipment_types().as_ref().expect("the type tags");
+        for key in &list {
+            let tags = types.get(key).unwrap_or_else(|| panic!("{key} has type tags"));
+            assert!(tags.iter().any(|tag| tag == "Exotic"), "{key} is not exotic: {tags:?}");
+        }
+        assert!(!list.iter().any(|key| key == "Longsword"), "the longsword is martial only");
+        let estoc = weapon_targets_for_feat("feat:exotic_weapon_proficiency", &[]).unwrap().into_iter().find(|target| target.key == "Estoc").unwrap();
+        assert_eq!(estoc.detail, "2d4 · threat 18-20/x2");
+    }
+
+    /// The Codex rule the operator gave: Slashing Grace takes the estoc only for a character with
+    /// Exotic Weapon Proficiency (Estoc). Weapon Focus, its prerequisite, takes the estoc for anyone.
+    #[test]
+    fn the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick() {
+        assert!(!keys("Slashing Grace", &[]).iter().any(|key| key == "Estoc"));
+        assert!(!keys("Slashing Grace", &["Katana"]).iter().any(|key| key == "Estoc"));
+        let with_pick = keys("Slashing Grace", &["Estoc"]);
+        assert!(with_pick.iter().any(|key| key == "Estoc"), "{with_pick:?}");
+        assert!(with_pick.iter().any(|key| key == "Longsword"), "the core list stays");
+        assert!(keys("Weapon Focus", &[]).iter().any(|key| key == "Estoc"));
+        assert!(weapon_targets_for_feat("Skill Focus", &[]).is_none(), "a skill feat takes no weapon");
+    }
 
     #[test]
     fn the_weapon_target_list_is_the_real_ingested_table() {
