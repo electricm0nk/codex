@@ -890,10 +890,12 @@ export interface GearScreenProps {
   carriedLbs: number | null;
   sets?: EquipmentSetsSummaryDto;
   /**
-   * Runs one write (a move, a discard, a set change) with its `savedAt`, then re-reads the sheet;
-   * resolves to the refusal, word for word, or null when it saved.
+   * Runs one write (a move, a discard, a set change) with its `savedAt`, then re-reads the sheet (not when `reload` is
+   * false); resolves to the refusal, word for word, or null when it saved.
    */
-  onChange: (write: (savedAt: string) => Promise<unknown>) => Promise<string | null>;
+  onChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
+  /** Re-reads the sheet: the one-time move's single reload after its last write. */
+  onRefresh: () => Promise<void>;
   /** Sells pieces of a stack for the sell window's gp total (none when no price is listed); resolves like `onChange`. */
   onSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   /** Customize's Attach modifier: opens the Equipmods picker for this copy. */
@@ -994,7 +996,11 @@ export function GearScreen(props: GearScreenProps) {
       return;
     }
     movedFor.current = characterId;
-    const calls = { move: (copy: CopyKeyDto, location: LocationDto, quantity?: number) => props.onChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt })), reread: props.load };
+    const calls = {
+      move: (copy: CopyKeyDto, location: LocationDto, quantity?: number) => props.onChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
+      reread: props.load,
+      refresh: props.onRefresh,
+    };
     setBusy(true);
     void runOneTimeMove(model, (row) => isSlotlessWearable(row, catalog), calls)
       .then((result) => setMoveNote(result.lines))

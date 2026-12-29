@@ -1631,7 +1631,8 @@ function GearTab(props: {
   detail: LoadSavedCharacterResponse | null;
   /** The Armor Class the Defense block shows. */
   armorClass: number;
-  onGearChange: (write: (savedAt: string) => Promise<unknown>) => Promise<string | null>;
+  onGearChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
+  onGearRefresh: () => Promise<void>;
   onGearSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   money: CharacterMoneyDto;
   moneyBusy: boolean;
@@ -1664,6 +1665,7 @@ function GearTab(props: {
         carriedLbs={encumbrance?.totalCarriedWeightLbs ?? null}
         sets={props.detail?.equipmentSets}
         onChange={props.onGearChange}
+        onRefresh={props.onGearRefresh}
         onSell={props.onGearSell}
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
@@ -3444,21 +3446,29 @@ export function CharacterSheet(props: {
 
   /**
    * The gear screen's writes (a move, Drop, Discard, a set change): runs one with its `savedAt`,
-   * re-reads the sheet, and resolves to the refusal, word for word, or null when it saved.
+   * re-reads the sheet (unless `reload` is false: the one-time move reloads once, after its last write),
+   * and resolves to the refusal, word for word, or null when it saved.
    */
-  async function handleGearChange(write: (savedAt: string) => Promise<unknown>): Promise<string | null> {
+  async function handleGearChange(write: (savedAt: string) => Promise<unknown>, reload = true): Promise<string | null> {
     try {
       const outcome = (await write(new Date().toISOString())) as CreateCharacterOutcome | { kind?: undefined };
       if (outcome.kind === 'Blocked') {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
-      await republishFromDisk();
-      // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
-      setCustom(await loadCharacterCustom(props.row.characterId));
+      if (reload) {
+        await handleGearRefresh();
+      }
       return null;
     } catch (cause: unknown) {
       return cause instanceof Error ? cause.message : String(cause);
     }
+  }
+
+  /** The sheet's reload after gear writes. */
+  async function handleGearRefresh(): Promise<void> {
+    await republishFromDisk();
+    // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
+    setCustom(await loadCharacterCustom(props.row.characterId));
   }
 
   /** The gear screen's Sell: pieces of a stack at the pricing above, or the negotiated total (`decisions.md §26–§28`). */
@@ -4357,6 +4367,7 @@ export function CharacterSheet(props: {
                     detail={props.detail}
                     armorClass={ac}
                     onGearChange={handleGearChange}
+                    onGearRefresh={handleGearRefresh}
                     onGearSell={handleGearSell}
                     money={money}
                     moneyBusy={moneyBusy}

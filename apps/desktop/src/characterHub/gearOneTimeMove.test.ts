@@ -4,9 +4,8 @@ import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } fro
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
 import { assert, assertEqual } from '../testSupport/asserts';
 import { gearPlaces } from './gearPlaces';
-import { OneTimeMoveNote, oneTimeMoves, runOneTimeMove } from './gearOneTimeMove';
+import { OneTimeMoveNote, oneTimeMoves, runOneTimeMove, type OneTimeMoveCalls } from './gearOneTimeMove';
 import { gearScreenModel, type GearModel, type GearRow } from './gearScreenModel';
-import type { WearCalls } from './gearWear';
 
 // The one-time move (`decisions.md` D-10, D-11): when the gear tabs open, every row carried in no container that is
 // not a slotless wearable moves into the carried container with the most room, else to the Stash, and a note names
@@ -24,7 +23,8 @@ const where = (location: LocationDto): string => (location.kind === 'slot' ? `sl
 function recorder(start: PlacedEquipmentCopyDto[], refuse: Record<string, string> = {}) {
   let list = start.map((row) => ({ ...row }));
   const log: string[] = [];
-  const calls: WearCalls = {
+  const calls: OneTimeMoveCalls = {
+    refresh: async () => undefined,
     move: async (copy, to) => {
       const at = list.find((row) => row.copies.some((candidate) => candidate.itemId === copy.itemId));
       log.push(`${at?.name ?? copy.itemId} -> ${where(to)}`);
@@ -108,9 +108,46 @@ void (async () => {
   // 6. A call that throws is a failed move too, named with its message.
   {
     const rec = recorder(WITH_BAG);
-    const throwing: WearCalls = { ...rec.calls, move: async () => Promise.reject(new Error('disk full')) };
+    const throwing: OneTimeMoveCalls = { ...rec.calls, move: async () => Promise.reject(new Error('disk full')) };
     const result = await runOneTimeMove(modelOf(WITH_BAG), slotlessWearable, throwing);
     assertEqual(result.lines.join(' | '), 'Short Sword: not moved. disk full', 'thrown: the note carries the message');
+  }
+
+  // 8. Three items to move, one refused: three writes, a re-read of the held list after each, and one sheet reload,
+  // after the last write; the refused item is in the note and the others still move.
+  {
+    const rows = [...WITH_BAG, held('Rope', { kind: 'carried' }), held('Torch', { kind: 'carried' })];
+    const rec = recorder(rows, { Rope: 'Blocked: Sack is sealed' });
+    const order: string[] = [];
+    const calls = {
+      move: async (copy: CopyKeyDto, to: LocationDto) => {
+        order.push('write');
+        return rec.calls.move(copy, to);
+      },
+      reread: async () => {
+        order.push('reread');
+        return rec.calls.reread();
+      },
+      refresh: async () => {
+        order.push('reload');
+      },
+    };
+    const result = await runOneTimeMove(modelOf(rows), slotlessWearable, calls);
+    assertEqual(order.join(' '), 'write reread write reread write reread reload', 'three moves: a write and a re-read each, one reload after the last');
+    assertEqual(
+      result.lines.join(' | '),
+      'Short Sword: moved into Sack. | Rope: not moved. Blocked: Sack is sealed | Torch: moved into Sack.',
+      'three moves: the refused item is named and does not stop the others',
+    );
+    const none: string[] = [];
+    await runOneTimeMove(modelOf(WITH_BAG.slice(0, 1)), slotlessWearable, { ...calls, refresh: async () => void none.push('reload') });
+    assertEqual(none.length, 0, 'nothing to move: no reload');
+
+    // A reload that fails leaves the moves saved and the note whole, with one line for the reload.
+    const again = recorder(rows);
+    const failed = await runOneTimeMove(modelOf(rows), slotlessWearable, { ...again.calls, refresh: async () => Promise.reject(new Error('read failed')) });
+    assertEqual(failed.lines.at(-1), 'The sheet did not reload: read failed', 'failed reload: named in the note');
+    assertEqual(failed.lines.length, 4, 'failed reload: the three item lines stay');
   }
 
   // 7. The note: a list of the lines and a Close button; nothing when there is nothing to say.
@@ -122,7 +159,7 @@ void (async () => {
     assertEqual(renderToStaticMarkup(createElement(OneTimeMoveNote, { lines: [], onClose: noop })), '', 'note: renders nothing with no lines');
   }
 
-  console.log('gearOneTimeMove.test.ts: 7 cases passed');
+  console.log('gearOneTimeMove.test.ts: 8 cases passed');
 })().catch((error: unknown) => {
   console.error(error);
   process.exit(1);

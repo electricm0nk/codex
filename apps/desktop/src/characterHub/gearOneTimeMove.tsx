@@ -27,12 +27,18 @@ export function oneTimeMoves(model: GearModel, slotlessWearable: (row: GearRow) 
     });
 }
 
+/** The move's calls: `move` writes without reloading the sheet; `refresh` reloads it once, after the last write. */
+export interface OneTimeMoveCalls extends WearCalls {
+  refresh: () => Promise<void>;
+}
+
 /**
  * Makes the moves one call at a time, reading the held list again after each so no copy key is reused. A refused or
  * failed move does not stop the others; it is named in the note with the message, and the item stays "to move"
- * (Pack shows it under Not packed). Resolves to the note's lines: none when nothing was to move.
+ * (Pack shows it under Not packed). The sheet reloads once, after the last move. Resolves to the note's lines: none
+ * when nothing was to move.
  */
-export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: GearRow) => boolean, calls: WearCalls): Promise<{ lines: string[] }> {
+export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: GearRow) => boolean, calls: OneTimeMoveCalls): Promise<{ lines: string[] }> {
   const moves = oneTimeMoves(model, slotlessWearable);
   let list = model.rows.map((row) => row.held);
   const lines: string[] = [];
@@ -50,6 +56,14 @@ export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: G
       list = await calls.reread();
     }
     lines.push(refusal === null ? `${move.row.label}: moved ${move.where}.` : `${move.row.label}: not moved. ${refusal}`);
+  }
+  if (moves.length > 0) {
+    try {
+      await calls.refresh();
+    } catch (cause: unknown) {
+      // The moves are saved; the note still says where each item went.
+      lines.push(`The sheet did not reload: ${cause instanceof Error ? cause.message : String(cause)}`);
+    }
   }
   return { lines };
 }
