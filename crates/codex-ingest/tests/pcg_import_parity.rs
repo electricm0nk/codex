@@ -1136,6 +1136,16 @@ fn pcg_import_parity_a_codex_rule_row_explains_only_when_it_names_the_rule_and_t
     }
 }
 
+/// Codex keeps a Not Carried gear line PCGen's export leaves out (it lists only the set's entries):
+/// the line and its weight are not compared, and are counted. A Carried line PCGen lacks still differs.
+#[test]
+fn pcg_import_parity_a_not_carried_gear_line_is_kept_and_not_compared() {
+    let pcgen = view(&[("gear.mule@notcarried", "1")]);
+    let codex = view(&[("gear.mule@notcarried", "1"), ("gear.rod@notcarried", "1"), ("gear.rod@notcarried.weight", "5"), ("gear.rope@carried", "1")]);
+    let differing: Vec<String> = compare(&pcgen, &codex).into_iter().filter(|(_, p, c)| p != c).map(|(f, _, _)| f).collect();
+    assert_eq!(differing, ["gear.rope@carried"], "only the Carried line PCGen lacks differs");
+}
+
 #[test]
 #[should_panic(expected = "the one reason a difference may stand is `ruled`")]
 fn pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused() {
