@@ -1274,4 +1274,63 @@ mod tests {
         );
         fs::remove_dir_all(&app).unwrap();
     }
+
+    fn saved_sample(app: &Path) -> PackView {
+        store_pack(app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        save_character(app, sample(app).character).expect("saves")
+    }
+
+    #[test]
+    fn clone_makes_a_new_id_labelled_copy_with_the_same_choices() {
+        let app = scratch("character-clone");
+        let made = saved_sample(&app);
+        let copy = clone_character(&app, &made.character.character_id).expect("clones");
+        assert_ne!(copy.character.character_id, made.character.character_id);
+        assert_eq!(copy.character.display_label, format!("{} (Copy)", print_label(&made.character, "Lantern Road")));
+        assert_eq!(copy.character.choices, made.character.choices);
+        assert_eq!(copy.rows, made.rows);
+        assert_eq!(list_characters(&app, "lantern-road").unwrap().len(), 2, "the copy is a row of the list");
+        assert!(clone_character(&app, "absent").is_err());
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn export_then_import_gives_a_fresh_id_with_equal_choices_and_rows() {
+        let app = scratch("character-export");
+        let made = saved_sample(&app);
+        let file = app.join("out.json");
+        export_character(&app, &made.character.character_id, &file).expect("exports");
+        let PackImport::Imported(back) = import_character(&app, &file).expect("imports") else { panic!("a pack character file imports") };
+        assert_ne!(back.character.character_id, made.character.character_id);
+        assert_eq!(back.character.choices, made.character.choices);
+        assert_eq!(back.character.display_label, made.character.display_label);
+        assert_eq!(back.rows, made.rows);
+        assert_eq!(list_characters(&app, "lantern-road").unwrap().len(), 2);
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn import_of_a_core_export_file_is_not_a_pack_character_and_no_error() {
+        let app = scratch("character-import-core");
+        let file = app.join("core.json");
+        fs::write(&file, br#"{"displayLabel":"Aldric","characterInput":{"sourcePackageId":"core","chosen":{}}}"#).unwrap();
+        assert!(matches!(import_character(&app, &file), Ok(PackImport::NotPackCharacter)));
+        fs::write(&file, b"not json at all").unwrap();
+        assert!(import_character(&app, &file).is_err(), "a file that is no JSON is an error, not a core file");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn import_of_a_file_whose_pack_is_not_stored_gives_lines_and_saves_nothing() {
+        let app = scratch("character-import-nopack");
+        let made = saved_sample(&app);
+        let file = app.join("out.json");
+        export_character(&app, &made.character.character_id, &file).unwrap();
+        store::remove(&app, "lantern-road").unwrap();
+        let before = fs::read_dir(characters_dir(&app)).unwrap().count();
+        let lines = import_character(&app, &file).expect_err("no stored pack is not a success");
+        assert!(lines.iter().any(|l| l.contains("lantern-road")), "{lines:?}");
+        assert_eq!(fs::read_dir(characters_dir(&app)).unwrap().count(), before);
+        fs::remove_dir_all(&app).unwrap();
+    }
 }
