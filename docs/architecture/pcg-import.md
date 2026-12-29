@@ -199,7 +199,7 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `KIT` | custom | a custom feat |
 | `MASTER` | custom | a custom feat |
 | `FOLLOWER` | custom | a custom feat |
-| `CHRONICLEENTRY` | custom | a custom feat |
+| `CHRONICLEENTRY` | mapped | bio.notes, under Chronicle:, its filled fields; an entry with none is skipped |
 | `TEMPBONUS` | custom | a custom feat |
 | `CLASSABILITIESLEVEL` | mapped | hitPoints: each level's HITPOINTS, when the file states every level's; skill points per level are derived |
 | `WEAPONPROF` | derived | proficiencies |
@@ -251,8 +251,15 @@ word for word under the same test. `PCGEN_SLOTS` there maps every location word 
 | `EQMOD material, masterwork, special ability` | eqmods: the Buy Custom option key (equipment_sets::eqmod_option_key) |
 | `EQMOD / ALTEQMOD _DAMAGE\|<die>` | CopyFacts.damage_override, the die as written |
 | `EQMOD Charged Item\|CHARGES[n]` | CopyFacts.properties, one 'Charges: n' line |
+| `EQMOD Uses per Day\|CHARGES[n]` | CopyFacts.properties, one 'Uses per day: n' line |
+| `EQMOD _WEIGHTADD\|<lb>` | nothing of its own when the line states WT: the line's WT holds it |
 | `SIZE` | CopyFacts.size (Medium is no size) |
 | `SPROP` | CopyFacts.properties, one line per '; '-separated part |
 | `COST (line)` | CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it |
 | `WT (line)` | CopyFacts.weight_override_lbs, when it differs from the record's weight and the line is customised or the record states none |
 | `KEY` | a lookup candidate for the record |
+
+A material that divides an item's weight (mithral, darkwood) is also an `applied_modifiers` entry, so the engine
+weighs the copy at its share, unless the record is already made of it: a line whose `WT` equals its record's
+weight (`Darkwood Buckler`, 2.5 lb) is weighed once, by the record: the material is then neither a modifier nor a
+Buy Custom part, since the app's Buy Custom build would divide the weight again.

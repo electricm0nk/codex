@@ -1,6 +1,7 @@
 //! Stock PCGen lines land as what they are, not as custom feats: a template the package holds or
 //! PCGen's own bookkeeping, a trait keyed `Trait ~ <name>` with its skill pick, the favored class,
-//! PCGen's "none chosen" lines and internal lines, the region of origin, and a charged item.
+//! PCGen's "none chosen" lines and internal lines, the region of origin, a charged item, a uses-per-day
+//! part, a `_WEIGHTADD` eqmod, a darkwood record's material eqmod, and a chronicle entry.
 //! Every case is inline `.pcg` text: the committed characters hold none of these line kinds.
 //!
 //! **Does not cover:** a template the package holds only under a neutral label (the lookup is by
@@ -10,7 +11,8 @@
 //! region line read after the file's own `REGION` line names another region (the `REGION` line
 //! wins); an eqmod that carries charges under another name than `Charged Item`; a trait the engine
 //! holds only as a converted record (its skill bonus does not reach the skill totals: the engine's
-//! skill fold reads `trait_effects`' tables only).
+//! skill fold reads `trait_effects`' tables only); a `_WEIGHTADD` line with no `WT` (kept as text); a
+//! material line whose `WT` equals its record's by chance while the record is not made of the material.
 
 use std::path::{Path, PathBuf};
 
@@ -203,4 +205,76 @@ SKILL:Ride|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:1.0|COST:1|CLASSSKILL:
     let ranks: Vec<(&str, u8)> =
         file.character_input.chosen.skill_allocations.iter().map(|skill| (skill.skill_id.as_str(), skill.ranks)).collect();
     assert_eq!(ranks, [("skill:diplomacy", 10), ("skill:ride", 1)], "both classes' ranks of a skill line are saved");
+}
+
+/// The Eqmods section of the Notes block, one entry per line.
+fn eqmods_kept_as_text(file: &ImportFile) -> Vec<String> {
+    let Some((_, section)) = file.bio.notes.split_once("### Eqmods kept as text\n") else { return Vec::new() };
+    section.lines().take_while(|line| !line.starts_with("###")).filter_map(|line| line.strip_prefix("- ")).map(str::to_owned).collect()
+}
+
+/// A darkwood record already weighs what darkwood weighs (`Darkwood Buckler`, 2.5 lb): the line's
+/// `Material ~ Darkwood` eqmod names the material the record is made of, and the line's `WT` states the
+/// same weight, so the copy is halved once (by the record), not a second time by a modifier or a Buy Custom part.
+#[test]
+fn a_darkwood_shield_line_keeps_the_weight_its_line_states_halved_once() {
+    use codex::rules_core::encumbrance::modifier_weight_divisor;
+    use codex_ingest::pcg_import::map::equipment_corpus;
+    let file = import(
+        "EQUIPNAME:Darkwood Buckler|OUTPUTORDER:1|COST:203.0|WT:2.5|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Darkwood Buckler|DATA:NAME=Darkwood Buckler$EQMOD=Material ~ Darkwood]\n",
+    );
+    let row = file.character_input.chosen.equipment_selections.first().expect("the buckler is held");
+    assert_eq!(row.item_id, "Darkwood Buckler");
+    assert_eq!(modifier_weight_divisor(&row.applied_modifiers, equipment_corpus()), 1.0, "the record already holds the darkwood weight: {:?}", row.applied_modifiers);
+    // The app applies each eqmod as a Buy Custom part (`import_pcg_json`), whose material divides the weight again.
+    assert!(row.eqmods.is_empty(), "no Buy Custom material on a record made of it: {:?}", row.eqmods);
+    let weights: Vec<Option<f64>> = file.equipment_sets.copies.values().map(|facts| facts.weight_override_lbs).collect();
+    assert_eq!(weights, [None], "the record's 2.5 lb is the line's: {:?}", file.equipment_sets.copies);
+}
+
+/// `Special Ability ~ Uses per Day / 2|CHARGES[2]`: Buy Custom has no part for it (the app would list it
+/// as not applied), so the copy shows the uses as a property line, as it shows a charged item's charges.
+#[test]
+fn a_uses_per_day_eqmod_is_a_property_line() {
+    let file = import(
+        "EQUIPNAME:Disguise Kit|OUTPUTORDER:1|COST:50.0|WT:8.0|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Disguise Kit|DATA:NAME=Disguise Kit$EQMOD=Special Ability ~ Uses per Day / 2&pipe;CHARGES&lbracket;2&rbracket;]\n",
+    );
+    let row = file.character_input.chosen.equipment_selections.first().expect("the kit is held");
+    assert!(row.eqmods.is_empty(), "no Buy Custom part to apply: {:?}", row.eqmods);
+    let properties: Vec<&String> = file.equipment_sets.copies.values().flat_map(|facts| &facts.properties).collect();
+    assert_eq!(properties, ["Uses per day: 2"], "{:?}", file.equipment_sets.copies);
+    assert!(!file.bio.notes.contains("Uses per Day"), "{}", file.bio.notes);
+}
+
+/// `_WEIGHTADD|n` is PCGen's own weight change, already in the line's `WT` (a 1 lb tool plus 19 is
+/// `WT:20.0`): the copy weighs the line's `WT`, and the eqmod makes no text note.
+#[test]
+fn a_weightadd_eqmod_makes_no_text_note() {
+    let file = import(
+        "EQUIPNAME:Heavy Tool|OUTPUTORDER:1|COST:50|WT:20.0|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Masterwork Tool|DATA:NAME=Heavy Tool$EQMOD=_WEIGHTADD&pipe;19]\n\
+EQUIPNAME:Light Dart|OUTPUTORDER:2|COST:0.5|WT:0.02|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Dart (Base)|DATA:NAME=Light Dart$SIZE=S$EQMOD=_WEIGHTADD&pipe;-0,23]\n",
+    );
+    assert_eq!(eqmods_kept_as_text(&file), Vec::<String>::new(), "{}", file.bio.notes);
+    assert!(!file.report.warnings.iter().any(|warning| warning.contains("_WEIGHTADD")), "{:?}", file.report.warnings);
+    let mut weights: Vec<Option<f64>> = file.equipment_sets.copies.values().map(|facts| facts.weight_override_lbs).collect();
+    weights.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    assert_eq!(weights, [Some(0.02), Some(20.0)], "each copy weighs its line's WT: {:?}", file.equipment_sets.copies);
+    let properties: Vec<&String> = file.equipment_sets.copies.values().flat_map(|facts| &facts.properties).collect();
+    assert!(properties.iter().all(|property| !property.contains("_WEIGHTADD")), "{properties:?}");
+}
+
+/// `CHRONICLEENTRY` is a campaign log entry, not a feat: an empty entry (PCGen writes `Y` and empty fields)
+/// keeps nothing; an entry with text keeps it in the notes, as the file says.
+#[test]
+fn a_chronicleentry_line_makes_no_custom_feat() {
+    let empty = import("CHRONICLEENTRY:Y|CAMPAIGN:|ADVENTURE:|PARTY:|DATE:|EXPERIENCE:0|GM:|CHRONICLE:\n");
+    assert!(custom_feats(&empty).is_empty(), "{:?}", custom_feats(&empty));
+    assert!(kept_as_custom_feats(&empty).is_empty(), "{}", empty.bio.notes);
+    assert!(empty.report.lines.iter().any(|line| line.key == "CHRONICLEENTRY" && line.outcome == Outcome::Derived), "{:?}", empty.report.lines);
+
+    let filled = import("CHRONICLEENTRY:Y|CAMPAIGN:River Kings|ADVENTURE:The Fort|PARTY:|DATE:|EXPERIENCE:1200|GM:Sam|CHRONICLE:We held the fort.\n");
+    assert!(custom_feats(&filled).is_empty(), "{:?}", custom_feats(&filled));
+    for text in ["River Kings", "The Fort", "1200", "Sam", "We held the fort."] {
+        assert!(filled.bio.notes.contains(text), "{text}: {}", filled.bio.notes);
+    }
 }

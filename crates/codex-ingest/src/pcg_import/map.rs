@@ -119,7 +119,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("KIT", KeyRule::Record("a custom feat")),
     ("MASTER", KeyRule::Record("a custom feat")),
     ("FOLLOWER", KeyRule::Record("a custom feat")),
-    ("CHRONICLEENTRY", KeyRule::Record("a custom feat")),
+    ("CHRONICLEENTRY", KeyRule::Field("bio.notes, under Chronicle:, its filled fields; an entry with none is skipped")),
     ("TEMPBONUS", KeyRule::Record("a custom feat")),
     ("CLASSABILITIESLEVEL", KeyRule::Field("hitPoints: each level's HITPOINTS, when the file states every level's; skill points per level are derived")),
     ("WEAPONPROF", KeyRule::Derived("proficiencies")),
@@ -242,6 +242,8 @@ pub const CUSTOM_PROPERTIES: &[(&str, &str)] = &[
     ("EQMOD material, masterwork, special ability", "eqmods: the Buy Custom option key (equipment_sets::eqmod_option_key)"),
     ("EQMOD / ALTEQMOD _DAMAGE|<die>", "CopyFacts.damage_override, the die as written"),
     ("EQMOD Charged Item|CHARGES[n]", "CopyFacts.properties, one 'Charges: n' line"),
+    ("EQMOD Uses per Day|CHARGES[n]", "CopyFacts.properties, one 'Uses per day: n' line"),
+    ("EQMOD _WEIGHTADD|<lb>", "nothing of its own when the line states WT: the line's WT holds it"),
     ("SIZE", "CopyFacts.size (Medium is no size)"),
     ("SPROP", "CopyFacts.properties, one line per '; '-separated part"),
     ("COST (line)", "CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it"),
@@ -758,6 +760,20 @@ impl<'a> Importer<'a> {
                     self.note(line, Outcome::Derived, "an empty note; nothing to keep");
                 } else {
                     self.player_notes.push((format!("Note: {}", line.value().trim()), text));
+                    self.mapped(line, "bio.notes");
+                }
+            }
+            "CHRONICLEENTRY" => {
+                // A campaign log entry: its filled fields are the player's text; PCGen's `Y` and empty fields are none.
+                let fields = [("CAMPAIGN", "Campaign"), ("ADVENTURE", "Adventure"), ("PARTY", "Party"), ("DATE", "Date"), ("EXPERIENCE", "Experience"), ("GM", "GM"), ("CHRONICLE", "Chronicle")];
+                let text: Vec<String> = fields
+                    .iter()
+                    .filter_map(|(field, label)| line.get(field).map(str::trim).filter(|value| !value.is_empty() && *value != "0").map(|value| format!("{label}: {value}")))
+                    .collect();
+                if text.is_empty() {
+                    self.note(line, Outcome::Derived, "an empty chronicle entry; nothing to keep");
+                } else {
+                    self.player_notes.push(("Chronicle".to_owned(), text.join("; ")));
                     self.mapped(line, "bio.notes");
                 }
             }
@@ -1630,12 +1646,18 @@ impl<'a> Importer<'a> {
         let own = equipment_converted_resolve(item_key, equipment_corpus()).map_or(&[][..], |record| record.eqmod_references.as_slice());
         let in_record = |eqmod: &str| own.iter().any(|part| part == eqmod.split('|').next().unwrap_or(eqmod).trim());
         let mut lightening: Vec<String> = Vec::new();
+        let line_weight = line.get("WT").and_then(|wt| wt.trim().parse::<f64>().ok());
+        let record_states_line_weight = line_weight
+            .zip(record_weight_and_cost(item_key).and_then(|(weight, _)| weight))
+            .is_some_and(|(line, record)| (line - record).abs() <= 1e-6);
         for eqmod in eqmods.map(|eqmod| eqmod.trim().replace("&pipe;", "|")).filter(|eqmod| !eqmod.is_empty()) {
             if let Some(die) = eqmod.strip_prefix("_DAMAGE|") {
                 out.facts.damage_override.get_or_insert_with(|| die.trim().to_owned());
-            } else if let Some(charges) = charged_item_charges(&eqmod) {
-                // Buy Custom has no part for charges, so the copy shows them as a property.
-                out.facts.properties.push(format!("Charges: {charges}"));
+            } else if let Some(property) = charged_item_property(&eqmod) {
+                // Buy Custom has no part for charges or uses per day, so the copy shows them as a property.
+                out.facts.properties.push(property);
+            } else if eqmod.starts_with("_WEIGHTADD|") && line_weight.is_some() {
+                // PCGen's own weight change, already in the line's `WT`, which the copy weighs.
             } else if let Some(modifier) = enhancement_key(&eqmod) {
                 if !in_record(&eqmod) && !out.modifiers.contains(&modifier) {
                     out.modifiers.push(modifier);
@@ -1643,7 +1665,13 @@ impl<'a> Importer<'a> {
             } else if let Some(option) = eqmod_option_key(&eqmod) {
                 // A material that divides the weight (mithral, darkwood) is also a modifier the
                 // engine weighs by: PCGen writes no `WT` for it, and weighs the copy at its share.
-                if lightens(&option) && !lightening.contains(&option) {
+                let lighter = lightens(&option);
+                // A record already made of it (`Darkwood Buckler`, 2.5 lb, the line's `WT`) is not lightened
+                // again: no modifier, and no Buy Custom part, which the app would weigh by too.
+                if lighter && record_states_line_weight {
+                    continue;
+                }
+                if lighter && !lightening.contains(&option) {
                     lightening.push(option.clone());
                 }
                 if !out.eqmods.contains(&option) {
@@ -2643,15 +2671,20 @@ fn held_template_labels() -> &'static BTreeSet<String> {
     })
 }
 
-/// `Special Ability ~ Charged Item / 10 Maximum|CHARGES[10]`: the charges the copy holds.
-fn charged_item_charges(eqmod: &str) -> Option<String> {
+/// `Special Ability ~ Charged Item / 10 Maximum|CHARGES[10]` and `Special Ability ~ Uses per Day / 2|CHARGES[2]`:
+/// the copy's property line, `Charges: 10` or `Uses per day: 2`.
+fn charged_item_property(eqmod: &str) -> Option<String> {
     let (key, rest) = eqmod.split_once('|')?;
-    if !key.contains("Charged Item") {
+    let label = if key.contains("Charged Item") {
+        "Charges"
+    } else if key.contains("Uses per Day") {
+        "Uses per day"
+    } else {
         return None;
-    }
+    };
     let rest = rest.replace("&lbracket;", "[").replace("&rbracket;", "]");
     let charges = rest.strip_prefix("CHARGES[")?.split(']').next()?.trim().to_owned();
-    (!charges.is_empty()).then_some(charges)
+    (!charges.is_empty()).then(|| format!("{label}: {charges}"))
 }
 
 fn held_trait_id(name: &str) -> Option<String> {
