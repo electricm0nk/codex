@@ -268,12 +268,12 @@ EQUIPNAME:Light Dart|OUTPUTORDER:2|COST:0.5|WT:0.02|QUANTITY:1.0|NOTE:|CUSTOMIZA
 #[test]
 fn a_coin_shot_line_maps_to_its_own_record() {
     let file = import(
-        "EQUIPNAME:Lead Pellet Shot|OUTPUTORDER:1|COST:0.5|WT:0.02|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Dart (Base)|DATA:NAME=Lead Pellet Shot$SIZE=S$EQMOD=_WEIGHTADD&pipe;-0,23._DAMAGE&pipe;1d6+3$ALTEQMOD=_DAMAGE&pipe;1d6+3$SPROP=Lead Pellet Shot]\n",
+        "EQUIPNAME:Lead Pellet Shot|OUTPUTORDER:7|COST:2.5|WT:0.09|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Dart (Base)|DATA:NAME=Lead Pellet Shot$SIZE=T$EQMOD=_WEIGHTADD&pipe;-0,16._DAMAGE&pipe;2d4+5$ALTEQMOD=_DAMAGE&pipe;2d4+5$SPROP=Lead Pellet Shot]\n",
     );
     assert!(custom_feats(&file).is_empty(), "{:?}", custom_feats(&file));
     let copies: Vec<(Option<&str>, Option<&str>)> =
         file.equipment_sets.copies.values().map(|facts| (facts.name.as_deref(), facts.damage_override.as_deref())).collect();
-    assert_eq!(copies, [(Some("Lead Pellet Shot"), Some("1d6+3"))], "{:?}", file.equipment_sets.copies);
+    assert_eq!(copies, [(Some("Lead Pellet Shot"), Some("2d4+5"))], "{:?}", file.equipment_sets.copies);
 }
 
 /// `CHRONICLEENTRY` is a campaign log entry, not a feat: an empty entry (PCGen writes `Y` and empty fields)
