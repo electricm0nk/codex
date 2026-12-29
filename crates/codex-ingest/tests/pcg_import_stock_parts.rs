@@ -169,14 +169,25 @@ SKILL:Diplomacy|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:0.0|COST:1|CLASSS
     assert_eq!(granted(&budget), granted(&without) + 1, "the award's one feat slot");
 }
 
-/// `Add Language` adds a language the `LANGUAGE` line lacks, once, and makes no record.
+/// `Add Language` adds a language the `LANGUAGE` line lacks, once, as one Misc `gm_awards` pick with that language as
+/// its target; a language the line already holds makes no record. The order of the two lines does not matter.
 #[test]
 fn a_gm_award_language_the_language_line_lacks_is_added_once() {
-    let file = import(
-        "LANGUAGE:Common|LANGUAGE:Elven\n\
-ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Add Language|APPLIEDTO:Elven,Dwarven|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with bonus Language.\n",
-    );
-    assert!(custom_feats(&file).is_empty(), "{:?}", custom_feats(&file));
-    assert_eq!(file.bio.languages, ["Common", "Elven", "Dwarven"]);
-    assert!(!file.character_input.chosen.ability_selections.iter().any(|pick| pick.pool == "gm_awards"), "{:?}", file.character_input.chosen.ability_selections);
+    let language = "LANGUAGE:Common|LANGUAGE:Elven\n";
+    let award = "ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Add Language|APPLIEDTO:Elven,Dwarven|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with bonus Language.\n";
+    for text in [format!("{language}{award}"), format!("{award}{language}")] {
+        let file = import(&text);
+        assert!(custom_feats(&file).is_empty(), "{:?}", custom_feats(&file));
+        assert_eq!(file.bio.languages.len(), 3, "{:?}", file.bio.languages);
+        assert!(["Common", "Elven", "Dwarven"].iter().all(|name| file.bio.languages.iter().any(|held| held == name)), "{:?}", file.bio.languages);
+        let picks: Vec<(&str, &str, Option<&str>)> = file
+            .character_input
+            .chosen
+            .ability_selections
+            .iter()
+            .filter(|pick| pick.pool == "gm_awards")
+            .map(|pick| (pick.subtab.as_str(), pick.record_key.as_str(), pick.target.as_deref()))
+            .collect();
+        assert_eq!(picks, [("misc", "core_rulebook:ability:add_language", Some("Dwarven"))], "only the language the line lacks");
+    }
 }

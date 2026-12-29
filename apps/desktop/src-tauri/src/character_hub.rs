@@ -14389,6 +14389,32 @@ mod tests {
         assert_eq!(part_row(&loaded, "skill.ranks.knowledge_history"), Some(0), "only the named skill");
     }
 
+    /// A saved Misc pick of the GM award `+1 Skill Rank` (the import's `gm_awards` pick) raises the named skill's
+    /// rank row, and its total, by 1; the other skills keep theirs.
+    #[test]
+    fn a_saved_gm_award_skill_rank_pick_raises_that_skills_rank_row_by_one() {
+        let input = compose_character_input(&request_for_class("race:human", "class:fighter", 2));
+        let mut awarded = input.clone();
+        awarded.chosen.ability_selections.push(codex::rules_core::character_input::AbilitySelection {
+            subtab: "misc".to_owned(),
+            pool: "gm_awards".to_owned(),
+            record_key: "core_rulebook:ability:1_skill_rank__40f367562f28f03e".to_owned(),
+            level: 2,
+            target: Some("skill:bluff".to_owned()),
+        });
+        let sheet = |input: CharacterInput| {
+            let root = saved_root_for("gm-award-skill-rank", input);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            loaded
+        };
+        let (before, after) = (sheet(input), sheet(awarded));
+        for id in ["skill.ranks.bluff", "skill.total.bluff"] {
+            assert_eq!(part_row(&after, id), part_row(&before, id).map(|value| value + 1), "{id}");
+        }
+        assert_eq!(part_row(&after, "skill.ranks.diplomacy"), part_row(&before, "skill.ranks.diplomacy"), "only the named skill");
+    }
+
     /// A dwarf's darkvision is a row of the held records (`senses.darkvision`, 60 ft.), and Slow and
     /// Steady keeps its 20 ft. in heavy armor.
     #[test]
