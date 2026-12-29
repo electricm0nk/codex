@@ -461,3 +461,165 @@ Added to D-22 under D-29: a copy the equipment set records in both hands (an imp
 the both-hands slot of the Gear screen) keeps its record's wield category with Exotic Weapon Proficiency in it, and so
 1.5 times Strength, Power Attack's two-handed damage and no Slashing Grace; the lighter category of D-22 applies only
 to a copy held in one hand (`damage_total::resolve_weapon_damage_breakdown_with_grips`).
+
+## D-33. E1.3 owns `class_shared_core.rs` and `skill_allocation.rs` (lead, 2026-12-28)
+
+Lead's ruling on Q-14 (`progress.md` "Open blockers"), option (a). `src/rules_core/pilot_compute/class_shared_core.rs`
+and `src/rules_core/skill_allocation.rs` join the Owns of E1.3 (CODEX-446). It is a write-scope question between
+cards, so it is the lead's: tag `needs-todd` is off the card.
+
+- **Engine half first.** The effective scores fold the Ability rule of each saved Misc pick once per saved pick: two
+  saved `+1 CON Score Bonus` picks give +2. The count comes from the saved picks, not from the held set, which keeps
+  one entry per record (E1.3's receipt, "Why the card stopped", point 4). A skill-rank pick is one rank under the
+  max-rank rule.
+- **Then the import half** in `map.rs`, as the card was written. The red test is on branch `stc51/e1-3`.
+- **The other possible home of the rank fold.** The receipt names
+  `src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs` as the second candidate. That file is E9.6's, and
+  E9.6 waits for E1.3, so a wait already stands between the two cards. If E1.3 proves the fold belongs there, it
+  writes it there and says so in its receipt; it does not stop for it.
+- No other card that is not `Done` owns `class_shared_core.rs` or `skill_allocation.rs` (E7.5 owned the first and is
+  `Done`). E1.4 and E9.6 still wait on this card.
+
+## D-34. E9.1 owns `character_hub.rs` for its wiring lines, and is first in that file (lead, 2026-12-28)
+
+Lead's ruling. Three attempts of E9.1 (CODEX-495) ended on the same wait: its engine half is landed (34a7ece3a6c), and
+the prepared wiring lines in `apps/desktop/src-tauri/src/character_hub.rs`
+(`load_saved_character_and_weapon_copies_at_root`: the import, the `both_hands` line, the argument) had no owner.
+
+- `apps/desktop/src-tauri/src/character_hub.rs` joins E9.1's Owns, for those lines and nothing else.
+- The order of that file is now E7.4 -> E9.1 -> E9.3 -> E2.3 -> E7.6. E9.3 gets a wait on E9.1. E9.3's own code in
+  the file is landed (02a1301ba6e, a4816e76f53), so the prepared patch applies to it
+  (E9.1's receipt, attempt 3: `git apply --check` exits 0).
+- After the lines land, the committed-characters gate runs **once**, on the landed code. The card is complete when
+  it reads 0 differences. The command is in E9.1's receipt, attempt 3.
+- **The screen and print evidence moves to E8.1** (CODEX-469): the committed samurai's keen katana reads 1d8+10 on
+  the Weapons tab and on the printed page, and an estoc held in both hands with Exotic Weapon Proficiency sits in the
+  both-hands slot of the Gear screen. E8.1 owns `spec.json`, and its one screen run is the only long local run of the
+  package (D-14). E9.1 does not start the app for it.
+
+## D-35. The converter gap is a new card, E9.14; E9.5 waits on it (lead, 2026-12-28)
+
+Lead's ruling: option A of E9.5's checker. E9.5 (CODEX-475) proved its cause on the data (its receipt, "Cause"): the
+class-skill records of the Advanced Class Guide classes hang under the favored-class record of the same name, and the
+class's own CATEGORY:Class ability has no converted record. The fix is in the converter, outside E9.5's Owns.
+
+- **E9.14** is filed as a found card of E9.5 (its YouTrack id is in `youtrack.md` §7): `Task`, subtask of CODEX-439,
+  `Open`, on the board, tier opus, size large.
+- **It owns** the converter folder `crates/codex-ingest/src/pcgen_import/sheet_rule/`, the regenerated
+  `data/sheet_rules/`, the `UNREAD_RECORD_SELECTED_CLASS_SKILLS` rows in
+  `src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs`, the fallback test and its count in
+  `src/rules_core/pilot_compute/class_skill_sheet_rules.rs`, the two converter tests
+  `crates/codex-ingest/tests/sheet_rule_convert_gate.rs` and `crates/codex-ingest/tests/sheet_rule_link_repair.rs`,
+  and `docs/architecture/corpus-ingest.md`.
+- **What else owns those files, and the waits.** `feat_pillar_and_pool_aggregation.rs` is E9.3's: E9.14 waits for
+  E9.3. `class_skill_sheet_rules.rs` is E9.5's: E9.5 waits for E9.14. No other card of the plan owns the converter
+  folder, the data tree or the two tests
+  (`grep -n 'sheet_rule/\|data/sheet_rules\|sheet_rule_convert_gate\|sheet_rule_link_repair' docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`
+  names E9.14's lines, and read-only lines of other cards). E7.6 measures after it and E8.1 closes after it, so both
+  wait for it.
+- **The regeneration must not destroy a license or product-identity mark, and the card proves it with a diff**
+  (three commands in its criterion): nothing under `data/corpus` changes; every changed file under `data/sheet_rules`
+  is listed with its reason; no removed line holds such a field. The tree is regenerated whole by the converter and
+  never edited by hand (`data/sheet_rules/GENERATED`).
+- `data/sheet_rules` is read by most tests. The picker is expected to answer FULL for it; the full set then runs once
+  for this card, with the reason set by the lead (AGENTS.md rule 10, the exception for a file most tests read).
+- **E9.5 afterwards:** its red test of branch `stc51/e9-5` lands green and unchanged, then the desktop operator gate
+  runs once and the criterion's grep count is taken.
+- The plan now holds one card more: `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 14 and `all` 46, and the command of D-32 prints `14 22 5`.
+
+## D-36. E9.13 owns the Spells tab model and its two tests (lead, 2026-12-28)
+
+Lead's ruling on Q-12, option (a). `apps/desktop/src/characterHub/spellsTabModel.ts`,
+`apps/desktop/src/characterHub/spellsTabModel.test.ts` and `apps/desktop/src/characterHub/spellPickerOffering.test.ts`
+join the Owns of E9.13 (CODEX-497): the same title lookup at the second site, and the expected strings move to the
+titles. No other card of the plan owns one of the three
+(`grep -c 'spellsTabModel\|spellPickerOffering' docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`
+counts E9.13's lines only). A write-scope question between cards: tag `needs-todd` is off the card.
+
+## D-37. E9.3 owns the Weapons tab model: a pair shows its two-weapon attacks beside the single attack (lead, 2026-12-28)
+
+Lead's ruling on Q-13, question (2), option A. `apps/desktop/src/characterHub/weaponsTabModel.ts` and
+`apps/desktop/src/characterHub/weaponsTabModel.test.ts` join the Owns of E9.3 (CODEX-489). For a weapon and a shield
+(or two weapons) in hand, the Weapons tab shows the pair's two-weapon attacks beside each weapon's single attack. The
+figures are the engine's two-weapon rows, which the print and the gate already read; the screen code computes
+nothing. E2.1 owned both files and is `Done`; no other open card owns them.
+
+## D-38. No bash with a buckler: the operator's ruling of the PCGen import package stands (lead, 2026-12-28)
+
+Q-13, question (1), needs no new ruling. The ruling exists:
+
+- **The operator's words** (2026-12-10): "keep our numbers if pcgen looks to be incorrect"
+  (`docs/stc/stc-47-pcgen-import/decisions.md` §7.11, answer 1). D-41 of that file gives its reach: every row where
+  the printed rule shows that PCGen departs from it; the row then cites the rule text beside the answer.
+- **Its use on the buckler** is recorded in that package and committed: the Core Rulebook says "you can't bash someone
+  with a buckler", PCGen prints a bash line, and the rows are ruled rows
+  (`docs/stc/stc-47-pcgen-import/artifacts/batch_1/triage-run-1.md`, row "shield-as-a-weapon-line").
+  `grep -c buckler_darkwood scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv` prints 91, each with the
+  decision text `answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)`.
+- **A limit, stated:** the operator's words are general and do not name the buckler. The buckler rows rest on the
+  operator's answer through D-41 of that package, a lead's ruling the operator did not overturn before the package
+  closed.
+
+So for E9.3: no code changes for the buckler. The `weapon.buckler_darkwood.*` rows of the second sample (expected
+about 9; the command is in E9.3's criterion) become ruled rows with that same decision text, in that sample's desktop
+list outside the repo. E9.3 writes them and runs the operator gate once. E9.3's criterion no longer asks for a buckler
+attack line. With D-37 both questions of Q-13 are closed and tag `needs-todd` is off CODEX-489.
+
+## D-39. E9.7 stays with the operator and is not in run 4; E7.6 does not wait on it (lead, 2026-12-28)
+
+Lead's ruling.
+
+- E9.7 (CODEX-487; Q-11: an item spell's save DC, the book's 11 against PCGen's 10) keeps tag `needs-todd`. It is a
+  rule question, so it is the operator's, and the card is not dispatched in run 4.
+- **E7.6 no longer waits on E9.7.** The card can move one save DC row; it changes no path a tab's compute takes, so
+  E7.6's measure does not need it. E7.7 never waited on it. E8.1 still waits on it: closure needs every card.
+- CODEX-480, CODEX-481 and CODEX-482 keep tag `needs-todd` (D-31) and are not in run 4.
+
+## D-40. A card may claim a file outside its Owns, by a line in `claims.tsv` (lead, 2026-12-28)
+
+Lead's ruling, so that cards stop less. In runs 1 to 3 cards stopped because their proven cause sat in a file they
+did not own (Q-9, Q-10, Q-12, Q-14, E9.1's wiring lines, E9.5's converter gap), and each stop cost a lead step. The rule of D-32 ("a
+cause outside Owns stops the card") is replaced by this one; the text is `workflow-instruction.md` §2.2, step 5a.
+
+A card that proves its cause in a file outside its Owns may take that file when both hold:
+
+1. no other card that is not `Done` lists the file in Owns in `epic-breakdown.md` §3 (a folder in an Owns line counts
+   for every file below it);
+2. it claims the file first: it appends one line `<file><tab><card id><tab><date>` to
+   `docs/stc/stc-51-ui-testing-fixes/artifacts/claims.tsv` on `tranche-51` and pushes. A rejected push means: fetch,
+   read the file again, and if another card now claims the same file, wait for that card or stop.
+
+The receipt lists each claimed file. A file most tests read can never be claimed: the book loader, `Cargo.toml`,
+`Cargo.lock`, `scripts/verify.sh`, a shared fixture. A file another open card owns still stops the card, and the lead
+sets the order. `claims.tsv` is made with this entry and holds its header line only.
+
+## D-41. The waits of the open cards, set again from the Owns lists (lead, 2026-12-28)
+
+Lead's ruling, after D-33 to D-39. Two cards that are not `Done` never own one file without a wait between them. The
+check is `artifacts/cycle_0/wait_check.py` (a walk of `card-plan.json`; its arguments are the `Done` card ids of
+`progress.md` "DONE"; the landing-order files of D-20 are left out). On 2026-12-28 it printed
+`17 open cards; 12 pairs share a file; 0 without a wait`, run from the repo root as
+`python3 docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f' docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+
+| Card | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|
+| E1.3 | nothing | first in `map.rs`; D-33 |
+| E1.4 | E1.3 | `map.rs`, `pcg_import_stock_parts.rs` |
+| E9.10 | E1.4 | `map.rs`, `pcg_import_stock_parts.rs`, `pcg-import.md` |
+| E9.1 | nothing | first in `character_hub.rs` (D-34) and in `damage_total.rs` |
+| E9.4 | E9.1 | `damage_total.rs` |
+| E9.3 | E9.1 | `character_hub.rs` (D-34); new wait |
+| E9.14 | E9.3 | `feat_pillar_and_pool_aggregation.rs` (D-35); new card |
+| E9.5 | E9.14 | `class_skill_sheet_rules.rs` (D-35); new wait |
+| E9.6 | E1.3, E9.5 | `feat_skill_bonus_sheet_rules.rs` after E1.3 (D-33); the rows E9.5 leaves |
+| E9.13 | nothing | D-36 |
+| E2.3 | E9.1, E9.3 | `character_hub.rs` |
+| E7.6 | E1.4, E2.3, E9.1, E9.3, E9.4, E9.5, E9.6, E9.10, E9.14 | it measures last; `character_hub.rs`, `main.rs`; E9.7 removed (D-39) |
+| E7.7 | E7.6 | the limit is set on the last measure |
+| E9.7 | nothing; tag `needs-todd` | not in run 4 (D-39) |
+| E8.1 | every card above, E9.7 too | closure |
+
+Run 4 dispatches these cards: E1.3, E1.4, E2.3, E7.6, E7.7, E9.1, E9.3, E9.4, E9.5, E9.6, E9.10, E9.13 and E9.14. Ready
+at its start, because every wait is met: E1.3, E9.1 and E9.13. The longest chain is E9.1 -> E9.3 -> E9.14 -> E9.5 ->
+E9.6 -> E7.6 -> E7.7.

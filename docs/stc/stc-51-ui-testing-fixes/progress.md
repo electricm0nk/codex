@@ -245,6 +245,8 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-28 E2.1 (CODEX-448) run 3, checker attempt 1: verdict partial. Commits ba8accb9bd0 (code and test) and 71c0372d875 (receipt) are ancestors of origin/tranche-51 and touch only the six Owns files plus the receipt (`git diff --name-only ba8accb9bd0^ 71c0372d875` lists 7). Met: the Attack cell reads every `combat.weapon_iterative_attack.<line>.<n>` row; the Melee and Ranged tiles read the baseline then `combat.baseline_<kind>_iterative_attack.<n>`; a band reads its far distance and its own row value (the engine's first attack less the band penalty, `damage_total.rs:2641`). Defect: a thrown weapon's full attack is gone from the screen. Its bands come from the `<w>thrown` line, the Attack cell shows the melee line, and the thrown line's `combat.weapon_iterative_attack.<w>thrown.<n>` rows (`pilot_compute_corpus.rs:1804`) are read nowhere. Before this change they printed in the band text. This breaks "thrown weapon ... with the full attack shown once beside the bands". Fix: add `bandAttacks` from the thrown line's iterative rows and print it once at the head of the bands, test first in verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine. Screen row red only on old words (E8.1 owns spec.json); 0 sample-name hits in the two commits. YouTrack set back to `In Progress`, comment 7-3002. Receipt: `artifacts/epic_2/E2.1_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E2.1"` gives 0). Worktree, branch, build folder and remote branch already removed.
 - 2026-12-28 E2.1 (CODEX-448) run 3, checker attempt 2: verdict complete. Commits ba8accb9bd0 (code and test), 71c0372d875 (receipt) and 2eb3c2f2bee (thrown fix, receipt section) are ancestors of origin/tranche-51 and touch only the six Owns files plus the receipt (`git diff --name-only 63958244117 2eb3c2f2bee -- apps docs/stc/stc-51-ui-testing-fixes/artifacts` lists 7). Attempt-1 defect closed: `bandAttacks` reads the thrown line's `combat.weapon_iterative_attack.<w>thrown.<n>` rows (`pilot_compute_corpus.rs:1804`) only when the bands come from that line, and CharacterSheet.tsx prints it once at the head of the bands ("Full attack +14/+9/+4"); the thrown test asserts it. Audits 1 to 3 and the four no-stub checks re-run by the checker on `63958244117..2eb3c2f2bee` are clean (name guard `stdin 332 lines, 0 hits`). Picker re-derived over the six files: `6 changed files; 15 test files picked`, 11 frontend, as the receipt says. Nits: (1) the fix's red and green ran as `node scripts/run-tests.mjs`, not through `scripts/run_tests.sh`, with no exit codes, and only 2 of the 11 picked frontend files ran after the CharacterSheet.tsx change; (2) the receipt's Commit SHA field and pasted audits predate 2eb3c2f2bee; (3) in weaponsTabModel.ts the `bands` doc comment now sits above `bandAttacks`. No screen proof of the thrown cell (no sample throws; the receipt says so). YouTrack set to `Done`, comment 7-3005. Receipt: `artifacts/epic_2/E2.1_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E2.1"` gives 0). Worktree `stc51-e2-1`, local and remote branch `stc51/e2-1` removed; no build folder.
 
+- 2026-12-28 Lead's planning step after run 3 (wf_853010d4-551): rulings D-33 to D-41 (`decisions.md`). D-33: E1.3 owns `class_shared_core.rs` and `skill_allocation.rs` (Q-14 option (a)). D-34: E9.1 owns `character_hub.rs` for its wiring lines and is first in that file; the gate runs once on landed code; the screen and print evidence moves to E8.1. D-35: the converter gap is the new card E9.14 = CODEX-499, after E9.3; E9.5 waits on it. D-36: E9.13 owns the Spells tab model and its two tests (Q-12 option (a)). D-37: E9.3 owns the Weapons tab model (Q-13 question 2, option A). D-38: no bash with a buckler, by the operator's answer 1 of the PCGen import package (`docs/stc/stc-47-pcgen-import/decisions.md` §7.11); the second sample's buckler rows become ruled rows (Q-13 question 1). D-39: E9.7 stays `needs-todd` and is not in run 4; E7.6 no longer waits on it. D-40: the claim rule (`workflow-instruction.md` §2.2 step 5a; `artifacts/claims.tsv`). D-41: the waits of the open cards, set again (the command of D-41 prints `17 open cards; 12 pairs share a file; 0 without a wait`). YouTrack: CODEX-499 made and on the board; tag `needs-todd` off CODEX-446, 489, 497; the ruling comments are 7-3008 to 7-3015; links and descriptions as `youtrack.md` §7 "Run 4" says. No code changed and no test ran.
+
 ## TODO
 
 Every card of the plan, 32 of 32
@@ -256,13 +258,17 @@ Open plan cards: E1.3, E1.4, E2.1 (done), E2.3, E3.1 (done), E3.2 (done), E7.2 (
 Open found cards: E9.1 to E9.13 (E9.2 done). Ready at the start of run 3, because every wait is met: E1.2, E3.1, E7.2, E9.1, E9.3,
 E9.5, E9.7, E9.8 (done), E9.9 (done), E9.11 (done), E9.12 (done), E9.13. Not in run 3: CODEX-480, CODEX-481, CODEX-482 (tag `needs-todd`), CODEX-473.
 
+Run 4 (2026-12-28, D-33 to D-41). E9.14 is added to the plan; its card count is the command at the top of this section. Dispatched:
+E1.3, E1.4, E2.3, E7.6, E7.7, E9.1, E9.3, E9.4, E9.5, E9.6, E9.10, E9.13, E9.14. Ready at its start: E1.3, E9.1, E9.13.
+Not in run 4: E9.7 (CODEX-487), CODEX-480, CODEX-481, CODEX-482 (tag `needs-todd`), CODEX-473. E8.1 to E8.3 come after it.
+
 ## DONE
 
 E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465), E6.1 (CODEX-459), E4.1 (CODEX-454), E1.2 (CODEX-445), E9.9 (CODEX-483), E9.8 (CODEX-477, CODEX-478, CODEX-479), E3.1 (CODEX-451), E9.11 (CODEX-472), E9.12 (CODEX-496), E7.2 (CODEX-463), E3.2 (CODEX-452), E9.2 (CODEX-474), E2.1 (CODEX-448).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4). CODEX-497 (Found in E6.1, filed 2026-12-28). CODEX-498 (Found in E7.2, filed 2026-12-28).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4). CODEX-497 (Found in E6.1, filed 2026-12-28). CODEX-498 (Found in E7.2, filed 2026-12-28). CODEX-499 (Found in E9.5, filed 2026-12-28 by the lead: card E9.14, D-35).
 
 Planned 2026-12-28 (D-32), status TODO: E9.1 CODEX-495; E9.2 CODEX-474; E9.3 CODEX-489 with CODEX-485, 486, 490; E9.4
 CODEX-491 with CODEX-492; E9.5 CODEX-475; E9.6 CODEX-488; E9.7 CODEX-487; E9.8 CODEX-477 with CODEX-478, 479; E9.9
@@ -279,7 +285,7 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
 | E1.1 | CODEX-444 | opus | `Done` | complete (attempt 1) | d5bd4d4c143, a7c76fb626b, f30d00a2c57, dee41f185b7 |
 | E1.2 | CODEX-445 | opus | `Done` | complete (run 3, after D-28) | 2c88ab53484, 5e42b11a61a, 37d4aca43f1; b72eb84397c, 92730132cb5, f21b9a76611 |
-| E1.3 | CODEX-446 | opus | `Open` | blocked-escalated (attempt 1, Q-14) | 03af663c3e6; red test 2f5cf533450 on `stc51/e1-3` |
+| E1.3 | CODEX-446 | opus | `In Progress` | TODO: Q-14 closed by D-33 (option (a)); in run 4, ready | 03af663c3e6; red test 2f5cf533450 on `stc51/e1-3` |
 | E1.4 | CODEX-447 | opus | `Open` | not started | — |
 | E2.1 | CODEX-448 | sonnet | `Done` | complete (attempt 2) | ba8accb9bd0, 71c0372d875, 2eb3c2f2bee |
 | E2.2 | CODEX-449 | opus | `Done` | complete (attempt 1) | 82be6d848bd, 71f3a8da2aa, 26b8606420f, cad7e91cb62, 8541b40b881 |
@@ -305,19 +311,20 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E8.1 | CODEX-469 | opus | `Open` | not started | — |
 | E8.2 | CODEX-470 | sonnet | `Open` | not started | — |
 | E8.3 | CODEX-471 | sonnet | `Open` | not started | — |
-| E9.1 | CODEX-495 | opus | `In Progress` | TODO: attempts 1 to 3 partial, engine half landed; the four character_hub.rs lines wait for the lead's order | 34a7ece3a6c |
+| E9.1 | CODEX-495 | opus | `In Progress` | TODO: attempts 1 to 3 partial, engine half landed; D-34 grants the character_hub.rs lines; in run 4, ready | 34a7ece3a6c |
 | E9.2 | CODEX-474 | opus | `Done` | complete (attempt 1) | 659faecd101, 917e665d0d7 |
-| E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `Open` | TODO: attempt 1 blocked-escalated, buckler rule and Weapons tab write scope (Q-13); 3 of 4 lines landed | 02a1301ba6e, a4816e76f53 |
+| E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `In Progress` | TODO: Q-13 closed by D-37 and D-38; 3 of 4 lines landed; in run 4, waits for E9.1 (D-34) | 02a1301ba6e, a4816e76f53 |
 | E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: not started | — |
-| E9.5 | CODEX-475 | opus | `Open` | TODO: attempt 3 partial, converter gap; waits for the lead's order (option A, after E9.3) | 26779696120, 8039e27bb35, 6c1a659a343 |
+| E9.5 | CODEX-475 | opus | `In Progress` | TODO: attempt 3 partial, converter gap; D-35: waits for E9.14 | 26779696120, 8039e27bb35, 6c1a659a343 |
 | E9.6 | CODEX-488 | opus | `Open` | TODO: not started | — |
-| E9.7 | CODEX-487 | opus | `Open` | TODO: attempt 1 blocked-escalated, the row is a 1st-level spell; waits for Q-11 | 4ff5ed68e0f |
+| E9.7 | CODEX-487 | opus | `Open` | TODO: attempt 1 blocked-escalated, the row is a 1st-level spell; waits for Q-11 (operator); not in run 4 (D-39) | 4ff5ed68e0f |
 | E9.8 | CODEX-477 (also CODEX-478, CODEX-479) | opus | `Done` | complete (attempt 1) | a442f09f0b9, 28104285957 |
 | E9.9 | CODEX-483 | opus | `Done` | complete (attempt 1) | 23c68520d8a, bb163f58d07 |
 | E9.10 | CODEX-494 (also CODEX-484, CODEX-493) | opus | `Open` | TODO: not started | — |
 | E9.11 | CODEX-472 | opus | `Done` | complete (attempt 1) | 522bff1e08d, 552538be1f6, a30b675522e |
 | E9.12 | CODEX-496 | sonnet | `Done` | complete (attempt 2) | 9c9bbc3dae2, 0b260ae7814, 0e1d64d660d |
-| E9.13 | CODEX-497 | sonnet | `Open` | TODO: attempt 1 blocked-escalated, write scope (Q-12) | a01f4b73908 (branch only) |
+| E9.13 | CODEX-497 | sonnet | `In Progress` | TODO: Q-12 closed by D-36 (option (a)); in run 4, ready | a01f4b73908 (branch only) |
+| E9.14 | CODEX-499 | opus | `Open` | TODO: not started; new card of D-35; in run 4, waits for E9.3 | — |
 
 ## Open blockers
 
@@ -325,6 +332,10 @@ Q-9 and Q-10 (below the table) are closed by the lead on 2026-12-28 (D-27, D-28:
 write-scope questions between cards). Q-1 to Q-7 are answered (operator, 2026-12-27, D-16). The query
 `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns CODEX-480, CODEX-481 and CODEX-482 (read 2026-12-28): each
 waits for the operator's ruling and is not in run 3 (D-31).
+
+After run 3 (lead, 2026-12-28): Q-12, Q-13 and Q-14 are closed by D-36, D-37 with D-38, and D-33; E9.1's wait and E9.5's
+order are closed by D-34 and D-35. **Open for the operator: Q-11 only** (E9.7, CODEX-487), beside CODEX-480, CODEX-481
+and CODEX-482. The same query now returns those four.
 
 | # | Question, short | Answer (operator, 2026-12-27) | Card |
 |---|---|---|---|
@@ -351,18 +362,18 @@ knowledge_local, sense_motive, +1), the length pin at `trait_effects.rs:2353` 5 
 agent's pick); (b) close E1.2 on the rest and move the +1 to a new engine card; (c) a general engine fold of converted
 trait records into skill totals (a larger engine card). The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28: **Q-11, E9.7 (CODEX-487), rule.** The gate row `spell.magicitem.0.touchofthesea.dc` (PCGen 10 / Codex 11) is a
+Open 2026-12-28, the operator's (D-39: not in run 4; E7.6 no longer waits on this card, E8.1 does): **Q-11, E9.7 (CODEX-487), rule.** The gate row `spell.magicitem.0.touchofthesea.dc` (PCGen 10 / Codex 11) is a
 1st-level spell an item grants with no stated DC; PCGen reads every such item spell at level 0. (a) by the book: Codex keeps
 11, the row is ruled a PCGen difference and held in the gate's open-work list (the card agent's pick); (b) follow PCGen:
 every item spell with no stated DC reads level 0 (Feather Fall 11 -> 10, Detect Thoughts 13 -> 10, Fly 14 -> 10, Freedom of
-Movement 16 -> 10; the pinned test changes); (c) close with no change, the difference stays open. E7.6 waits on this card.
+Movement 16 -> 10; the pinned test changes); (c) close with no change, the difference stays open. E7.6 waited on this card until D-39.
 The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28: **Q-12, E9.13 (CODEX-497), write scope.** The Spells tab's picker builds its detail line in two places: `mapSpellCatalogEntries` (owned, un-narrowed classes) and `buildSpellPickerOffering` plus `describeSpellSchoolAndLevel` in `apps/desktop/src/characterHub/spellsTabModel.ts` (owned by no card; every narrowed class). (a) add `spellsTabModel.ts`, `spellsTabModel.test.ts` and `spellPickerOffering.test.ts` to E9.13's Owns (the same lookup at two sites, the expected strings move to the titles; the card agent's pick); (b) a new card for them, landed with or before E9.13; (c) accept un-narrowed classes only (fails the criterion). The question is on the card, tag `needs-todd`.
+Closed 2026-12-28 by D-36, option (a). Was open: **Q-12, E9.13 (CODEX-497), write scope.** The Spells tab's picker builds its detail line in two places: `mapSpellCatalogEntries` (owned, un-narrowed classes) and `buildSpellPickerOffering` plus `describeSpellSchoolAndLevel` in `apps/desktop/src/characterHub/spellsTabModel.ts` (owned by no card; every narrowed class). (a) add `spellsTabModel.ts`, `spellsTabModel.test.ts` and `spellPickerOffering.test.ts` to E9.13's Owns (the same lookup at two sites, the expected strings move to the titles; the card agent's pick); (b) a new card for them, landed with or before E9.13; (c) accept un-narrowed classes only (fails the criterion). The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28: **Q-13, E9.3 (CODEX-489), rule and write scope.** (1) The darkwood buckler (CODEX-485, 9 rows `weapon.buckler_darkwood.*`): PCGen's 1d3 bash line comes from the Inner Sea Primer's `Buckler.MOD` (every buckler typed ShieldBash for Buckler Bash), while the CRB buckler cannot bash, the rule Codex follows (`is_shield_with_no_bash`, STC-47 answer 1). (a) keep the CRB rule and rule the 9 rows (no code; the card agent's pick); (b) list a bash line for every buckler. (2) The Weapons tab reads each weapon's single attack (+11/+6) for the mace and shield pair; the engine, print and gate hold the two-weapon rows +7/+2 and +3. (a) grant `apps/desktop/src/characterHub/weaponsTabModel.ts` and its test to a small card so the tab shows a pair's two-weapon attacks (the card agent's pick); (b) the print and gate rows meet the criterion. The question is on the card, tag `needs-todd`.
+Closed 2026-12-28: question (1) by D-38 (the operator's answer 1 of the PCGen import package stands, option (a)), question (2) by D-37 (option (a)). Was open: **Q-13, E9.3 (CODEX-489), rule and write scope.** (1) The darkwood buckler (CODEX-485, 9 rows `weapon.buckler_darkwood.*`): PCGen's 1d3 bash line comes from the Inner Sea Primer's `Buckler.MOD` (every buckler typed ShieldBash for Buckler Bash), while the CRB buckler cannot bash, the rule Codex follows (`is_shield_with_no_bash`, STC-47 answer 1). (a) keep the CRB rule and rule the 9 rows (no code; the card agent's pick); (b) list a bash line for every buckler. (2) The Weapons tab reads each weapon's single attack (+11/+6) for the mace and shield pair; the engine, print and gate hold the two-weapon rows +7/+2 and +3. (a) grant `apps/desktop/src/characterHub/weaponsTabModel.ts` and its test to a small card so the tab shows a pair's two-weapon attacks (the card agent's pick); (b) the print and gate rows meet the criterion. The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28: **Q-14, E1.3 (CODEX-446), write scope.** A held Misc `gm_awards` pick of `+1 CON Score Bonus` does not move Constitution, hit points or Fortitude: the effective scores (`apply_human_ability_bonus`, `src/rules_core/pilot_compute/class_shared_core.rs:2743`) fold no held Ability rule of a saved pick; `+1 Skill Rank` (a `Chosen` target) is likely not folded either (`feat_skill_bonus_sheet_rules.rs:24`, by reading, not run). (a) add `class_shared_core.rs` and the skill fold file (`src/rules_core/skill_allocation.rs`) to E1.3's Owns: fold each saved Misc pick's Ability rule once per pick, a skill-rank pick as one rank under max ranks, then the import half in `map.rs` (the card agent's pick); (b) a new E9 engine card for the fold, E1.3 waits for it; (c) import only, into the saved scores and ranks with no Misc pick (against "a stock part lands as what it is"; double-counts once the engine folds). `src/rules_core/` has one writer at a time (epic-breakdown §2). E1.4 and E9.6 wait on this card. The question is on the card, tag `needs-todd`.
+Closed 2026-12-28 by D-33, option (a). Was open: **Q-14, E1.3 (CODEX-446), write scope.** A held Misc `gm_awards` pick of `+1 CON Score Bonus` does not move Constitution, hit points or Fortitude: the effective scores (`apply_human_ability_bonus`, `src/rules_core/pilot_compute/class_shared_core.rs:2743`) fold no held Ability rule of a saved pick; `+1 Skill Rank` (a `Chosen` target) is likely not folded either (`feat_skill_bonus_sheet_rules.rs:24`, by reading, not run). (a) add `class_shared_core.rs` and the skill fold file (`src/rules_core/skill_allocation.rs`) to E1.3's Owns: fold each saved Misc pick's Ability rule once per pick, a skill-rank pick as one rank under max ranks, then the import half in `map.rs` (the card agent's pick); (b) a new E9 engine card for the fold, E1.3 waits for it; (c) import only, into the saved scores and ranks with no Misc pick (against "a stock part lands as what it is"; double-counts once the engine folds). `src/rules_core/` has one writer at a time (epic-breakdown §2). E1.4 and E9.6 wait on this card. The question is on the card, tag `needs-todd`.
 
 Q-8 (the version to `0.51.0`, D-9) is closed: E8.2 owns the version surfaces in `card-plan.json`.
 

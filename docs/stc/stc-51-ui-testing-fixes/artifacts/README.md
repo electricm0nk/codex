@@ -9,7 +9,8 @@ date: 2026-12-27
 
 | Folder | What | Made by |
 |---|---|---|
-| `cycle_0/` | The card plan (`card-plan.json`, the source; `card-plan.md`, made from it) and the scout records (`scout/`) | package build |
+| `cycle_0/` | The card plan (`card-plan.json`, the source; `card-plan.md`, made from it), the scout records (`scout/`) and `wait_check.py` (the walk that finds two open cards with one file and no wait, `decisions.md` D-41) | package build; `wait_check.py` 2026-12-28 |
+| `claims.tsv` | One line per file a card took outside its Owns: file, card id, date (`decisions.md` D-40; `workflow-instruction.md` §2.2 step 5a) | 2026-12-28; the cards append |
 | `epic_<n>/` (`epic_0` to `epic_8`) | One receipt per card: `<card id>_cycle_receipt.md`, schema in `workflow-instruction.md` §8 | the first card of each epic makes its folder |
 | `E0/` | `totals-receipt.md` (E0.3), `tab-switch-receipt.md` (E0.4) | those cards |
 | `E7/` | `tab-switch-after.md` (E7.6), `tab-switch-guard.md` (E7.7) | those cards |

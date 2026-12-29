@@ -63,4 +63,7 @@ and `docs/stc/current-release.json` (D-9).
 - Cross-package: none. No other package branch is open at package build (`git branch -r --list 'origin/tranche-*'`
   lists only `origin/tranche-51`).
 - Outside the repo: the outbox samples folder is read by E0.1 to E1.4. Its open-work lists are written outside the
-  repo by E0.1 and E0.3 only.
+  repo by E0.1 and E0.3 only. From 2026-12-28 E9.3 also writes there: the second sample's buckler rows as ruled rows
+  in that sample's desktop list (D-38).
+- A file no open card owns may be claimed by a card that proves its cause there: one line in `artifacts/claims.tsv`
+  (D-40). `data/sheet_rules/` and the converter folder are E9.14's alone (D-35).

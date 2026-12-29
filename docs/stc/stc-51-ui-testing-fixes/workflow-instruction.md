@@ -78,6 +78,20 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §9.
     Delete it when the card ends: rm -rf $HOME/cargo-target/stc51-<key>.
  5. Write only your card's "Owns" files. A file another card owns: stop and report, the lead sets the order.
     Stage named paths only; never git add -A or git add .
+ 5a. Claim rule (D-40). When you have proven your cause in a file outside your Owns, you may take that file if both hold:
+    (i) no other card that is not Done lists it in Owns in epic-breakdown.md §3 (a folder in an Owns line counts for
+        every file below it; read each such card's State in YouTrack);
+    (ii) you claim it first, in a tree of its own so no other commit rides along:
+        git fetch origin && git worktree add --detach $HOME/stc51-claim-<key> origin/tranche-51
+        then, in that tree: append one line "<file><TAB><card id><TAB><date>" to
+        docs/stc/stc-51-ui-testing-fixes/artifacts/claims.tsv, commit that file alone, and
+        git push origin HEAD:tranche-51. A rejected push means: git fetch origin, git reset --hard origin/tranche-51
+        (in that claim tree only), read claims.tsv again, and if another card now claims the file, wait for that
+        card or stop; else append and push again. Never force-push. Then git worktree remove the claim tree and
+        rebase your card branch on origin/tranche-51.
+    Your receipt lists each claimed file. Never claimable, whatever (i) says: a file most tests read (the book loader,
+    Cargo.toml, Cargo.lock, scripts/verify.sh, a shared fixture). For those, and for a file another open card owns,
+    stop and report.
  6. Test first: write or change the failing test of "Test first", see it fail for the stated reason, then the
     smallest change that makes it pass. The receipt shows red and green.
  7. Tests: start with python3 scripts/affected_tests.py --base tranche-51 and put its output in the receipt. Run what
@@ -183,7 +197,7 @@ a plan card. E8.1 does not start while one is open (its scan in §11 counts ever
 3. Audits on the empty diff (§7). The develop-based run shows what the branch already holds; the run with
    `BASE=origin/tranche-51` shows what this card adds, and is empty here.
 4. Read the card's "Reads" and prove the card's guessed cause first where the card says so. A proof that names a file
-   outside "Owns" stops the card (prefix step 5).
+   outside "Owns" stops the card (prefix step 5), unless the card may claim the file (prefix step 5a, D-40).
 5. Test first: red for the stated reason, then green (prefix step 6).
 6. The picker and the tests (prefix step 7). For a screen or print criterion, §6.
 7. Audits on the final diff (§7); all must print `OK_*` or nothing.
@@ -245,7 +259,7 @@ The develop base checks the whole branch's leak, and so it also shows every earl
 second time with `BASE=origin/tranche-51` for this card's own lines; paste both runs in the receipt. Then the four
 checks of `docs/governance/no-stub-mvp-doctrine.md` §"Per-cycle audit", run with `"$BASE"` in place of `develop`,
 output pasted. Write scope: `git diff --name-only origin/tranche-51...HEAD` names only the card's "Owns"
-files, its receipt and its retro file.
+files, the files it claimed (prefix step 5a; each is a line of `artifacts/claims.tsv`), its receipt and its retro file.
 
 ## 8. Receipt
 

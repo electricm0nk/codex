@@ -9,7 +9,7 @@ date: 2026-12-27
 
 YouTrack holds the status; this file holds the map. Server `https://trantor.youtrack.cloud`, project `CODEX`
 (project id `0-2`). Made by REST on 2026-12-27 by the second package author; every step worked (two needed a workaround, §5). The card set is
-`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7)
+`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7), and E9.14 the same day (D-35; 46 cards now)
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`).
 
 ## 1. What was made
@@ -59,9 +59,9 @@ card.
 | E7.3 | CODEX-464 | E0.4 | — |
 | E7.4 | CODEX-465 | E0.4, E7.1 | CODEX-150 |
 | E7.5 | CODEX-466 | E0.4, E2.2, E6.2 | CODEX-411, CODEX-412 |
-| E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.7, E9.10, E9.12 | CODEX-150 |
+| E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.10, E9.12, E9.14 (E9.7 removed, D-39) | CODEX-150 |
 | E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2 | — |
-| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.13 | CODEX-150 |
+| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14 | CODEX-150 |
 | E8.2 | CODEX-470 | E8.1 | CODEX-135 |
 | E8.3 | CODEX-471 | E8.2 | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
 
@@ -140,9 +140,9 @@ set `Done` with it.
 |---|---|---|---|---|
 | E9.1 | CODEX-495 | — | — | opus |
 | E9.2 | CODEX-474 | — | E7.2 | opus |
-| E9.3 | CODEX-489 | CODEX-485, CODEX-486, CODEX-490 | — | opus |
+| E9.3 | CODEX-489 | CODEX-485, CODEX-486, CODEX-490 | E9.1 (D-34) | opus |
 | E9.4 | CODEX-491 | CODEX-492 | E9.1 | opus |
-| E9.5 | CODEX-475 | — | — | opus |
+| E9.5 | CODEX-475 | — | E9.14 (D-35) | opus |
 | E9.6 | CODEX-488 | — | E1.2, E1.3, E9.5 | opus |
 | E9.7 | CODEX-487 | — | — | opus |
 | E9.8 | CODEX-477 | CODEX-478, CODEX-479 | — | opus |
@@ -151,6 +151,7 @@ set `Done` with it.
 | E9.11 | CODEX-472 | — | — | opus |
 | E9.12 | CODEX-496 | — | — | sonnet |
 | E9.13 | CODEX-497 | — | — | sonnet |
+| E9.14 | CODEX-499 | — | E9.3 | opus |
 
 Not planned:
 
@@ -164,3 +165,13 @@ Not planned:
 
 The new `depends on` links on plan cards (D-32): CODEX-448 on CODEX-474; CODEX-450 on CODEX-495 and CODEX-489;
 CODEX-467 on CODEX-447 and on the cards of E9.1 to E9.7, E9.10 and E9.12; CODEX-468 on CODEX-474; CODEX-469 on all 13.
+
+**Run 4 (lead rulings D-33 to D-41, 2026-12-28).** CODEX-499 is card E9.14, filed from E9.5's finding (D-35): `Task`,
+subtask of CODEX-439, `Open`, on the board, `relates to` CODEX-475, `depends on` CODEX-489. New `depends on` links:
+CODEX-489 on CODEX-495 (D-34); CODEX-475, CODEX-467 and CODEX-469 on CODEX-499. Removed: CODEX-467 on CODEX-487
+(D-39; command `remove depends on CODEX-487`). Tag `needs-todd` is off CODEX-446, CODEX-497 and CODEX-489, each with
+the lead's ruling as a comment; those three and CODEX-475 are `In Progress` (CODEX-495 already was). The descriptions
+of CODEX-446, 467, 469, 475, 487, 489, 495 and 497 are rewritten to the rulings. Read back on 2026-12-28 by REST:
+the states, tags and `depends on` links above; the board holds CODEX-499
+(`GET /api/agiles/218-22?fields=sprints(issues(idReadable))`). The query
+`tag: needs-todd subtask of: CODEX-439 #Unresolved` now returns CODEX-480, CODEX-481, CODEX-482 and CODEX-487.
