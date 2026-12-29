@@ -110,6 +110,10 @@ The talk so far (2026-12-29):
     form a program can read (what changed, which game system, since which build), made a must at the close by the
     template and the skills; (2) one running list for the whole repo; (3) both, the list built by a tool. The
     operator picked 1. A tool that builds one list from the files can follow later with no loss.
+11. **The Pathfinder problems come from the operator's own test (operator, 2026-12-29: "1. i will do this when the
+    STC-51 run merges to alpha").** The operator tests the alpha that holds STC-51 and names each problem here, or
+    files a card (project `CODEX`, tag `STC-52-intake`). The lead adds one row per problem to the table below. No
+    agent searches the screens for problems.
 
 ## Items
 
@@ -224,6 +228,14 @@ From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `l
 - The templates and skills are outside this repo (`~/.claude/skills/stc-bundle-authoring`,
   `~/.claude/skills/stc-codex-overlay`). A change there needs its own write permission at package build.
 
+## Pathfinder first edition problems found in testing (first goal)
+
+One row per problem: what the operator saw, where (screen, character, book), and what is expected. Empty until the
+operator tests the alpha that holds STC-51 (ruling 11).
+
+| # | Screen | What was seen | What is expected | Card |
+|---|---|---|---|---|
+
 ## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
 
 Each figure is the scout's, with its command. The package build derives them again. Nothing was built or run.
@@ -269,8 +281,10 @@ Each figure is the scout's, with its command. The package build derives them aga
 
 ## Open questions
 
-1. The Pathfinder first edition display and usability problems of the first goal: none is listed yet.
-2. What else the operator wants in STC-52.
+1. The Pathfinder first edition problems of the first goal: none is listed yet. They wait for the operator's test
+   of the alpha that holds STC-51 (ruling 11).
+2. The second refresh of item 5, when the STC-51 run is complete.
+3. What else the operator wants in STC-52.
 
 ## Not done at intake
 
