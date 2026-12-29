@@ -78,8 +78,10 @@ export interface WeaponRow {
   attacks: string;
   /** `'80 ft.'` from `combat.weapon_range_increment.<weapon>`, else its thrown line's (`<weapon>thrown`); the engine's 0 (not thrown or fired) shows as absent. */
   range: string;
-  /** `combat.weapon_range_band.<weapon>.<n>`, else its thrown line's: its reach and attacks as the engine's detail prints them. */
-  bands: { band: number; reach: string; attacks: string; touch: boolean }[];
+  /** What the Attack cell shows: every attack of the full attack (`attacks`), else the to-hit alone (`attack`). */
+  attackCell: string;
+  /** `combat.weapon_range_band.<weapon>.<n>`, else its thrown line's: the band's far distance and its own first-attack value. */
+  bands: { band: number; distance: string; value: string; touch: boolean }[];
   /** A firearm's misfire (as printed, `'1-2'`) and capacity rows; `null` when the engine filed neither. */
   firearm: { misfire: string; capacity: string } | null;
 }
@@ -209,14 +211,17 @@ function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readon
   const bandRows = many('combat.weapon_range_band.');
   const misfire = one('combat.weapon_misfire.');
   const capacity = one('combat.weapon_capacity.');
+  const attacks = iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/');
   return {
     attack: signed(attackRow?.value ?? null),
-    attacks: iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/'),
+    attacks,
+    attackCell: attacks === ABSENT ? signed(attackRow?.value ?? null) : attacks,
     range: increment && increment.value > 0 ? `${increment.value} ft.` : ABSENT,
     bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', thrownLine)).map(([band, row]) => ({
       band,
-      reach: /\(([^)]*)\)/.exec(row.detail)?.[1] ?? ABSENT,
-      attacks: printed(row),
+      // The band's far end, as the engine's words give it: `up to 80 ft.` -> `80 ft.`, `81-160 ft.` -> `160 ft.`.
+      distance: /\((?:[^)]*?)(\d+ ft\.)\)/.exec(row.detail)?.[1] ?? ABSENT,
+      value: signed(row.value),
       touch: row.detail.includes('Against touch AC.'),
     })),
     firearm:

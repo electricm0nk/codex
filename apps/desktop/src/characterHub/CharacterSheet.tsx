@@ -181,6 +181,7 @@ import {
   totalSkillPointsAvailable,
 } from './skillsModel';
 import { AbilitiesPanel } from './panels/AbilitiesPanel';
+import { furtherAttacks } from './attackPanelModel';
 import { ArmorClassPanel, AttackPanel, SavingThrowsPanel, SpeedPanel } from './panels/CombatPanels';
 import { ResistancesPanel } from './panels/ResistancesPanel';
 import { conditionalBonusLines } from './conditionalBonusesModel';
@@ -885,7 +886,7 @@ function WeaponsTab(props: {
                   <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}> {row.mark}</span>
                 ) : null}
               </span>
-              <span style={{ color: 'var(--color-text)' }}>{row.attack}</span>
+              <span style={{ color: 'var(--color-text)' }}>{row.attackCell}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.baseDice}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.strDamage}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.enhancementDamage}</span>
@@ -894,16 +895,11 @@ function WeaponsTab(props: {
               <span style={{ color: 'var(--color-text)' }}>{row.range}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.wield}</span>
             </div>
-            {row.attacks === ABSENT_FACET ? null : (
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
-                Full attack: {row.attacks}
-              </p>
-            )}
             {row.bands.length > 0 ? (
               <div aria-label={`${row.name} range bands`} style={{ color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', fontSize: '0.72rem', gap: '0.2rem 0.9rem', marginTop: '0.25rem' }}>
                 {row.bands.map((band) => (
                   <span key={band.band}>
-                    Band {band.band} ({band.reach}): {band.attacks}
+                    {band.distance} {band.value}
                     {band.touch ? ' vs touch AC' : ''}
                   </span>
                 ))}
@@ -3956,6 +3952,8 @@ export function CharacterSheet(props: {
   const cmd = engineValue(engineRecords.explanations, 'defense.combat_maneuver_defense');
   // SD-42 E4.20: the engine's ranged attack row (E4.17 (d)), beside Melee.
   const rangedAttackBonus = engineValue(engineRecords.explanations, 'combat.baseline_ranged_attack_bonus');
+  const meleeFurther = furtherAttacks(engineRecords.explanations, 'melee');
+  const rangedFurther = furtherAttacks(engineRecords.explanations, 'ranged');
 
   /**
    * This character's racial traits, resolved by `RaceCorpus::resolve` and
@@ -4297,7 +4295,7 @@ export function CharacterSheet(props: {
       case 'armorClass':
         return <ArmorClassPanel ac={stats.ac} touch={touch} flatFooted={flatFooted} boxStyle={boxStyle} />;
       case 'attack':
-        return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
+        return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} meleeFurther={meleeFurther} rangedFurther={rangedFurther} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
       case 'speed':
         return (
           <SpeedPanel
