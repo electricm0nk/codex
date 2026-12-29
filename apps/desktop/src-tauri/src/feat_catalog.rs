@@ -1483,8 +1483,9 @@ pub struct ListWeaponTargetsForFeatRequest {
     pub exotic_picks: Vec<String>,
 }
 
-/// The weapon list of one weapon chooser feat; an error for a feat that takes no weapon.
-#[tauri::command]
+/// The weapon list of one weapon chooser feat; an error for a feat that takes no weapon. Async: the
+/// first call reads the type tags and the weapon records, off the main thread.
+#[tauri::command(async)]
 pub fn list_weapon_targets_for_feat(request: ListWeaponTargetsForFeatRequest) -> Result<Vec<WeaponTargetDto>, String> {
     weapon_targets_for_feat(&request.feat_id, &request.exotic_picks).ok_or_else(|| format!("{} takes no weapon", request.feat_id))
 }
