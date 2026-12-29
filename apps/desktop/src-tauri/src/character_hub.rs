@@ -19191,13 +19191,14 @@ mod tests {
             sheet.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.estoc").cloned().expect("the estoc's damage total")
         };
         let with = total(&root);
-        assert!(with.detail.contains("Slashing Grace"), "{}", with.detail);
+        // Dexterity 18 is +4; Strength 10 is +1 here (the human's +2 goes to Strength).
+        assert!(with.detail.contains("OneHanded WIELD") && with.detail.contains("Slashing Grace: Dexterity +4 in place of Strength +1"), "{}", with.detail);
         let mut envelope = SavedCharacterStore::load(&root).unwrap();
         let slashing = feat_effects::chooser_contract_for_feat("Slashing Grace").unwrap().choice_set_id;
         envelope.character_input.chosen.selected_choices.retain(|choice| choice.choice_set_id != slashing);
         SavedCharacterStore::save(&envelope, &root).unwrap();
         let without = total(&root);
-        assert_eq!(with.value - without.value, 4, "Dexterity +4 in place of Strength +0: {} / {}", with.detail, without.detail);
+        assert_eq!(with.value - without.value, 3, "Dexterity +4 in place of Strength +1: {} / {}", with.detail, without.detail);
         std::fs::remove_dir_all(&root).ok();
     }
 
