@@ -807,9 +807,41 @@ mod tests {
         assert!(list_ability_options_at_root(&root, "background").expect("options").selected.is_empty());
 
         let misc = list_ability_options_at_root(&root, "misc").expect("misc options");
-        let award = misc.options.iter().find(|o| o.pool == "gm_awards" && o.qualified).expect("a GM award");
+        let award = misc.options.iter().find(|o| o.pool == "gm_awards" && o.qualified && o.parameter.is_none()).expect("a GM award that takes no target");
         add_ability_selection_at_root(&root, "misc", &award.id, SAVED_AT).expect("a GM award (an editable pool)");
         assert_eq!(list_ability_options_at_root(&root, "misc").expect("misc").selected, std::slice::from_ref(&award.id));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A GM award that takes a target, added on the Misc sub-tab: with no target it is refused naming what to choose;
+    /// `+1 Skill Rank` with Bluff saves the pick the import saves (`gm_awards`, target `skill:bluff`), which the rank
+    /// fold reads as one rank; `Add Language` with Elven saves its pick and adds Elven to the languages (Common kept),
+    /// refuses a language the character knows, and removing the pick takes the language away again.
+    #[test]
+    fn abilities_misc_a_gm_award_that_takes_a_target_saves_it_and_moves_the_sheet() {
+        const RANK: &str = "gm_awards:core_rulebook:ability:1_skill_rank__40f367562f28f03e";
+        const LANGUAGE: &str = "gm_awards:core_rulebook:ability:add_language";
+        let root = aldric_root("gm-award-target");
+        let refusal = add_ability_selection_at_root(&root, "misc", RANK, SAVED_AT).expect_err("no skill named");
+        assert!(refusal.starts_with("Choose ") && refusal.contains("+1 Skill Rank"), "{refusal}");
+        add_ability_selection_at_root(&root, "misc", &format!("{RANK}|Bluff"), SAVED_AT).expect("+1 Skill Rank in Bluff");
+        let input = SavedCharacterStore::load(&root).expect("reload").character_input;
+        let pick = input.chosen.ability_selections.iter().find(|p| p.subtab == "misc").expect("the award's pick");
+        assert_eq!((pick.pool.as_str(), pick.record_key.as_str(), pick.target.as_deref()), ("gm_awards", "core_rulebook:ability:1_skill_rank__40f367562f28f03e", Some("skill:bluff")));
+        let ranks = codex::rules_core::skill_allocation::misc_pick_skill_ranks(&input);
+        assert_eq!(ranks.get("skill:bluff"), Some(&1), "{ranks:?}");
+        assert!(list_ability_options_at_root(&root, "misc").expect("misc").selected.iter().any(|id| id == &format!("{RANK}|skill:bluff")));
+
+        let refusal = add_ability_selection_at_root(&root, "misc", LANGUAGE, SAVED_AT).expect_err("no language named");
+        assert!(refusal.starts_with("Choose ") && refusal.contains("Add Language"), "{refusal}");
+        add_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect("Add Language Elven");
+        let languages = crate::character_hub::load_character_bio_at_root(&root).expect("bio").languages;
+        assert!(languages.iter().any(|l| l == "Elven") && languages.iter().any(|l| l == "Common"), "{languages:?}");
+        let refusal = add_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect_err("Elven is known");
+        assert!(refusal.contains("already knows Elven"), "{refusal}");
+        remove_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect("remove the language award");
+        let languages = crate::character_hub::load_character_bio_at_root(&root).expect("bio").languages;
+        assert!(!languages.iter().any(|l| l == "Elven"), "{languages:?}");
         std::fs::remove_dir_all(&root).ok();
     }
 
