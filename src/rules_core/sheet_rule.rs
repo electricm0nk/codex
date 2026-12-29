@@ -409,6 +409,8 @@ pub enum BonusTarget {
     SkillGroup(Tag),
     /// The thing the player chose on this rule (an ability score, a skill, a spell).
     Chosen(ChoiceId),
+    /// Ranks in the skill the player chose on this rule (PCGen `BONUS:SKILLRANK|%LIST`), not a bonus on its total.
+    ChosenSkillRanks(ChoiceId),
     Other(String),
 }
 

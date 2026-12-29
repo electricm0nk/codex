@@ -1180,8 +1180,12 @@ fn bonus_targets(ctx: &mut RecordCtx, sub: &str, target: &str) -> Result<Vec<(Bo
         "MISC" => vec![(BonusTarget::Other(t.to_ascii_lowercase()), t.to_ascii_lowercase())],
         "DOMAIN" => vec![(BonusTarget::Other("domains".into()), "domains".into())],
         "SKILLRANK" => {
-            if t.contains("%LIST") || t.contains("%CHOICE") {
+            if (t.contains("%LIST") || t.contains("%CHOICE")) && ctx.tree.system != GameSystem::Pathfinder1e {
+                // shortcut: Starfinder's readers (`sf_defense`) take ranks in the chosen skill as a `Chosen` target; move
+                // them to the rank target when a Starfinder rank fold reads it.
                 vec![(chosen(ctx), "ranks in the chosen skill".into())]
+            } else if t.contains("%LIST") || t.contains("%CHOICE") {
+                vec![(BonusTarget::ChosenSkillRanks(ctx.choice_id.clone().unwrap_or_else(|| ctx.record.id.clone())), "ranks in the chosen skill".into())]
             } else {
                 vec![(BonusTarget::Other(format!("ranks in {}", t.to_ascii_lowercase())), format!("ranks in {t}"))]
             }

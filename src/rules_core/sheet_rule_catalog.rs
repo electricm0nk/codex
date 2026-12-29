@@ -371,6 +371,7 @@ fn target_words(package: &SheetRulePackage, target: &BonusTarget) -> String {
         BonusTarget::WeaponAttack(w) => format!("{} attack rolls", weapon_words(w)),
         BonusTarget::SkillGroup(tag) => format!("every {} skill", words_of_id(tag)),
         BonusTarget::Chosen(choice) => format!("the choice made for {}", words_of_id(choice)),
+        BonusTarget::ChosenSkillRanks(choice) => format!("ranks in the skill chosen for {}", words_of_id(choice)),
         BonusTarget::Other(other) => words_of_id(other),
     }
 }

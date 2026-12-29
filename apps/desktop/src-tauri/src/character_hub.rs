@@ -3381,7 +3381,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         contributions: trait_lines.into_values().flatten().collect(),
         ..Default::default()
     }));
-    push_racial_and_class_skill_rows(&mut sheet);
+    push_racial_and_class_skill_rows(&mut sheet, &codex::rules_core::skill_allocation::misc_pick_skill_bonus_lines(&sheet_input));
     let totals_before = worn_custom_followed_totals(&sheet);
     worn_custom_items.apply_to_sheet(&mut sheet);
     move_parts_with_worn_custom_totals(&mut sheet, &totals_before);
@@ -3531,11 +3531,13 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
 /// held racial traits and class features add (Keen Senses' +2 Perception, Trapfinding on Disable
 /// Device; SD-42 E4.17 (b), `FeatSkillBonuses::racial_and_class`). Each adds to the skill's
 /// `skill.trait_modifier` row what is left beside the lines before it, and the row's words name each
-/// line and each one left out. Runs before the worn items add to the same rows.
-fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
+/// line and each one left out. Then the GM awards' skill bonuses (`awards`: a `+1 Skill Bonus` pick on the Misc
+/// sub-tab, `skill_allocation::misc_pick_skill_bonus_lines`) fold beside them the same way. Runs before the worn items
+/// add to the same rows.
+fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse, awards: &[codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution]) {
     use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{fold_skill_lines, skill_lines_add, FeatSkillBonuses};
     let bonuses: FeatSkillBonuses = sheet.feat_skill_bonuses.clone();
-    if bonuses.traits.is_none() && bonuses.racial_and_class.is_none() {
+    if bonuses.traits.is_none() && bonuses.racial_and_class.is_none() && awards.is_empty() {
         return;
     }
     let specialties = sheet.skill_allocations.iter().filter(|allocation| allocation.ranks > 0).map(|allocation| allocation.skill_id.clone());
@@ -3553,19 +3555,23 @@ fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
         }
         held.extend(traits);
         let lines = bonuses.racial_and_class.as_deref().map(|folded| folded.lines_on(skill)).unwrap_or_default();
-        let (value, left_out) = skill_lines_add(&held, &lines);
-        let value = i16::try_from(value).unwrap_or(0);
-        if value == 0 && left_out.is_empty() {
-            continue;
-        }
-        let sources: Vec<String> = lines.iter().map(|c| format!("{} {:+}", c.label, c.value)).chain(left_out).collect();
-        let words = format!("racial traits and class features: {}", sources.join(", "));
-        match sheet.explanations.iter_mut().find(|row| row.id == id) {
-            Some(row) => {
-                row.value += value;
-                row.detail = format!("{}; {words}", row.detail);
+        let awarded: Vec<_> = awards.iter().filter(|c| c.skill == skill).collect();
+        for (lines, source) in [(lines, "racial traits and class features"), (awarded, "GM awards")] {
+            let (value, left_out) = skill_lines_add(&held, &lines);
+            held.extend(lines.iter().copied());
+            let value = i16::try_from(value).unwrap_or(0);
+            if value == 0 && left_out.is_empty() {
+                continue;
             }
-            None => sheet.explanations.push(ExplanationDto { id, value, detail: format!("{value:+} on {skill} from the {words}") }),
+            let sources: Vec<String> = lines.iter().map(|c| format!("{} {:+}", c.label, c.value)).chain(left_out).collect();
+            let words = format!("{source}: {}", sources.join(", "));
+            match sheet.explanations.iter_mut().find(|row| row.id == id) {
+                Some(row) => {
+                    row.value += value;
+                    row.detail = format!("{}; {words}", row.detail);
+                }
+                None => sheet.explanations.push(ExplanationDto { id: id.clone(), value, detail: format!("{value:+} on {skill} from the {words}") }),
+            }
         }
     }
 }
@@ -3882,12 +3888,13 @@ fn push_skill_total_rows(
         .find(|row| row.id == "class_chassis.character_level")
         .map_or_else(|| input.chosen.class_levels.iter().map(|held| i16::from(held.level)).sum(), |row| row.value);
     let mut rows = Vec::new();
-    // The ranks a Misc pick adds (a GM award's `+1 Skill Rank`), already held under the max-rank rule; they are not bought.
-    let awarded = codex::rules_core::skill_allocation::misc_pick_skill_ranks(input);
+    // The ranks a Misc pick adds or takes away (a GM award's `+1 Skill Rank`, `-1 Skill Rank`), already held under the
+    // max-rank rule and never below 0; they are not bought.
+    let awarded = codex::rules_core::skill_allocation::misc_pick_skill_rank_changes(input);
     for skill_id in sheet_skill_row_ids_and(codex::rules_core::skill_allocation::allocated_specialty_ids(input)) {
         let skill = skill_id.trim_start_matches("skill:");
         let bought: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum::<i16>()
-            + awarded.get(&skill_id).copied().map_or(0, i16::from);
+            + awarded.get(&skill_id).copied().unwrap_or(0);
         // A worn item's ranks equal the Hit Dice and do not stack with the ranks bought.
         let item_ranks = item_skill_ranks.iter().find(|(granted, _)| *granted == skill_id).filter(|_| hit_dice > bought);
         let ranks = if item_ranks.is_some() { hit_dice } else { bought };
