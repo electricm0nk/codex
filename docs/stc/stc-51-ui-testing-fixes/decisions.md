@@ -623,3 +623,205 @@ check is `artifacts/cycle_0/wait_check.py` (a walk of `card-plan.json`; its argu
 Run 4 dispatches these cards: E1.3, E1.4, E2.3, E7.6, E7.7, E9.1, E9.3, E9.4, E9.5, E9.6, E9.10, E9.13 and E9.14. Ready
 at its start, because every wait is met: E1.3, E9.1 and E9.13. The longest chain is E9.1 -> E9.3 -> E9.14 -> E9.5 ->
 E9.6 -> E7.6 -> E7.7.
+
+## D-42. An item spell with no DC on the item keeps the book's DC: Codex rule CR-2 (operator, 2026-12-28)
+
+The operator's ruling, on Q-11 (card E9.7, CODEX-487), as recorded on the card: **by the book.** Codex keeps the book's
+save DC for a spell from an item that states no DC: 10 + the spell's level + the modifier of the lowest score that can
+cast it. That is 11 on the measured spell of the second sample (Swashbuckler 10 / Gunslinger 1). PCGen's 10 is not
+followed: PCGen reads each item spell at level 0.
+
+- **Codex rule CR-2** is this rule. The name is the lead's; the ruling is the operator's.
+- The gate holds these rows under the named rule, not as an open difference: a row of the sample's desktop list
+  outside the repo with `why` = `codex-rule` and the decision text `CR-2, decisions.md D-42` (the form E0.1 built:
+  a `codex-rule` row passes only when it names the rule and its ruling).
+- No DC moves, so option (b) of Q-11 (four pinned DCs to 10) is not taken.
+- E9.7 is in run 5. Its card is rewritten to this ruling (`epic-breakdown.md` §3). The tag `needs-todd` is off the card.
+
+## D-43. Codex keeps Not Carried gear on import: Codex rule CR-3 (operator, 2026-12-28)
+
+The operator's ruling on CODEX-480, as recorded on the card: **Codex keeps Not Carried gear.** The import keeps these
+lines. The totals gate does not compare Not Carried gear lines with PCGen's export, under a named Codex rule.
+
+- **Codex rule CR-3** is this rule. The name is the lead's; the ruling is the operator's.
+- The importer does not change. The gate changes: it leaves the Not Carried gear lines out and prints how many it left
+  out, so they stay visible. The card is E9.17 (D-50).
+
+## D-44. Ioun stones: the operator's words, and the lead's reading (operator, 2026-12-28)
+
+The operator's words on CODEX-482, verbatim: *"ioun stones don't take up a slot, there is no limit."*
+
+**The reading is the lead's, not the operator's words:** the count of the equipment set stands, so Codex shows 2 of the
+second sample's ioun stone, as PCGen does. An ioun stone takes no body slot in Codex and has no limit on how many are
+worn. The operator did not name the count 2; if the reading is wrong, the card that carries it (E9.19, D-50) is the
+place to correct it.
+
+## D-45. The 30 old list rows are deleted (operator, 2026-12-28)
+
+The operator's ruling on CODEX-481, as recorded on the card: **delete the 30 old rows** from the old lists next to the
+operator samples. Each live difference has its own card. The 30 is the card's count, filed by E0.3; E9.18 counts each
+list again with `awk 'END{print NR}' <list>`, before and after.
+
+- The lists are outside the repo, and they and the samples never enter it (D-13). The card is E9.18 (D-50); it changes
+  no repo file but its receipt.
+- The 30 is the count E0.3 filed on 2026-12-28 (8 in the root list, 22 in the desktop list; the card's text). The
+  card counts each list's rows before and after with a command in its receipt.
+
+## D-46. E1.3 owns `character_hub.rs` for its prepared lines; Add Language closes in the import map (lead, 2026-12-29)
+
+Lead's ruling on the two questions E1.3 (CODEX-446) left after attempt 3 of run 4. Both are the lead's: the first is
+write scope between cards, the second is which of the card's own two fixes to take.
+
+- **`apps/desktop/src-tauri/src/character_hub.rs` joins E1.3's Owns**, for the prepared lines of its receipt
+  (`artifacts/epic_1/E1.3_cycle_receipt.md`, "Prepared change for sub-cause (a)": `push_skill_total_rows` reads
+  `misc_pick_skill_ranks` beside the bought ranks) and nothing else.
+- **Who else owns that file.** Among the cards that are not `Done`, only E7.6
+  (`python3 docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py <the Done card ids>` lists every pair of
+  open cards that share a file). E7.6 already waited on E1.3 through E1.4; it now also names E1.3 in its waits. E2.3
+  and E9.3 are `Done`. The order of the file is E7.4 -> E9.1 -> E9.3 -> E2.3 -> E1.3 -> E7.6.
+- **The Add Language gate row: option (A).** The source is fixed in the import map (`map.rs`, E1.3's file): the import
+  saves `Add Language` as a Misc `gm_awards` pick, and only when it adds a language the LANGUAGE line lacks. A language
+  that is already there still makes no record, as the card's "Test first" says.
+- **If (A) proves wrong.** If the card's receipt proves that (A) cannot close the row, it takes (B): a `codex-rule` row
+  in that sample's desktop list. It then appends its own entry here with the reason and the rule's name (the next free
+  CR number). Such a row would rest on this lead's ruling, not on an operator's; the entry must say so.
+- After both changes the desktop operator gate runs once. E1.4, E9.6 and E9.16 wait on this card.
+
+## D-47. E9.4: by the book; the four rows are ruled PCGen differences (lead, 2026-12-29)
+
+Lead's ruling on Q-15 (E9.4, CODEX-491 with CODEX-492): the card's option (a). No new operator ruling is needed,
+because one exists:
+
+- **The operator's standing answer** (2026-12-10): "keep our numbers if pcgen looks to be incorrect"
+  (`docs/stc/stc-47-pcgen-import/decisions.md` §7.11, answer 1).
+- **The operator's ruling of the same kind in this package:** D-42 (an item spell's DC, by the book).
+
+So Codex keeps 1d3+1 for the Small shifter claw (Ultimate Wilderness p.26), 1d3 for the thrown silver dagger (Core
+Rulebook ch. 8, the Strength bonus; silver, p.155) and 1d6 for the oil flask (Core Rulebook p.157). No code changes.
+
+- The four rows (`artifacts/E0/totals-receipt.md` §7, rows 107, 108, 109 and 113) are ruled PCGen differences on the
+  gate's list: rows of the first sample's desktop list outside the repo with `why` = `ruled`, each naming §7.11 of that
+  package, this entry, and the book rule with its page.
+- **The oil flask's -1 has no proven PCGen cause.** The record and the book give 1d6; why PCGen prints 1d6-1 is not
+  known (E9.4's receipt). The row says so in its text. Option (c), a PCGen run with its bonus log, is not taken: the
+  book's figure does not depend on it.
+- **A limit, stated:** the operator's words of 2026-12-10 are general and name none of these three weapons. This entry
+  applies them; it is a lead's ruling.
+- `src/rules_core/damage_total.rs` leaves E9.4's Owns. CODEX-491 and CODEX-492 are set `Done` with the card. The tag
+  `needs-todd` is off CODEX-491.
+
+## D-48. E9.14 gets the named lines of `skillsModel.test.ts`; E1.4 waits on it (lead, 2026-12-29)
+
+Lead's ruling on Q-16 (E9.14, CODEX-499): the card's option (a). A write-scope question between cards.
+
+- The lines of the test `verifiesEveryRosterClassIsAnsweredOrNamed` in
+  `apps/desktop/src/characterHub/skillsModel.test.ts` are granted to E9.14: answered 59 and no Unknown class (the diff
+  is in E9.14's receipt on branch `stc51/e9-14`). The rest of the file stays E1.4's.
+- **E1.4 waits on E9.14**, because both touch that file. E1.4 has not started (no branch:
+  `git ls-remote --heads origin stc51/e1-4` prints nothing).
+- E9.14 then: rebase, apply the diff, `npm test -- src/characterHub/skillsModel.test.ts`, land, and run `class_facts::`
+  and both committed-characters gates once on the landed head. The tag `needs-todd` is off the card.
+
+## D-49. CODEX-498, CODEX-500 and CODEX-501 are placed (lead, 2026-12-29)
+
+Lead's ruling. Each was read on 2026-12-29.
+
+| YouTrack | Found by | What | Placed |
+|---|---|---|---|
+| CODEX-498 | E7.2 | opening a character reads six per-field records twice | card **E9.15**, this run, tier opus |
+| CODEX-500 | E1.3 | the Misc sub-tab offers no skill to pick for a `+1 Skill Rank` GM award (the same for `Add Language`) | card **E9.16**, this run, tier opus |
+| CODEX-501 | E1.3 | the name guard reports hits in earlier cards' receipts and in `progress.md` | docs-only: **E8.2's text**; no card |
+
+- **CODEX-498** is a wait a user sees, inside item 11 (speed after a character is loaded). Its cause is a guess. One
+  candidate is the development double mount (the app's root renders inside `React.StrictMode`:
+  `grep -n StrictMode apps/desktop/src/main.tsx`), so the card first proves on which build the second read exists; if
+  only on a development build, it closes with that proof and no code. It owns `CharacterSheet.tsx` and the refresh
+  helper with its test. E7.6 measures after it.
+- **CODEX-500** is a defect a user sees, inside item 9 (GM awards on the Misc sub-tab): a pick made on the screen saves
+  with no target and adds nothing. It owns `src/rules_core/ability_budget.rs`, `apps/desktop/src-tauri/src/abilities.rs`,
+  the Abilities tab and its test, and the lines of `CharacterSheet.tsx` that hand over the target. It waits on E1.3
+  (the saved shape and the fold) and on E9.15 (`CharacterSheet.tsx`); E7.6 waits on it (`abilities.rs`).
+- **CODEX-501** changes no code and no behaviour: guarded words in receipts and in `progress.md`
+  (10 hits at 57e1dc8b3d2, attributed on the card; the command is
+  `git diff $(git merge-base HEAD origin/develop)...HEAD | python3 scripts/name_term_guard.py --scan-stdin`). It is the
+  receipts' name guard, so it goes into E8.2's criterion: 0 hits on the whole branch before the pull request. E8.2 owns
+  the receipts for those lines only, and CODEX-501 is set `Done` with CODEX-470. It was not counted here again: more
+  receipts have landed since, and E8.2 counts at its start.
+
+## D-50. CODEX-480, CODEX-481 and CODEX-482 are cards E9.17, E9.18 and E9.19 (lead, 2026-12-29)
+
+Lead's ruling: the cards that carry the operator's rulings D-43, D-45 and D-44.
+
+| Card | YouTrack | Carries | Owns (short) | Waits for | Tier |
+|---|---|---|---|---|---|
+| E9.17 | CODEX-480 | D-43 (CR-3) | the root gate `pcg_import_parity.rs`, the committed lists of the harness, the root list outside the repo | E9.18 | opus |
+| E9.18 | CODEX-481 | D-45 | the root list and the desktop list outside the repo, nothing else | nothing | opus |
+| E9.19 | CODEX-482 | D-44 | `map.rs`, `fixtures_tests.rs`, `pcg_import_stock_parts.rs`, `pcg-import.md`, the root list outside the repo | E9.10, E9.17 | opus |
+
+- **E9.18 edits files outside the repo only.** Its receipt holds the command that counts each list's rows, with the
+  count before and after, and it keeps a copy of each list as it was. It deletes only rows CODEX-481 names; a row the
+  gates report that the card does not name goes to the lead as a count.
+- **E9.17** names CR-3 in no code or test name (D-12): the code says the rule in words.
+- **E9.19** is last in the `map.rs` order (after E9.10). It first proves whether Codex applies any slot rule or limit
+  to an ioun stone today.
+- All three are opus: each reads operator files that have no version history, and E9.17 and E9.19 start from a cause
+  that is stated, not proven.
+- The full text of each card is in `epic-breakdown.md` §3.
+
+## D-51. Closure in run 5: E8.1 and E8.2; E8.3 is the lead's (lead, 2026-12-29)
+
+Lead's ruling.
+
+- **E8.1 (CODEX-469) and E8.2 (CODEX-470) are in run 5.** E8.1 waits on every other card of the run: E1.3, E1.4, E7.6,
+  E7.7, E9.4, E9.5, E9.6, E9.7, E9.10, E9.14, E9.15, E9.16, E9.17, E9.18 and E9.19. E8.2 waits on E8.1.
+- **E8.3 (CODEX-471) is not in run 5.** The lead does it after E8.2: the board, the branch sweep, the pull request and
+  the build watch.
+- **E8.1's scan** (`workflow-instruction.md` §11) may return, beside the closure cards, only CODEX-501 (E8.2 closes it,
+  D-49) and CODEX-473 (no card, D-31). Any other open card stops E8.1.
+- CODEX-473 stays a retrospective item; E8.2 writes it into the retrospective. Its state on the board at closure is
+  E8.3's, so the lead's.
+
+## D-52. The waits of run 5, and one lock for the lists outside the repo (lead, 2026-12-29)
+
+Lead's ruling, after D-42 to D-51. Two cards that are not `Done` never own one file without a wait between them. The
+check is the one of D-41. On 2026-12-29 it printed `18 open cards; 31 pairs share a file; 0 without a wait`
+(the 17 cards of the table and E8.3), run from the repo root as
+`python3 docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f' docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+
+| Card | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|
+| E1.3 | nothing | first in `map.rs`; `character_hub.rs` before E7.6 (D-46) |
+| E9.14 | nothing | E9.3 is `Done`; the named lines of `skillsModel.test.ts` (D-48) |
+| E9.15 | nothing | first in `CharacterSheet.tsx` (D-49) |
+| E9.18 | nothing | first in both lists outside the repo (D-50) |
+| E1.4 | E1.3, E9.14 | `map.rs`, `pcg_import_stock_parts.rs`; `skillsModel.test.ts` (D-48); new wait |
+| E9.10 | E1.4 | `map.rs`, `pcg_import_stock_parts.rs`, `pcg-import.md` |
+| E9.5 | E9.14 | `class_skill_sheet_rules.rs` (D-35) |
+| E9.6 | E1.3, E9.5 | `feat_skill_bonus_sheet_rules.rs` after E1.3 (D-33); the rows E9.5 leaves |
+| E9.7 | E9.18 | the desktop list outside the repo; new wait |
+| E9.4 | E9.7 | the desktop list outside the repo; new wait |
+| E9.17 | E9.18 | the root list outside the repo |
+| E9.19 | E9.10, E9.17 | `map.rs` and its tests; the root list outside the repo |
+| E9.16 | E1.3, E9.15 | the pick's saved shape; `CharacterSheet.tsx` |
+| E7.6 | E1.3, E1.4, E9.4, E9.5, E9.6, E9.10, E9.14, E9.15, E9.16, E9.19 | it measures last; `character_hub.rs`, `abilities.rs` |
+| E7.7 | E7.6 | the limit is set on the last measure |
+| E8.1 | every card above | closure (D-51) |
+| E8.2 | E8.1 | closure |
+
+- **E7.6 does not wait on E9.7, E9.17 or E9.18:** they change a list outside the repo or a test, and no path that a
+  tab's compute takes (D-39 stands for E9.7). E8.1 waits on all three.
+- **The lists outside the repo are now in the Owns of the cards whose work they are** (E9.4, E9.7, E9.17, E9.18,
+  E9.19), written `outbox:parity/explained.tsv` and `outbox:parity/explained_desktop.tsv`, so the check above covers
+  them. These are the two lists in the `parity` folder beside the operator samples.
+- **One lock for every other edit of those lists.** Other cards (E1.3, E1.4, E9.5, E9.6, E9.10) delete only their own
+  closed rows there, and may run beside a list card. Two agents writing one unversioned file can lose a row without an
+  error, and a warning would not stop it. So every edit of a list outside the repo, by any card, runs as one command
+  under `flock "$HOME/workspace/outbox/codex/samples/parity/.lists.lock" <the edit command>`: it reads the list inside
+  the lock, writes it inside the lock, and first copies it to `<list>.pre-<key>` when that copy does not exist. The
+  text is `workflow-instruction.md` §2.2, step 9a.
+- **Run 5 dispatches** E1.3, E1.4, E7.6, E7.7, E9.4, E9.5, E9.6, E9.7, E9.10, E9.14, E9.15, E9.16, E9.17, E9.18, E9.19,
+  E8.1 and E8.2 (the rows of the table). Ready at its start, because every wait is met: E1.3, E9.14, E9.15
+  and E9.18. The longest chain is E1.3 -> E1.4 -> E9.10 -> E9.19 -> E7.6 -> E7.7 -> E8.1 -> E8.2.
+- The plan now holds 51 cards:
+  `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 19 and `all` 51, and the command of D-32 prints `19 27 3`.

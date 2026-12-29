@@ -7,7 +7,7 @@ date: 2026-12-27
 
 # STC-51 — progress
 
-**Status: runs 1 and 2 ended; 19 of the 32 plan cards are complete; the lead planned the found cards as epic E9 on 2026-12-28 (D-25 to D-32); run 3 is next.** Only the lead writes this file during the
+**Status: run 4 ended on 2026-12-29; the operator ruled on four cards on 2026-12-28 (D-42 to D-45) and the lead planned run 5 on 2026-12-29 (D-46 to D-52); run 5 is next, with closure cards E8.1 and E8.2 in it.** The cards that are `Done` are the list under "DONE"; the plan holds 51 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Only the lead writes this file during the
 run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack.md`); this file is the lead's log.
 
 ## Cycle log
@@ -257,6 +257,7 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-28 E2.3 (CODEX-450) run 4, checker attempt 1: verdict complete. Commits 68a9de55f41 and 1445ce157d8 (red), 395aa879b87 (per-feat weapon lists, the save guard, the three screens), f619bb0e59b and 7331ce0efa7 (estoc damage test), b4d5c65a7da (command async) and 67bf93795a9 (receipt) are ancestors of origin/tranche-51. They touch only Owns plus the receipt, the inventory and one retro event (`git diff --stat 68a9de55f41^ 67bf93795a9` lists 13 files). The guard runs in `add_feat_selection_enforcing_prerequisites_at_root` (sheet and level-up) and in `build_create_input` (creation). The Weapons tab shows the Slashing Grace Dexterity swap through `weaponDamage.featEffects`. Re-derived: WEAPON_TABLE 106 rows; 256 of 10674 type keys exotic; 11 files `c44eef7e501..b4d5c65a7da`. 0 sample-name hits. Not covered, and stated in the receipt: screens not run (4 rows listed for E8.1, CODEX-469); the import path is not guarded; the red and green runs show result lines but no exit codes. YouTrack Done (set by the card), checker comment 7-3046. Receipt: `artifacts/epic_2/E2.3_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E2.3"` gives 0). Worktree, branches and build folder already removed.
 - 2026-12-28 E9.14 (CODEX-499) run 4, checker attempt 1: verdict partial. On origin/tranche-51 there are only the claim commits 0d3583838e9 and c44eef7e501. The work is on branch `stc51/e9-14`, not landed: 5ebc28ad9ad (red), 6777c4986b2 (converter `class_ability_records`, the fallback rows deleted, `data/sheet_rules` regenerated), 30624f54c5b (gate counts, docs), 6abe3485455 (class facts wire), f022c3cc31a (receipt) and a85fe556918 (retro). Re-derived on the branch: the criterion's python prints `0 3044` (base `9 3062`); `data/corpus` diff 0 files; `data/sheet_rules` diff 276 files; the removed-line license grep gives 0; `UNREAD_RECORD_SELECTED_CLASS_SKILLS` occurs 0 times. The diff touches only Owns, the two claimed files, the receipt and the retro file, with 0 sample-name hits. Remaining: landing waits on the lead's order for `apps/desktop/src/characterHub/skillsModel.test.ts`. That file is E1.4's (CODEX-447, Open), and on tranche-51 line 104 pins `answered 50`. The receipt has the exact change: grant those lines to E9.14, or have E1.4 apply them. Receipt nits: the red and green runs carry no exit codes; the engine pin was not shown red on the base. After landing, run `class_facts::` and both committed-characters gates once on the landed head (they last ran at 6c8c944faf5, before the rebase). YouTrack stays In Progress, checker comment 7-3048. Receipt: `artifacts/epic_9/E9.14_cycle_receipt.md` (on the branch). Found cards: none (`subtask of: CODEX-439 summary: "Found in E9.14"` gives 0). Worktree `stc51-e9-14`, its branch and build folder are kept.
 - 2026-12-28 E9.14 (CODEX-499) run 4, checker attempt 2: verdict blocked-escalated. On origin/tranche-51 still only the claim commits 0d3583838e9 and c44eef7e501 (`git merge-base --is-ancestor`); branch `stc51/e9-14` head 7078cefbf7d (adds a85fe556918 retro, 7078cefbf7d receipt attempt 2) is not landed. Re-derived on the branch: the criterion's python prints `0 3044`; 0 sample-name hits in `git diff origin/tranche-51...origin/stc51/e9-14`. The engine pin is now shown red on the base data (exit 101) and green on the branch (exit 0); the attempt-1 leased runs' exit codes are not recoverable, the receipt says so. The blocker is real: `skillsModel.test.ts` is in E1.4's Owns (`epic-breakdown.md` line 243) and on tranche-51 line 104 pins `answered 50`; no grant in decisions.md. Ruling question Q-16 under Open blockers; on the card, comment 7-3049, tag `needs-todd`, State Open. After the ruling: rebase, land, then `class_facts::` and both committed-characters gates once on the landed head. Receipt: `artifacts/epic_9/E9.14_cycle_receipt.md` (on the branch). Found cards: none (`subtask of: CODEX-439 summary: "Found in E9.14"` gives 0). Worktree, branch and build folder kept.
+- 2026-12-29 Lead's planning step after run 4 (wf_d4166f24-f20): the operator's rulings of 2026-12-28 are written as D-42 to D-45 ("Operator replies"), and the lead's rulings as D-46 to D-52 (`decisions.md`). D-42: an item spell with no DC keeps the book's DC, Codex rule CR-2; E9.7 is rewritten and in run 5. D-43: Codex keeps Not Carried gear, Codex rule CR-3. D-44: the ioun stone, the operator's words and the lead's reading. D-45: the 30 old list rows are deleted. D-46: E1.3 owns `character_hub.rs` for its prepared lines; Add Language closes in the import map, option (A). D-47: E9.4 by the book, four ruled rows, no code (Q-15). D-48: E9.14 gets the named lines of `skillsModel.test.ts`; E1.4 waits on it (Q-16). D-49: CODEX-498 is card E9.15, CODEX-500 is card E9.16, CODEX-501 is in E8.2's text. D-50: CODEX-480, CODEX-481 and CODEX-482 are cards E9.17, E9.18 and E9.19. D-51: E8.1 and E8.2 are in run 5; E8.3 is the lead's. D-52: the waits, set again (`python3 docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f' docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')` prints `18 open cards; 31 pairs share a file; 0 without a wait`), and one lock for the lists outside the repo (`workflow-instruction.md` §2.2 step 9a). YouTrack: tag `needs-todd` off CODEX-491 and CODEX-499 (it was already off CODEX-480, 481, 482 and 487); CODEX-498, 500 and 501 from `Submitted` to `Open`; the ruling comments are 7-3055 to 7-3070; the descriptions of CODEX-487 and CODEX-491 are rewritten; the links are in `youtrack.md` §7 "Run 5". `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing. No code changed and no test ran. Not done in this step: CODEX-475 (E9.5) is `In Progress` with no live agent, which the reconcile sets back to `Open` (`workflow-instruction.md` §2.4); the board was not read (no board call in the MCP tools).
 
 ## TODO
 
@@ -273,18 +274,25 @@ Run 4 (2026-12-28, D-33 to D-41). E9.14 is added to the plan; its card count is 
 E1.3, E1.4, E2.3, E7.6, E7.7, E9.1, E9.3, E9.4, E9.5, E9.6, E9.10, E9.13, E9.14. Ready at its start: E1.3, E9.1, E9.13.
 Not in run 4: E9.7 (CODEX-487), CODEX-480, CODEX-481, CODEX-482 (tag `needs-todd`), CODEX-473. E8.1 to E8.3 come after it.
 
+Run 5 (2026-12-29, D-42 to D-52). E9.15 to E9.19 are added to the plan, which now holds 51 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Dispatched (the rows of the table of D-52):
+E1.3, E1.4, E7.6, E7.7, E9.4, E9.5, E9.6, E9.7, E9.10, E9.14, E9.15, E9.16, E9.17, E9.18, E9.19, E8.1, E8.2. Ready at its start: E1.3, E9.14, E9.15, E9.18.
+Not in run 5: E8.3 (CODEX-471; the lead does it, D-51). No card: CODEX-473 (retrospective, D-31); CODEX-501 (in E8.2's text, D-49).
+
 ## DONE
 
 E0.1 (CODEX-440), E0.2 (CODEX-441), E0.3 (CODEX-442), E0.4 (CODEX-443), E2.2 (CODEX-449), E3.3 (CODEX-453), E5.1 (CODEX-455), E5.2 (CODEX-456), E6.2 (CODEX-460), E6.3 (CODEX-461), E7.3 (CODEX-464), E1.1 (CODEX-444), E5.3 (CODEX-457), E7.5 (CODEX-466), E7.1 (CODEX-462), E5.4 (CODEX-458), E7.4 (CODEX-465), E6.1 (CODEX-459), E4.1 (CODEX-454), E1.2 (CODEX-445), E9.9 (CODEX-483), E9.8 (CODEX-477, CODEX-478, CODEX-479), E3.1 (CODEX-451), E9.11 (CODEX-472), E9.12 (CODEX-496), E7.2 (CODEX-463), E3.2 (CODEX-452), E9.2 (CODEX-474), E2.1 (CODEX-448), E9.1 (CODEX-495), E9.13 (CODEX-497), E9.3 (CODEX-489, CODEX-485, CODEX-486, CODEX-490), E2.3 (CODEX-450).
 
 ## Discovered
 
-CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4). CODEX-497 (Found in E6.1, filed 2026-12-28). CODEX-498 (Found in E7.2, filed 2026-12-28). CODEX-499 (Found in E9.5, filed 2026-12-28 by the lead: card E9.14, D-35).
+CODEX-472 (Found in E0.1). CODEX-473, CODEX-474 (Found in E0.4). CODEX-475 to CODEX-494 (Found in E0.3). CODEX-495 (Found in E7.5). CODEX-496 (Found in E7.4). CODEX-497 (Found in E6.1, filed 2026-12-28). CODEX-498 (Found in E7.2, filed 2026-12-28). CODEX-499 (Found in E9.5, filed 2026-12-28 by the lead: card E9.14, D-35). CODEX-500, CODEX-501 (Found in E1.3, filed 2026-12-28).
 
 Planned 2026-12-28 (D-32), status TODO: E9.1 CODEX-495; E9.2 CODEX-474; E9.3 CODEX-489 with CODEX-485, 486, 490; E9.4
 CODEX-491 with CODEX-492; E9.5 CODEX-475; E9.6 CODEX-488; E9.7 CODEX-487; E9.8 CODEX-477 with CODEX-478, 479; E9.9
 CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496; E9.13 CODEX-497. Closed: CODEX-476
 (`Done`, by E1.1). Waiting for the operator: CODEX-480, CODEX-481, CODEX-482. No card: CODEX-473 (retrospective).
+
+Planned 2026-12-29 (D-49, D-50), status TODO: E9.15 CODEX-498; E9.16 CODEX-500; E9.17 CODEX-480; E9.18 CODEX-481; E9.19 CODEX-482. The operator ruled on CODEX-480, CODEX-481 and
+CODEX-482 on 2026-12-28 (D-43, D-45, D-44), so none waits for the operator now. No card: CODEX-501 (docs-only, in E8.2's text, D-49); CODEX-473 (retrospective, D-31).
 
 ## Status matrix
 
@@ -296,8 +304,8 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E0.4 | CODEX-443 | opus | `Done` | complete (attempt 2) | 9063081b424, 7f4f1fc3331, 3b29895bef9, 402a6f05b31, bc05698856b, 0a9d4de4802, 797a7b2c618; 7c5a837baa2, 2c4c2cf209b, 0f289ecf41d, a6eb6a86ad2, 587994d0e43, 52376270b19, 6693b1196b6 |
 | E1.1 | CODEX-444 | opus | `Done` | complete (attempt 1) | d5bd4d4c143, a7c76fb626b, f30d00a2c57, dee41f185b7 |
 | E1.2 | CODEX-445 | opus | `Done` | complete (run 3, after D-28) | 2c88ab53484, 5e42b11a61a, 37d4aca43f1; b72eb84397c, 92730132cb5, f21b9a76611 |
-| E1.3 | CODEX-446 | opus | `In Progress` | TODO: run 4 partial, attempt 3 (7 of 13 rows; no code change); skill rows wait on a lead grant of character_hub.rs, Add Language on a ruling | 626047d5ed5, 79d7bbfb37b, f360e87acaa, 0e69f9ecbf3, f16b1a966b5, e61a51d35e0, 07e458030cb |
-| E1.4 | CODEX-447 | opus | `Open` | not started | — |
+| E1.3 | CODEX-446 | opus | `In Progress` | TODO: run 4 partial, attempt 3 (7 of 13 rows; no code change); ruled by D-46: `character_hub.rs` granted for the prepared lines, Add Language option (A); in run 5 | 626047d5ed5, 79d7bbfb37b, f360e87acaa, 0e69f9ecbf3, f16b1a966b5, e61a51d35e0, 07e458030cb |
+| E1.4 | CODEX-447 | opus | `Open` | not started; waits for E1.3 and E9.14 (D-48) | — |
 | E2.1 | CODEX-448 | sonnet | `Done` | complete (attempt 2) | ba8accb9bd0, 71c0372d875, 2eb3c2f2bee |
 | E2.2 | CODEX-449 | opus | `Done` | complete (attempt 1) | 82be6d848bd, 71f3a8da2aa, 26b8606420f, cad7e91cb62, 8541b40b881 |
 | E2.3 | CODEX-450 | opus | `Done` | complete (run 4, attempt 1); 4 screen-test rows for E8.1 | 68a9de55f41, 1445ce157d8, 395aa879b87, f619bb0e59b, 7331ce0efa7, b4d5c65a7da, 67bf93795a9 |
@@ -321,23 +329,32 @@ CODEX-483; E9.10 CODEX-494 with CODEX-484, 493; E9.11 CODEX-472; E9.12 CODEX-496
 | E7.7 | CODEX-468 | sonnet | `Open` | not started | — |
 | E8.1 | CODEX-469 | opus | `Open` | not started | — |
 | E8.2 | CODEX-470 | sonnet | `Open` | not started | — |
-| E8.3 | CODEX-471 | sonnet | `Open` | not started | — |
+| E8.3 | CODEX-471 | sonnet | `Open` | not started; not in run 5, the lead does it (D-51) | — |
 | E9.1 | CODEX-495 | opus | `Done` | complete (run 4, attempt 1, by D-34; the screen and print rows are E8.1's) | 4396a6aea16, 34a7ece3a6c, 8d0c9bc4666, 62371f94c4a, 5db4c2b8ad0, e3418259425, 1325b8bdecb |
 | E9.2 | CODEX-474 | opus | `Done` | complete (attempt 1) | 659faecd101, 917e665d0d7 |
 | E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `Done` | complete (run 4, attempt 1); screen-test row for E8.1 | 02a1301ba6e, a4816e76f53, ea8670a652a, b88b14a464b, 2329aec9b4b |
-| E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: attempt 1 blocked-escalated, PCGen's four figures are not the book's rule; waits for Q-15 (operator) | 68265d0a314 |
+| E9.4 | CODEX-491 (also CODEX-492) | opus | `Open` | TODO: attempt 1 blocked-escalated, PCGen's four figures are not the book's rule; ruled by D-47 (by the book, four ruled rows, no code); in run 5, waits for E9.7 | 68265d0a314 |
 | E9.5 | CODEX-475 | opus | `In Progress` | TODO: attempt 3 partial, converter gap; D-35: waits for E9.14 | 26779696120, 8039e27bb35, 6c1a659a343 |
 | E9.6 | CODEX-488 | opus | `Open` | TODO: not started | — |
-| E9.7 | CODEX-487 | opus | `Open` | TODO: attempt 1 blocked-escalated, the row is a 1st-level spell; waits for Q-11 (operator); not in run 4 (D-39) | 4ff5ed68e0f |
+| E9.7 | CODEX-487 | opus | `Open` | TODO: attempt 1 blocked-escalated, the row is a 1st-level spell; the operator ruled by the book (D-42, CR-2); in run 5, waits for E9.18 | 4ff5ed68e0f |
 | E9.8 | CODEX-477 (also CODEX-478, CODEX-479) | opus | `Done` | complete (attempt 1) | a442f09f0b9, 28104285957 |
 | E9.9 | CODEX-483 | opus | `Done` | complete (attempt 1) | 23c68520d8a, bb163f58d07 |
 | E9.10 | CODEX-494 (also CODEX-484, CODEX-493) | opus | `Open` | TODO: not started | — |
 | E9.11 | CODEX-472 | opus | `Done` | complete (attempt 1) | 522bff1e08d, 552538be1f6, a30b675522e |
 | E9.12 | CODEX-496 | sonnet | `Done` | complete (attempt 2) | 9c9bbc3dae2, 0b260ae7814, 0e1d64d660d |
 | E9.13 | CODEX-497 | sonnet | `Done` | complete (run 4, attempt 2); screen proof in E8.1 | 78feb64c981, f5819d9587e, 7d5891d609e |
-| E9.14 | CODEX-499 | opus | `Open` | TODO: attempt 2 blocked-escalated (Q-16, `needs-todd`); done on branch stc51/e9-14, not landed; waits for the lead's order on skillsModel.test.ts (E1.4's file) | 0d3583838e9, c44eef7e501 (claims) |
+| E9.14 | CODEX-499 | opus | `Open` | TODO: attempt 2 blocked-escalated (Q-16); done on branch stc51/e9-14, not landed; ruled by D-48: the named lines of skillsModel.test.ts are this card's; in run 5 | 0d3583838e9, c44eef7e501 (claims) |
+| E9.15 | CODEX-498 | opus | `Open` | TODO: not started; planned 2026-12-29 (D-49) | — |
+| E9.16 | CODEX-500 | opus | `Open` | TODO: not started; planned 2026-12-29 (D-49); waits for E1.3, E9.15 | — |
+| E9.17 | CODEX-480 | opus | `Open` | TODO: not started; planned 2026-12-29 (D-50, operator ruling D-43); waits for E9.18 | — |
+| E9.18 | CODEX-481 | opus | `Open` | TODO: not started; planned 2026-12-29 (D-50, operator ruling D-45) | — |
+| E9.19 | CODEX-482 | opus | `Open` | TODO: not started; planned 2026-12-29 (D-50, operator's answer D-44); waits for E9.10, E9.17 | — |
 
 ## Open blockers
+
+**2026-12-29: no question is open.** Q-11 is closed by the operator's ruling of 2026-12-28 (D-42, option (a), by the book). Q-15 and Q-16 are closed by the lead (D-47, option (a); D-48, option (a)).
+E1.3's two lead questions are closed by D-46. The operator's rulings on CODEX-480, CODEX-481 and CODEX-482 are D-43, D-45 and D-44. The query
+`tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing (read 2026-12-29). The entries below are the record of each question as it was asked.
 
 Q-9 and Q-10 (below the table) are closed by the lead on 2026-12-28 (D-27, D-28: option (a) for each; both are
 write-scope questions between cards). Q-1 to Q-7 are answered (operator, 2026-12-27, D-16). The query
@@ -373,14 +390,14 @@ knowledge_local, sense_motive, +1), the length pin at `trait_effects.rs:2353` 5 
 agent's pick); (b) close E1.2 on the rest and move the +1 to a new engine card; (c) a general engine fold of converted
 trait records into skill totals (a larger engine card). The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28, the operator's (D-39: not in run 4; E7.6 no longer waits on this card, E8.1 does): **Q-11, E9.7 (CODEX-487), rule.** The gate row `spell.magicitem.0.touchofthesea.dc` (PCGen 10 / Codex 11) is a
+Closed 2026-12-28 by the operator, option (a) (D-42). Was open 2026-12-28, the operator's (D-39: not in run 4; E7.6 no longer waits on this card, E8.1 does): **Q-11, E9.7 (CODEX-487), rule.** The gate row `spell.magicitem.0.touchofthesea.dc` (PCGen 10 / Codex 11) is a
 1st-level spell an item grants with no stated DC; PCGen reads every such item spell at level 0. (a) by the book: Codex keeps
 11, the row is ruled a PCGen difference and held in the gate's open-work list (the card agent's pick); (b) follow PCGen:
 every item spell with no stated DC reads level 0 (Feather Fall 11 -> 10, Detect Thoughts 13 -> 10, Fly 14 -> 10, Freedom of
 Movement 16 -> 10; the pinned test changes); (c) close with no change, the difference stays open. E7.6 waited on this card until D-39.
 The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28 (E9.4 run 4, attempt 1): **Q-15, E9.4 (CODEX-491, also CODEX-492), rule.** On the four rows (totals-receipt §7 rows 107, 108, 109, 113) PCGen's figure is not the book's rule. The Small claw's 1d4 comes from a second template, Shifter Claw 2 (Medium) (`PRESIZEEQ:M`), that the first sample (Skald 8 / Shifter 1) holds beside the Small one; the class record (Ultimate Wilderness p.26) gives 1d3 for Small. PCGen's range -1 thrown line skips the Thrown type and drops Strength (+1), so the silver dagger reads 1d3-1 where the book (CRB Ch. 8 Strength Bonus, silver p.155) gives 1d3. The oil flask's -1 (record 1d6, CRB p.157) has no cause in the book or the record. (a) by the book: Codex keeps 1d3+1, 1d3 and 1d6, the four rows are ruled PCGen differences on the gate's list, both cards close with no code change (the card agent's pick); (b) follow PCGen: read every claw template the file holds and drop Strength from thrown lines; (c) option (a) after the oil's -1 is traced in a PCGen run with its bonus log. E7.6 and E8.1 wait on this card. The question is on the card, tag `needs-todd`.
+Closed 2026-12-29 by D-47, option (a). Was open 2026-12-28 (E9.4 run 4, attempt 1): **Q-15, E9.4 (CODEX-491, also CODEX-492), rule.** On the four rows (totals-receipt §7 rows 107, 108, 109, 113) PCGen's figure is not the book's rule. The Small claw's 1d4 comes from a second template, Shifter Claw 2 (Medium) (`PRESIZEEQ:M`), that the first sample (Skald 8 / Shifter 1) holds beside the Small one; the class record (Ultimate Wilderness p.26) gives 1d3 for Small. PCGen's range -1 thrown line skips the Thrown type and drops Strength (+1), so the silver dagger reads 1d3-1 where the book (CRB Ch. 8 Strength Bonus, silver p.155) gives 1d3. The oil flask's -1 (record 1d6, CRB p.157) has no cause in the book or the record. (a) by the book: Codex keeps 1d3+1, 1d3 and 1d6, the four rows are ruled PCGen differences on the gate's list, both cards close with no code change (the card agent's pick); (b) follow PCGen: read every claw template the file holds and drop Strength from thrown lines; (c) option (a) after the oil's -1 is traced in a PCGen run with its bonus log. E7.6 and E8.1 wait on this card. The question is on the card, tag `needs-todd`.
 
 Closed 2026-12-28 by D-36, option (a). Was open: **Q-12, E9.13 (CODEX-497), write scope.** The Spells tab's picker builds its detail line in two places: `mapSpellCatalogEntries` (owned, un-narrowed classes) and `buildSpellPickerOffering` plus `describeSpellSchoolAndLevel` in `apps/desktop/src/characterHub/spellsTabModel.ts` (owned by no card; every narrowed class). (a) add `spellsTabModel.ts`, `spellsTabModel.test.ts` and `spellPickerOffering.test.ts` to E9.13's Owns (the same lookup at two sites, the expected strings move to the titles; the card agent's pick); (b) a new card for them, landed with or before E9.13; (c) accept un-narrowed classes only (fails the criterion). The question is on the card, tag `needs-todd`.
 
@@ -388,7 +405,7 @@ Closed 2026-12-28: question (1) by D-38 (the operator's answer 1 of the PCGen im
 
 Closed 2026-12-28 by D-33, option (a). Was open: **Q-14, E1.3 (CODEX-446), write scope.** A held Misc `gm_awards` pick of `+1 CON Score Bonus` does not move Constitution, hit points or Fortitude: the effective scores (`apply_human_ability_bonus`, `src/rules_core/pilot_compute/class_shared_core.rs:2743`) fold no held Ability rule of a saved pick; `+1 Skill Rank` (a `Chosen` target) is likely not folded either (`feat_skill_bonus_sheet_rules.rs:24`, by reading, not run). (a) add `class_shared_core.rs` and the skill fold file (`src/rules_core/skill_allocation.rs`) to E1.3's Owns: fold each saved Misc pick's Ability rule once per pick, a skill-rank pick as one rank under max ranks, then the import half in `map.rs` (the card agent's pick); (b) a new E9 engine card for the fold, E1.3 waits for it; (c) import only, into the saved scores and ranks with no Misc pick (against "a stock part lands as what it is"; double-counts once the engine folds). `src/rules_core/` has one writer at a time (epic-breakdown §2). E1.4 and E9.6 wait on this card. The question is on the card, tag `needs-todd`.
 
-Open 2026-12-28 (E9.14 run 4, attempt 2): **Q-16, E9.14 (CODEX-499), write scope.** Landing `stc51/e9-14` turns
+Closed 2026-12-29 by D-48, option (a). Was open 2026-12-28 (E9.14 run 4, attempt 2): **Q-16, E9.14 (CODEX-499), write scope.** Landing `stc51/e9-14` turns
 `apps/desktop/src/characterHub/skillsModel.test.ts` red: `verifiesEveryRosterClassIsAnsweredOrNamed` pins `answered 50`
 and the 9 Unknown classes (tranche-51 line 104); the file is in E1.4's Owns (CODEX-447, Open). (a) grant E9.14 the lines
 of that test: answered 59, no Unknown class (diff in the receipt, passed `npm test` in a throwaway tree; the card agent's
@@ -430,3 +447,16 @@ reads it as the go for this run (D-17). Run 1 covers E0 to E7 (D-21).
 
 Also checked for D-18: `ls -la ~/.local/bin/stc50-lease ~/.config/codex/test-broker.token` lists both (the token file
 mode `-rw-------`); no lease was run.
+
+### 2026-12-28: four rulings (comments on the cards, copied here by the lead on 2026-12-29)
+
+- CODEX-487 (E9.7, Q-11), as recorded on the card: by the book. Codex keeps the book's DC for a spell from an item (11 for the measured spell); PCGen's value is not
+  followed; the check holds these rows as a named Codex rule, not as an open difference. `decisions.md` D-42.
+- CODEX-480, as recorded on the card: Codex keeps Not Carried gear. The import keeps these lines; the totals check does not compare Not Carried gear lines with
+  PCGen's export, under a named Codex rule. D-43.
+- CODEX-482, verbatim: "ioun stones don't take up a slot, there is no limit." The lead's reading, not the operator's words: the equipment set's count stands, Codex
+  shows 2 as PCGen does; an ioun stone takes no body slot and has no limit on how many are worn. D-44.
+- CODEX-481, as recorded on the card: delete the 30 old rows from the old lists beside the samples. Each live difference has its own card. D-45. The 30 is the
+  card's count, filed by E0.3; E9.18 counts each list again with `awk 'END{print NR}' <list>`.
+
+Only the answer on CODEX-482 is quoted word for word; the other three are the text of the card comments, which give the ruling and not a quotation.

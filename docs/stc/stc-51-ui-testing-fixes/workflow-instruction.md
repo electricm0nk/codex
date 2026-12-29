@@ -113,6 +113,11 @@ the files under "Reads" of your card, and workflow-instruction.md §5 to §9.
     their content into the repo. In repo text they are "the first sample (Skald 8 / Shifter 1)" and "the second
     sample (Swashbuckler 10 / Gunslinger 1)", never a character name. PCGen only through $PCGEN_REPO_DIR and
     $PCGEN_CORPUS_ROOT (bash scripts/fetch-pcgen-oracle.sh), never a literal path.
+ 9a. The lists outside the repo (D-52): explained.tsv and explained_desktop.tsv in the samples' parity folder. Every
+    edit of one is a single command under the lock, which reads and writes the list inside it:
+    flock "$HOME/workspace/outbox/codex/samples/parity/.lists.lock" <the edit command>
+    First copy the list to <list>.pre-<key> (inside the lock too) when that copy does not exist. Never write back a
+    copy you read earlier. Delete or add only your own card's rows. The lists never enter the repo.
 10. Names: no package number or card id in code, test names or file names (STC-51, stc51, CODEX-<n>, E2.2). No
     third-party game brand other than Pathfinder, Starfinder and PCGen in new repo text; a pack is a "rule pack"
     ("Pack A" in tests).
@@ -323,15 +328,17 @@ The lead, in the reconcile after the epic's last card:
 In order; each card waits for the one before.
 
 1. **E8.1 (CODEX-469):** the scan first: every work card `Done`, found cards included
-   (`search_issues` `subtask of: CODEX-439 State: -Done, -Verified` returns only the three closure cards). If it is
+   (`search_issues` `subtask of: CODEX-439 State: -Done, -Verified` returns only the three closure cards, CODEX-501,
+   which E8.2 closes (D-49), and CODEX-473, which has no card (D-31)). If it is
    short, the card stops and reports; it opens nothing. Then the screen-test rows for every changed screen, and the
    one long local run of the package: the whole screen-test set once, on the final code (AGENTS.md rule 10).
 2. **E8.2 (CODEX-470):** architecture docs, `progress.md`, `decisions.md`, `release-notes.md`, `HANDOFF.md`; the
    retrospective `docs/retro/stc-51-ui-testing-fixes-retrospective.md` from
    `python3 scripts/retro.py summary --since 2026-12-27`, with a section on how the YouTrack steps worked, cited from
-   `references/README.md` in the same commit; the version move of D-9 (`0.51.0`, `docs/stc/current-release.json`).
-   No long run follows it.
-3. **E8.3 (CODEX-471):** the board (every card `Done`; the board shows only `Done` and `Verified`); the sweep of local
+   `references/README.md` in the same commit; the version move of D-9 (`0.51.0`, `docs/stc/current-release.json`);
+   the name guard on the whole branch at 0 hits, which closes CODEX-501 (D-49; the command is in the card). The
+   retrospective holds CODEX-473 (D-31). No long run follows it.
+3. **E8.3 (CODEX-471), done by the lead and not dispatched in run 5 (D-51):** the board (every card `Done`; the board shows only `Done` and `Verified`); the sweep of local
    and remote branches and worktrees of the package (`stc51/*`, `.worktrees/stc51-*`): save every head id to a file
    first; a branch goes only when it is merged by content (its commits' changes are on `tranche-51` or `develop`), and
    each kept branch is named with its reason; the cross-reference audit of the package folder

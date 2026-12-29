@@ -9,7 +9,7 @@ date: 2026-12-27
 
 YouTrack holds the status; this file holds the map. Server `https://trantor.youtrack.cloud`, project `CODEX`
 (project id `0-2`). Made by REST on 2026-12-27 by the second package author; every step worked (two needed a workaround, §5). The card set is
-`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7), and E9.14 the same day (D-35; 46 cards now)
+`artifacts/cycle_0/card-plan.json`: 29 work cards and 3 closure cards at package build; 13 found cards (epic E9) were added on 2026-12-28 (§7), E9.14 the same day (D-35), and E9.15 to E9.19 on 2026-12-29 (D-49, D-50; 51 cards now)
 (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`).
 
 ## 1. What was made
@@ -39,7 +39,7 @@ card.
 | E1.1 | CODEX-444 | E0.3 | — |
 | E1.2 | CODEX-445 | E1.1 | — |
 | E1.3 | CODEX-446 | E1.2, E0.3 | — |
-| E1.4 | CODEX-447 | E1.3, E0.3 | — |
+| E1.4 | CODEX-447 | E1.3, E0.3, E9.14 (D-48) | — |
 | E2.1 | CODEX-448 | E0.3, E7.2, E9.2 | — |
 | E2.2 | CODEX-449 | — | — |
 | E2.3 | CODEX-450 | E2.1, E2.2, E3.2, E7.4, E9.1, E9.3 | — |
@@ -59,10 +59,10 @@ card.
 | E7.3 | CODEX-464 | E0.4 | — |
 | E7.4 | CODEX-465 | E0.4, E7.1 | CODEX-150 |
 | E7.5 | CODEX-466 | E0.4, E2.2, E6.2 | CODEX-411, CODEX-412 |
-| E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.10, E9.12, E9.14 (E9.7 removed, D-39) | CODEX-150 |
+| E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.10, E9.12, E9.14 (E9.7 removed, D-39), E1.3, E9.15, E9.16, E9.19 (D-52) | CODEX-150 |
 | E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2 | — |
-| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14 | CODEX-150 |
-| E8.2 | CODEX-470 | E8.1 | CODEX-135 |
+| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14, E1.3, E7.6, E9.15 to E9.19 (D-51) | CODEX-150 |
+| E8.2 | CODEX-470 (also closes CODEX-501, D-49) | E8.1 | CODEX-135 |
 | E8.3 | CODEX-471 | E8.2 | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
 
 ## 3. Waiting cards the package takes in (answer 5)
@@ -141,10 +141,10 @@ set `Done` with it.
 | E9.1 | CODEX-495 | — | — | opus |
 | E9.2 | CODEX-474 | — | E7.2 | opus |
 | E9.3 | CODEX-489 | CODEX-485, CODEX-486, CODEX-490 | E9.1 (D-34) | opus |
-| E9.4 | CODEX-491 | CODEX-492 | E9.1 | opus |
+| E9.4 | CODEX-491 | CODEX-492 | E9.1, E9.7 (D-52) | opus |
 | E9.5 | CODEX-475 | — | E9.14 (D-35) | opus |
 | E9.6 | CODEX-488 | — | E1.2, E1.3, E9.5 | opus |
-| E9.7 | CODEX-487 | — | — | opus |
+| E9.7 | CODEX-487 | — | E9.18 (D-52) | opus |
 | E9.8 | CODEX-477 | CODEX-478, CODEX-479 | — | opus |
 | E9.9 | CODEX-483 | — | — | opus |
 | E9.10 | CODEX-494 | CODEX-484, CODEX-493 | E1.4 | opus |
@@ -152,15 +152,18 @@ set `Done` with it.
 | E9.12 | CODEX-496 | — | — | sonnet |
 | E9.13 | CODEX-497 | — | — | sonnet |
 | E9.14 | CODEX-499 | — | E9.3 | opus |
+| E9.15 | CODEX-498 | — | — | opus |
+| E9.16 | CODEX-500 | — | E1.3, E9.15 | opus |
+| E9.17 | CODEX-480 | — | E9.18 | opus |
+| E9.18 | CODEX-481 | — | — | opus |
+| E9.19 | CODEX-482 | — | E9.10, E9.17 | opus |
 
 Not planned:
 
 | YouTrack | State | Why |
 |---|---|---|
 | CODEX-476 | Done | closed by E1.1 (f30d00a2c57): its 16 rows left the first sample's desktop differences (artifacts/epic_1/E1.1_cycle_receipt.md, 'Figures'); D-32 |
-| CODEX-480 | Open, tag needs-todd | needs the operator's ruling (Not Carried gear lines); not in run 3 (D-31) |
-| CODEX-481 | Open, tag needs-todd | needs the operator's ruling (old list rows no longer measured); not in run 3 (D-31) |
-| CODEX-482 | Open, tag needs-todd | needs the operator's ruling (an equipment-set quantity); not in run 3 (D-31) |
+| CODEX-501 | Open | docs-only (the name guard's hits in earlier receipts and `progress.md`): in E8.2's text, set `Done` with CODEX-470 (D-49) |
 | CODEX-473 | Open | the test guest drops the lease: not this repo's code; no card in run 3; a retrospective item (D-31) |
 
 The new `depends on` links on plan cards (D-32): CODEX-448 on CODEX-474; CODEX-450 on CODEX-495 and CODEX-489;
@@ -175,3 +178,36 @@ of CODEX-446, 467, 469, 475, 487, 489, 495 and 497 are rewritten to the rulings.
 the states, tags and `depends on` links above; the board holds CODEX-499
 (`GET /api/agiles/218-22?fields=sprints(issues(idReadable))`). The query
 `tag: needs-todd subtask of: CODEX-439 #Unresolved` now returns CODEX-480, CODEX-481, CODEX-482 and CODEX-487.
+
+**Run 5 (operator rulings D-42 to D-45 of 2026-12-28, lead rulings D-46 to D-52 of 2026-12-29).** Done on 2026-12-29
+with the MCP tools only (no REST login in this step).
+
+- **Planned from the "Not planned" table:** CODEX-480, CODEX-481 and CODEX-482 are cards E9.17, E9.18 and E9.19 (D-50),
+  after the operator ruled on each on 2026-12-28. Their tag `needs-todd` was already off when this step read them.
+- **New found cards:** CODEX-498 (found by E7.2) is card E9.15 and CODEX-500 (found by E1.3) is card E9.16 (D-49); both
+  went from `Submitted` to `Open`, and CODEX-498 from type `Bug` to `Task`. CODEX-501 (found by E1.3) has no card: it is
+  in E8.2's text, `Open`, `relates to` CODEX-470, and is set `Done` with it.
+- **Card text.** For the five new cards the description is still the finding as filed; the card (criterion, owned
+  files, test first, waits, tier) is a comment on each, the same text as `epic-breakdown.md` §3. The descriptions of
+  CODEX-487 (E9.7) and CODEX-491 (E9.4) are rewritten to the rulings. The descriptions of CODEX-446, 447, 467, 469, 470
+  and 499 are not rewritten: each has the ruling as a comment, and `epic-breakdown.md` §3 holds the full card.
+- **Tags and states.** Tag `needs-todd` removed from CODEX-491 and CODEX-499, each with the lead's ruling as a comment.
+  CODEX-446 stays `In Progress`; every other card of run 5 is `Open`, except CODEX-475 (E9.5), which is still
+  `In Progress` from run 4 with no live agent: the lead's reconcile sets it back (`workflow-instruction.md` §2.4).
+- **Comments:** 7-3055 (CODEX-446), 7-3056 (CODEX-499), 7-3057 (CODEX-447), 7-3058 (CODEX-492), 7-3059 (CODEX-487),
+  7-3060 (CODEX-491), 7-3061 (CODEX-498), 7-3062 (CODEX-500), 7-3063 (CODEX-480), 7-3064 (CODEX-481), 7-3065
+  (CODEX-482), 7-3066 (CODEX-501), 7-3067 (CODEX-467), 7-3068 (CODEX-469), 7-3069 (CODEX-470), 7-3070 (CODEX-471).
+- **New `depends on` links** (`link_issues`): CODEX-447 on CODEX-499; CODEX-487 on CODEX-481; CODEX-491 on CODEX-487;
+  CODEX-480 on CODEX-481; CODEX-482 on CODEX-494 and CODEX-480; CODEX-500 on CODEX-446 and CODEX-498; CODEX-467 on
+  CODEX-446, CODEX-498, CODEX-500 and CODEX-482; CODEX-469 on CODEX-446, CODEX-467, CODEX-498, CODEX-500, CODEX-480,
+  CODEX-481 and CODEX-482. New `relates to`: CODEX-501 to CODEX-470; CODEX-498 to CODEX-463. No link was removed.
+- **Read back on 2026-12-29:** the link tool's own answer after the last link of each card gave 20 `depends on` for
+  CODEX-467 and 31 for CODEX-469, equal to the plan
+  (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};print(len(c['E7.6']['depends_on']), len(c['E8.1']['depends_on']))"`
+  prints `20 31`). `search_issues` `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing.
+- **Not read back: the board.** The MCP tools have no board call (§5), and the query `Board {Codex STC-51}: STC-51`
+  did not list cards known to be on the board, so it is not a check. The run-4 log says the checkers added CODEX-498,
+  CODEX-500 and CODEX-501 to the board; whether CODEX-480, CODEX-481 and CODEX-482 are on it was not confirmed. The
+  lead's reconcile, step 3, checks it by REST.
+- **E8.1's scan** (`subtask of: CODEX-439 State: -Done, -Verified`) may return, beside the closure cards, only
+  CODEX-501 and CODEX-473 (D-51).

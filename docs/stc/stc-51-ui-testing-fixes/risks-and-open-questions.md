@@ -50,6 +50,12 @@ the answer column quotes him. The tag `needs-todd` is off all six cards, and the
 Q-8 (no card set the version to `0.51.0`) is closed: the lead took pick (a), and E8.2 now owns the version surfaces
 and `docs/stc/current-release.json` (D-9).
 
+Q-9 to Q-16 were raised by cards during the runs; their text is in `progress.md` "Open blockers". All are closed:
+Q-9 and Q-10 by D-27 and D-28, Q-12 to Q-14 by D-33 and D-36 to D-38, Q-11 by the operator on 2026-12-28 (D-42, by the
+book), Q-15 and Q-16 by the lead on 2026-12-29 (D-47, D-48). The operator also ruled on CODEX-480, CODEX-481 and
+CODEX-482 on 2026-12-28 (D-43, D-45, D-44). No question is open on 2026-12-29
+(`search_issues` `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing).
+
 ## 4. File-touch partitions
 
 - The serial-files table in `epic-breakdown.md` §2 is the partition. One card writes a shared file at a time, in its
@@ -64,6 +70,8 @@ and `docs/stc/current-release.json` (D-9).
   lists only `origin/tranche-51`).
 - Outside the repo: the outbox samples folder is read by E0.1 to E1.4. Its open-work lists are written outside the
   repo by E0.1 and E0.3 only. From 2026-12-28 E9.3 also writes there: the second sample's buckler rows as ruled rows
-  in that sample's desktop list (D-38).
+  in that sample's desktop list (D-38). From 2026-12-29 the two lists are in the Owns of E9.4, E9.7, E9.17, E9.18 and
+  E9.19, in the order of `epic-breakdown.md` §2, and every edit of a list by any card runs under one lock (D-52;
+  `workflow-instruction.md` §2.2 step 9a).
 - A file no open card owns may be claimed by a card that proves its cause there: one line in `artifacts/claims.tsv`
   (D-40). `data/sheet_rules/` and the converter folder are E9.14's alone (D-35).
