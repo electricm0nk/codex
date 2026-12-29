@@ -522,6 +522,35 @@ mod tests {
         assert!(bonuses.lines_on("linguistics").is_empty());
     }
 
+    /// The lines a skill's total already counts before its worn items are the feats', the traits' and
+    /// the racial traits' and class features', in one set: a trait's +1 Trait beside a held +2 Trait
+    /// line of another source counts the higher, and a worn item's line folds against all three.
+    #[test]
+    fn the_held_lines_of_a_skill_hold_its_traits_beside_its_feats_and_racial_lines() {
+        let c = |label: &str, value, bonus_type: &str| FeatSkillContribution {
+            skill: "diplomacy".into(),
+            group: false,
+            value,
+            rule_id: String::new(),
+            label: label.into(),
+            bonus_type: Some(bonus_type.into()),
+        };
+        let one = |line: FeatSkillContribution| Some(Box::new(FeatSkillBonuses { contributions: vec![line], ..Default::default() }));
+        let bonuses = FeatSkillBonuses {
+            contributions: vec![c("Feat", 1, "Insight")],
+            traits: one(c("Ease of Faith", 1, "Trait")),
+            racial_and_class: one(c("Gift", 2, "Trait")),
+            ..Default::default()
+        };
+        let held = bonuses.held_lines_on("diplomacy");
+        assert_eq!(held.iter().map(|line| line.label.as_str()).collect::<Vec<_>>(), ["Feat", "Ease of Faith", "Gift"]);
+        let (total, left_out) = fold_skill_lines(&held);
+        assert_eq!(total, 3, "Insight +1 and the higher Trait, +2");
+        assert_eq!(left_out, ["Ease of Faith +1 Trait does not count: Gift +2 is the higher Trait bonus, and Trait bonuses do not stack"]);
+        let worn = c("Charm", 3, "Trait");
+        assert_eq!(skill_lines_add(&held, &[&worn]).0, 1, "a worn +3 Trait adds 1 over the held +2 Trait");
+    }
+
     /// Population measure: every converted feat record carrying a skill bonus (a principal or
     /// `#bonusN` rule targeting `Skill` / `SkillGroup`), held alone as the census fixture's
     /// level-1 character feat. Each is counted as folding (at least one of its skill rules adds

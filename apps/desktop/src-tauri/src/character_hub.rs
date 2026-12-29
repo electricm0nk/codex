@@ -24051,13 +24051,8 @@ mod tests {
             rows.into_iter().find(|row| row.id == format!("skill.total.{skill}")).expect("the total")
         };
         let mut sea_legs = base.clone();
-        sea_legs.chosen.selected_feats.retain(|f| f != "feat:power_attack");
         sea_legs.chosen.selected_feats.push("feat:sea_legs".to_owned());
-        for choice in sea_legs.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:level_1_character_feat") {
-            choice.selection_id = "feat:sea_legs".to_owned();
-        }
-        let mut without = base;
-        without.chosen.selected_feats.retain(|f| f != "feat:power_attack");
+        let without = base;
         for skill in ["climb", "swim"] {
             let before = total(&format!("skill-no-sea-legs-{skill}"), without.clone(), skill);
             let after = total(&format!("skill-sea-legs-{skill}"), sea_legs.clone(), skill);
