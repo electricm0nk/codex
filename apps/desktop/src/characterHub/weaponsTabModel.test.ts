@@ -237,6 +237,21 @@ function verifiesTheAttackCellHoldsEveryAttackOfTheFullAttack() {
   assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, single).rows[0].attackCell, '+7', 'no iterative rows: the attack row alone');
 }
 
+/** A weapon of a two-weapon pair shows the pair's attacks (`combat.two_weapon_attack.<line>.<n>`) beside its single attack. */
+function verifiesAWeaponInATwoWeaponPairShowsThePairsAttacksBesideItsSingleAttack() {
+  const rows: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.longsword', value: 11, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.1', value: 11, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.2', value: 6, detail: '' },
+    { id: 'combat.two_weapon_attack.longsword.1', value: 7, detail: '' },
+    { id: 'combat.two_weapon_attack.longsword.2', value: 2, detail: '' },
+  ];
+  const row = buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, rows).rows[0];
+  assertEqual(row.attackCell, '+11/+6 (two-weapon +7/+2)', 'the single attack, then the two-weapon attacks');
+  const alone = rows.filter((held) => !held.id.startsWith('combat.two_weapon_attack.'));
+  assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, alone).rows[0].attackCell, '+11/+6', 'no pair: the single attack alone');
+}
+
 /** Each band prints its far distance and its own first-attack value (the pistol: 20 ft. +18, 40 ft. +16, 60 ft. +14). */
 function verifiesEachBandPrintsItsDistanceAndItsOwnValue() {
   const rifle = longsword({ weaponItemId: 'item:rifle', weaponRecordKey: 'Rifle (Pepperbox)' });
@@ -318,6 +333,7 @@ async function main() {
   verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine();
   verifiesACopyReadsItsOwnAttackRows();
   verifiesTheAttackCellHoldsEveryAttackOfTheFullAttack();
+  verifiesAWeaponInATwoWeaponPairShowsThePairsAttacksBesideItsSingleAttack();
   verifiesEachBandPrintsItsDistanceAndItsOwnValue();
   verifiesACopysOwnDieAndPropertiesShowAsWritten();
   verifiesDropNamesTheRowsOwnCopyAndMovesItToNotCarried();

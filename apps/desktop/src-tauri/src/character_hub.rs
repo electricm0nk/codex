@@ -22275,6 +22275,22 @@ mod tests {
         assert_eq!(row("two_weapon_main_hand").value, longsword - 4, "{}", row("two_weapon_main_hand").detail);
         assert_eq!(row("two_weapon_off_hand").value, bash - 8, "{}", row("two_weapon_off_hand").detail);
         assert!(row("two_weapon_off_hand").detail.contains("a light off-hand weapon"), "{}", row("two_weapon_off_hand").detail);
+        // Each weapon's line holds the pair's attacks: the main hand's full attack less 4, the off hand one attack less 8.
+        let pair = |sheet: &LoadSavedCharacterResponse, line: &str| {
+            (1..).map_while(|n| sheet.explanations.iter().find(|row| row.id == format!("combat.two_weapon_attack.{line}.{n}"))).cloned().collect::<Vec<_>>()
+        };
+        let own: Vec<i16> = (1..).map_while(|n| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_iterative_attack.longsword.{n}")).map(|row| row.value)).collect();
+        let main = pair(&sheet, "longsword");
+        assert_eq!(main.iter().map(|row| row.value).collect::<Vec<_>>(), own.iter().map(|value| value - 4).collect::<Vec<_>>(), "{main:?}");
+        assert!(main[0].detail.contains("two-weapon penalty (-4"), "{}", main[0].detail);
+        assert_eq!(pair(&sheet, &shield).iter().map(|row| row.value).collect::<Vec<_>>(), vec![bash - 8], "one off-hand attack");
+        // Improved Two-Weapon Fighting: a second off-hand attack at -5 (CRB p.157).
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        envelope.character_input.chosen.selected_feats.push("Improved Two-Weapon Fighting".to_owned());
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let improved = load_saved_character_at_root(&root).unwrap();
+        let off = pair(&improved, &shield);
+        assert_eq!(off.iter().map(|row| row.value).collect::<Vec<_>>(), vec![off[0].value, off[0].value - 5], "{off:?}");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -22307,7 +22323,7 @@ mod tests {
     fn a_dagger_worn_beside_the_longsword_has_no_two_weapon_rows_until_its_off_hand_is_recorded() {
         let root = slot_conflict_character("two-weapon-recorded-off-hand", &["Dagger (Base)"]);
         assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
-        let two_weapon_rows = |root: &Path| load_saved_character_at_root(root).unwrap().explanations.iter().filter(|row| row.id.contains("two_weapon")).count();
+        let two_weapon_rows = |root: &Path| load_saved_character_at_root(root).unwrap().explanations.iter().filter(|row| row.id.starts_with("combat.weapon_attack_bonus.two_weapon")).count();
         assert_eq!(two_weapon_rows(&root), 0, "worn beside, no hand recorded: no two-weapon rows");
         let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
         let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
