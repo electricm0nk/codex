@@ -649,6 +649,9 @@ lines. The totals gate does not compare Not Carried gear lines with PCGen's expo
 
 ## D-44. Ioun stones: the operator's words, and the lead's reading (operator, 2026-12-28)
 
+**The lead's reading below is superseded by D-61 (2026-12-29).** The operator's words stand. The reading "Codex shows
+2" was wrong: the operator said on 2026-12-29 that the two stones are not identical. This entry is kept as the record.
+
 The operator's words on CODEX-482, verbatim: *"ioun stones don't take up a slot, there is no limit."*
 
 **The reading is the lead's, not the operator's words:** the count of the equipment set stands, so Codex shows 2 of the
@@ -953,3 +956,199 @@ This table replaces the table of D-52.
   `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
   prints `found_cards` 23 and `all` 55.
 - **E8.1's scan** (D-51) is unchanged: beside the closure cards it may return only CODEX-501 and CODEX-473.
+
+## D-60. The coin shot keeps the thrown weapon's Strength; row 110 is a ruled PCGen difference (operator, 2026-12-29)
+
+The operator's answer to Q-17, as the comment of 2026-12-29 on CODEX-494 records it (the comment gives the answer in
+the third person and does not mark it as a word-for-word quotation): *"the silver coins come from the Coin Shot spell.
+The +3 is the spell's formula (+1 per 2 caster levels, maximum +10; made at caster level 7). The operator added them
+as a custom item to remember them; normally they do not persist."*
+
+**The reading is the lead's, not the operator's words:** the +3 the file writes holds no Strength. So option (a) of
+Q-17 stands.
+
+- Codex keeps 1d6+4 for the first sample's coin shot: the die and the +3 the file writes, plus Strength +1 on a thrown
+  weapon (Core Rulebook ch. 8, the Strength bonus). PCGen prints 1d6+3.
+- Row 110 of `artifacts/E0/totals-receipt.md` §7 (`weapon.coin_shot_silver.damage`) is a ruled PCGen difference of the
+  same cause as the thrown dagger's row in D-47. The `ruled` row that E9.10 wrote in the first sample's desktop list
+  outside the repo stays; its text cites this entry beside D-47.
+- No code changes for this row: `src/rules_core/damage_total.rs` stays as E9.10's attempt 2 left it (82f2dfcd809).
+- Q-17 is closed (`progress.md` "Open blockers"). The tag `needs-todd` is off CODEX-494. E9.10's next attempt is ruled
+  in D-63.
+
+## D-61. The second sample holds two different ioun stones, one piece each; this replaces the reading of D-44 (operator, 2026-12-29)
+
+The operator's words on CODEX-482, verbatim: *"i believe one of the stones had a custom name because it didn't exist
+in pcgen. there should be two but they are not identical."*
+
+**This replaces the lead's reading in D-44 ("the count of the equipment set stands, so Codex shows 2").** That reading
+was wrong. D-44 is marked superseded and kept. The operator's words of 2026-12-28 stand: *"ioun stones don't take up a
+slot, there is no limit."*
+
+**The reading below is the lead's, checked against the file:**
+
+- The second sample (Swashbuckler 10 / Gunslinger 1) holds two different ioun stones, each a gear line of one piece;
+  one of them is a renamed custom copy. Its equipment set lists both, with a count of 2 on the first and 1 on the
+  second (`grep -n -i 'ioun' "<the second sample>.pcg"` in the samples folder prints 4 lines: two `EQUIPNAME` lines
+  with `QUANTITY:1.0`, and two `EQUIPSET` lines with `QUANTITY:2.0` and `QUANTITY:1.0`).
+- The count of 2 on the one stone is a slip in the file. **Codex keeps 1 piece of each stone**, two stones in all.
+  That is what the import does today: it takes the smaller of the entry's count and the pieces the line has left
+  (`grep -n 'min(left' crates/codex-ingest/src/pcg_import/map.rs`).
+- The row "PCGen 2 / Codex 1" (`@equipped`, CODEX-482) is a **ruled PCGen difference**. Its old `oracle-departs` row
+  in the root list outside the repo becomes a `ruled` row that cites this entry as `decisions.md` §D-61: the root gate
+  asks a ruled row's text for a section mark (`grep -n 'a ruled row names the section'
+  crates/codex-ingest/tests/pcg_import_parity.rs`).
+- **E9.19's criterion changes** (`epic-breakdown.md` §3): both stones import as their own gear lines, one piece each,
+  both worn, with no body slot taken and no count limit; the ruled row cites this entry. If that already holds, the
+  card proves it with a test and the gate and changes no engine code. Its title changes with it; the summary of
+  CODEX-482 on YouTrack stays the finding as filed.
+- **Not proven by this entry:** that both stones show as worn after the import, and that no slot rule or limit applies
+  to an ioun stone in Codex. Both are the card's to prove.
+
+## D-62. CODEX-507 is card E9.24: a Starfinder skill rank award on a chosen skill is a rank (lead, 2026-12-29)
+
+Lead's ruling. CODEX-507 was found by E9.21: that card gave PCGen's `BONUS:SKILLRANK` on a chosen skill its own record
+target for Pathfinder only, and left Starfinder on the old target behind a `shortcut:` comment (`grep -n 'shortcut:
+Starfinder' crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs`). So a Starfinder record of that shape adds
+its value to the skill's total as a bonus: the ranks, a trained-only skill's gate and the trained class-skill +3 do
+not move.
+
+- **It needs no operator ruling.** A rank is a rank by the Starfinder rules, and Pathfinder already reads it so. It is
+  a card of run 7.
+- **Card E9.24**, tier opus, size medium. Owns: the `SKILLRANK` branch of the converter
+  (`crates/codex-ingest/src/pcgen_import/sheet_rule/`), the tree `data/starfinder-1e/sheet_rules/` (regenerated whole
+  by the converter, never edited by hand), `src/rules_core/pilot_compute/sf_skills.rs` and the `held_rows` function of
+  `src/rules_core/pilot_compute/sf_defense.rs`. The full card is in `epic-breakdown.md` §3.
+- **It waits for nothing:** no other open card owns one of those files (the check of D-66). E7.6 and E8.1 wait on it.
+- **Two things the card proves first,** because CODEX-507 says they are not known: whether Codex holds a max-rank
+  limit for a Starfinder character, and whether any committed Starfinder character holds one of these records.
+  CODEX-507 names two records; the card counts them.
+- The Pathfinder tree `data/sheet_rules/` must not change in this card.
+- CODEX-507 goes from `Submitted` to `Open`. The plan now holds 56 cards: `python3 -c "import
+  json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 24 and `all` 56.
+
+## D-63. E9.10's next attempt: the ruled row's text and the test line (lead, 2026-12-29)
+
+Lead's ruling, after D-60. E9.10 (CODEX-494, with CODEX-493) is in run 7. Three things are left, and none is engine or
+import code:
+
+- **The ruled row's text** in the first sample's desktop list outside the repo cites D-60 beside D-47. It is one edit
+  under the lock of D-52. That list is in E9.10's Owns for this row's text only.
+- **The checker's nit of attempt 3 (D-58) is fixed in this attempt.** The line of the test
+  `a_coin_shot_line_maps_to_its_own_record` follows a sample's line figure for figure, with only the name changed. The
+  card writes it again with made-up figures; no test line may copy a sample's line figure for figure. The test stays
+  green, and a mutant that drops the `_DAMAGE` branch still turns it red.
+- **The card's criterion** now says 1d6+4 and the ruled row, in place of "PCGen's damage (1d6+3)".
+- **Runs** (AGENTS.md rule 10): the picker's tests for the test file, and the desktop gate once after the row's text
+  changes, because that gate reads the list. The root gate is not run again by this card: no file it compiles or reads
+  changes, and E9.19 runs it after.
+- CODEX-493 is set `Done` with CODEX-494.
+
+## D-64. A card that regenerates data most tests read may run the full set once, with the reason named (lead, 2026-12-29)
+
+Lead's ruling. It changes one step of the dispatch prefix (`workflow-instruction.md` §2.2, step 7).
+
+- When the picker (`python3 scripts/affected_tests.py`) answers FULL (exit 3) **because the card regenerates data that
+  most tests read** (a converted record tree its Owns names as "regenerated whole"), the card may run the full set
+  **once**, through the door, on its final code state: `RUN_TESTS_WIDE_REASON='<the file the picker names>:
+  regenerated by <card id>' scripts/run_tests.sh -- <the full-set command the picker prints>`. The receipt holds the
+  reason, the file the picker named, and where the run ran.
+- **Every other case stays as it was:** a FULL for any other file, and an exit 77 of the door, go to the lead; the
+  card does not set `RUN_TESTS_WIDE_REASON` for them.
+- Why: E9.14 met this and stopped for the lead, and the answer was always the same. AGENTS.md rule 10 already says
+  that a file most tests read gets the full set once for that batch, with the file named in the receipt.
+- In run 7 this can meet E9.24. The picker does not answer FULL for its files today (`python3
+  scripts/affected_tests.py data/starfinder-1e/sheet_rules/core/ability/1_skill_rank.json
+  crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs src/rules_core/pilot_compute/sf_skills.rs
+  src/rules_core/pilot_compute/sf_defense.rs; echo $?` printed exit 0 on 2026-12-29), so this is the rule for the case
+  that it does.
+
+## D-65. Closure in run 7: E8.1 waits on every other card, E8.2 on E8.1; E8.3 is the lead's; E8.1's row list (lead, 2026-12-29)
+
+Lead's ruling. It carries D-51 to run 7.
+
+- **E8.1 (CODEX-469) waits on every other card of run 7:** E9.10, E9.19, E9.24, E7.6 and E7.7. **E8.2 (CODEX-470)
+  waits on E8.1.**
+- **E8.3 (CODEX-471) is not in run 7.** The lead does it after E8.2 (D-51).
+- **E8.1's scan** (`workflow-instruction.md` §11) is unchanged: beside the closure cards it may return only CODEX-501
+  (E8.2 closes it, D-49) and CODEX-473 (no card, D-31).
+- **E8.1's row list.** It holds every screen and print row that an earlier receipt handed to E8.1. The receipts are
+  the files `grep -rl 'E8\.1' docs/stc/stc-51-ui-testing-fixes/artifacts --include='*_cycle_receipt.md' | sort` lists
+  (34 files on 2026-12-29, with `| awk 'END{print NR}'`). By the lead's read of each at the line `grep -n 'E8\.1'`
+  gives, 6 of the 34 name E8.1 only as the card that waits or that runs the set, and hand it no row: the receipts of
+  E0.4, E5.1, E5.4, E9.4, E9.7 and E9.9. The other 28 are in the list. Each row of the list is in `spec.json` and
+  green in the one run, or E8.1's receipt names it with the reason it is not a `spec.json` row. No row is dropped
+  without a line in the receipt.
+  "Offered" means the receipt says "may": E8.1 decides and says why.
+
+- **1.** E2.1: the row `sheet-weapons-rifle-attacks-and-range-bands` reads the new words (the Attack cell holds the
+  full attack; a band is a distance and a value).
+- **2.** E2.2: Weapons tab, Exotic Weapon Proficiency (Estoc) with an estoc in hand: Wield `One Handed`, damage
+  Strength x1.
+- **3.** E2.3, four rows: the create form's forced weapon pick and its refusal words; the sheet's Add Feat weapon
+  step, with Slashing Grace listing Estoc only after Exotic Weapon Proficiency (Estoc); the level-up weapon step; the
+  Weapons tab's damage words `Slashing Grace: Dexterity`.
+- **4.** E3.1: `pack-load-character-opens-pack-character` becomes select the row then Load; a Delete row for a
+  rule-pack character.
+- **5.** E3.2: Clone, Export and Import for a rule-pack character on the built app.
+- **6.** E4.1: `sheet-languages-stored-aldric` repaired; each sample's whole language list wrapped in the Skills panel
+  and in the Biography tab; an edit in one place read in the other without reopening.
+- **7.** E6.1 (offered, not required): a book chip's title.
+- **8.** E6.2: the row `import-fighter-fixture-gear-gauntlet`, written out in that receipt.
+- **9.** E6.3 (offered): a printed rules 1.2 pack with marks; this card decides and says why.
+- **10.** E7.2: the waits of `sheet-gear-enter-on-worn-item` at the values CODEX-150 names.
+- **11.** E7.4: a click on a tab while a long command runs lands.
+- **12.** E9.1 (D-34): the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page; an
+  estoc in both hands with Exotic Weapon Proficiency sits in the Gear screen's both-hands slot.
+- **13.** E9.2: a check, not a new row: no row counts one reload per item on a first Gear visit.
+- **14.** E9.3: a Weapons-tab row for a weapon and a light shield in hand (`(two-weapon ` in the Attack cell), and one
+  for a light crossbow beside a light shield.
+- **15.** E9.5 and E9.14: an Advanced Class Guide class's class-skill total on the Skills panel.
+- **16.** E9.6, E9.20 and E9.23: on the second sample the Skills panel and the printed skills table read Bluff +16
+  with the rank figure 7, and Perform (Oratory) +10.
+- **17.** E9.10 (D-60): the first sample's Weapons tab holds a line named for the coin shot with damage 1d6+4.
+- **18.** E9.13: the spell picker's detail shows the book's title.
+- **19.** E9.16: Misc sub-tab, `+1 Skill Rank`: Add is disabled until a skill is chosen, then the skill's rank and
+  total read 1 higher on the Skills panel and on the printed table; `Add Language`: the chosen language shows in the
+  Biography tab and in the Skills panel.
+- **20.** E9.21: a `+1 Skill Bonus` pick leaves the rank figure and raises the total by 1; a `-1 Skill Rank` pick
+  lowers the rank figure by 1.
+- **21.** E9.22: the second sample's Misc Selected list and the printed list name each award's skill, never a saved
+  id; `sheet-abilities-repeatable-pick-taken-twice-reads-x2` stays green.
+- **22.** E1.2: the first sample's Abilities tab favored class, both samples' Traits sub-tab, the charged item's
+  property line and the import log's lists.
+- **23.** E1.3: the Misc sub-tab's GM awards on the second sample.
+- **24.** E1.4 (offered): after a sample's import the Skills panel reads `fully allocated`.
+- **25.** E7.1 names the Biography rows of `tab-timing.json`: that file is E7.7's, not this card's.
+- **26.** The rows the receipts of run 7 name for this card (E9.19: both ioun stones worn on the Gear screen; E9.24
+  and E7.6, if they name one).
+
+## D-66. The waits of run 7 (lead, 2026-12-29)
+
+Lead's ruling, after D-60 to D-65. The check is the one of D-41. On 2026-12-29 it printed `8 open cards; 7 pairs share
+a file; 0 without a wait`, run from the repo root as `python3
+docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f'
+docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`. This table
+replaces the table of D-59.
+
+| Card | In run 7 | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|---|
+| E9.10 | yes | nothing | Q-17 is answered (D-60); first in `map.rs`, `fixtures_tests.rs`, `pcg_import_stock_parts.rs`, `pcg-import.md` |
+| E9.24 | yes | nothing | the converter's `SKILLRANK` branch, the Starfinder record tree, `sf_skills.rs`, `sf_defense.rs`; no other open card owns them (D-62) |
+| E9.19 | yes | E9.10 | the four files it shares with E9.10 (D-59) |
+| E7.6 | yes | E9.10, E9.19, E9.24 | it measures last; E9.24 regenerates records a compute reads |
+| E7.7 | yes | E7.6 | the limit is set on the last measure |
+| E8.1 | yes | every card above | closure (D-65) |
+| E8.2 | yes | E8.1 | closure |
+| E8.3 | no | E8.2 | the lead does it (D-65) |
+
+- **Run 7 dispatches** E9.10, E9.19, E9.24, E7.6, E7.7, E8.1 and E8.2. Ready at its start: E9.10 and E9.24 (two lanes
+  of the three, `workflow-instruction.md` §2.1). The longest chain is E9.10 -> E9.19 -> E7.6 -> E7.7 -> E8.1 -> E8.2.
+- **E9.10 and E9.24 share no file,** so they run side by side. E9.10 edits the desktop list outside the repo and E9.19
+  the root list, each under the lock of D-52.
+- **E7.6 waits on E9.24** by the rule of D-39 and D-52: it waits for every card that changes what a tab's compute
+  reads.
+- **No question is open for the operator.** The query `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns
+  nothing (read 2026-12-29).
+- **After run 7:** E8.3, by the lead.

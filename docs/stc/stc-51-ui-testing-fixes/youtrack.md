@@ -161,6 +161,7 @@ set `Done` with it.
 | E9.21 | CODEX-503 | — | E9.20, E9.22 (D-55) | opus |
 | E9.22 | CODEX-504 | CODEX-505 | — | opus |
 | E9.23 | CODEX-506 | — | — | sonnet |
+| E9.24 | CODEX-507 | — | — | opus |
 
 Not planned:
 
@@ -246,3 +247,31 @@ with the MCP tools only (no REST login in this step).
   (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};print(len(c['E7.6']['depends_on']), len(c['E8.1']['depends_on']))"`
   prints `24 35`), and 2 on CODEX-503.
 - **Waiting for the operator:** `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns CODEX-494 only (Q-17).
+
+**Run 7 (operator rulings D-60 and D-61, lead rulings D-62 to D-66, all of 2026-12-29).** The lead's reconcile and
+planning step after run 6 (wf_a7acbfc9-514), done by REST and the MCP tools.
+
+- **Reconcile.** Read by State, the Epic's subtasks are `Done` 57 and `Open` 11, with none `In Progress`:
+  `curl -s -H "Authorization: Bearer $YT" "https://trantor.youtrack.cloud/api/issues?query=subtask%20of:%20CODEX-439&fields=idReadable,customFields(name,value(name))&\$top=200" | python3 -c 'import json,sys,collections;print(collections.Counter(c["value"]["name"] for i in json.load(sys.stdin) for c in i["customFields"] if c["name"]=="State"))'`
+  prints `Counter({'Done': 57, 'Open': 11})` (the key is in the shell variable only). The five cards of run 6 are
+  `Done`: CODEX-502, CODEX-503, CODEX-504, CODEX-505 (with CODEX-504) and CODEX-506. The `Open` ones: CODEX-467 to
+  CODEX-471, CODEX-473, CODEX-482, CODEX-493, CODEX-494, CODEX-501 and CODEX-507.
+- **Found card placed.** CODEX-507 (found by E9.21) is card E9.24 (D-62). It went from `Submitted` to `Open`; it was
+  already on the board and `relates to` CODEX-503.
+- **Card text.** The descriptions of CODEX-494 (E9.10), CODEX-482 (E9.19), CODEX-507 (E9.24), CODEX-467 (E7.6) and
+  CODEX-469 (E8.1) are rewritten from `epic-breakdown.md` §3; the first three keep the finding as filed below a line.
+  The summary of CODEX-482 stays the finding as filed, though the card's title in the repo changed with D-61.
+- **Tags.** The tag `needs-todd` was already off CODEX-494 when this step read it. No card carries it.
+- **Links.** New `depends on`: CODEX-467 and CODEX-469 each on CODEX-507. No link was removed. The link tool's answer
+  gave 25 `depends on` for CODEX-467 and 36 for CODEX-469, equal to the plan
+  (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};print(len(c['E7.6']['depends_on']), len(c['E8.1']['depends_on']))"`
+  prints `25 36`).
+- **Comments:** 7-3169 (CODEX-494), 7-3170 (CODEX-482), 7-3171 (CODEX-507), 7-3172 (CODEX-467), 7-3173 (CODEX-469),
+  7-3174 (CODEX-470), 7-3175 (CODEX-471).
+- **Read back by REST on 2026-12-29, after the changes.** The board
+  (`GET /api/agiles/218-22?fields=sprints(id,issues(idReadable,customFields(name,value(name))))`) holds 69 issues in
+  sprint `233-18`: the Epic and every subtask of the query above, with none missing. By State the board reads `Done`
+  57 and `Open` 12 (the `Open` cards above and the Epic). Both are columns of the board, so every card is in a column.
+- **Seen and left:** the Epic CODEX-439 reads `Open`, though §6 says it goes to `In Progress` with the first card. Its
+  state at closure is E8.3's.
+- **Waiting for the operator:** nothing. `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns no card.

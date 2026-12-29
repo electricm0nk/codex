@@ -7,7 +7,7 @@ date: 2026-12-27
 
 # STC-51 — progress
 
-**Status: run 5 (wf_ebe3a0b6-c54) ended on 2026-12-29 with 11 cards complete and E9.10 stopped for the operator's answer to Q-17; the lead planned run 6 the same day (D-54 to D-59): E9.20, E9.21, E9.22 and E9.23, the cards for the work run 5 found. Run 6 is next. After it: Q-17, then E9.10, E9.19, E7.6, E7.7, E8.1, E8.2 and E8.3.** The cards that are `Done` are the list under "DONE"; the plan holds 55 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Only the lead writes this file during the
+**Status: run 6 (wf_a7acbfc9-514) ended on 2026-12-29 with its four cards complete (E9.20, E9.21, E9.22, E9.23). The operator answered Q-17 and ruled again on the ioun stones the same day (D-60, D-61), and the lead planned run 7 (D-62 to D-66): E9.10, E9.19, E9.24 (CODEX-507), E7.6, E7.7, E8.1 and E8.2. No question is open for the operator. Run 7 is next. After it: E8.3, by the lead.** The cards that are `Done` are the list under "DONE"; the plan holds 56 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`). Only the lead writes this file during the
 run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack.md`); this file is the lead's log.
 
 ## Cycle log
@@ -281,6 +281,7 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-29 E9.23 (CODEX-506) run 6, checker attempt 2: verdict complete. Commits c58feb1601b (code, test, receipt) and 7acd8a795e4 (receipt fix) are ancestors of origin/tranche-51 (`git merge-base --is-ancestor`). The diff is Owns plus the receipt (`git show --stat c58feb1601b 7acd8a795e4`). The five attempt-1 defects are closed. Red exit 1 and green exit 0 ran through scripts/run_tests.sh. The audits and the four doctrine checks are pasted. Name guard: `git diff c58feb1601b^..c58feb1601b | python3 scripts/name_term_guard.py --scan-stdin` gives `107 lines, 0 hits`; `c58feb1601b^..7acd8a795e4` gives `1488 lines, 0 hits`. The screen evidence can be checked again: the scratch row expects Bluff `(7)`, the run log reads `1/1 green`, and the panel text has 346 lines (`wc -l`) with `(7)` at line 213. The print reads the same `skill.ranks` row (`print/blocks/skills.rs`:42,86). Nit: the receipt's row check names `push_skill_total_rows` but no line numbers. YouTrack: CODEX-506 stays `Done`, comment 7-3152. Receipt: `artifacts/epic_9/E9.23_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E9.23"` gives 0). The card agent had already removed the worktree, the branch and the build folder.
 - 2026-12-29 E9.20 (CODEX-502) run 6, checker attempt 2: verdict complete. Commits 7b27a143005 (red), 41e1881005f (fix), 30f1f5418d5 (test) and 775722606b8 (receipt) are ancestors of origin/tranche-51 (`git merge-base --is-ancestor`). The diff touches only Owns files, the receipt and the retro file (`git diff --stat 4c63f1b7c68 775722606b8`, less the E9.23 receipt and progress.md commits). The attempt-1 sub-causes are closed: (1) the trait row names each trait and the one left out (`push_racial_and_class_skill_rows`); (2) trait lines are in the one fold (`trait_skill_lines`, `FeatSkillBonuses::traits`, `held_lines_on`); (3) Climb, Intimidate and Swim use the sheet's terms (`push_skill_total_rows`); (4) the speed's +8 Racial sums (`movement_speed_racial_bonus`). Re-derived by the checker: `399 34` Trait and other trait `BONUS:SKILL` tokens (433 in all; two awk counts agree); `git diff 04f79111125 30f1f5418d5 --stat -- src apps crates` is empty; spec.json grep 0; Sea Legs grep in feat_effects.rs 0. Nit, not blocking: a rewritten doc comment in `character_hub.rs` keeps the old tag `SD-42 E4.17 (b)`, which the §7 regexes do not catch. YouTrack: CODEX-502 stays `Done`, checker comment 7-3161. Receipt: `artifacts/epic_9/E9.20_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E9.20"` gives 0). The worktree, branches and build folder were already removed.
 - 2026-12-29 E9.21 (CODEX-503) run 6, checker attempt 1: verdict complete. Commits 8dc09257a19 (claims), 2af49c54940 (red), 1bf0db2b275 (fix, regenerated tree, schema) and 93998f0ff32 (receipt) are ancestors of origin/tranche-51 (`git merge-base --is-ancestor`). The diff touches only Owns files, the two claimed files (sheet_rule_catalog.rs, sheet_rule.schema.json; no card owns them), claims.tsv, the retro file and the receipt (`git diff --name-only c42daf4f614 origin/tranche-51`). Re-derived: 23 data files changed (`git diff --name-only c42daf4f614 origin/tranche-51 -- data | awk 'END{print NR}'`), 23 `"ChosenSkillRanks"` lines, and no other line moved. The four award records read +/-1 Skill Rank -> ChosenSkillRanks and +/-1 Skill Bonus -> Chosen. The fix writes the skill.ranks, skill.trait_modifier and skill.total rows, which the Skills panel and print_pf_blocks.rs both read. No screen or print run; E8.1 takes the rows the receipt names. One gap, in the proof only: the -1 Skill Rank half was not seen red, because the desktop test stopped at its first assertion, the Bluff rank. The old `u8::try_from(...).filter(>0)` drops a negative pick, and the behaviour is green now. Receipt: docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.21_cycle_receipt.md. Found: CODEX-507 (Starfinder BONUS:SKILLRANK on a chosen skill still reads as a bonus), added to the board by REST (sprint 233-18 reads 69 issues). Worktree, branch and build folder were already removed.
+- 2026-12-29 Lead's reconcile and planning step after run 6 (wf_a7acbfc9-514). **Reconcile** (`workflow-instruction.md` §2.4): complete in run 6 are E9.20, E9.21, E9.22 and E9.23; CODEX-502, 503, 504, 505 and 506 are `Done` on YouTrack (CODEX-505 with CODEX-504) and in the list under "DONE", and the last commit of each card is an ancestor of origin/tranche-51 (`git merge-base --is-ancestor <sha> origin/tranche-51` for 775722606b8, 93998f0ff32, 25348b27288 and 7acd8a795e4). Read by REST: the Epic has 68 subtasks, 57 `Done` and 11 `Open`; none is `In Progress`; the board holds 69 issues (the Epic and the 68), each in a column; no card carries the tag `needs-todd` (the commands are in `youtrack.md` §7 "Run 7"). CODEX-507 was `Submitted`, which is no column of the board; it is `Open` now. No card worktree and no card build folder is left (`git worktree list | grep stc51` prints only `stc51-intake`; `ls $HOME/cargo-target | grep stc51` prints nothing); `df -h --output=avail $HOME | tail -1` prints 805G. **Rulings:** the operator's two answers of 2026-12-29 are D-60 (the coin shot: the +3 is the spell's formula with no Strength in it; lead's reading: option (a), Codex keeps 1d6+4, a ruled row; Q-17 closed) and D-61 (the ioun stones: two different stones, one piece each; this replaces the lead's reading in D-44, which is marked superseded; E9.19's criterion is new). Lead rulings: D-62 (CODEX-507 is card E9.24, the Starfinder skill rank award; no operator ruling needed), D-63 (E9.10's attempt 4: the ruled row's text and the test line with made-up figures), D-64 (a card that regenerates data most tests read may run the full set once with the reason named; `workflow-instruction.md` §2.2 step 7), D-65 (closure in run 7; E8.1's row list of 26 entries from the receipts), D-66 (the waits of run 7). Waits set again: `python3 docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f' docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')` prints `8 open cards; 7 pairs share a file; 0 without a wait`. YouTrack: `youtrack.md` §7 "Run 7" (CODEX-507 `Open`; descriptions of CODEX-494, 482, 507, 467 and 469 rewritten from `epic-breakdown.md` §3; `depends on` CODEX-507 added to CODEX-467 and CODEX-469; comments 7-3169 to 7-3175). No code changed and no test ran.
 
 ## TODO
 
@@ -303,6 +304,8 @@ Not in run 5: E8.3 (CODEX-471; the lead does it, D-51). No card: CODEX-473 (retr
 
 Run 6 (2026-12-29, D-54 to D-59). E9.20 to E9.23 are added to the plan, which now holds 55 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"` prints `found_cards` 23 and `all` 55). Dispatched:
 E9.20, E9.21, E9.22, E9.23. Ready at its start: E9.20, E9.22, E9.23. Not in run 6: E9.10 (waits for the operator, Q-17), E9.19 (waits for E9.10), E7.6, E7.7, E8.1, E8.2 (after them), E8.3 (the lead's).
+Run 7 (2026-12-29, D-60 to D-66). E9.24 is added to the plan, which now holds 56 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"` prints `found_cards` 24 and `all` 56). Dispatched:
+E9.10, E9.19, E9.24, E7.6, E7.7, E8.1, E8.2. Ready at its start: E9.10, E9.24. Not in run 7: E8.3 (the lead's, D-65). No card: CODEX-473 (retrospective, D-31); CODEX-501 (in E8.2's text, D-49).
 
 ## DONE
 
@@ -322,7 +325,9 @@ CODEX-482 on 2026-12-28 (D-43, D-45, D-44), so none waits for the operator now. 
 
 Planned 2026-12-29 after run 5 (D-54 to D-57), status TODO: E9.20 CODEX-502; E9.21 CODEX-503; E9.22 CODEX-504 with CODEX-505; E9.23 CODEX-506.
 
-CODEX-507 (Found in E9.21, filed 2026-12-29): Starfinder `BONUS:SKILLRANK` on a chosen skill reads as a bonus; on the board, no card yet.
+CODEX-507 (Found in E9.21, filed 2026-12-29): Starfinder `BONUS:SKILLRANK` on a chosen skill reads as a bonus.
+
+Planned 2026-12-29 after run 6 (D-62), status TODO: E9.24 CODEX-507.
 
 ## Status matrix
 
@@ -355,11 +360,11 @@ CODEX-507 (Found in E9.21, filed 2026-12-29): Starfinder `BONUS:SKILLRANK` on a 
 | E7.3 | CODEX-464 | sonnet | `Done` | complete (attempt 1) | 65e63c3e61d, c11f34731f8 |
 | E7.4 | CODEX-465 | opus | `Done` | complete (attempt 2) | 2028ff48f0d, ea5f71ee430, 3a00495b0e0, eb320b4530d, bf12ef58850, ed186badf88, 6f23a9e9c64, b63768bc968 |
 | E7.5 | CODEX-466 | opus | `Done` | complete (attempt 1) | 19b91e5863f, a5197eb0a93, 4200eec47db, 5750f2dc35c |
-| E7.6 | CODEX-467 | opus | `Open` | not started | — |
-| E7.7 | CODEX-468 | sonnet | `Open` | not started | — |
-| E8.1 | CODEX-469 | opus | `Open` | not started | — |
-| E8.2 | CODEX-470 | sonnet | `Open` | not started | — |
-| E8.3 | CODEX-471 | sonnet | `Open` | not started; not in run 5, the lead does it (D-51) | — |
+| E7.6 | CODEX-467 | opus | `Open` | not started; in run 7, after E9.10, E9.19 and E9.24 (D-66) | — |
+| E7.7 | CODEX-468 | sonnet | `Open` | not started; in run 7, after E7.6 | — |
+| E8.1 | CODEX-469 | opus | `Open` | not started; in run 7, after every other card of the run; row list in D-65 | — |
+| E8.2 | CODEX-470 | sonnet | `Open` | not started; in run 7, after E8.1 | — |
+| E8.3 | CODEX-471 | sonnet | `Open` | not started; not in a run, the lead does it after E8.2 (D-51, D-65) | — |
 | E9.1 | CODEX-495 | opus | `Done` | complete (run 4, attempt 1, by D-34; the screen and print rows are E8.1's) | 4396a6aea16, 34a7ece3a6c, 8d0c9bc4666, 62371f94c4a, 5db4c2b8ad0, e3418259425, 1325b8bdecb |
 | E9.2 | CODEX-474 | opus | `Done` | complete (attempt 1) | 659faecd101, 917e665d0d7 |
 | E9.3 | CODEX-489 (also CODEX-485, CODEX-486, CODEX-490) | opus | `Done` | complete (run 4, attempt 1); screen-test row for E8.1 | 02a1301ba6e, a4816e76f53, ea8670a652a, b88b14a464b, 2329aec9b4b |
@@ -369,7 +374,7 @@ CODEX-507 (Found in E9.21, filed 2026-12-29): Starfinder `BONUS:SKILLRANK` on a 
 | E9.7 | CODEX-487 | opus | `Done` | complete (run 5, attempt 1): the row is held under CR-2 (D-42) in the desktop list; no code change | 4ff5ed68e0f, 17d0b31cebd |
 | E9.8 | CODEX-477 (also CODEX-478, CODEX-479) | opus | `Done` | complete (attempt 1) | a442f09f0b9, 28104285957 |
 | E9.9 | CODEX-483 | opus | `Done` | complete (attempt 1) | 23c68520d8a, bb163f58d07 |
-| E9.10 | CODEX-494 (also CODEX-484, CODEX-493) | opus | `Open` (`needs-todd`) | blocked-escalated (run 5, attempt 3): 4 of 5 line kinds and the coin-shot import test land; row 110's value (1d6+3 or 1d6+4) waits on Q-17 | 8f187685389, 33086daf248, 858c0b7dd1c, 82f2dfcd809, 2b5b37270be, 661e18c3b6f, d23217533c9 |
+| E9.10 | CODEX-494 (also CODEX-484, CODEX-493) | opus | `Open` | TODO: in run 7, attempt 4 (D-63). Q-17 is answered (D-60): row 110 is a ruled row at 1d6+4. Left: the ruled row's text, the test line with made-up figures | 8f187685389, 33086daf248, 858c0b7dd1c, 82f2dfcd809, 2b5b37270be, 661e18c3b6f, d23217533c9 |
 | E9.11 | CODEX-472 | opus | `Done` | complete (attempt 1) | 522bff1e08d, 552538be1f6, a30b675522e |
 | E9.12 | CODEX-496 | sonnet | `Done` | complete (attempt 2) | 9c9bbc3dae2, 0b260ae7814, 0e1d64d660d |
 | E9.13 | CODEX-497 | sonnet | `Done` | complete (run 4, attempt 2); screen proof in E8.1 | 78feb64c981, f5819d9587e, 7d5891d609e |
@@ -378,17 +383,20 @@ CODEX-507 (Found in E9.21, filed 2026-12-29): Starfinder `BONUS:SKILLRANK` on a 
 | E9.16 | CODEX-500 | opus | `Done` | complete (run 5, attempt 1); found CODEX-503, CODEX-504 | 668fe40e80e, dc47ca99d48, c84b3aa289d, 72d69efd553 |
 | E9.17 | CODEX-480 | opus | `Done` | complete (run 5, attempt 1); found none | 93986972d09, 33c71de2018, 36dbe26e85d, d033847adbf |
 | E9.18 | CODEX-481 | opus | `Done` | complete (run 5, attempt 1); 30 old rows deleted outside the repo, 2 unnamed rows left for the lead | 7ba6e2c7279 |
-| E9.19 | CODEX-482 | opus | `Open` | TODO: not started; not in run 6 (D-59): waits for E9.10, with which it shares four repo files | — |
+| E9.19 | CODEX-482 | opus | `Open` | TODO: not started; in run 7, after E9.10; new criterion by D-61 (two stones, one piece each, both worn; a ruled row) | — |
 | E9.20 | CODEX-502 | opus | `Done` | complete (run 6, attempt 2) | 7b27a143005, 41e1881005f, 30f1f5418d5, 775722606b8 (attempt 1: 74e1e0a192c, f1ceaebfd7c, 02be98ac5c7, 2905fcf4cf0, 5e1774a850a, bde1a1ef23e) |
 | E9.21 | CODEX-503 | opus | `Done` | complete (run 6, attempt 1) | 8dc09257a19, 2af49c54940, 1bf0db2b275, 93998f0ff32 |
 | E9.22 | CODEX-504 (also CODEX-505) | opus | `Done` | complete (run 6, attempt 2) | 61bdd56c735, 0c7bfbfef68, b72c0cfd020, 25348b27288 |
 | E9.23 | CODEX-506 | sonnet | `Done` | complete (run 6, attempt 2) | c58feb1601b, 7acd8a795e4 |
+| E9.24 | CODEX-507 | opus | `Open` | TODO: not started; in run 7, waits for nothing (D-62) | — |
 
 ## Open blockers
 
-**Open 2026-12-29 (E9.10 run 5, attempt 3): Q-17, E9.10 (CODEX-494, CODEX-493), rule.** Row 110 (`weapon.coin_shot_silver.damage`, totals-receipt §7): the first sample's thrown `Dart (Base)` copy writes `_DAMAGE|1d6+3`; Codex prints 1d6+4 (Strength +1 on a thrown weapon), PCGen 1d6+3, and the criterion says PCGen's 1d6+3. D-47 names only the claw, the dagger and the oil flask. (a) D-47 covers row 110: Codex keeps 1d6+4, the `ruled` row in the first sample's desktop list stays and cites the new entry (the card agent's pick); (b) the written die is the whole damage: the list row is deleted under the D-52 lock, `damage_total.rs` leaves Strength off a copy whose file writes a flat term (red/green test), one desktop gate run. The question is on the card (comment 7-3124), tag `needs-todd`.
+**2026-12-29, after run 6: no question is open.** The query `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing (read by REST on 2026-12-29; the tag is off CODEX-494). Q-17 is closed by the operator's answer of 2026-12-29 (D-60, option (a) in the lead's reading). The operator's second answer on CODEX-482 is D-61; it asked no new question.
 
-**2026-12-29: until Q-17, no other question is open.** Q-11 is closed by the operator's ruling of 2026-12-28 (D-42, option (a), by the book). Q-15 and Q-16 are closed by the lead (D-47, option (a); D-48, option (a)).
+Closed 2026-12-29 by the operator's answer, option (a) (D-60). Was open 2026-12-29 (E9.10 run 5, attempt 3): **Q-17, E9.10 (CODEX-494, CODEX-493), rule.** Row 110 (`weapon.coin_shot_silver.damage`, totals-receipt §7): the first sample's thrown `Dart (Base)` copy writes `_DAMAGE|1d6+3`; Codex prints 1d6+4 (Strength +1 on a thrown weapon), PCGen 1d6+3, and the criterion says PCGen's 1d6+3. D-47 names only the claw, the dagger and the oil flask. (a) D-47 covers row 110: Codex keeps 1d6+4, the `ruled` row in the first sample's desktop list stays and cites the new entry (the card agent's pick); (b) the written die is the whole damage: the list row is deleted under the D-52 lock, `damage_total.rs` leaves Strength off a copy whose file writes a flat term (red/green test), one desktop gate run. The question is on the card (comment 7-3124), tag `needs-todd`.
+
+**2026-12-29, after run 5: until Q-17, no other question was open.** Q-11 is closed by the operator's ruling of 2026-12-28 (D-42, option (a), by the book). Q-15 and Q-16 are closed by the lead (D-47, option (a); D-48, option (a)).
 E1.3's two lead questions are closed by D-46. The operator's rulings on CODEX-480, CODEX-481 and CODEX-482 are D-43, D-45 and D-44. The query
 `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns CODEX-494 only (read 2026-12-29, after run 5). The entries below are the record of each question as it was asked.
 
@@ -496,3 +504,16 @@ mode `-rw-------`); no lease was run.
   card's count, filed by E0.3; E9.18 counts each list again with `awk 'END{print NR}' <list>`.
 
 Only the answer on CODEX-482 is quoted word for word; the other three are the text of the card comments, which give the ruling and not a quotation.
+
+### 2026-12-29: two answers (comments on the cards, copied here by the lead the same day)
+
+- CODEX-494 (E9.10, Q-17), as recorded on the card (the comment gives the answer in the third person and does not mark it
+  as a word-for-word quotation): "the silver coins come from the Coin Shot spell. The +3 is the spell's formula (+1 per 2
+  caster levels, maximum +10; made at caster level 7). The operator added them as a custom item to remember them;
+  normally they do not persist." The lead's reading, not the operator's words: the +3 holds no Strength, so option (a):
+  Codex keeps 1d6+4 and the row is a ruled PCGen difference. `decisions.md` D-60.
+- CODEX-482 (E9.19), verbatim: "i believe one of the stones had a custom name because it didn't exist in pcgen. there
+  should be two but they are not identical." This replaces the lead's reading of 2026-12-28 ("Codex shows 2"). The
+  lead's reading now, checked against the file: two different stones, one piece each; the equipment set's count of 2 on
+  one of them is a slip in the file; Codex keeps 1 piece of each, and the row "PCGen 2 / Codex 1" is a ruled PCGen
+  difference. D-61.
