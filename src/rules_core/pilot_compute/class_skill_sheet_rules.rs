@@ -385,17 +385,21 @@ mod tests {
     /// Guide classes at the levels a sample holds them answer Known with their record's list.
     #[test]
     fn swashbuckler_and_skald_at_their_sample_levels_read_their_class_skill_records() {
-        for (slug, level, skills, groups) in [
+        let cases = [
             ("swashbuckler", 10u8, &["diplomacy", "escape_artist", "sense_motive"][..], &[][..]),
             ("skald", 8, &["appraise", "spellcraft", "use_magic_device"][..], &["Knowledge"][..]),
-        ] {
-            let answer = class_skill_view(slug, level);
+        ];
+        // Both answers print before any assert, so one red class never hides the other's answer.
+        let answers: Vec<_> = cases.iter().map(|(slug, level, ..)| class_skill_view(slug, *level)).collect();
+        for ((slug, level, ..), answer) in cases.iter().zip(&answers) {
             println!("{slug} {level}: {answer:?}");
+        }
+        for ((slug, level, skills, groups), answer) in cases.iter().zip(answers) {
             let ClassSkillAnswer::Known(view) = answer else { panic!("{slug} {level}: {answer:?}") };
-            for skill in skills {
+            for skill in *skills {
                 assert!(view.contains(skill), "{slug} {level}: {skill}: {view:?}");
             }
-            for group in groups {
+            for group in *groups {
                 assert!(view.groups.contains(*group), "{slug} {level}: {group}: {view:?}");
             }
         }
