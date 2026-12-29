@@ -61,8 +61,8 @@ for (const n of stringNumbers) {
   assert(rowValues.has(Number(n)), `model text number ${n} is not a budget row value`);
 }
 
-// Selected: held picks, labelled from the options; an id the engine does not list keeps its id.
-assertEqual(model.selected.map((row) => row.label).join(), 'Acrobat,Axe to Grind,trait:trait_unknown', 'selected rows in held order');
+// Selected: held picks, labelled from the options; an id the engine does not list says so.
+assertEqual(model.selected.map((row) => row.label).join(), 'Acrobat,Axe to Grind,trait:trait_unknown (no longer in the loaded rules)', 'selected rows in held order');
 // Available: not held; Add disabled with the engine's reason.
 assertEqual(model.available.map((row) => row.id).join(), 'trait:trait_ambitious,drawback:anxious', 'held picks are not offered again');
 const ambitious = model.available[0];
@@ -163,8 +163,20 @@ const minorMagic: AbilityOptionDto = {
   ...option('rogue_talent_minor_magic_choice:core_rulebook:class_feature:rogue_talent_minor_magic', 'Minor Magic', 'rogue_talent_minor_magic_choice'),
   parameter: { words: 'wizard spells of levels 0 to 0', values: ['Acid Splash', 'Light'] },
 };
-const minorModel = buildAbilitySubTabModel({ subtab: 'class_features', budget: [], options: [minorMagic], selectedIds: [`${minorMagic.id}|Light`], search: '', qualifiedOnly: false });
-assertEqual(minorModel.selected[0]?.label ?? '', 'Minor Magic (Light)', 'a held parameter pick is labelled with its value');
+const minorHeld = `${minorMagic.id}|Light`;
+const minorModel = buildAbilitySubTabModel({ subtab: 'class_features', budget: [], options: [minorMagic], selectedIds: [minorHeld], heldLabels: { [minorHeld]: 'Minor Magic (Light)' }, search: '', qualifiedOnly: false });
+assertEqual(minorModel.selected[0]?.label ?? '', 'Minor Magic (Light)', 'a held parameter pick reads the label the engine serves');
+assertEqual(minorModel.selected[0]?.pool ?? '', minorMagic.pool, 'a held parameter pick keeps its option\'s pool');
+
+// A held GM award that names a skill reads the engine's words (`+1 Skill Rank (Bluff)`), never the saved target id.
+{
+  const award: AbilityOptionDto = { ...option('gm_awards:core_rulebook:ability:1_skill_rank__40f367562f28f03e', '+1 Skill Rank', 'gm_awards'), parameter: { words: 'a skill', values: ['Bluff'] } };
+  const held = `${award.id}|skill:bluff`;
+  const served = buildAbilitySubTabModel({ subtab: 'misc', budget: [], options: [award], selectedIds: [held], heldLabels: { [held]: '+1 Skill Rank (Bluff)' }, search: '', qualifiedOnly: false });
+  assertEqual(served.selected[0]?.label ?? '', '+1 Skill Rank (Bluff)', 'the Selected row reads the served label');
+  const unserved = buildAbilitySubTabModel({ subtab: 'misc', budget: [], options: [award], selectedIds: [held], search: '', qualifiedOnly: false });
+  assert(!(unserved.selected[0]?.label ?? '').includes('(skill:bluff)'), 'the model builds no words from the saved target');
+}
 assertEqual(minorModel.available[0]?.parameter?.values.length ?? 0, 2, 'the available row carries the engine values');
 const minorHtml = renderToStaticMarkup(
   createElement(AbilitySubTabView, {

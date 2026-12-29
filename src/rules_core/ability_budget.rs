@@ -650,6 +650,11 @@ pub fn award_target(package: &SheetRulePackage, record_key: &str, value: &str) -
     }
 }
 
+/// The printed words of a held pick's saved `target`.
+pub fn target_label(_package: &SheetRulePackage, target: &str) -> Option<String> {
+    Some(target.to_owned())
+}
+
 /// The values an offer lists ([`parameter_choice`]).
 fn offered_values(package: &SheetRulePackage, offer: &Choice) -> ParameterChoice {
     let named = |kind: &str, names: &[String], all: bool| -> Vec<String> {
@@ -1982,6 +1987,17 @@ mod tests {
         assert_eq!(award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Bluff"), Some("skill:bluff".to_owned()));
         assert_eq!(award_target(package(), "core_rulebook:ability:add_language", "Elven"), Some("Elven".to_owned()));
         assert_eq!(award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Not A Skill"), None);
+    }
+
+    /// A held pick's saved target reads by its printed name: a skill id by its skill's name (the inverse of
+    /// [`award_target`]), any other target as saved; a skill the package does not hold reads as unknown (`None`).
+    #[test]
+    fn ability_budget_a_held_target_reads_by_its_printed_name() {
+        assert_eq!(target_label(package(), "skill:bluff"), Some("Bluff".to_owned()));
+        let planes = award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Knowledge (Planes)").expect("a skill");
+        assert_eq!(target_label(package(), &planes), Some("Knowledge (Planes)".to_owned()));
+        assert_eq!(target_label(package(), "Elven"), Some("Elven".to_owned()));
+        assert_eq!(target_label(package(), "skill:not_a_skill"), None);
     }
 
     /// Horror Adventures: corruption is an optional rule (Misc, Optional Rules Systems, an editable pool);

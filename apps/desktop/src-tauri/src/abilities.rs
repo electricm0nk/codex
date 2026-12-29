@@ -263,6 +263,17 @@ pub struct AbilityOptionsDto {
     pub options: Vec<AbilityOptionDto>,
     /// The option ids the character holds, in saved order (Class Features: `<pool>:<record id>`).
     pub selected: Vec<String>,
+    /// The words each held pick reads by.
+    pub held_labels: std::collections::BTreeMap<String, String>,
+}
+
+/// The words each held pick reads by.
+pub(crate) fn held_labels(
+    _package: Option<&codex::rules_core::sheet_rule::SheetRulePackage>,
+    _options: &[AbilityOptionDto],
+    selected: &[String],
+) -> std::collections::BTreeMap<String, String> {
+    selected.iter().map(|id| (id.clone(), id.clone())).collect()
 }
 
 #[tauri::command(async)]
@@ -280,7 +291,8 @@ pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<
         }
         let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
         let (options, selected) = racial_options(&input)?;
-        return Ok(AbilityOptionsDto { budget: Vec::new(), options, selected });
+        let held_labels = held_labels(None, &options, &selected);
+        return Ok(AbilityOptionsDto { budget: Vec::new(), options, selected, held_labels });
     }
     let subtab = subtab_of(subtab)?;
     let package = package(system)?;
@@ -307,7 +319,8 @@ pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<
         }
         selected.extend(chosen);
     }
-    Ok(AbilityOptionsDto { budget: map_explanations_dto(&budget.explanation_rows()), options, selected })
+    let held_labels = held_labels(Some(package), &options, &selected);
+    Ok(AbilityOptionsDto { budget: map_explanations_dto(&budget.explanation_rows()), options, selected, held_labels })
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -875,13 +888,18 @@ mod tests {
         assert_eq!((pick.pool.as_str(), pick.record_key.as_str(), pick.target.as_deref()), ("gm_awards", "core_rulebook:ability:1_skill_rank__40f367562f28f03e", Some("skill:bluff")));
         let ranks = codex::rules_core::skill_allocation::misc_pick_skill_ranks(&input);
         assert_eq!(ranks.get("skill:bluff"), Some(&1), "{ranks:?}");
-        assert!(list_ability_options_at_root(&root, "misc").expect("misc").selected.iter().any(|id| id == &format!("{RANK}|skill:bluff")));
+        let listed = list_ability_options_at_root(&root, "misc").expect("misc");
+        assert!(listed.selected.iter().any(|id| id == &format!("{RANK}|skill:bluff")));
+        // The held pick's words are served: the award's name with its skill's name, not the saved id.
+        assert_eq!(listed.held_labels.get(&format!("{RANK}|skill:bluff")).map(String::as_str), Some("+1 Skill Rank (Bluff)"));
 
         let refusal = add_ability_selection_at_root(&root, "misc", LANGUAGE, SAVED_AT).expect_err("no language named");
         assert!(refusal.starts_with("Choose ") && refusal.contains("Add Language"), "{refusal}");
         add_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect("Add Language Elven");
         let languages = crate::character_hub::load_character_bio_at_root(&root).expect("bio").languages;
         assert!(languages.iter().any(|l| l == "Elven") && languages.iter().any(|l| l == "Common"), "{languages:?}");
+        let labels = list_ability_options_at_root(&root, "misc").expect("misc").held_labels;
+        assert_eq!(labels.get(&format!("{LANGUAGE}|Elven")).map(String::as_str), Some("Add Language (Elven)"), "{labels:?}");
         let refusal = add_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect_err("Elven is known");
         assert!(refusal.contains("already knows Elven"), "{refusal}");
         remove_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect("remove the language award");

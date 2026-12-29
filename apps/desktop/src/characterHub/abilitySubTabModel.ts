@@ -69,6 +69,8 @@ export function buildAbilitySubTabModel(input: {
   budget: ReadonlyArray<{ id: string; value: number; detail?: string }>;
   options: readonly AbilityOptionDto[];
   selectedIds: readonly string[];
+  /** The words each held pick reads by. */
+  heldLabels?: Readonly<Record<string, string>>;
   search: string;
   qualifiedOnly: boolean;
   /** `abilitiesWithoutPrerequisites` is on: an unqualified option can be added (the engine flags it). */

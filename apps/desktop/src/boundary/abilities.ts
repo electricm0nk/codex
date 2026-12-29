@@ -46,6 +46,8 @@ export interface AbilityOptionsDto {
   options: AbilityOptionDto[];
   /** The option ids the character holds, in saved order. */
   selected: string[];
+  /** The words each held pick reads by. */
+  heldLabels?: Record<string, string>;
 }
 
 export interface AbilitySelectionRequest {

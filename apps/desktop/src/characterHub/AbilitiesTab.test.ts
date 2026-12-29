@@ -78,7 +78,8 @@ assert(/aria-selected="true"[^>]*>Class Features</.test(starfinder) && starfinde
     unmet: [],
     parameter: { words: 'a skill', values: ['Bluff', 'Diplomacy'] },
   };
-  const model = buildAbilitySubTabModel({ subtab: 'misc', budget: [], options: [award], selectedIds: [`${award.id}|skill:bluff`], search: '', qualifiedOnly: false });
+  const held = `${award.id}|skill:bluff`;
+  const model = buildAbilitySubTabModel({ subtab: 'misc', budget: [], options: [award], selectedIds: [held], heldLabels: { [held]: '+1 Skill Rank (Bluff)' }, search: '', qualifiedOnly: false });
   const none = () => undefined;
   const misc = createElement(AbilitySubTabView, {
     title: 'Misc', model, search: '', qualifiedOnly: false, focusedId: award.id, info: () => null, busy: false, error: null,
@@ -87,7 +88,7 @@ assert(/aria-selected="true"[^>]*>Class Features</.test(starfinder) && starfinde
   const miscHtml = renderToStaticMarkup(createElement(AbilitiesTab, { initial: 'Misc', panels: { Misc: misc } }));
   assert(miscHtml.includes('aria-label="Choice for +1 Skill Rank"') && miscHtml.includes('<option value="Bluff">') && miscHtml.includes('<option value="Diplomacy">'), 'the Misc award lists the skills');
   assert(miscHtml.includes('title="Choose a skill first."'), 'Add waits for a skill');
-  assert(miscHtml.includes('+1 Skill Rank (skill:bluff)'), 'the held pick reads its target');
+  assert(miscHtml.includes('+1 Skill Rank (Bluff)') && !miscHtml.includes('skill:bluff)'), 'the held pick reads its skill by name');
 }
 
 console.log('AbilitiesTab tests passed');
