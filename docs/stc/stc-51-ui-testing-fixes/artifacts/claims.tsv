@@ -2,3 +2,4 @@ file	card	date
 apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs	E1.3	2026-12-28
 docs/architecture/rules-engine.md	E9.14	2026-12-29
 tests/fixtures/desktop_wire/class-facts-wire.json	E9.14	2026-12-29
+scripts/slow-tier.tsv	E9.14	2026-12-29
