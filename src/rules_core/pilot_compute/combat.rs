@@ -1028,6 +1028,13 @@ pub fn holds_two_weapon_fighting(input: &CharacterInput) -> bool {
     crate::rules_core::feat_identity::holds(&effective_character_feats(input), "Two-Weapon Fighting")
 }
 
+/// The off hand's attacks in a full attack with two weapons: one, a second at -5 with Improved
+/// Two-Weapon Fighting (CRB p.157) and a third at -10 with Greater Two-Weapon Fighting (CRB p.125).
+pub fn off_hand_attack_count(input: &CharacterInput) -> usize {
+    let feats = effective_character_feats(input);
+    1 + ["Improved Two-Weapon Fighting", "Greater Two-Weapon Fighting"].iter().filter(|feat| crate::rules_core::feat_identity::holds(&feats, feat)).count()
+}
+
 /// CRB p.145, "Crossbow, light": operating one "requires two hands. However, you can shoot, but not
 /// load, a light crossbow with one hand at a -2 penalty on attack rolls." The penalty when one of
 /// `records` (a held record and its base item) is the weapon table's Light Crossbow, else `None`.

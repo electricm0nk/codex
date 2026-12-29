@@ -3642,7 +3642,7 @@ fn push_two_weapon_attack_rows(
     input: &CharacterInput,
     ambidextrous: bool,
 ) {
-    use codex::rules_core::pilot_compute::{holds_two_weapon_fighting, two_weapon_attack_penalties};
+    use codex::rules_core::pilot_compute::{holds_two_weapon_fighting, off_hand_attack_count, two_weapon_attack_penalties};
     const ATTACK: &str = "combat.weapon_attack_bonus.";
     let hand = |index: usize| {
         let weapon = &sheet.weapon_damage[index];
@@ -3676,13 +3676,31 @@ fn push_two_weapon_attack_rows(
         if feat { ", Two-Weapon Fighting" } else { "" },
         if ambidextrous { ", Ambidextrous house rule: no off-hand penalty" } else { "" },
     );
-    for (hand, key, value, penalty) in [("main", main_key, main_value, primary), ("off", off_key, off_value, penalty)] {
+    // Each hand's line also holds the pair's full attack, `combat.two_weapon_attack.<line>.<n>`, which the
+    // Weapons tab shows beside the single attack: the main hand's every attack with its penalty; the off
+    // hand one attack, and one more at -5 per Improved and Greater Two-Weapon Fighting (CRB p.157, p.125).
+    let iterative = |line: &str| (1..).map_while(|n| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_iterative_attack.{line}.{n}")).map(|row| row.value)).collect::<Vec<_>>();
+    let line = |index: usize| sheet.weapon_damage[index].copy_row.clone();
+    let main_attacks = line(main).map(|line| (iterative(&line), line));
+    let off_attacks = line(off).map(|line| ((0..off_hand_attack_count(input) as i16).map(|n| off_value - 5 * n).collect::<Vec<_>>(), line));
+    for (hand, key, value, penalty) in [("main", main_key.clone(), main_value, primary), ("off", off_key.clone(), off_value, penalty)] {
         let total = value + penalty;
         sheet.explanations.push(ExplanationDto {
             id: format!("{ATTACK}two_weapon_{hand}_hand"),
             value: total,
             detail: format!("Two-weapon fighting, {hand} hand ({key}): its attack ({value:+}) + two-weapon penalty ({penalty:+}; {terms}) = {total:+}."),
         });
+    }
+    for (hand, key, attacks, penalty) in [("main", main_key, main_attacks, primary), ("off", off_key, off_attacks, penalty)] {
+        let Some((attacks, line)) = attacks else { continue };
+        for (n, value) in attacks.into_iter().enumerate() {
+            let total = value + penalty;
+            sheet.explanations.push(ExplanationDto {
+                id: format!("combat.two_weapon_attack.{line}.{}", n + 1),
+                value: total,
+                detail: format!("Two-weapon fighting, {hand} hand ({key}), attack {}: {value:+} + two-weapon penalty ({penalty:+}; {terms}) = {total:+}.", n + 1),
+            });
+        }
     }
 }
 

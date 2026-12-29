@@ -78,7 +78,7 @@ export interface WeaponRow {
   attacks: string;
   /** `'80 ft.'` from `combat.weapon_range_increment.<weapon>`, else its thrown line's (`<weapon>thrown`); the engine's 0 (not thrown or fired) shows as absent. */
   range: string;
-  /** What the Attack cell shows: every attack of the full attack (`attacks`), else the to-hit alone (`attack`). */
+  /** What the Attack cell shows: every attack of the full attack (`attacks`), else the to-hit alone (`attack`); then, for a weapon of a two-weapon pair, the pair's attacks (`combat.two_weapon_attack.<weapon>.<n>`), `'+11/+6 (two-weapon +7/+2)'`. */
   attackCell: string;
   /** `combat.weapon_range_band.<weapon>.<n>`, else its thrown line's: the band's far distance and its own first-attack value. */
   /** The thrown line's full attack (`combat.weapon_iterative_attack.<weapon>thrown.<n>`), `'+14/+9/+4'`, shown once beside the bands; absent when the bands are the weapon's own line's or no thrown rows exist. */
@@ -216,10 +216,13 @@ function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readon
   const bandsFromThrown = bandRows.length === 0;
   const thrownIterative = bandsFromThrown ? numbered(explanations, 'combat.weapon_iterative_attack.', thrownLine) : [];
   const attacks = iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/');
+  // A weapon of a two-weapon pair: the engine's pair attacks on its line, shown beside the single attack.
+  const pair = many('combat.two_weapon_attack.');
+  const single = attacks === ABSENT ? signed(attackRow?.value ?? null) : attacks;
   return {
     attack: signed(attackRow?.value ?? null),
     attacks,
-    attackCell: attacks === ABSENT ? signed(attackRow?.value ?? null) : attacks,
+    attackCell: pair.length === 0 ? single : `${single} (two-weapon ${pair.map(([, row]) => signed(row.value)).join('/')})`,
     bandAttacks: thrownIterative.length === 0 ? ABSENT : thrownIterative.map(([, row]) => signed(row.value)).join('/'),
     range: increment && increment.value > 0 ? `${increment.value} ft.` : ABSENT,
     bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', thrownLine)).map(([band, row]) => ({
