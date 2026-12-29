@@ -1,5 +1,8 @@
 # Game system lanes in the cloud: handoff
 
+> **This work is done (note of 2026-12-29).** The steps below are history, not open work. The current state is in
+> `docs/stc/system-lanes/README.md`.
+
 Written 2026-12-23 by the session named `STC-48` (link `https://claude.ai/code/session_01REZ5D22W4ywQAzUqaJJaWJ`).
 It is old and was compacted many times: trust the files and the commands below over its memory. It answers questions
 by message (ListAgents, then SendMessage to `STC-48`).

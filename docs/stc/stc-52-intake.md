@@ -99,6 +99,12 @@ The talk so far (2026-12-29):
 8. **The rest of what STC-51 pushes forward is sorted by the two goals (operator, 2026-12-29: "1"; item 5).** A row
    joins STC-52 only if a Pathfinder player sees it, or if it helps sessions run alone. Every other row goes on the
    STC-53 list. The lead sorts each row (item 5, column "Where"); the operator corrects the sort.
+9. **The STC-50 intake leftovers are cleaned up, the history stays (operator, 2026-12-29: "1"; item 6).** The lead:
+   saved the one unsaved file of the old worktree (`docs/retro/events/stc50-intake.jsonl`) into this branch; removed
+   the worktree `.worktrees/stc50-intake`; deleted the branch `docs/stc50-intake` locally and on `origin` (it was an
+   ancestor of this branch: `git merge-base --is-ancestor origin/docs/stc50-intake HEAD`); put a note at the top of
+   `docs/stc/stc-50-system-lanes-handoff.md` that the work is done. The handoff file stays, because three documents
+   under `docs/stc/system-lanes/` point to it (`git grep -l 'stc-50-system-lanes-handoff'`).
 
 ## Items
 
@@ -109,7 +115,7 @@ The talk so far (2026-12-29):
 | 3 | The private repo for the private-deal books | Build it in STC-52 or later? | Ruled: ruling 3. Later, no date. |
 | 4 | Windows signing | Stay unsigned, try another free path, or pay? | Ruled: ruling 5. Unsigned. |
 | 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | Ruled: rulings 6 and 8. Sorted below; read again when STC-51 closes. |
-| 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | **OPEN** |
+| 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | Ruled and done: ruling 9. |
 | 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | **OPEN** |
 
 ### Item 1: other game systems
