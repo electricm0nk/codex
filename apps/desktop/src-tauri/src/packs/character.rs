@@ -442,6 +442,47 @@ pub fn delete_character(app_data_dir: &Path, character_id: &str) -> Result<(), V
     })
 }
 
+/// A saved character copied under a new id, labelled `<label> (Copy)`.
+pub fn clone_character(app_data_dir: &Path, character_id: &str) -> Result<PackView, Vec<String>> {
+    let source = load_character(app_data_dir, character_id)?;
+    let mut copy = source.character;
+    copy.display_label = format!("{} (Copy)", print_label(&copy, &load_pack(app_data_dir, &copy.game_system)?.name));
+    copy.character_id = uuid::Uuid::new_v4().to_string();
+    save_character(app_data_dir, copy)
+}
+
+/// Writes a saved character's file content to `file_path` (the shape `import_character` reads).
+pub fn export_character(app_data_dir: &Path, character_id: &str, file_path: &Path) -> Result<(), Vec<String>> {
+    let character = load_character(app_data_dir, character_id)?.character;
+    let json = serde_json::to_vec_pretty(&character).map_err(|err| vec![err.to_string()])?;
+    fs::write(file_path, json).map_err(|err| vec![format!("{}: {err}", file_path.display())])
+}
+
+/// What `import_character` found in the file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind")]
+pub enum PackImport {
+    Imported { view: PackView },
+    /// The file is JSON but not a pack character (a core export file): the caller tries the core import.
+    NotPackCharacter,
+}
+
+/// Imports a pack character file under a fresh id. A pack that is not stored is refused with the
+/// lines the pack store gives, and nothing is saved.
+pub fn import_character(app_data_dir: &Path, file_path: &Path) -> Result<PackImport, Vec<String>> {
+    let bytes = fs::read(file_path).map_err(|err| vec![format!("{}: {err}", file_path.display())])?;
+    let value: Value = serde_json::from_slice(&bytes).map_err(|err| vec![format!("{}: {err}", file_path.display())])?;
+    if value.get("game_system").is_none() || value.get("choices").is_none() {
+        return Ok(PackImport::NotPackCharacter);
+    }
+    let mut character: PackCharacter = serde_json::from_value(value).map_err(|err| vec![format!("{}: {err}", file_path.display())])?;
+    if character.schema_version > PACK_CHARACTER_SCHEMA_VERSION {
+        return Err(vec![format!("{}: saved by a newer app (version {}). Update the app.", file_path.display(), character.schema_version)]);
+    }
+    character.character_id = uuid::Uuid::new_v4().to_string();
+    save_character(app_data_dir, character).map(|view| PackImport::Imported { view })
+}
+
 /// The title a character's printed sheet carries: its label, or `<pack name> character`.
 fn print_label(character: &PackCharacter, pack_name: &str) -> String {
     if character.display_label.is_empty() { format!("{pack_name} character") } else { character.display_label.clone() }
@@ -590,6 +631,24 @@ pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Resul
 #[tauri::command]
 pub fn pack_delete_character(app: tauri::AppHandle, character_id: String) -> Result<(), Vec<String>> {
     delete_character(&app_data(&app)?, &character_id)
+}
+
+/// Copies a saved character as `<label> (Copy)` (`clone_character`).
+#[tauri::command]
+pub fn pack_clone_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
+    clone_character(&app_data(&app)?, &character_id)
+}
+
+/// Writes a saved character to the file the save dialog chose (`export_character`).
+#[tauri::command]
+pub fn pack_export_character(app: tauri::AppHandle, character_id: String, file_path: String) -> Result<(), Vec<String>> {
+    export_character(&app_data(&app)?, &character_id, Path::new(&file_path))
+}
+
+/// Imports the file the open dialog chose (`import_character`).
+#[tauri::command]
+pub fn pack_import_character(app: tauri::AppHandle, file_path: String) -> Result<PackImport, Vec<String>> {
+    import_character(&app_data(&app)?, Path::new(&file_path))
 }
 
 /// The saved characters of a stored pack, to open one again (`list_characters`).
@@ -1300,7 +1359,7 @@ mod tests {
         let made = saved_sample(&app);
         let file = app.join("out.json");
         export_character(&app, &made.character.character_id, &file).expect("exports");
-        let PackImport::Imported(back) = import_character(&app, &file).expect("imports") else { panic!("a pack character file imports") };
+        let PackImport::Imported { view: back } = import_character(&app, &file).expect("imports") else { panic!("a pack character file imports") };
         assert_ne!(back.character.character_id, made.character.character_id);
         assert_eq!(back.character.choices, made.character.choices);
         assert_eq!(back.character.display_label, made.character.display_label);

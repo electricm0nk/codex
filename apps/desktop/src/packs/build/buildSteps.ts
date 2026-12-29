@@ -167,3 +167,17 @@ export interface PackPrintRequest {
 export function packPrint(request: PackPrintRequest): Promise<SavedSheetPdf> {
   return invoke<SavedSheetPdf>('pack_print', { request });
 }
+
+export function packCloneCharacter(characterId: string): Promise<PackView> {
+  return invoke<PackView>('pack_clone_character', { characterId });
+}
+
+export function packExportCharacter(characterId: string, filePath: string): Promise<void> {
+  return invoke<void>('pack_export_character', { characterId, filePath });
+}
+
+export type PackImport = { kind: 'Imported'; view: PackView } | { kind: 'NotPackCharacter' };
+
+export function packImportCharacter(filePath: string): Promise<PackImport> {
+  return invoke<PackImport>('pack_import_character', { filePath });
+}

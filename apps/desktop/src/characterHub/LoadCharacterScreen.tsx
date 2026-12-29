@@ -17,7 +17,7 @@ import { formatHeldClasses } from './characterProgression';
 import { toCharacterMutationRefresh } from './characterSheetRefresh';
 import { restoreStarterCharactersMessage, starterSeedErrorsMessage } from './starterCharactersModel';
 import { listPacks } from '../packs/packStore';
-import { packDeleteCharacter, packListCharacters, packLoadCharacter } from '../packs/build/buildSteps';
+import { packCloneCharacter, packDeleteCharacter, packExportCharacter, packImportCharacter, packListCharacters, packLoadCharacter, type PackImport } from '../packs/build/buildSteps';
 import { loadListRows, loadPackCharacterList, type LoadListRow, type PackCharacterRow } from '../packs/build/packCharacterList';
 import { errorLines, type PackRow } from '../packs/packStore';
 
@@ -382,6 +382,19 @@ export async function deleteLoadListRow(
   }
 }
 
+/**
+ * Imports a Codex file: the pack import asks first, and only a file that is not a pack character
+ * goes on to the core import. A pack that is not stored rejects with the pack store's lines.
+ */
+export async function importCodexFile<T>(
+  filePath: string,
+  deps: { importPack: (filePath: string) => Promise<PackImport>; importCore: (filePath: string) => Promise<T> },
+): Promise<{ kind: 'pack'; view: Extract<PackImport, { kind: 'Imported' }>['view'] } | { kind: 'core'; outcome: T }> {
+  const pack = await deps.importPack(filePath);
+  if (pack.kind === 'Imported') return { kind: 'pack', view: pack.view };
+  return { kind: 'core', outcome: await deps.importCore(filePath) };
+}
+
 export function LoadCharacterScreen(props: {
   surface: CharacterHubListSurface | null;
   error: string | null;
@@ -540,7 +553,7 @@ export function LoadCharacterScreen(props: {
   }
 
   async function handleExport() {
-    if (!selectedRow) {
+    if (!selectedRow && !selectedPack) {
       return;
     }
 
@@ -552,7 +565,8 @@ export function LoadCharacterScreen(props: {
       return;
     }
 
-    const safeName = selectedRow.displayLabel.replace(/[^a-z0-9-_ ]/gi, '').trim() || 'character';
+    const label = selectedPack ? selectedPack.label : selectedRow!.displayLabel;
+    const safeName = label.replace(/[^a-z0-9-_ ]/gi, '').trim() || 'character';
     try {
       const filePath = await save({
         defaultPath: `${safeName}.json`,
@@ -561,10 +575,11 @@ export function LoadCharacterScreen(props: {
       if (!filePath) {
         return;
       }
-      await exportCharacter({ characterId: selectedRow.characterId, filePath });
-      setStatus(`Exported ${selectedRow.displayLabel} to ${filePath}.`);
+      if (selectedPack) await packExportCharacter(selectedPack.pack.character.character_id, filePath);
+      else await exportCharacter({ characterId: selectedRow!.characterId, filePath });
+      setStatus(`Exported ${label} to ${filePath}.`);
     } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not export the character.');
+      setStatus(errorLines(cause).join(' ') || 'Could not export the character.');
     }
   }
 
@@ -670,7 +685,17 @@ export function LoadCharacterScreen(props: {
     setImporting(true);
     setImportReport(null);
     try {
-      const outcome = await loadImportCharacter({ filePath, savedAt: new Date().toISOString() });
+      const found = await importCodexFile(filePath, {
+        importPack: packImportCharacter,
+        importCore: (path) => loadImportCharacter({ filePath: path, savedAt: new Date().toISOString() }),
+      });
+      if (found.kind === 'pack') {
+        setStatus(`Imported "${found.view.character.display_label}".`);
+        setSelectedKey(`pack:${found.view.character.character_id}`);
+        setPackReads((n) => n + 1);
+        return;
+      }
+      const outcome = found.outcome;
       if (outcome.kind === 'Saved') {
         setStatus(`Imported "${outcome.summary.displayLabel}".`);
         props.onRefresh();
@@ -679,7 +704,7 @@ export function LoadCharacterScreen(props: {
         setStatus(refresh.kind === 'blocked' ? `Import failed: ${refresh.message}` : 'Import failed.');
       }
     } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not import the character.');
+      setStatus(errorLines(cause).join(' ') || 'Could not import the character.');
     } finally {
       setImporting(false);
     }
@@ -707,7 +732,7 @@ export function LoadCharacterScreen(props: {
   }
 
   async function handleClone() {
-    if (!selectedRow) {
+    if (!selectedRow && !selectedPack) {
       return;
     }
     if (!hasTauriRuntime()) {
@@ -716,20 +741,26 @@ export function LoadCharacterScreen(props: {
     }
     setCloning(true);
     try {
+      if (selectedPack) {
+        const copy = await packCloneCharacter(selectedPack.pack.character.character_id);
+        setStatus(`Cloned ${selectedPack.label} as "${copy.character.display_label}".`);
+        setPackReads((n) => n + 1);
+        return;
+      }
       const outcome = await cloneCharacter({
-        characterId: selectedRow.characterId,
+        characterId: selectedRow!.characterId,
         newCharacterId: crypto.randomUUID(),
-        newDisplayLabel: `${selectedRow.displayLabel} (Copy)`,
+        newDisplayLabel: `${selectedRow!.displayLabel} (Copy)`,
         savedAt: new Date().toISOString(),
       });
       if (outcome.kind === 'Saved') {
-        setStatus(`Cloned ${selectedRow.displayLabel} as "${outcome.summary.displayLabel}".`);
+        setStatus(`Cloned ${selectedRow!.displayLabel} as "${outcome.summary.displayLabel}".`);
         props.onRefresh();
       } else {
         setStatus('Clone failed: the copy no longer computes cleanly, so nothing was saved.');
       }
     } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not clone the character.');
+      setStatus(errorLines(cause).join(' ') || 'Could not clone the character.');
     } finally {
       setCloning(false);
     }
@@ -796,10 +827,10 @@ export function LoadCharacterScreen(props: {
         >
           {deleting ? 'Deleting…' : 'Delete'}
         </button>
-        <button type="button" onClick={handleExport} disabled={!selectedId} style={barButton('default', Boolean(selectedId))}>
+        <button type="button" onClick={handleExport} disabled={!selected} style={barButton('default', Boolean(selected))}>
           Export
         </button>
-        <button type="button" onClick={handleClone} disabled={!selectedId || cloning} style={barButton('default', Boolean(selectedId) && !cloning)}>
+        <button type="button" onClick={handleClone} disabled={!selected || cloning} style={barButton('default', Boolean(selected) && !cloning)}>
           {cloning ? 'Cloning…' : 'Clone'}
         </button>
         <button

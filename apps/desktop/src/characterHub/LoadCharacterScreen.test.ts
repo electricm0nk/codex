@@ -4,7 +4,7 @@ import { assert } from '../testSupport/asserts';
 import type { PcgImportReport } from '../boundary/importPcg';
 import { loadListRows, savedAtLabel, type PackCharacterRow } from '../packs/build/packCharacterList';
 import type { CharacterHubListRowSurface } from './buildCharacterHubListSurface';
-import { deleteLoadListRow, ImportFileChoices, ImportReportPrompt, LoadListRowsView, PackPreview, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
+import { deleteLoadListRow, importCodexFile, ImportFileChoices, ImportReportPrompt, LoadListRowsView, PackPreview, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
 
 const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   sourceFile: 'pf_Rogue.pcg',
@@ -174,7 +174,27 @@ async function verifiesDeleteOfAPackRowNeverReachesTheCoreDeleteAndRereadsTheLis
   assert(calls.length === 0, `a refused delete re-reads nothing and says no Deleted: ${calls}`);
 }
 
+async function verifiesACodexFileIsAskedOfThePackImportFirstAndOnlyAThatIsNotAPackCharacterReachesTheCoreImport() {
+  const calls: string[] = [];
+  const view = { character: { display_label: 'Wren' }, rows: [], errors: [] } as never;
+  const core = async (path: string) => (calls.push(`core:${path}`), { kind: 'Saved' } as never);
+  const imported = await importCodexFile('a.json', { importPack: async (p) => (calls.push(`pack:${p}`), { kind: 'Imported', view }), importCore: core });
+  assert(imported.kind === 'pack' && calls.join(',') === 'pack:a.json', `a pack file stops at the pack import: ${calls}`);
+  calls.length = 0;
+  const other = await importCodexFile('b.json', { importPack: async () => ({ kind: 'NotPackCharacter' }), importCore: core });
+  assert(other.kind === 'core' && calls.join(',') === 'core:b.json', `a core file goes on to the core import: ${calls}`);
+  let refused = '';
+  try {
+    await importCodexFile('c.json', { importPack: async () => Promise.reject(['The pack `x` is not stored.']), importCore: core });
+  } catch (cause) {
+    refused = String(cause);
+  }
+  assert(refused.includes('not stored'), `a pack that is not stored gives its lines, not a success: ${refused}`);
+  assert(calls.length === 1, 'the core import is not reached after a refusal');
+}
+
 verifiesARulePackCharacterIsOneRowOfTheOneListAndSelects();
+await verifiesACodexFileIsAskedOfThePackImportFirstAndOnlyAThatIsNotAPackCharacterReachesTheCoreImport();
 verifiesThePackPreviewShowsItsPackNameAndEngineRowsAndNoPortrait();
 await verifiesDeleteOfAPackRowNeverReachesTheCoreDeleteAndRereadsTheList();
 verifiesTheImportButtonOffersBothKindsOfFile();
