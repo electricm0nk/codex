@@ -553,9 +553,33 @@ impl WornItemBonuses {
     }
 
     /// What the worn items' bonuses on `target` add to the `skill.trait_modifier` row of `skill`, beside
-    /// `held`, the racial-trait, class-feature and item-granted lines already in that row.
-    fn skill_row_adds(&self, target: &str, _skill: &str, _held: Option<&FeatSkillBonuses>) -> i16 {
-        self.total(target)
+    /// `held`, the racial-trait, class-feature and item-granted lines already in that row. One type on
+    /// one skill takes the higher across both ([`bonus_always_counts`]): the ring's +2 Competence beside
+    /// the cracked mulberry pentacle's +1 Competence adds 1.
+    fn skill_row_adds(&self, target: &str, skill: &str, held: Option<&FeatSkillBonuses>) -> i16 {
+        let held: Vec<(i16, Option<&str>)> = held
+            .into_iter()
+            .flat_map(|held| &held.contributions)
+            .filter(|c| c.skill == skill || (c.group && skill.strip_prefix(c.skill.as_str()).is_some_and(|rest| rest.starts_with('_'))))
+            .map(|c| (c.value.clamp(-MAX_BONUS_VALUE, MAX_BONUS_VALUE) as i16, c.bonus_type.as_deref()))
+            .collect();
+        let worn = self.0.iter().filter(|bonus| bonus.target == target).map(|bonus| (bonus.value, Some(bonus.bonus_type.as_str()).filter(|word| *word != UNTYPED)));
+        let fold = |rows: &[(i16, Option<&str>)]| {
+            let mut typed_max: BTreeMap<&str, i16> = BTreeMap::new();
+            let mut summed = 0;
+            for &(value, bonus_type) in rows {
+                match bonus_type {
+                    Some(name) if !bonus_always_counts(value, bonus_type) => {
+                        let most = typed_max.entry(name).or_insert(value);
+                        *most = (*most).max(value);
+                    }
+                    _ => summed += value,
+                }
+            }
+            summed + typed_max.values().sum::<i16>()
+        };
+        let both: Vec<(i16, Option<&str>)> = held.iter().copied().chain(worn).collect();
+        fold(&both) - fold(&held)
     }
 
     /// `+1 Deflection (Ring of Hats), -1 Untyped (Curse)`, for a row's detail.
@@ -689,10 +713,12 @@ impl WornItemBonuses {
     }
 }
 
-/// Whether the Skills panel has a row for this skill: the sheet's skills, and the one row each of the
-/// three families with a subtype prints.
-fn skill_has_a_sheet_row(skill: &str, _allocations: &[SkillAllocationDto]) -> bool {
-    SHEET_SKILL_IDS.iter().any(|id| id.strip_prefix("skill:") == Some(skill)) || ["craft", "perform", "profession"].contains(&skill)
+/// Whether the Skills panel has a row for this skill: the sheet's skills, the one row each of the
+/// three families with a subtype prints, and each specialty the character holds ranks in.
+fn skill_has_a_sheet_row(skill: &str, allocations: &[SkillAllocationDto]) -> bool {
+    SHEET_SKILL_IDS.iter().any(|id| id.strip_prefix("skill:") == Some(skill))
+        || ["craft", "perform", "profession"].contains(&skill)
+        || allocations.iter().any(|allocation| allocation.ranks > 0 && allocation.skill_id.strip_prefix("skill:") == Some(skill))
 }
 
 /// `perform_string_instruments` as the book writes it: `Perform (String Instruments)`.
