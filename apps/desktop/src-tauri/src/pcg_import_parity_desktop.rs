@@ -606,6 +606,28 @@ fn ability_name(segment: &str) -> String {
     if segment.starts_with("bomb_") { "bomb".to_owned() } else { fold(segment) }
 }
 
+/// PCGen's special ability names with a count or choices in a last parenthesis
+/// (`+1 CON Score Bonus (2x)`, `+1 Skill Rank (Bluff, Diplomacy)`): the field moves to the name less that
+/// parenthesis when the sheet holds that name and not the whole one, and PCGen does not print it alone.
+fn abilities_by_their_names(pcgen: &mut BTreeMap<String, String>, codex: &BTreeMap<String, String>, export: &str) {
+    let base = |name: &str| {
+        let mut depth = 0;
+        let open = name.strip_suffix(')')?.char_indices().rev().find(|(_, c)| {
+            depth += i32::from(*c == ')') - i32::from(*c == '(');
+            depth < 0
+        })?;
+        Some(name[..open.0].trim_end().to_owned())
+    };
+    for name in export.lines().filter_map(|line| line.split_once('=').filter(|(key, _)| key.starts_with("SA.") && key.ends_with(".NAME")).map(|(_, name)| name)) {
+        let (whole, Some(short)) = (format!("ability.{}", fold(name)), base(name).map(|short| format!("ability.{}", fold(&short)))) else { continue };
+        if codex.contains_key(&short) && !codex.contains_key(&whole) && !pcgen.contains_key(&short) {
+            if let Some(value) = pcgen.remove(&whole) {
+                pcgen.insert(short, value);
+            }
+        }
+    }
+}
+
 /// An item's spell the sheet holds as an `item_spell.<item>.<spell>` row, as PCGen's per-spell numbers:
 /// under the `magicitem` book and the item's own, level 0; the uses are the row's value (0 is at will).
 fn read_item_spells(rows: &[ExplanationDto]) -> BTreeMap<String, String> {
@@ -1008,6 +1030,7 @@ fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
             BTreeMap::from([("import".to_owned(), format!("refused: {refused}"))])
         }
     };
+    abilities_by_their_names(&mut pcgen, &codex, export);
     let mine: Vec<&Explained> = rows.iter().filter(|row| row.build == build).collect();
     let mut used = vec![false; mine.len()];
     let mut out = Compared { failures: unread.iter().map(|key| format!("{build}: the export's `{key}` is read by no arm of pcgen_view")).collect(), ..Compared::default() };
@@ -1757,4 +1780,22 @@ fn pcg_import_parity_desktop_the_skill_points_left_are_read_and_compared() {
     // An export made before the template held the key compares no skill points left.
     let (old, _) = pcgen_view("HP=30\n");
     assert_eq!(compare(&old, &codex.into_iter().chain([("hp".to_owned(), "30".to_owned())]).collect()), [("hp".to_owned(), "30".to_owned(), "30".to_owned())]);
+}
+
+/// PCGen prints an ability taken more than once with its count (`+1 CON Score Bonus (2x)`) and an ability
+/// with choices with them (`+1 Skill Rank (Bluff, Diplomacy)`); the sheet's line carries the record's own
+/// label. Such a field is compared under the name less its last parenthesis when the sheet holds that
+/// name and not the whole one. A field the sheet holds whole, or a base PCGen also prints alone, stays.
+#[test]
+fn pcg_import_parity_desktop_an_ability_with_its_count_or_choices_is_compared_by_its_name() {
+    let export = "SA.0.NAME=+1 CON Score Bonus (2x)\nSA.1.NAME=+1 Skill Rank (Bluff, Diplomacy, Knowledge (Planes))\nSA.2.NAME=Add Language (Elven)\nSA.3.NAME=Weapon Training (Light)\nSA.4.NAME=Precise Strike (Light)\nSA.5.NAME=Precise Strike\n";
+    let (mut pcgen, unread) = pcgen_view(export);
+    assert!(unread.is_empty(), "{unread:?}");
+    let codex: BTreeMap<String, String> =
+        ["ability.1conscorebonus", "ability.1skillrank", "ability.weapontraininglight", "ability.weapontraining", "ability.precisestrike"].iter().map(|field| ((*field).to_owned(), "held".to_owned())).collect();
+    abilities_by_their_names(&mut pcgen, &codex, export);
+    assert_eq!(
+        pcgen.keys().map(String::as_str).collect::<Vec<_>>(),
+        ["ability.1conscorebonus", "ability.1skillrank", "ability.addlanguageelven", "ability.precisestrike", "ability.precisestrikelight", "ability.weapontraininglight"]
+    );
 }
