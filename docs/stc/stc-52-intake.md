@@ -4,9 +4,22 @@ Items for the requirements intake of the STC-52 package. The operator opened the
 built yet. Open questions are marked **OPEN**. The package folder and the branch `tranche-52` are made at package
 build, not here.
 
-## Goal
+## Goal (operator, 2026-12-29)
 
-**OPEN.** The operator has not named the goal yet.
+- **End date.** *"we finish STC-52 no later than early Sunday morning on Jan 3rd. At that point we will start STC-53
+  which I expect to be a longer run."* The date is Sunday 2027-01-03.
+- **First.** *"fix any lingering display, or usability issues that impact pathfinder 1st ed."*
+- **Second.** *"really build planning information and or automation before we tackle the rest of the books. We have
+  unwired game systems where we prepped the data. We also have a plan to move even the existing core into the pack
+  system. I want to get to a place where each game system can be worked on independently."*
+
+The lead's reading, to be confirmed item by item: STC-52 is a short package. It fixes Pathfinder first edition screen
+and print problems. It makes the plan and the tools for the long run of STC-53. It does not wire a new game system
+into the app.
+
+The base (operator, 2026-12-29): the intake starts from the latest STC-51 code. A second refresh follows when the
+STC-51 run is complete. The STC-51 session answers status questions (local session id
+`cd46888a-aa2d-4e66-b6b8-651707999248`).
 
 ## Rulings that stand (operator; not asked again)
 
@@ -123,9 +136,8 @@ From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `l
 
 ## Open questions
 
-1. The goal of STC-52.
-2. What else the operator wants in STC-52.
-3. Items 1 to 7, one at a time.
+1. What else the operator wants in STC-52, beside the goal above.
+2. Items 1 to 7, one at a time.
 
 ## Not done at intake
 
