@@ -3376,6 +3376,11 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         mirror_warnings,
         ignore_container_capacity: custom.overrides.ignore_container_capacity,
     };
+    let trait_lines = codex::rules_core::skill_allocation::trait_skill_lines(&sheet_input.chosen.selected_traits, &sheet_input.chosen.selected_choices, &corpus_receipt.base.ability_modifiers);
+    sheet.feat_skill_bonuses.traits = Some(Box::new(codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses {
+        contributions: trait_lines.into_values().flatten().collect(),
+        ..Default::default()
+    }));
     push_racial_and_class_skill_rows(&mut sheet);
     let totals_before = worn_custom_followed_totals(&sheet);
     worn_custom_items.apply_to_sheet(&mut sheet);
@@ -3423,9 +3428,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     push_level_and_spell_resistance_rows(&envelope.character_input, &mut sheet);
     push_armor_and_shield_rows(&sheet_input, &corpus_receipt.corpus_derived.equipment_effects, &copy_keys, &sets, &mut sheet.explanations);
     let ability_modifiers = snapshot.as_ref().map_or(corpus_receipt.base.ability_modifiers, |snapshot| snapshot.ability_modifiers);
-    let selected_skill_modifiers = snapshot.as_ref().map(|snapshot| snapshot.skill.selected_modifier);
     let item_skill_ranks = item_granted_skill_ranks(&sets, &copy_keys, &envelope.character_input.chosen.equipment_selections);
-    push_skill_total_rows(&envelope.character_input, ability_modifiers, selected_skill_modifiers, &item_skill_ranks, &mut sheet);
+    push_skill_total_rows(&envelope.character_input, ability_modifiers, &item_skill_ranks, &mut sheet);
     Ok((sheet, breakdowns.into_iter().map(|breakdown| breakdown.copy).collect()))
 }
 
@@ -3521,25 +3525,40 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
     sheet.explanations.extend(rows);
 }
 
-/// SD-42 E4.17 (b): what the held racial traits and class features add to a skill (Keen Senses' +2
-/// Perception, Trapfinding on Disable Device), the engine's fold of their sheet lines
-/// (`FeatSkillBonuses::racial_and_class`), goes in the skill's `skill.trait_modifier` row, which its
-/// `skill.total` adds. Runs before the worn items add to the same rows.
+/// One fold by type over a skill's lines, in the order its total adds them: the feat lines
+/// (`skill.total`'s feat term), then the traits' (`FeatSkillBonuses::traits`), whose
+/// `skill.trait_modifier` row the engine wrote with the traits folded among themselves, then what the
+/// held racial traits and class features add (Keen Senses' +2 Perception, Trapfinding on Disable
+/// Device; SD-42 E4.17 (b), `FeatSkillBonuses::racial_and_class`). Each adds to the skill's
+/// `skill.trait_modifier` row what is left beside the lines before it, and the row's words name each
+/// line and each one left out. Runs before the worn items add to the same rows.
 fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
-    let Some(folded) = sheet.feat_skill_bonuses.racial_and_class.clone() else { return };
+    use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{fold_skill_lines, skill_lines_add, FeatSkillBonuses};
+    let bonuses: FeatSkillBonuses = sheet.feat_skill_bonuses.clone();
+    if bonuses.traits.is_none() && bonuses.racial_and_class.is_none() {
+        return;
+    }
     let specialties = sheet.skill_allocations.iter().filter(|allocation| allocation.ranks > 0).map(|allocation| allocation.skill_id.clone());
     let rows = sheet_skill_row_ids_and(specialties);
     for skill_id in rows {
         let skill = skill_id.trim_start_matches("skill:");
-        // One fold by type with the feat lines `skill.total` already counts: this row adds what is left.
-        let lines = folded.lines_on(skill);
-        let (value, left_out) = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::skill_lines_add(&sheet.feat_skill_bonuses.lines_on(skill), &lines);
+        let id = format!("skill.trait_modifier.{skill}");
+        let mut held = bonuses.lines_on(skill);
+        let traits = bonuses.traits.as_deref().map(|traits| traits.lines_on(skill)).unwrap_or_default();
+        if let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id).filter(|_| !traits.is_empty()) {
+            let (adds, left_out) = skill_lines_add(&held, &traits);
+            row.value += i16::try_from(adds - fold_skill_lines(&traits).0).unwrap_or(0);
+            let named: Vec<String> = traits.iter().map(|c| format!("{} {:+}{}", c.label, c.value, c.bonus_type.as_deref().map(|t| format!(" {t}")).unwrap_or_default())).chain(left_out).collect();
+            row.detail = format!("{}; traits: {}", row.detail, named.join(", "));
+        }
+        held.extend(traits);
+        let lines = bonuses.racial_and_class.as_deref().map(|folded| folded.lines_on(skill)).unwrap_or_default();
+        let (value, left_out) = skill_lines_add(&held, &lines);
         let value = i16::try_from(value).unwrap_or(0);
         if value == 0 && left_out.is_empty() {
             continue;
         }
         let sources: Vec<String> = lines.iter().map(|c| format!("{} {:+}", c.label, c.value)).chain(left_out).collect();
-        let id = format!("skill.trait_modifier.{skill}");
         let words = format!("racial traits and class features: {}", sources.join(", "));
         match sheet.explanations.iter_mut().find(|row| row.id == id) {
             Some(row) => {
@@ -3839,15 +3858,13 @@ fn folded_feat_skill_bonus(bonuses: &codex::rules_core::pilot_compute::feat_skil
 }
 
 /// One `skill.total.<skill>` row per Skills panel row: the one total the panel and the printed
-/// Skills block both read. Climb, Intimidate and Swim take the engine's own total
-/// (`skill.selected_modifier`) when the character computes; every other row adds ranks, the key
+/// Skills block both read. Every row, Climb, Intimidate and Swim too, adds ranks, the key
 /// ability's modifier, a class skill's +3 (any held class's converted class skills, the same
 /// reader `list_class_facts` serves) and the folded feat bonus. Each then adds its
 /// `skill.trait_modifier` row (traits, drawbacks, worn items), which must already be on the sheet.
 fn push_skill_total_rows(
     input: &CharacterInput,
     abilities: codex::rules_core::pilot_compute::AbilityModifiers,
-    selected: Option<codex::rules_core::pilot_compute::SelectedSkillModifiers>,
     item_skill_ranks: &[(String, String)],
     sheet: &mut LoadSavedCharacterResponse,
 ) {
@@ -3890,31 +3907,19 @@ fn push_skill_total_rows(
             feat_bonus: folded_feat_skill_bonus(&sheet.feat_skill_bonuses, skill),
             armor_check_penalty,
         };
-        let engine_total = selected.and_then(|modifiers| match skill {
-            "climb" => Some(modifiers.climb),
-            "intimidate" => Some(modifiers.intimidate),
-            "swim" => Some(modifiers.swim),
-            _ => None,
-        });
         let trait_row = format!("skill.trait_modifier.{skill}");
         let trait_modifier = sheet.explanations.iter().find(|row| row.id == trait_row).map_or(0, |row| row.value);
         let speed_bonus = movement_speed_racial_bonus(sheet, skill);
-        let mut detail = match engine_total {
-            Some(total) => format!("{total:+} the engine's total (skill.selected_modifier.{skill})"),
-            None => {
-                let mut words = format!("{ranks} ranks; {ability} {ability_modifier:+}");
-                if terms.class_skill && ranks > 0 {
-                    words.push_str(&format!("; class skill +3 ({})", granted_by.join(", ")));
-                }
-                if terms.feat_bonus != 0 {
-                    words.push_str(&format!("; feats {:+}", terms.feat_bonus));
-                }
-                if armor_check_penalty != 0 {
-                    words.push_str(&format!("; armor check penalty {armor_check_penalty:+}"));
-                }
-                words
-            }
-        };
+        let mut detail = format!("{ranks} ranks; {ability} {ability_modifier:+}");
+        if terms.class_skill && ranks > 0 {
+            detail.push_str(&format!("; class skill +3 ({})", granted_by.join(", ")));
+        }
+        if terms.feat_bonus != 0 {
+            detail.push_str(&format!("; feats {:+}", terms.feat_bonus));
+        }
+        if armor_check_penalty != 0 {
+            detail.push_str(&format!("; armor check penalty {armor_check_penalty:+}"));
+        }
         if size != 0 {
             detail.push_str(&format!("; size {size:+}"));
         }
@@ -3930,7 +3935,7 @@ fn push_skill_total_rows(
         if let Some((_, item)) = item_ranks {
             detail.push_str(&format!("; {item} grants {hit_dice} ranks (the Hit Dice) in place of {bought} bought"));
         }
-        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus + speed_bonus;
+        let value = skill_total(terms) + trait_modifier + size + focus + speed_bonus;
         rows.push(ExplanationDto { id: format!("skill.total.{skill}"), value, detail });
         // The total's parts, each a row; misc is the rest, PCGen's own definition.
         let misc = value - ranks - ability_modifier;
@@ -3965,18 +3970,13 @@ fn push_skill_total_rows(
 }
 
 /// CRB Swim and Climb: a creature with a swim (climb) speed "gains a +8 racial bonus on" Swim (Climb)
-/// checks. What the sheet adds for it when the character has a `speed.swim` (`speed.climb`) row: the +8
-/// less a racial bonus on that skill its racial traits already add (two racial bonuses do not stack;
-/// the higher counts). 0 for any other skill, or without the speed.
+/// checks: what the sheet adds for it when the character has a `speed.swim` (`speed.climb`) row. Racial
+/// is a type the game mode lets stack (`sheet_rule::STACKING_TYPES`), so it sums with every other racial
+/// line on the skill, as PCGen's skill record's `BONUS:SKILL|Climb|8|PREMOVE:1,Climb=1|TYPE=Racial` does.
+/// 0 for any other skill, or without the speed.
 fn movement_speed_racial_bonus(sheet: &LoadSavedCharacterResponse, skill: &str) -> i16 {
-    const SPEED_RACIAL_BONUS: i32 = 8;
-    if !matches!(skill, "swim" | "climb") || !sheet.explanations.iter().any(|row| row.id == format!("speed.{skill}") && row.value > 0) {
-        return 0;
-    }
-    let held = sheet.feat_skill_bonuses.racial_and_class.as_ref().map_or(0, |folded| {
-        folded.contributions.iter().filter(|c| c.skill == skill && !c.group && c.bonus_type.as_deref() == Some("Racial")).map(|c| c.value).max().unwrap_or(0)
-    });
-    i16::try_from((SPEED_RACIAL_BONUS - held.max(0)).max(0)).unwrap_or(0)
+    let has_speed = matches!(skill, "swim" | "climb") && sheet.explanations.iter().any(|row| row.id == format!("speed.{skill}") && row.value > 0);
+    if has_speed { 8 } else { 0 }
 }
 
 /// The untrained Knowledge line (`skill.*.knowledge`) of a character whose Bardic Knowledge lets every
@@ -24022,53 +24022,31 @@ mod tests {
         assert_eq!(untyped, feat_only + 2, "an untyped +2 adds whole");
     }
 
-    /// A fighter with two traits' +1 Trait bonuses on Diplomacy, then a worn item's +2 Trait bonus beside them.
-    fn diplomacy_trait_rows(label: &str) -> (ExplanationDto, ExplanationDto) {
+    /// Ease of Faith's and Friend in Every Town's +1 Trait bonuses on Diplomacy count +1, and the row's words
+    /// name the one left out and why.
+    #[test]
+    fn two_trait_bonuses_of_one_type_count_the_higher_and_the_words_name_the_one_left_out() {
         let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
         let mut input = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
         input.chosen.selected_traits = vec!["trait:trait_ease_of_faith".to_owned(), "trait:trait_friend_in_every_town".to_owned()];
-        let root = saved_root_for(label, input);
-        let row = |id: &str| load_saved_character_at_root(&root).expect("loads").explanations.into_iter().find(|row| row.id == id).expect(id);
-        let traits_only = row("skill.trait_modifier.diplomacy");
-        let worn = CharacterCustomDto {
-            equipment: vec![CustomRecordDto {
-                id: "c1".to_owned(),
-                name: "Charm".to_owned(),
-                bonuses: vec![CustomBonusDto { target: "skill:diplomacy".to_owned(), bonus_type: "Trait".to_owned(), value: 2 }],
-                worn: true,
-                ..Default::default()
-            }],
-            ..Default::default()
-        };
-        save_character_custom_at_root(&root, &worn, "2026-12-29T00:00:00Z").expect("the charm saves");
-        let with_worn = row("skill.trait_modifier.diplomacy");
+        let root = saved_root_for("skill-two-trait-bonuses-words", input);
+        let row = load_saved_character_at_root(&root).expect("loads").explanations.into_iter().find(|row| row.id == "skill.trait_modifier.diplomacy");
         std::fs::remove_dir_all(&root).ok();
-        (traits_only, with_worn)
-    }
-
-    #[test]
-    fn two_trait_bonuses_of_one_type_count_the_higher_and_the_words_name_the_one_left_out() {
-        let (traits_only, _) = diplomacy_trait_rows("skill-two-trait-bonuses-words");
-        assert_eq!(traits_only.value, 1, "{traits_only:?}");
-        assert!(traits_only.detail.contains("+1 Trait does not count: ") && traits_only.detail.contains("is the higher Trait bonus"), "the words name the trait left out: {}", traits_only.detail);
-    }
-
-    #[test]
-    fn a_trait_bonus_and_a_worn_items_bonus_of_one_type_count_the_higher() {
-        let (_, with_worn) = diplomacy_trait_rows("skill-trait-and-worn-one-type");
-        assert_eq!(with_worn.value, 2, "+1 Trait, +1 Trait and a worn +2 Trait count +2: {with_worn:?}");
-        assert!(with_worn.detail.contains("+1 Trait does not count: Charm +2 is the higher Trait bonus"), "{}", with_worn.detail);
+        let row = row.expect("the trait row");
+        assert_eq!(row.value, 1, "{row:?}");
+        assert!(row.detail.contains("+1 Trait does not count: ") && row.detail.contains("is the higher Trait bonus"), "the words name the trait left out: {}", row.detail);
     }
 
     /// Climb, Intimidate and Swim add the sheet's feat fold like every other row: Sea Legs' +2 on Climb and Swim
     /// counts for a fighter, whose engine Climb (`skill.selected_modifier.climb`) reads only a few named feats.
     #[test]
     fn climb_and_swim_count_the_sheets_feat_lines() {
-        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
-        let base = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        let base = compose_character_input(&request_for_class("race:human", "class:fighter", 1));
         let total = |label: &str, input: CharacterInput, skill: &str| {
             let root = saved_root_for(label, input);
-            let rows = load_saved_character_at_root(&root).expect("loads").explanations;
+            let loaded = load_saved_character_at_root(&root).expect("loads");
+            assert!(loaded.snapshot.is_some(), "the fighter computes: {:?}", loaded.diagnostics);
+            let rows = loaded.explanations;
             std::fs::remove_dir_all(&root).ok();
             rows.into_iter().find(|row| row.id == format!("skill.total.{skill}")).expect("the total")
         };

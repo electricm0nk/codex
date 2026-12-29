@@ -866,52 +866,60 @@ fn trait_skill_bonus_map(
     trait_skill_bonuses
 }
 
-/// Two traits' bonuses of one type on a skill do not stack (most trait bonuses are of the Trait
-/// type): only the higher counts, as every other skill bonus folds (`fold_skill_lines`). A trait's
-/// type is its converted record's; the package is read only where two traits reach one skill.
+/// One line per trait and skill (`skill:diplomacy`): the trait's bonus on the skill over every trait
+/// table, labelled with its converted record's name and typed with its record's bonus type (most are
+/// of the Trait type; untyped when the record names none). The sheet folds them with a skill's other
+/// lines (`fold_skill_lines`); two traits of one type on a skill count the higher.
+pub fn trait_skill_lines(
+    selected_traits: &[String],
+    selected_choices: &[crate::rules_core::character_input::SelectedChoice],
+    ability_modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
+) -> BTreeMap<String, Vec<crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution>> {
+    use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution;
+    use crate::rules_core::sheet_rule::BonusTarget;
+    let package = crate::rules_core::corpus_loader::live_sheet_rules();
+    let mut lines: BTreeMap<String, Vec<FeatSkillContribution>> = BTreeMap::new();
+    for trait_id in selected_traits {
+        let principal = package.and_then(|package| package.find("trait", trait_id.trim_start_matches("trait:")).map(|principal| (package, principal.clone())));
+        for (skill_id, value) in trait_skill_bonus_map(std::slice::from_ref(trait_id), selected_choices, ability_modifiers) {
+            let skill = skill_id.trim_start_matches("skill:").to_owned();
+            let rule = principal.as_ref().and_then(|(package, principal)| {
+                std::iter::once(principal.clone())
+                    .chain((1..).map(|n| format!("{principal}#bonus{n}")))
+                    .map_while(|id| package.rule(&id))
+                    .find(|rule| matches!(&rule.target, Some(BonusTarget::Skill(target)) if *target == skill))
+            });
+            let label = principal.as_ref().and_then(|(package, principal)| package.rule(principal)).map_or_else(|| trait_id.clone(), |rule| rule.label.clone());
+            lines.entry(skill_id).or_default().push(FeatSkillContribution {
+                skill,
+                group: false,
+                value: i32::from(value),
+                rule_id: trait_id.clone(),
+                label,
+                bonus_type: rule.and_then(|rule| rule.bonus_type.as_ref().map(|t| t.name.clone())),
+            });
+        }
+    }
+    lines
+}
+
+/// Two traits' bonuses of one type on a skill do not stack: only the higher counts
+/// (`trait_skill_lines`, `fold_skill_lines`).
 fn fold_trait_skill_bonuses_by_type(
     totals: &mut BTreeMap<String, i8>,
     selected_traits: &[String],
     selected_choices: &[crate::rules_core::character_input::SelectedChoice],
     ability_modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
 ) {
-    use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{fold_skill_lines, FeatSkillContribution};
-    use crate::rules_core::sheet_rule::BonusTarget;
+    use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::fold_skill_lines;
     if selected_traits.len() < 2 {
         return;
     }
-    let per_trait: Vec<(&String, BTreeMap<String, i8>)> = selected_traits
-        .iter()
-        .map(|id| (id, trait_skill_bonus_map(std::slice::from_ref(id), selected_choices, ability_modifiers)))
-        .collect();
+    let lines = trait_skill_lines(selected_traits, selected_choices, ability_modifiers);
     for (skill_id, total) in totals.iter_mut() {
-        let from: Vec<(&String, i8)> = per_trait.iter().filter_map(|(id, map)| map.get(skill_id).map(|value| (*id, *value))).collect();
-        if from.len() < 2 {
-            continue;
+        if let Some(lines) = lines.get(skill_id).filter(|lines| lines.len() > 1) {
+            *total = i8::try_from(fold_skill_lines(&lines.iter().collect::<Vec<_>>()).0).unwrap_or(*total);
         }
-        let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { continue };
-        let skill = skill_id.trim_start_matches("skill:");
-        let bonus_type = |trait_id: &str| {
-            let principal = package.find("trait", trait_id.trim_start_matches("trait:"))?;
-            std::iter::once(principal.clone())
-                .chain((1..).map(|n| format!("{principal}#bonus{n}")))
-                .map_while(|id| package.rule(&id))
-                .find(|rule| matches!(&rule.target, Some(BonusTarget::Skill(target)) if target == skill))
-                .and_then(|rule| rule.bonus_type.as_ref().map(|t| t.name.clone()))
-        };
-        let lines: Vec<FeatSkillContribution> = from
-            .iter()
-            .map(|(id, value)| FeatSkillContribution {
-                skill: skill.to_owned(),
-                group: false,
-                value: i32::from(*value),
-                rule_id: (*id).clone(),
-                label: (*id).clone(),
-                bonus_type: bonus_type(id),
-            })
-            .collect();
-        let (folded, _) = fold_skill_lines(&lines.iter().collect::<Vec<_>>());
-        *total = i8::try_from(folded).unwrap_or(*total);
     }
 }
 

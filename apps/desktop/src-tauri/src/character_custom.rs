@@ -553,8 +553,8 @@ impl WornItemBonuses {
     }
 
     /// What the worn items' bonuses on `target` add to the `skill.trait_modifier` row of `skill`, beside
-    /// `held`, the lines already counted in that skill's total (its feat lines, and the racial-trait,
-    /// class-feature and item-granted lines of the row): one fold by type over both
+    /// `held`, the lines already counted in that skill's total (its feat lines, its traits', and the
+    /// racial-trait, class-feature and item-granted lines of the row: `FeatSkillBonuses::held_lines_on`): one fold by type over both
     /// (`skill_lines_add`). The ring's +2 Competence beside the cracked mulberry pentacle's +1
     /// Competence adds 1. The words name each line the fold leaves out, and why.
     fn skill_row_adds(&self, target: &str, held: &[&FeatSkillContribution]) -> (i16, Vec<String>) {
@@ -663,8 +663,7 @@ impl WornItemBonuses {
                 }
             } else if let Some(skill) = skill {
                 let id = format!("skill.trait_modifier.{skill}");
-                let racial_and_class = sheet.feat_skill_bonuses.racial_and_class.as_deref().map(|folded| folded.lines_on(skill)).unwrap_or_default();
-                let held: Vec<&FeatSkillContribution> = sheet.feat_skill_bonuses.lines_on(skill).into_iter().chain(racial_and_class).collect();
+                let held = sheet.feat_skill_bonuses.held_lines_on(skill);
                 let (adds, left_out) = self.skill_row_adds(target, &held);
                 let sources = std::iter::once(sources.clone()).chain(left_out).collect::<Vec<_>>().join("; ");
                 match sheet.explanations.iter_mut().find(|row| row.id == id) {

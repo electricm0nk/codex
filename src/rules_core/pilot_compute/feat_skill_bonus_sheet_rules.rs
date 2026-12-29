@@ -81,6 +81,11 @@ pub struct FeatSkillBonuses {
     /// itself.
     #[serde(skip)]
     pub racial_and_class: Option<Box<FeatSkillBonuses>>,
+    /// The character's trait lines, one per trait and skill with the trait's bonus type
+    /// (`skill_allocation::trait_skill_lines`), which the sheet's `skill.trait_modifier` rows add.
+    /// Set by the sheet; not on the wire.
+    #[serde(skip)]
+    pub traits: Option<Box<FeatSkillBonuses>>,
 }
 
 /// The skill (or family) a feat rule targets, if it targets one.
@@ -150,6 +155,16 @@ impl FeatSkillBonuses {
             .iter()
             .filter(|c| if c.group { skill == c.skill || skill.strip_prefix(c.skill.as_str()).is_some_and(|rest| rest.starts_with('_')) } else { c.skill == skill })
             .collect()
+    }
+
+    /// Every line a skill's total counts before its worn items, in the order the sheet adds them:
+    /// the feats' ([`Self::lines_on`]), the traits' and the racial traits' and class features'.
+    pub fn held_lines_on(&self, skill: &str) -> Vec<&FeatSkillContribution> {
+        let mut lines = self.lines_on(skill);
+        for other in [&self.traits, &self.racial_and_class].into_iter().flatten() {
+            lines.extend(other.lines_on(skill));
+        }
+        lines
     }
 }
 
