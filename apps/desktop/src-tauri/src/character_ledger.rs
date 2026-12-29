@@ -855,7 +855,12 @@ fn gained_each_level(totals: impl Iterator<Item = i64>) -> Vec<i64> {
 
 /// What the drawer lists. Reads only: a character with no ledger file is shown the rows its next
 /// load will write. An unreadable file is an error, not an empty history.
+/// The Spells tab's ledger, computed once per saved state (`sheet_compute_cache`).
 pub(crate) fn list_progression_ledger_at_root(root: &Path) -> Result<ProgressionLedgerDto, String> {
+    crate::sheet_compute_cache::kept_answer(root, "progression_ledger", || compute_progression_ledger_at_root(root))
+}
+
+fn compute_progression_ledger_at_root(root: &Path) -> Result<ProgressionLedgerDto, String> {
     #[cfg(test)]
     crate::sheet_compute_cache::note_compute();
     let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;

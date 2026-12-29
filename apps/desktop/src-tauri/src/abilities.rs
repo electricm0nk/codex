@@ -301,7 +301,12 @@ pub fn list_ability_options(app: tauri::AppHandle, request: ListAbilityOptionsRe
     list_ability_options_at_root(&root, &request.subtab)
 }
 
+/// A sub-tab's options, computed once per saved state (`sheet_compute_cache`).
 pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    crate::sheet_compute_cache::kept_answer(root, &format!("ability_options:{subtab}"), || compute_ability_options_at_root(root, subtab))
+}
+
+fn compute_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
     #[cfg(test)]
     crate::sheet_compute_cache::note_compute();
     let system = system_at_root(root)?;

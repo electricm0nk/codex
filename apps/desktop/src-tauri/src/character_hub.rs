@@ -3211,8 +3211,16 @@ pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<
 }
 
 /// [`load_saved_character_at_root`], and beside it the copy each `weapon_damage` row is (`None` for
-/// the Unarmed row), for the gear detail panel (SD-42 E4.10).
+/// the Unarmed row), for the gear detail panel (SD-42 E4.10). One compute per saved state: the sheet
+/// and the gear description read the same kept answer until a file of the character changes.
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    let (mut sheet, copies) = crate::sheet_compute_cache::kept_answer(root, "sheet", || compute_saved_character_and_weapon_copies_at_root(root))?;
+    // The latest campaign-copy warnings are kept in memory, not in the files: read them now.
+    (sheet.campaigns, sheet.mirror_warnings) = campaign_state_at_root(root);
+    Ok((sheet, copies))
+}
+
+fn compute_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
     #[cfg(test)]
     crate::sheet_compute_cache::note_compute();
     // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
