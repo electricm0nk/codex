@@ -77,6 +77,8 @@ The lead shows each sentence to the operator in plain words when this item comes
 ### Item 5: what STC-51 pushes forward
 
 Not final until STC-51 closes. The package build reads the sources again.
+Read on 2026-12-29 with `origin/tranche-51` at `b8112a857e6` merged into this branch. A second refresh follows when
+the STC-51 run is complete (operator, 2026-12-29).
 
 From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `later_package`, and
 `docs/stc/stc-51-ui-testing-fixes/forward-scope-register.md`, "Candidates":
