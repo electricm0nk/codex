@@ -7,3 +7,4 @@ apps/desktop/src-tauri/src/character_custom.rs	E9.6	2026-12-29
 src/rules_core/damage_total.rs	E9.10	2026-12-29
 src/rules_core/sheet_rule_catalog.rs	E9.21	2026-12-29
 schemas/rules/sheet_rule.schema.json	E9.21	2026-12-29
+apps/desktop/src-tauri/tests/old_save_loads_unchanged.rs	E7.6	2026-12-29
