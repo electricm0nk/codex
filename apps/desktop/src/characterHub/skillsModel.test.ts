@@ -92,21 +92,16 @@ function verifiesNewlyOfferedClassesHaveTheirClassSkills() {
 
 /**
  * Denominator: the 59 roster classes, each at level 1, as `list_class_facts` serves them. The
- * engine answers 50; the 9 ACG classes are Unknown by one mechanism (their class line's
- * `Class|<Class>` grant is an unresolved reference in the converted package, so the reader's walk
- * never reaches the class's own `<Class> ~ Class Skills` record) and each is NAMED with that reason.
+ * engine answers all 59 (the 9 Advanced Class Guide classes through their converted
+ * `CATEGORY:Class` ability); a class it could not answer would be NAMED with its reason.
  */
 function verifiesEveryRosterClassIsAnsweredOrNamed() {
   const served = classFactsWire().classes.filter((facts) => facts.level === 1);
   assertEqual(served.length, 59, 'every roster class served once at level 1');
   const answered = served.filter((facts) => facts.classSkills.status === 'known').map((facts) => facts.classId);
   const unknown = served.filter((facts) => facts.classSkills.status === 'unknown').map((facts) => facts.classId);
-  assertEqual(answered.length, 50, 'roster classes the engine answers');
-  assertEqual(
-    unknown.join(','),
-    'class:arcanist,class:brawler,class:hunter,class:investigator,class:shaman,class:skald,class:slayer,class:swashbuckler,class:warpriest',
-    'the 9 Unknown roster classes'
-  );
+  assertEqual(answered.length, 59, 'roster classes the engine answers');
+  assertEqual(unknown.join(','), '', 'no Unknown roster class');
   for (const classId of unknown) {
     const named = lookup([classId]).unanswered;
     assertEqual(named.length, 1, `${classId} is named`);
