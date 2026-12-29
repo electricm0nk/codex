@@ -79,6 +79,24 @@ Operator, 2026-12-29: *"I'm of the opinion that the packs should come to some de
 character sheets, both on screen and in physical print. They might also need to include customer logic on the
 character build. We are collaborating here though, so don't take that as an order - let's talk"*
 
+The talk so far (2026-12-29):
+
+- The lead: rules as data exist twice today. Pathfinder has the sheet rules (`data/sheet_rules`, read by
+  `src/rules_core/sheet_rule.rs`), with much hand-written code beside them. Packs have formulas and a sheet layout as
+  data (`crates/formula-sheet`, `docs/architecture/rule-packs.md`), small and separate. The question for the plan:
+  which of the two becomes the one language. The lead's first pick: grow the pack language. A rule the lead would
+  keep in every case: the data describes logic; a pack never holds a program.
+- The operator on the lead's claim that most parked systems are alike: *"i worry that your sample size for D20s is
+  too small to say they are all similar"*. And: the likeness comes from one common ancestor of the 1970s; the
+  existing pack repo and a second planned pack repo are for very different games. So likeness is measured, not
+  assumed, and the measure must hold a game that is not of that family.
+- The operator's idea: *"Could we implement a system that allows the 'code' to be data formated very specifically so
+  that our code could read it to render and print?"* The lead: yes, and it is what both languages above are.
+
+7. **Count first, then pick the one language (operator, 2026-12-29: "1").** The first job of STC-52: take a small
+   Pathfinder book, a parked system, and a game that is not of that family, and list every rule the pack language
+   cannot say today. The lead's estimate: about one day. The pick between the two languages is made with that list.
+
 ## Items
 
 | # | Item | Question for the operator | State |
