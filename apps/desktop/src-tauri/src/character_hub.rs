@@ -30,7 +30,7 @@ use codex::rules_core::character_input::{
     AbilityScores, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput,
     ChosenCharacterState, EquipmentSelection, SelectedChoice, SkillAllocation, SpellSelection,
 };
-use codex::rules_core::damage_total::{resolve_weapon_damage_breakdown_with_hands, WeaponDamageBreakdown};
+use codex::rules_core::damage_total::{resolve_weapon_damage_breakdown_with_grips, WeaponDamageBreakdown};
 use codex::rules_core::feat_effects;
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::level_up::{compute_level_up_grants_for_class, LevelUpPlan};
@@ -3284,7 +3284,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     // Only a copy whose off hand is recorded (by the file or the player) adds half Strength to its
     // damage (CRB p.187); one the slot assigner put beside another is swung alone.
     let off_hand = codex::rules_core::damage_total::recorded_off_hand_copies(sets.active_set(), &copy_keys);
-    let breakdowns = resolve_weapon_damage_breakdown_with_hands(
+    let both_hands = codex::rules_core::damage_total::recorded_both_hands_copies(sets.active_set(), &copy_keys);
+    let breakdowns = resolve_weapon_damage_breakdown_with_grips(
         &weapon_input,
         corpus_fixture_bundle(),
         &corpus_receipt.corpus_derived.equipment_effects,
@@ -3294,6 +3295,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         &copy_facts(&sets, &copy_keys, |facts| facts.damage_override.clone()),
         &bow_ratings,
         &off_hand,
+        &both_hands,
     );
     // The rating's attack half, on a copy the Composite Bow Strength Rating rule reached (not an adaptive bow).
     let bow_attack_penalties: Vec<Option<(i16, String)>> = breakdowns
