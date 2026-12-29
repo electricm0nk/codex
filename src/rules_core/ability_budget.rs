@@ -55,7 +55,8 @@
 //! `Pool(<category>)`); an editable pool has no count budget (no rule grants it; the player or GM sets it), so
 //! it serves no rows and refuses no pick for room. Picks are `ability_selections` rows
 //! (`background|<pool>|<record>|<level>|`), held when pools are read, so a pick that grants a pool grants it
-//! (Horror Adventures: the corruption optional rule grants a corruption).
+//! (Horror Adventures: the corruption optional rule grants a corruption). A GM award that takes a target (`+1 Skill
+//! Rank` a skill, `Add Language` a language; [`award_target`]) is offered with that choice, and its pick saves it.
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
@@ -609,28 +610,42 @@ pub fn parameter_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<
     parameter_offer(rule).map(|offer| offered_values(package, &offer))
 }
 
-/// The target a GM award asks for (PCGen's `CHOOSE:` on the award, its own offer): a skill or a language. The skill list
-/// it carries is PCGen's rank filter, not names, so it offers every skill; the max-rank rule is the rank fold's
-/// (`skill_allocation::misc_pick_skill_ranks`).
-fn award_offer(rule: &SheetRule) -> Option<Choice> {
+/// The target a GM award asks for (PCGen's `CHOOSE:` on the award, its own offer): a skill or a language, with the values
+/// it lists. The skill list the award carries is PCGen's filter `RANKS=MAXRANK|TYPE=Base`: the skills tagged `Base`, by
+/// their printed names; the max-rank rule is the rank fold's (`skill_allocation::misc_pick_skill_ranks`).
+fn award_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<ParameterChoice> {
     let offer = rule.offers.as_ref().filter(|offer| offer.id == rule.id && rule.tags.iter().any(|tag| tag == "GM_Award"))?;
     match &offer.from {
-        OptionSet::Skills(_) => Some(Choice { from: OptionSet::Skills(Vec::new()), ..offer.clone() }),
-        OptionSet::Languages(_) => Some(offer.clone()),
+        OptionSet::Skills(_) => {
+            let mut values: Vec<String> = base_skills(package).map(|(_, label)| label).collect();
+            values.sort();
+            values.dedup();
+            Some(ParameterChoice { words: "a skill".to_owned(), values })
+        }
+        OptionSet::Languages(_) => Some(offered_values(package, offer)),
         _ => None,
     }
 }
 
-/// The saved `target` of a GM award pick whose chosen value is `value` (one of its offer's values): a skill as its skill
-/// id (`skill:bluff`, the form the import saves and the rank fold reads), a language as its name. `None` when the record
-/// takes no target or `value` names no skill.
+/// The skills a skill rank is bought in (tagged `Base`), as `(slug, printed name)`.
+fn base_skills(package: &SheetRulePackage) -> impl Iterator<Item = (&str, String)> {
+    package.rules_of_kind("skill").filter(|skill| !skill.id.contains('#') && skill.tags.iter().any(|tag| tag == "Base")).filter_map(|skill| {
+        let slug = split_rule_id(&skill.id).2;
+        crate::rules_core::level_up_option_filter::skill_label(package, slug).map(|label| (slug, label))
+    })
+}
+
+/// The saved `target` of a GM award pick whose chosen value is `value` (one of [`award_choice`]'s values): a skill as its
+/// skill id (`skill:bluff`, the form the import saves and the rank fold reads), a language as its name. `None` when the
+/// record takes no target or `value` is not one of its values.
 pub fn award_target(package: &SheetRulePackage, record_key: &str, value: &str) -> Option<String> {
-    let offer = award_offer(package.rule(record_key)?)?;
-    match offer.from {
-        OptionSet::Skills(_) => package
-            .rules_of_kind("skill")
-            .find(|skill| !skill.id.contains('#') && !skill.label.is_empty() && display_label(skill) == value)
-            .map(|skill| format!("skill:{}", split_rule_id(&skill.id).2)),
+    let rule = package.rule(record_key)?;
+    let choice = award_choice(package, rule)?;
+    if !choice.values.iter().any(|offered| offered == value) {
+        return None;
+    }
+    match rule.offers.as_ref().map(|offer| &offer.from) {
+        Some(OptionSet::Skills(_)) => base_skills(package).find(|(_, label)| label == value).map(|(slug, _)| format!("skill:{slug}")),
         _ => Some(value.to_owned()),
     }
 }
@@ -927,7 +942,7 @@ fn category_options(package: &SheetRulePackage, input: &CharacterInput, base: &P
                 category: Some(category.name.clone()),
                 qualified: unmet.is_empty(),
                 unmet,
-                parameter: None,
+                parameter: award_choice(package, rule),
                 description: (!prose.trim().is_empty()).then_some(prose),
             });
         }

@@ -33,7 +33,7 @@
 use std::path::Path;
 
 use codex::rules_core::ability_budget::{
-    ability_budget, ability_budget_in, ability_options, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, AbilityOption,
+    ability_budget, ability_budget_in, ability_options, award_target, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, AbilityOption,
     SubTab, FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, FAVORED_CLASS_POOL,
 };
 use codex::rules_core::ability_prereqs;
@@ -354,8 +354,9 @@ pub(crate) fn add_ability_selection_at_root(
         return Err(refusal);
     }
     let base = compute_pilot_base_chassis(&input);
-    // A Class Features option that takes a parameter (E3.26) arrives as `<id>|<value>`.
-    let (base_id, target) = if subtab == SubTab::ClassFeatures { split_target(option_id) } else { (option_id, None) };
+    // A Class Features option that takes a parameter (E3.26), or a GM award that takes a target, arrives as `<id>|<value>`.
+    let (base_id, target) =
+        if matches!(subtab, SubTab::ClassFeatures | SubTab::Background | SubTab::Misc) { split_target(option_id) } else { (option_id, None) };
     let option = ability_options(package, &input, &base, subtab)
         .into_iter()
         .find(|option| option.id == base_id)
@@ -398,9 +399,26 @@ pub(crate) fn add_ability_selection_at_root(
             mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
         }
         SubTab::Background | SubTab::Misc => {
-            let (pool, record_key) = option_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
-            let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level: character_level, target: None };
-            mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
+            let (pool, record_key) = base_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
+            // A GM award's target saves as the import saves it: a skill as its skill id, a language as its name.
+            let target = match target {
+                Some(value) => Some(award_target(package, record_key, &value).ok_or_else(|| format!("'{value}' is not a choice of {}", option.label))?),
+                None => None,
+            };
+            let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level: character_level, target };
+            let language = awarded_language(package, &pick).map(str::to_owned);
+            let mut languages = known_languages_at_root(root)?;
+            if let Some(language) = &language {
+                if languages.iter().any(|known| known.eq_ignore_ascii_case(language)) {
+                    return Err(format!("This character already knows {language}."));
+                }
+            }
+            let response = mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))?;
+            if let Some(language) = language {
+                languages.push(language);
+                save_languages_at_root(root, languages)?;
+            }
+            Ok(response)
         }
         SubTab::Archetype => {
             let choice = SelectedChoice { choice_set_id: ARCHETYPE_CHOICE_ID.to_owned(), selection_id: option_id.to_owned() };
@@ -420,6 +438,23 @@ pub(crate) fn add_ability_selection_at_root(
             None => Err(format!("'{option_id}' names no favored class pool")),
         },
     }
+}
+
+/// The language a saved GM award pick adds (`Add Language`, its target), if it is one.
+fn awarded_language<'a>(package: &codex::rules_core::sheet_rule::SheetRulePackage, pick: &'a AbilitySelection) -> Option<&'a str> {
+    let offer = package.rule(&pick.record_key)?.offers.as_ref()?;
+    matches!(offer.from, codex::rules_core::sheet_rule::OptionSet::Languages(_)).then_some(pick.target.as_deref()?)
+}
+
+/// The languages the character knows, as the sheet reads them: the bio's Languages, else the default (Common).
+fn known_languages_at_root(root: &Path) -> Result<Vec<String>, String> {
+    let stored = crate::character_hub::load_character_bio_at_root(root)?.languages;
+    Ok(if stored.is_empty() { crate::character_hub::known_languages().known } else { stored })
+}
+
+fn save_languages_at_root(root: &Path, languages: Vec<String>) -> Result<(), String> {
+    let bio = crate::character_hub::load_character_bio_at_root(root)?;
+    crate::character_hub::save_character_bio_at_root(root, &crate::character_hub::CharacterBioDto { languages, ..bio })
 }
 
 /// A Starfinder pool pick (STC-45 E6.4): the engine's budget refuses one past the pool's count (a Custom tab
@@ -526,9 +561,19 @@ pub(crate) fn remove_ability_selection_at_root(
                 let (_, choice) = chosen.into_iter().find(|(id, _)| id == option_id).ok_or_else(|| format!("This character does not hold '{option_id}'."))?;
                 return mutate_saved_character_at_root(root, saved_at, |input| input.chosen.selected_choices.retain(|c| *c != choice));
             };
-            mutate_saved_character_at_root(root, saved_at, |input| {
+            let language = awarded_language(package(GameSystem::Pathfinder1e)?, &input.chosen.ability_selections[at]).map(str::to_owned);
+            let response = mutate_saved_character_at_root(root, saved_at, |input| {
                 input.chosen.ability_selections.remove(at);
-            })
+            })?;
+            // The language an Add Language pick added leaves with it.
+            if let Some(language) = language {
+                let mut languages = known_languages_at_root(root)?;
+                if let Some(known) = languages.iter().position(|known| known.eq_ignore_ascii_case(&language)) {
+                    languages.remove(known);
+                    save_languages_at_root(root, languages)?;
+                }
+            }
+            Ok(response)
         }
         SubTab::Archetype => {
             let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;

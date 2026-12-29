@@ -4,6 +4,8 @@ import { assert, assertEqual } from '../testSupport/asserts';
 import { readFeatBudget } from './characterProgression';
 import { ABILITY_SUB_TABS, AbilitiesTab } from './AbilitiesTab';
 import { FeatsTab, SHEET_TABS } from './CharacterSheet';
+import { AbilitySubTabView } from './AbilitySubTab';
+import { buildAbilitySubTabModel } from './abilitySubTabModel';
 
 // SD-43 E3.1 (operator ruling Q-22.3, 2026-11-22): the Feats tab is renamed Abilities; Feats is one of
 // its seven sub-tabs, in PCGen's order (technical-design.md §3.3).
@@ -63,5 +65,29 @@ const starfinder = renderToStaticMarkup(createElement(AbilitiesTab, { names: ['C
 const starfinderLabels = [...starfinder.matchAll(/role="tab"[^>]*>([^<]+)<\/button>/g)].map((match) => match[1]);
 assertEqual(starfinderLabels.join(), 'Class Features', 'a named sub-tab list renders only those sub-tabs');
 assert(/aria-selected="true"[^>]*>Class Features</.test(starfinder) && starfinder.includes('P-SF-Class Features'), 'the first named sub-tab is open, with its panel');
+
+// A GM award that takes a target, on the Misc sub-tab: its Info pane lists the engine's values (the skills for
+// `+1 Skill Rank`) and Add waits for one; a held pick of it reads its target.
+{
+  const award = {
+    id: 'gm_awards:core_rulebook:ability:1_skill_rank__40f367562f28f03e',
+    label: '+1 Skill Rank',
+    pool: 'gm_awards',
+    category: 'GM Awards',
+    qualified: true,
+    unmet: [],
+    parameter: { words: 'a skill', values: ['Bluff', 'Diplomacy'] },
+  };
+  const model = buildAbilitySubTabModel({ subtab: 'misc', budget: [], options: [award], selectedIds: [`${award.id}|skill:bluff`], search: '', qualifiedOnly: false });
+  const none = () => undefined;
+  const misc = createElement(AbilitySubTabView, {
+    title: 'Misc', model, search: '', qualifiedOnly: false, focusedId: award.id, info: () => null, busy: false, error: null,
+    onSearch: none, onQualifiedOnly: none, onFocus: none, onAdd: none, onRemove: none,
+  });
+  const miscHtml = renderToStaticMarkup(createElement(AbilitiesTab, { initial: 'Misc', panels: { Misc: misc } }));
+  assert(miscHtml.includes('aria-label="Choice for +1 Skill Rank"') && miscHtml.includes('<option value="Bluff">') && miscHtml.includes('<option value="Diplomacy">'), 'the Misc award lists the skills');
+  assert(miscHtml.includes('title="Choose a skill first."'), 'Add waits for a skill');
+  assert(miscHtml.includes('+1 Skill Rank (skill:bluff)'), 'the held pick reads its target');
+}
 
 console.log('AbilitiesTab tests passed');
