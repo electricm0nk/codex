@@ -105,6 +105,16 @@ pub(crate) fn kept_answer<T: Clone + Send + Sync + 'static>(
     Ok(value)
 }
 
+/// After a load: the answers of the tabs that only show data, made ready off the caller's thread.
+pub(crate) fn ready_tab_answers(_root: &Path) -> Vec<std::thread::JoinHandle<()>> {
+    Vec::new()
+}
+
+#[cfg(test)]
+fn being_computed_or_kept(root: &Path, answer: &str) -> bool {
+    ANSWERS.lock().unwrap_or_else(PoisonError::into_inner).kept.contains_key(&(root.to_path_buf(), answer.to_owned()))
+}
+
 fn keep<T: Send + Sync + 'static>(key: (PathBuf, String), state: [u8; 32], value: T) {
     let mut answers = ANSWERS.lock().unwrap_or_else(PoisonError::into_inner);
     let stamp = answers.next_stamp;
@@ -203,5 +213,47 @@ mod tests {
         assert_eq!(computes_on_this_thread() - before, 0, "the second ledger computes nothing");
         crate::abilities::list_ability_options_at_root(&root, "misc").expect("the Misc options");
         assert_eq!(computes_on_this_thread() - before, 0, "the second Misc options compute nothing");
+    }
+
+    /// The asks of the tabs that only show data: the ledger (Spells) and each Abilities sub-tab's options.
+    fn ask_every_tab(root: &Path) {
+        list_progression_ledger_at_root(root).expect("the ledger");
+        for subtab in crate::abilities::ability_subtabs_at_root(root) {
+            crate::abilities::list_ability_options_at_root(root, subtab).unwrap_or_else(|err| panic!("the {subtab} options: {err}"));
+        }
+    }
+
+    #[test]
+    fn a_first_visit_of_each_tab_after_the_load_runs_no_compute() {
+        let root = loaded_character("first-visit");
+        for made_ready in ready_tab_answers(&root) {
+            made_ready.join().expect("the answers are made ready");
+        }
+        let before = computes_on_this_thread();
+        ask_every_tab(&root);
+        assert_eq!(computes_on_this_thread() - before, 0, "each tab's first ask after the load finds its answer ready");
+        let mut bio = load_character_bio_at_root(&root).expect("the bio");
+        bio.deity = format!("{} and another", bio.deity);
+        save_character_bio_at_root(&root, &bio).expect("the bio saves");
+        let before = computes_on_this_thread();
+        list_progression_ledger_at_root(&root).expect("the ledger");
+        assert_eq!(computes_on_this_thread() - before, 1, "a write still makes the next ask compute");
+    }
+
+    #[test]
+    fn a_tab_asked_while_its_answer_is_made_ready_waits_for_it_and_computes_nothing() {
+        let root = loaded_character("asked-while-made-ready");
+        let made_ready = ready_tab_answers(&root);
+        let started = std::time::Instant::now();
+        while !being_computed_or_kept(&root, "progression_ledger") {
+            assert!(started.elapsed() < std::time::Duration::from_secs(60), "the ledger is made ready after the load");
+            std::thread::yield_now();
+        }
+        let before = computes_on_this_thread();
+        list_progression_ledger_at_root(&root).expect("the ledger");
+        assert_eq!(computes_on_this_thread() - before, 0, "the ask waits for the ledger being made ready instead of computing it again");
+        for thread in made_ready {
+            thread.join().expect("the answers are made ready");
+        }
     }
 }
