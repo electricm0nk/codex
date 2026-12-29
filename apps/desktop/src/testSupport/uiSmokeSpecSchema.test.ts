@@ -160,7 +160,7 @@ function main() {
   verifiesNoDuplicateStepOrderIsMalformed(timingRows);
   verifiesLayoutKeysAreWellFormed(timingRows);
   verifiesTabTimingRows(timingRows);
-  // The limit of a tab switch (D-7): 1000 ms, the worst of at least 3 clicks, on the default character, a committed
+  // The limit of a tab switch: 1000 ms, the worst of at least 3 clicks, on the default character, a committed
   // character and the heavy committed multiclass character.
   const { limit } = JSON.parse(readFileSync(TAB_TIMING_PATH, 'utf8')) as { limit?: { ms?: number; clicks?: number } };
   assert(limit?.ms === 1000 && Number.isInteger(limit.clicks) && (limit.clicks as number) >= 3, 'tab-timing.json states the limit: 1000 ms, at least 3 clicks');
