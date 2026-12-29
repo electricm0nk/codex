@@ -606,7 +606,37 @@ pub fn parameter_pool(rule: &SheetRule) -> String {
 /// for (a weapon class, `QUALIFIED`, a spellcaster, an untagged base category), a school, an item and free text list no
 /// value: the player writes it in.
 pub fn parameter_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<ParameterChoice> {
-    let offer = parameter_offer(rule)?;
+    parameter_offer(rule).map(|offer| offered_values(package, &offer))
+}
+
+/// The target a GM award asks for (PCGen's `CHOOSE:` on the award, its own offer): a skill or a language. The skill list
+/// it carries is PCGen's rank filter, not names, so it offers every skill; the max-rank rule is the rank fold's
+/// (`skill_allocation::misc_pick_skill_ranks`).
+fn award_offer(rule: &SheetRule) -> Option<Choice> {
+    let offer = rule.offers.as_ref().filter(|offer| offer.id == rule.id && rule.tags.iter().any(|tag| tag == "GM_Award"))?;
+    match &offer.from {
+        OptionSet::Skills(_) => Some(Choice { from: OptionSet::Skills(Vec::new()), ..offer.clone() }),
+        OptionSet::Languages(_) => Some(offer.clone()),
+        _ => None,
+    }
+}
+
+/// The saved `target` of a GM award pick whose chosen value is `value` (one of its offer's values): a skill as its skill
+/// id (`skill:bluff`, the form the import saves and the rank fold reads), a language as its name. `None` when the record
+/// takes no target or `value` names no skill.
+pub fn award_target(package: &SheetRulePackage, record_key: &str, value: &str) -> Option<String> {
+    let offer = award_offer(package.rule(record_key)?)?;
+    match offer.from {
+        OptionSet::Skills(_) => package
+            .rules_of_kind("skill")
+            .find(|skill| !skill.id.contains('#') && !skill.label.is_empty() && display_label(skill) == value)
+            .map(|skill| format!("skill:{}", split_rule_id(&skill.id).2)),
+        _ => Some(value.to_owned()),
+    }
+}
+
+/// The values an offer lists ([`parameter_choice`]).
+fn offered_values(package: &SheetRulePackage, offer: &Choice) -> ParameterChoice {
     let named = |kind: &str, names: &[String], all: bool| -> Vec<String> {
         package
             .rules_of_kind(kind)
@@ -642,13 +672,13 @@ pub fn parameter_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<
             .map(display_label)
             .collect(),
         OptionSet::Rules { pool, tags, .. } if !(tags.is_empty() && BASE_CATEGORY_POOLS.contains(&pool.as_str())) => {
-            package.rules.values().filter(|member| offer_selects(&offer, member) && !member.label.is_empty()).map(display_label).collect()
+            package.rules.values().filter(|member| offer_selects(offer, member) && !member.label.is_empty()).map(display_label).collect()
         }
         _ => Vec::new(),
     };
     values.sort();
     values.dedup();
-    Some(ParameterChoice { words: crate::rules_core::sheet_rule_catalog::option_set_words(package, &offer.from), values })
+    ParameterChoice { words: crate::rules_core::sheet_rule_catalog::option_set_words(package, &offer.from), values }
 }
 
 /// The option id a saved Class Features, Background or Misc pick is held under: `<pool>:<record>`, then
@@ -1918,6 +1948,25 @@ mod tests {
         assert!(refusal.contains("region_of_origin pool"), "{refusal}");
         let monastery = options.iter().find(|o| o.pool == "monastery_reward").expect("a monastery reward");
         assert_eq!(budget.refusal(package(), &monastery.id), None, "an editable pool has no count to refuse on");
+    }
+
+    /// A GM award that takes a target (PCGen's `CHOOSE:` on the award) offers it on the Misc sub-tab: `+1 Skill Rank`
+    /// the skills, `Add Language` the spoken languages; an award that takes none offers no parameter. A skill's
+    /// value saves as its skill id (`skill:bluff`), the form the import saves and the rank fold reads.
+    #[test]
+    fn ability_budget_misc_a_gm_award_that_takes_a_target_offers_its_values() {
+        let input = level_one_with(&[]);
+        let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        let options = ability_options(package(), &input, &base, SubTab::Misc);
+        let award = |id: &str| options.iter().find(|o| o.id == format!("gm_awards:core_rulebook:ability:{id}")).unwrap_or_else(|| panic!("no {id}"));
+        let rank = award("1_skill_rank__40f367562f28f03e").parameter.as_ref().expect("+1 Skill Rank takes a skill");
+        assert!(rank.values.iter().any(|v| v == "Bluff") && rank.values.iter().any(|v| v == "Knowledge (Planes)"), "{:?}", rank.values);
+        let language = award("add_language").parameter.as_ref().expect("Add Language takes a language");
+        assert!(language.values.iter().any(|v| v == "Elven"), "{:?}", language.values);
+        assert_eq!(award("1_con_score_bonus__6aa4ec4db6fe0d14").parameter, None, "an ability score award takes no target");
+        assert_eq!(award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Bluff"), Some("skill:bluff".to_owned()));
+        assert_eq!(award_target(package(), "core_rulebook:ability:add_language", "Elven"), Some("Elven".to_owned()));
+        assert_eq!(award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Not A Skill"), None);
     }
 
     /// Horror Adventures: corruption is an optional rule (Misc, Optional Rules Systems, an editable pool);
