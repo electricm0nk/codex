@@ -302,6 +302,8 @@ pub fn list_ability_options(app: tauri::AppHandle, request: ListAbilityOptionsRe
 }
 
 pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
     let system = system_at_root(root)?;
     if subtab == RACIAL_ABILITIES {
         if system != GameSystem::Pathfinder1e {

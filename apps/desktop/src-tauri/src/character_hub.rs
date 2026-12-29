@@ -3213,6 +3213,8 @@ pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<
 /// [`load_saved_character_at_root`], and beside it the copy each `weapon_damage` row is (`None` for
 /// the Unarmed row), for the gear detail panel (SD-42 E4.10).
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
     // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
     migrate_old_creature_scores(root, &mut envelope)?;

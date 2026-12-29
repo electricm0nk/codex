@@ -856,6 +856,8 @@ fn gained_each_level(totals: impl Iterator<Item = i64>) -> Vec<i64> {
 /// What the drawer lists. Reads only: a character with no ledger file is shown the rows its next
 /// load will write. An unreadable file is an error, not an empty history.
 pub(crate) fn list_progression_ledger_at_root(root: &Path) -> Result<ProgressionLedgerDto, String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
     let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
     let custom = load_character_custom_at_root(root)?;
     let ledger = match load_character_ledger_at_root(root)? {
