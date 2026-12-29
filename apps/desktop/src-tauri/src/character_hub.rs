@@ -24022,6 +24022,72 @@ mod tests {
         assert_eq!(untyped, feat_only + 2, "an untyped +2 adds whole");
     }
 
+    /// A fighter with two traits' +1 Trait bonuses on Diplomacy, then a worn item's +2 Trait bonus beside them.
+    fn diplomacy_trait_rows(label: &str) -> (ExplanationDto, ExplanationDto) {
+        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        input.chosen.selected_traits = vec!["trait:trait_ease_of_faith".to_owned(), "trait:trait_friend_in_every_town".to_owned()];
+        let root = saved_root_for(label, input);
+        let row = |id: &str| load_saved_character_at_root(&root).expect("loads").explanations.into_iter().find(|row| row.id == id).expect(id);
+        let traits_only = row("skill.trait_modifier.diplomacy");
+        let worn = CharacterCustomDto {
+            equipment: vec![CustomRecordDto {
+                id: "c1".to_owned(),
+                name: "Charm".to_owned(),
+                bonuses: vec![CustomBonusDto { target: "skill:diplomacy".to_owned(), bonus_type: "Trait".to_owned(), value: 2 }],
+                worn: true,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        save_character_custom_at_root(&root, &worn, "2026-12-29T00:00:00Z").expect("the charm saves");
+        let with_worn = row("skill.trait_modifier.diplomacy");
+        std::fs::remove_dir_all(&root).ok();
+        (traits_only, with_worn)
+    }
+
+    #[test]
+    fn two_trait_bonuses_of_one_type_count_the_higher_and_the_words_name_the_one_left_out() {
+        let (traits_only, _) = diplomacy_trait_rows("skill-two-trait-bonuses-words");
+        assert_eq!(traits_only.value, 1, "{traits_only:?}");
+        assert!(traits_only.detail.contains("+1 Trait does not count: ") && traits_only.detail.contains("is the higher Trait bonus"), "the words name the trait left out: {}", traits_only.detail);
+    }
+
+    #[test]
+    fn a_trait_bonus_and_a_worn_items_bonus_of_one_type_count_the_higher() {
+        let (_, with_worn) = diplomacy_trait_rows("skill-trait-and-worn-one-type");
+        assert_eq!(with_worn.value, 2, "+1 Trait, +1 Trait and a worn +2 Trait count +2: {with_worn:?}");
+        assert!(with_worn.detail.contains("+1 Trait does not count: Charm +2 is the higher Trait bonus"), "{}", with_worn.detail);
+    }
+
+    /// Climb, Intimidate and Swim add the sheet's feat fold like every other row: Sea Legs' +2 on Climb and Swim
+    /// counts for a fighter, whose engine Climb (`skill.selected_modifier.climb`) reads only a few named feats.
+    #[test]
+    fn climb_and_swim_count_the_sheets_feat_lines() {
+        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let base = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        let total = |label: &str, input: CharacterInput, skill: &str| {
+            let root = saved_root_for(label, input);
+            let rows = load_saved_character_at_root(&root).expect("loads").explanations;
+            std::fs::remove_dir_all(&root).ok();
+            rows.into_iter().find(|row| row.id == format!("skill.total.{skill}")).expect("the total")
+        };
+        let mut sea_legs = base.clone();
+        sea_legs.chosen.selected_feats.retain(|f| f != "feat:power_attack");
+        sea_legs.chosen.selected_feats.push("feat:sea_legs".to_owned());
+        for choice in sea_legs.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:level_1_character_feat") {
+            choice.selection_id = "feat:sea_legs".to_owned();
+        }
+        let mut without = base;
+        without.chosen.selected_feats.retain(|f| f != "feat:power_attack");
+        for skill in ["climb", "swim"] {
+            let before = total(&format!("skill-no-sea-legs-{skill}"), without.clone(), skill);
+            let after = total(&format!("skill-sea-legs-{skill}"), sea_legs.clone(), skill);
+            assert_eq!(after.value, before.value + 2, "{skill}: {before:?} {after:?}");
+            assert!(after.detail.contains("feats +2"), "{}", after.detail);
+        }
+    }
+
     #[test]
     fn list_class_roster_wire_carries_hit_die_and_skill_ranks_for_every_census_class() {
         let roster = build_class_creation_roster().expect("roster");
@@ -28014,6 +28080,18 @@ mod starter_seed_tests {
         assert_eq!(total.value, engine + 8, "{}", total.detail);
         assert!(total.detail.contains("climb speed +8 racial"), "{}", total.detail);
         assert!(!row("skill.total.swim").expect("the Swim total").detail.contains("speed +8"), "no swim speed, no +8 on Swim");
+        // Racial bonuses stack (the game mode's stacking types): a held +2 racial Climb line leaves the +8 whole.
+        let mut held = vanara.clone();
+        let line = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution {
+            skill: "climb".to_owned(),
+            group: false,
+            value: 2,
+            rule_id: "test:climber".to_owned(),
+            label: "Climber".to_owned(),
+            bonus_type: Some("Racial".to_owned()),
+        };
+        held.feat_skill_bonuses.racial_and_class.get_or_insert_with(Default::default).contributions.push(line);
+        assert_eq!(movement_speed_racial_bonus(&held, "climb"), 8, "a +2 racial line and the speed's +8 racial both count");
     }
 
     /// SD-40 E2.21: the load response carries `resistances` (energy, damage reduction, spell
