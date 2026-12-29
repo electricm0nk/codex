@@ -114,6 +114,12 @@ The talk so far (2026-12-29):
     STC-51 run merges to alpha").** The operator tests the alpha that holds STC-51 and names each problem here, or
     files a card (project `CODEX`, tag `STC-52-intake`). The lead adds one row per problem to the table below. No
     agent searches the screens for problems.
+12. **If Sunday is at risk, the fixes stay and the planning goes (operator, 2026-12-29).** *"if it's starting to look
+    like we can't get it done by Sunday, we keep the STC-51 bugs and kick all the planning to the next sprint"*
+    The lead's reading: the order of what gives way is fixed. The Pathfinder fixes found on the STC-51 alpha (first
+    goal, ruling 11) are kept. The count, the plan, the first cut, the cloud try-out and the run record (rulings 1,
+    4, 6, 7, 10) move to STC-53 as a whole. The package build names the day and the test on which the lead makes
+    that call, so it is not made too late.
 
 ## Items
 
