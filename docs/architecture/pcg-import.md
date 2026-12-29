@@ -38,7 +38,10 @@ Codex lacks, an item with no Codex record (held as a Create item), a `QUANTITY:0
 
 **Copies per place.** `EQUIPSET` lines are read first (`read_equipment_sets`, `map.rs`): each entry of the set
 `CALCEQUIPSET` names is matched to the `EQUIPNAME` line it names and takes up to that line's pieces; what no entry
-places is Not Carried (Carried in a file with no set). One line in two places is two stacks.
+places is Not Carried (Carried in a file with no set). One line in two places is two stacks. An entry that states
+more than its line holds (`QUANTITY:2.0` on a line of `QUANTITY:1.0`) places the line's pieces, never more: PCGen
+prints the entry's count, Codex keeps the line's. A slotless worn item (an ioun stone) lands as Equipped and takes
+no body slot, with no limit on how many are worn (`body_slots::slot_conflict` asks nothing of `BodySlot::None`).
 
 ## Import Errors and the report (STC-47)
 
