@@ -15,6 +15,9 @@
 use std::path::{Path, PathBuf};
 
 use codex::rules_core::ability_budget::FAVORED_CLASS_CHOICE_ID;
+use codex::rules_core::feat_budget::feat_budget;
+use codex::rules_core::pilot_compute::{apply_human_ability_bonus, compute_pilot_base_chassis};
+use codex::rules_core::sheet_rule_package;
 use codex::rules_core::skill_allocation::sheet_skill_trait_modifiers;
 use codex_ingest::pcg_import::catalog::Catalog;
 use codex_ingest::pcg_import::map::{character_input_of, convert};
@@ -112,3 +115,54 @@ fn a_charged_item_eqmod_is_a_property_line() {
     assert_eq!(properties, ["Charges: 10"], "{:?}", file.equipment_sets.copies);
     assert!(!file.bio.notes.contains("Charged Item"), "{}", file.bio.notes);
 }
+
+const CON_AWARD: &str = "core_rulebook:ability:1_con_score_bonus__6aa4ec4db6fe0d14";
+const SKILL_RANK_AWARD: &str = "core_rulebook:ability:1_skill_rank__40f367562f28f03e";
+const FEAT_AWARD: &str = "core_rulebook:ability:1_bonus_feat__a00bd7220ab2874e";
+
+/// A `GM Awards` line is the Misc sub-tab's `gm_awards` pick, once per time PCGen took it (`APPLIEDTO:,` is
+/// two), each with its value; the engine applies it. `Add Language` naming a language the `LANGUAGE` line
+/// already holds adds nothing.
+#[test]
+fn gm_award_lines_are_misc_picks_once_per_time_taken() {
+    let file = import(
+        "LANGUAGE:Common|LANGUAGE:Elven\n\
+ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:+1 Bonus Feat|APPLIEDTO:|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with +1 feat.\n\
+ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:+1 CON Score Bonus|APPLIEDTO:,|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with +1 CON bonus.\n\
+ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:+1 Skill Rank|APPLIEDTO:Diplomacy,Bluff|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with +1 skill rank (won't exceed max ranks).\n\
+ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Add Language|APPLIEDTO:Elven|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with bonus Language.\n\
+USERPOOL:GM Awards|POOLPOINTS:0.0\n\
+SKILL:Bluff|OUTPUTORDER:1|CLASSBOUGHT:[CLASS:Paladin|RANKS:0.0|COST:2|CLASSSKILL:N]\n\
+SKILL:Diplomacy|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:0.0|COST:1|CLASSSKILL:Y]\n",
+    );
+    assert!(custom_feats(&file).is_empty(), "no GM award is a custom record: {:?}", custom_feats(&file));
+    let picks: Vec<(&str, &str, Option<&str>)> = file
+        .character_input
+        .chosen
+        .ability_selections
+        .iter()
+        .filter(|pick| pick.pool == "gm_awards")
+        .map(|pick| (pick.subtab.as_str(), pick.record_key.as_str(), pick.target.as_deref()))
+        .collect();
+    let count = |key: &str| picks.iter().filter(|(subtab, record, _)| *subtab == "misc" && *record == key).count();
+    assert_eq!(count(CON_AWARD), 2, "`APPLIEDTO:,` is two picks: {picks:?}");
+    assert_eq!(count(FEAT_AWARD), 1, "{picks:?}");
+    assert_eq!(count(SKILL_RANK_AWARD), 2, "one pick per skill: {picks:?}");
+    assert!(picks.iter().all(|(_, record, _)| !record.ends_with(":add_language")), "Elven is on the LANGUAGE line already: {picks:?}");
+
+    let input = character_input_of(&file);
+    let scores = apply_human_ability_bonus(&input, &mut Vec::new());
+    assert_eq!(scores.constitution, 14 + 2, "the award taken twice raises Constitution by 2");
+    let skill_targets: Vec<&str> = input.chosen.ability_selections.iter().filter(|pick| pick.record_key == SKILL_RANK_AWARD).filter_map(|pick| pick.target.as_deref()).collect();
+    assert_eq!(skill_targets, ["skill:diplomacy", "skill:bluff"]);
+    let package = sheet_rule_package::package().as_ref().expect("the package");
+    let budget = feat_budget(package, &input, &compute_pilot_base_chassis(&input), &[]);
+    let without = {
+        let mut plain = input.clone();
+        plain.chosen.ability_selections.retain(|pick| pick.record_key != FEAT_AWARD);
+        feat_budget(package, &plain, &compute_pilot_base_chassis(&plain), &[])
+    };
+    let granted = |b: &codex::rules_core::feat_budget::FeatBudget| b.pools().iter().map(|pool| pool.granted).sum::<i64>();
+    assert_eq!(granted(&budget), granted(&without) + 1, "the award's one feat slot");
+}
+
