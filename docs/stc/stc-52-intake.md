@@ -116,7 +116,8 @@ The talk so far (2026-12-29):
 | 4 | Windows signing | Stay unsigned, try another free path, or pay? | Ruled: ruling 5. Unsigned. |
 | 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | Ruled: rulings 6 and 8. Sorted below; read again when STC-51 closes. |
 | 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | Ruled and done: ruling 9. |
-| 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | **OPEN** |
+| 7 | CODEX-368: refresh the public website for gamers | In STC-52, or its own work in the website repo? | Closed: done already (operator, 2026-12-29). Another session updates the public site. |
+| 8 | A fixed form for the record of a run, so that the agent of the public site reads it and works from it | Which form? | **OPEN** |
 
 ### Item 1: other game systems
 
@@ -205,6 +206,18 @@ From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `l
 - Found by the query `project: CODEX tag: STC-52-intake` on 2026-12-29: one card, CODEX-368, "STC-52 intake: refresh
   the public website for gamers", state `Done`, made 2026-12-23.
 - The public site lives in another repo (`electricm0nk/codex-web`), not here.
+
+### Item 8: a run record that the public site's agent can read
+
+- Operator, 2026-12-29: *"one thing we do need to start doing is formalizing how we log our runs so that an agent
+  updating the public site can just read that and go. That's probably as much updating the STC templates and skills
+  as anything else"*
+- What exists: each package writes `release-notes.md` at its close, with a section "User-Visible Changes" (for
+  example `docs/stc/stc-50-remaining-pf-books-in-lanes/release-notes.md`). 30 of 42 package folders hold one
+  (`ls docs/stc/*/release-notes.md | wc -l`, `ls -d docs/stc/stc-*/ | wc -l`). The repo has no single change list
+  over all packages (`ls CHANGELOG* docs/CHANGELOG*` finds none).
+- The templates and skills are outside this repo (`~/.claude/skills/stc-bundle-authoring`,
+  `~/.claude/skills/stc-codex-overlay`). A change there needs its own write permission at package build.
 
 ## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
 
