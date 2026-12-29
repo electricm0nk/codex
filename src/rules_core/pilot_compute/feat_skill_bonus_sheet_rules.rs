@@ -432,6 +432,37 @@ mod tests {
         assert_eq!(fold(&[&a, &b, &d, &e, &f]), 2 + 1 + 3 + 1);
     }
 
+    /// One fold over the lines of two sources: a feat's +2 Competence and a worn item's +3
+    /// Competence on one skill count +3, and the words name the feat's line as the one left out;
+    /// the same pair untyped counts +5; a +2 and a -1 of one type count +1. What the worn item adds
+    /// beside the feat's line is the fold of both less the fold of the feat's line alone.
+    #[test]
+    fn one_fold_over_two_sources_takes_the_higher_of_one_type() {
+        let c = |label: &str, value, bonus_type: Option<&str>| FeatSkillContribution {
+            skill: "diplomacy".into(),
+            group: false,
+            value,
+            rule_id: String::new(),
+            label: label.into(),
+            bonus_type: bonus_type.map(str::to_owned),
+        };
+        let (feat, worn) = (c("Feat", 2, Some("Competence")), c("Ring", 3, Some("Competence")));
+        let (total, left_out) = fold_skill_lines(&[&feat, &worn]);
+        assert_eq!(total, 3);
+        assert_eq!(left_out, ["Feat +2 Competence does not count: Ring +3 is the higher Competence bonus, and Competence bonuses do not stack"]);
+        assert_eq!(skill_lines_add(&[&feat], &[&worn]), (1, left_out.clone()), "the ring adds 1 over the feat's 2");
+        let (feat, worn) = (c("Feat", 2, None), c("Ring", 3, None));
+        assert_eq!(fold_skill_lines(&[&feat, &worn]), (5, Vec::new()));
+        let (bonus, penalty) = (c("Feat", 2, Some("Competence")), c("Curse", -1, Some("Competence")));
+        assert_eq!(fold_skill_lines(&[&bonus, &penalty]), (1, Vec::new()));
+        let family = FeatSkillContribution { skill: "knowledge".into(), group: true, ..c("Lore", 2, Some("Competence")) };
+        let exact = FeatSkillContribution { skill: "knowledge_local".into(), ..c("Local", 1, Some("Competence")) };
+        let bonuses = FeatSkillBonuses { contributions: vec![family, exact], ..Default::default() };
+        assert_eq!(fold_skill_lines(&bonuses.lines_on("knowledge_local")).0, 2, "a family line and an exact line of one type: the higher");
+        assert_eq!(bonuses.lines_on("knowledge_arcana").len(), 1, "the family line only");
+        assert!(bonuses.lines_on("linguistics").is_empty());
+    }
+
     /// Population measure: every converted feat record carrying a skill bonus (a principal or
     /// `#bonusN` rule targeting `Skill` / `SkillGroup`), held alone as the census fixture's
     /// level-1 character feat. Each is counted as folding (at least one of its skill rules adds

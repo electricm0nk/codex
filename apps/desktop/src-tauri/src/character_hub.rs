@@ -23980,6 +23980,43 @@ mod tests {
         assert_eq!(moved, vec![(&"perception".to_owned(), 2), (&"sense_motive".to_owned(), 2)], "exactly the two skills Alertness names, +2 each");
     }
 
+    /// Bonuses of one type on a skill do not stack, over every source: Possessed Hand's +1 Insight on
+    /// Disable Device (a feat line) beside a worn item's +2 Insight on it count +2, not +3, and the
+    /// row's words name the feat's line as the one left out. An untyped worn +2 adds whole.
+    #[test]
+    fn a_feat_line_and_a_worn_item_of_one_type_on_one_skill_count_the_higher() {
+        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        input.chosen.selected_feats.retain(|f| f != "feat:power_attack");
+        input.chosen.selected_feats.push("feat:possessed_hand".to_owned());
+        for choice in input.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:level_1_character_feat") {
+            choice.selection_id = "feat:possessed_hand".to_owned();
+        }
+        let root = saved_root_for("skill-one-type-feat-and-worn", input);
+        let row = |id: &str| load_saved_character_at_root(&root).expect("loads").explanations.into_iter().find(|row| row.id == id);
+        let feat_only = row("skill.total.disable_device").expect("the total").value;
+        let worn = |bonus_type: &str| CharacterCustomDto {
+            equipment: vec![CustomRecordDto {
+                id: "g1".to_owned(),
+                name: "Gloves".to_owned(),
+                bonuses: vec![CustomBonusDto { target: "skill:disable_device".to_owned(), bonus_type: bonus_type.to_owned(), value: 2 }],
+                worn: true,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        save_character_custom_at_root(&root, &worn("Insight"), "2026-12-29T00:00:00Z").expect("the gloves save");
+        let total = row("skill.total.disable_device").expect("the total");
+        let trait_row = row("skill.trait_modifier.disable_device").expect("the worn item's row");
+        save_character_custom_at_root(&root, &worn("Untyped"), "2026-12-29T00:00:01Z").expect("the gloves save");
+        let untyped = row("skill.total.disable_device").expect("the total").value;
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(total.value, feat_only + 1, "+1 Insight and +2 Insight count +2: the gloves add 1 over the feat's 1; {total:?} {trait_row:?}");
+        assert_eq!(trait_row.value, 1, "{trait_row:?}");
+        assert!(trait_row.detail.contains("Possessed Hand (Disable Device) +1 Insight does not count"), "the words name the line left out: {}", trait_row.detail);
+        assert_eq!(untyped, feat_only + 2, "an untyped +2 adds whole");
+    }
+
     #[test]
     fn list_class_roster_wire_carries_hit_die_and_skill_ranks_for_every_census_class() {
         let roster = build_class_creation_roster().expect("roster");
