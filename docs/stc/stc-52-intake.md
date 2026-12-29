@@ -47,14 +47,28 @@ STC-51 run is complete. The STC-51 session answers status questions (local sessi
    and one small system as a pack in the app. The operator picked 1. STC-52 wires no new game system into the app.
    The aim: STC-53 starts with several sessions on its first day. How hard the cut is: not known at this ruling; a
    read-only scout reads the code for it (started 2026-12-29).
+2. **The three books with a permission sentence stay out (operator, 2026-12-29: "keep them out"; item 2).**
+   `35e_itck`, `3e_hallowedmight` and `modern_moderndispatch075` are private-deal books. Each `.pcc` says that names
+   of the book are used in PCGen with the permission of their owner (lines 25, 21 and 31; read in the pinned PCGen
+   data at `PCGEN_ORACLE_SHA` of `scripts/pcgen-oracle-pin.env`). The permission was given to PCGen, and the books do
+   not mark which names are meant. `35e_forgedmagic` stays held too: it needs a private-deal book.
+3. **No private-deal books now (operator, 2026-12-29: "no more private books right now"; item 3).** The private repo
+   is not built in STC-52. The 69 rows of the `*-private-repo.tsv` lists and the 3 books of ruling 2 wait. No date.
+4. **The pack system is the way to many sessions (operator, 2026-12-29).** *"I want the pack system to be properly
+   compartentalized and well documented so that we can start doing multiple concurrent cloud sessions that can build
+   independently instead of depending on hermes. When that is true it doesn't matter how much slower it is because
+   we can do so many at once."* The lead's reading, for the package: (a) a part of the repo can be built and checked
+   alone, in a cloud session, with no need for the host (`hermes`); (b) the documents say how, well enough that a
+   fresh cloud session can start from them; (c) speed of one session does not count, the number of sessions does.
+   This sets what "the first cut" of ruling 1 must reach.
 
 ## Items
 
 | # | Item | Question for the operator | State |
 |---|---|---|---|
 | 1 | Other game systems in the app | Does STC-52 teach the app one of these systems, and which one first? | Ruled: ruling 1. No system is wired. The plan and the first cut. |
-| 2 | Four held books | In or out, per book, after the operator reads each permission sentence | **OPEN** |
-| 3 | The private repo for the private-deal books | Build it in STC-52 or later? | **OPEN** |
+| 2 | Four held books | In or out, per book, after the operator reads each permission sentence | Ruled: ruling 2. All four stay out. |
+| 3 | The private repo for the private-deal books | Build it in STC-52 or later? | Ruled: ruling 3. Later, no date. |
 | 4 | Windows signing | Stay unsigned, try another free path, or pay? | **OPEN** |
 | 5 | What STC-51 pushes forward | Which of these join STC-52? Not final until STC-51 closes. | **OPEN** |
 | 6 | Old leftovers of the STC-50 intake | Delete the branch and worktree? What happens to the handoff file? | **OPEN** |
