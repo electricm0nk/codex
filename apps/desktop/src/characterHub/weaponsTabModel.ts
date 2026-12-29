@@ -81,6 +81,8 @@ export interface WeaponRow {
   /** What the Attack cell shows: every attack of the full attack (`attacks`), else the to-hit alone (`attack`). */
   attackCell: string;
   /** `combat.weapon_range_band.<weapon>.<n>`, else its thrown line's: the band's far distance and its own first-attack value. */
+  /** The thrown line's full attack (`combat.weapon_iterative_attack.<weapon>thrown.<n>`), `'+14/+9/+4'`, shown once beside the bands; absent when the bands are the weapon's own line's or no thrown rows exist. */
+  bandAttacks: string;
   bands: { band: number; distance: string; value: string; touch: boolean }[];
   /** A firearm's misfire (as printed, `'1-2'`) and capacity rows; `null` when the engine filed neither. */
   firearm: { misfire: string; capacity: string } | null;
@@ -211,11 +213,14 @@ function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readon
   const bandRows = many('combat.weapon_range_band.');
   const misfire = one('combat.weapon_misfire.');
   const capacity = one('combat.weapon_capacity.');
+  const bandsFromThrown = bandRows.length === 0;
+  const thrownIterative = bandsFromThrown ? numbered(explanations, 'combat.weapon_iterative_attack.', thrownLine) : [];
   const attacks = iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/');
   return {
     attack: signed(attackRow?.value ?? null),
     attacks,
     attackCell: attacks === ABSENT ? signed(attackRow?.value ?? null) : attacks,
+    bandAttacks: thrownIterative.length === 0 ? ABSENT : thrownIterative.map(([, row]) => signed(row.value)).join('/'),
     range: increment && increment.value > 0 ? `${increment.value} ft.` : ABSENT,
     bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', thrownLine)).map(([band, row]) => ({
       band,

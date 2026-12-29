@@ -267,11 +267,15 @@ function verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine() {
     { id: 'combat.weapon_range_increment.dagger', value: 0, detail: '0: the Dagger swung; thrown, its range is its Dagger (Thrown) line\'s.' },
     { id: 'combat.weapon_attack_bonus.daggerthrown', value: 14, detail: 'thrown attack' },
     { id: 'combat.weapon_range_increment.daggerthrown', value: 10, detail: '10 ft.: range increment of the Dagger (Base), its record\'s Range line.' },
+    { id: 'combat.weapon_iterative_attack.daggerthrown.1', value: 14, detail: '' },
+    { id: 'combat.weapon_iterative_attack.daggerthrown.2', value: 9, detail: '' },
+    { id: 'combat.weapon_iterative_attack.daggerthrown.3', value: 4, detail: '' },
     { id: 'combat.weapon_range_band.daggerthrown.1', value: 14, detail: '+14/+9/+4: range band 1 of 5 (up to 10 ft.) with the Dagger (Base): each attack of the full attack -0, -2 per full range increment (10 ft.) past the first; a thrown weapon reaches 5 range increments.' },
   ];
   const row = buildWeaponsTabSurface([dagger], null, rows).rows[0];
   assertEqual(row.attack, '+12', 'the melee line\'s attack');
   assertEqual(row.range, '10 ft.', 'the thrown line\'s range increment');
+  assertEqual(row.bandAttacks, '+14/+9/+4', 'the thrown line\'s full attack, shown once beside the bands');
   assertEqual(JSON.stringify(row.bands), JSON.stringify([{ band: 1, distance: '10 ft.', value: '+14', touch: false }]), 'the thrown line\'s bands');
 }
 

@@ -897,6 +897,7 @@ function WeaponsTab(props: {
             </div>
             {row.bands.length > 0 ? (
               <div aria-label={`${row.name} range bands`} style={{ color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', fontSize: '0.72rem', gap: '0.2rem 0.9rem', marginTop: '0.25rem' }}>
+                {row.bandAttacks === ABSENT_FACET ? null : <span>Full attack {row.bandAttacks}</span>}
                 {row.bands.map((band) => (
                   <span key={band.band}>
                     {band.distance} {band.value}
