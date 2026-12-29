@@ -54,8 +54,18 @@ does not cover (AGENTS.md rule 7).
 
 ## 2. The tab-switch limit (item 11, answer 3)
 
-Card E7.7 writes this section's check list: each timing row, its character, its limit (1000 ms, every one of N clicks after the load; the worst click decides) and
-the command that runs it. Until then the measure is E0.4's receipt.
+Check list (card E7.7, `artifacts/E7/tab-switch-guard.md`). Limit: 1000 ms from click to settled screen; each tab is clicked 3 times
+in all (`tab-timing.json` `limit`); the worst click decides; the open and the first Gear visit (the one-time move) are not judged.
+It runs on this host only (the screen tests are not in the PR workflow); the off-main-thread and load-once tests run in the PR check.
+
+| Row | Character | Command |
+|---|---|---|
+| `tab-timing-default-character` | the default character | the command below, `--only <row>` |
+| `tab-timing-committed-character` | a committed character (one class) | same |
+| `tab-timing-heavy-oracle` | the heavy committed multiclass character (13 levels, 3 classes, a caster) | same |
+
+`RUN_DESKTOP_LAUNCH_TIMEOUT=3600 RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && RUN_DESKTOP_AGENT=<key> node scripts/ui-smoke/run.mjs --spec tab-timing.json --only tab-timing-default-character,tab-timing-committed-character,tab-timing-heavy-oracle --out $HOME/smoke-<key>'`
+A row over the limit is red and prints `TAB-LIMIT <row> | OVER | ... | <tab> <worst ms>`. The operator's reading on the alpha is the acceptance of item 11.
 
 ## 3. The package
 
