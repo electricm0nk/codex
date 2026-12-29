@@ -174,6 +174,7 @@ import {
   classSkillLookup,
   featSkillBonusesWithoutARow,
   isClassSkill,
+  sheetSkillRanks,
   sheetSkillTotal,
   type ClassSkillLookup,
   persistedFromAllocation,
@@ -532,13 +533,13 @@ function SkillsPanel(props: {
       <div className="skill-rows" style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
         {skillRows(props.allocation).map((skill) => {
           const classSkill = isClassSkill(props.classSkills, skill.name);
-          const ranks = props.allocation[skill.name] ?? 0;
+          const ranks = sheetSkillRanks(props.explanations, skill.name);
           const total = sheetSkillTotal(props.explanations, skill.name);
           return (
             <div key={skill.name} style={{ alignItems: 'center', display: 'flex', fontSize: '0.85rem', gap: '0.4rem' }}>
               <span style={{ color: 'var(--color-text-secondary)', width: 34 }}>{total === null ? '—' : fmt(total)}</span>
               <span style={{ color: classSkill ? 'var(--color-text)' : 'var(--color-text-secondary)' }}>{skill.name}</span>
-              {ranks > 0 ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem' }}>({ranks})</span> : null}
+              {ranks !== null && ranks > 0 ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem' }}>({ranks})</span> : null}
               {classSkill && props.classSkills.isDefaultPick(skill.name) ? (
                 <span style={{ color: 'var(--color-text-muted)', fontSize: '0.66rem' }}>({DEFAULT_PICK_MARKER})</span>
               ) : null}

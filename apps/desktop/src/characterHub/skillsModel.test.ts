@@ -8,6 +8,7 @@ import {
   persistedFromAllocation,
   skillIdFor,
   SKILLS,
+  sheetSkillRanks,
   sheetSkillTotal,
   skillPointsSpent,
   skillRows,
@@ -255,6 +256,18 @@ function verifiesTheSkillTotalIsTheLoadResponsesRow() {
   assertEqual(sheetSkillTotal(explanations, 'Climb'), null, 'no total row: Unknown');
 }
 
+/** A skill's ranks are the engine's `skill.ranks.<id>` row, whatever the bought ranks are; no row is null. */
+function verifiesTheSkillRanksAreTheLoadResponsesRow() {
+  const explanations = [
+    { id: 'skill.ranks.bluff', value: 7, detail: '7 ranks in bluff' },
+    { id: 'skill.ranks.perform_dance', value: 0, detail: '0 ranks in perform_dance' },
+    { id: 'skill.total.climb', value: 5, detail: 'not the ranks row' },
+  ];
+  assertEqual(sheetSkillRanks(explanations, 'Bluff'), 7, 'the row, award included');
+  assertEqual(sheetSkillRanks(explanations, 'Perform (Dance)'), 0, 'a specialty reads its own row; 0 is a value');
+  assertEqual(sheetSkillRanks(explanations, 'Climb'), null, 'no ranks row: null');
+}
+
 /**
  * Craft, Perform and Profession are one skill per specialty: a specialty id reads as its book name,
  * keys the allocation by that name, round-trips to the same id, reads its own `skill.total` row and
@@ -306,6 +319,7 @@ async function main() {
   verifiesNewlyOfferedClassesHaveTheirClassSkills();
   verifiesEveryRosterClassIsAnsweredOrNamed();
   verifiesTheSkillTotalIsTheLoadResponsesRow();
+  verifiesTheSkillRanksAreTheLoadResponsesRow();
   verifiesLoadingAndFailureNameEveryClass();
   verifiesTotalSkillPointsAvailableReadsTheRoster();
   verifiesElowenPersistedAllocationLeavesNothingUnallocated();
