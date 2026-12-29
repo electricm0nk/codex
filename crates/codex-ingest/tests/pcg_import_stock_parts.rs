@@ -18,7 +18,7 @@ use codex::rules_core::ability_budget::FAVORED_CLASS_CHOICE_ID;
 use codex::rules_core::feat_budget::feat_budget;
 use codex::rules_core::pilot_compute::{apply_human_ability_bonus, compute_pilot_base_chassis};
 use codex::rules_core::sheet_rule_package;
-use codex::rules_core::skill_allocation::sheet_skill_trait_modifiers;
+use codex::rules_core::skill_allocation::{misc_pick_skill_ranks, sheet_skill_trait_modifiers};
 use codex_ingest::pcg_import::catalog::Catalog;
 use codex_ingest::pcg_import::map::{character_input_of, convert};
 use codex_ingest::pcg_import::wire::{ImportFile, Outcome};
@@ -155,6 +155,9 @@ SKILL:Diplomacy|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:0.0|COST:1|CLASSS
     assert_eq!(scores.constitution, 14 + 2, "the award taken twice raises Constitution by 2");
     let skill_targets: Vec<&str> = input.chosen.ability_selections.iter().filter(|pick| pick.record_key == SKILL_RANK_AWARD).filter_map(|pick| pick.target.as_deref()).collect();
     assert_eq!(skill_targets, ["skill:diplomacy", "skill:bluff"]);
+    let ranks: Vec<(String, u8)> = misc_pick_skill_ranks(&input).into_iter().collect();
+    assert_eq!(ranks, [("skill:bluff".to_owned(), 1), ("skill:diplomacy".to_owned(), 1)], "a rank each, under the max-rank rule");
+    assert_eq!(file.bio.languages, ["Common", "Elven"], "Elven is not added twice");
     let package = sheet_rule_package::package().as_ref().expect("the package");
     let budget = feat_budget(package, &input, &compute_pilot_base_chassis(&input), &[]);
     let without = {
@@ -166,3 +169,14 @@ SKILL:Diplomacy|OUTPUTORDER:2|CLASSBOUGHT:[CLASS:Paladin|RANKS:0.0|COST:1|CLASSS
     assert_eq!(granted(&budget), granted(&without) + 1, "the award's one feat slot");
 }
 
+/// `Add Language` adds a language the `LANGUAGE` line lacks, once, and makes no record.
+#[test]
+fn a_gm_award_language_the_language_line_lacks_is_added_once() {
+    let file = import(
+        "LANGUAGE:Common|LANGUAGE:Elven\n\
+ABILITY:GM Awards|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Add Language|APPLIEDTO:Elven,Dwarven|TYPE:GM_Award.SpecialQuality|DESC:GM awarded PC with bonus Language.\n",
+    );
+    assert!(custom_feats(&file).is_empty(), "{:?}", custom_feats(&file));
+    assert_eq!(file.bio.languages, ["Common", "Elven", "Dwarven"]);
+    assert!(!file.character_input.chosen.ability_selections.iter().any(|pick| pick.pool == "gm_awards"), "{:?}", file.character_input.chosen.ability_selections);
+}

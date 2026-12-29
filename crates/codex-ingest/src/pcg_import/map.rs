@@ -71,7 +71,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("CLASS", KeyRule::Field("classLevels")),
     ("RACE", KeyRule::Field("raceId")),
     ("STAT", KeyRule::Field("abilityScores, plus the race's adjustments")),
-    ("ABILITY", KeyRule::Field("CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; Region of Origin to the biography's Region line; a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat")),
+    ("ABILITY", KeyRule::Field("CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; Region of Origin to the biography's Region line; a GM Awards line to the Misc sub-tab's gm_awards pick once per APPLIEDTO entry (Add Language to bio.languages); a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat")),
     ("FEAT", KeyRule::Field("selectedFeats + a target choice (the older form of ABILITY)")),
     ("SKILL", KeyRule::Field("skillAllocations, ranks summed over CLASSBOUGHT")),
     ("SPELLNAME", KeyRule::Field("spellsSelected")),
@@ -505,6 +505,8 @@ struct Importer<'a> {
     spells: Vec<SpellWire>,
     file_spells: Vec<FileSpell>,
     languages: Vec<String>,
+    /// The `GM Awards` lines' Misc sub-tab picks, one per time taken: the record and the skill it names, if any.
+    gm_awards: Vec<(String, Option<String>)>,
     bio: BioWire,
     money: MoneyWire,
     biography: Vec<(String, String)>,
@@ -569,6 +571,7 @@ impl<'a> Importer<'a> {
             spells: Vec::new(),
             file_spells: Vec::new(),
             languages: Vec::new(),
+            gm_awards: Vec::new(),
             bio: BioWire::default(),
             money: MoneyWire::default(),
             biography: Vec::new(),
@@ -1288,6 +1291,9 @@ impl<'a> Importer<'a> {
             self.note(line, Outcome::Derived, "PCGen's none-chosen or internal line; nothing to keep");
             return;
         }
+        if self.catalog.starfinder_package().is_none() && line.value() == "GM Awards" && self.read_gm_award(line, &name) {
+            return;
+        }
         if self.catalog.starfinder_package().is_none() && line.value() == "Region of Origin" {
             self.region_of_origin = Some(name.trim().to_owned());
             self.mapped(line, "bio.biography Region line");
@@ -1319,6 +1325,33 @@ impl<'a> Importer<'a> {
         if category == "Special Ability" && self.catalog.starfinder_package().is_none() && self.custom.feats.len() > feat {
             self.pool_lines.push((name, report_line, feat, applied_to(line)));
         }
+    }
+
+    /// `ABILITY:GM Awards|…|KEY:+1 CON Score Bonus|APPLIEDTO:,`: the Misc sub-tab's `gm_awards` pick, once per time
+    /// PCGen took it (each `APPLIEDTO` entry, empty or not, is one time), the entry as the pick's skill where the record
+    /// asks for one. `Add Language` is the languages it names, added to the `LANGUAGE` line's (a language already there
+    /// adds nothing). False when no package record has the line's name: it stays a custom feat.
+    fn read_gm_award(&mut self, line: &Line, name: &str) -> bool {
+        let entries: Vec<String> = line.get("APPLIEDTO").unwrap_or_default().split(',').map(|entry| entry.trim().to_owned()).collect();
+        if name == "Add Language" {
+            let named: Vec<String> = entries.into_iter().filter(|entry| !entry.is_empty()).collect();
+            self.languages.extend(named);
+            self.mapped(line, "bio.languages, each language the LANGUAGE line lacks");
+            return true;
+        }
+        let Ok(package) = codex::rules_core::sheet_rule_package::package().as_ref() else { return false };
+        // The first record by id with the name: the one the Misc sub-tab offers (it lists one record per name).
+        let Some(rule) = package.rules.values().find(|rule| !rule.id.contains('#') && rule.tags.iter().any(|tag| tag == "GM_Award") && display_label(rule) == name)
+        else {
+            return false;
+        };
+        let names_a_skill = matches!(&rule.offers, Some(Choice { from: OptionSet::Skills(_), .. }));
+        for entry in &entries {
+            let target = names_a_skill.then(|| self.catalog.skill_id(entry)).flatten();
+            self.gm_awards.push((rule.id.clone(), target));
+        }
+        self.mapped(line, &format!("abilitySelections misc gm_awards {} x{}", rule.id, entries.len()));
+        true
     }
 
     /// A Starfinder theme, a class's key-ability choice (`Soldier Key Ability ~ DEX`) or an ability
@@ -1901,6 +1934,10 @@ impl<'a> Importer<'a> {
                 let imported = self.add_favored_class_bonus();
                 self.take_favored_alternates(&class_levels, imported);
                 self.keep_the_domains_the_engine_takes(&race_id, &class_levels, &ability_scores);
+                let level = class_levels.iter().map(|class| class.level).sum::<u8>();
+                for (record_key, target) in std::mem::take(&mut self.gm_awards) {
+                    self.selections.push(AbilitySelectionWire { subtab: SubTab::Misc.id().to_owned(), pool: "gm_awards".to_owned(), record_key, level, target });
+                }
                 self.take_the_pool_picks(&race_id, &class_levels, &ability_scores);
                 self.add_engine_rows(&class_levels, &race_id);
                 self.keep_the_spells_the_engine_takes(&race_id, &class_levels, &ability_scores);

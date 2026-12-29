@@ -631,6 +631,38 @@ fn is_trained_only_skill(skill_id: &str) -> bool {
 /// The character's total level across every class (PF1's "character
 /// level" for skill-rank-cap purposes — the sum, not any single class's
 /// level).
+/// The ranks the saved Misc sub-tab picks add (a GM award's `+1 Skill Rank`, a record whose target is the skill its pick
+/// names): its value in that skill once per saved pick. "Won't exceed max ranks": the bought ranks and these together
+/// stop at the Hit Dice. A skill they add nothing to is not listed. The ranks are not bought, so they spend no skill
+/// points.
+pub fn misc_pick_skill_ranks(input: &CharacterInput) -> BTreeMap<SkillId, u8> {
+    use crate::rules_core::sheet_rule::{BonusTarget, Choice, Expr, OptionSet, SheetValue};
+    let misc = crate::rules_core::ability_budget::SubTab::Misc.id();
+    let mut added: BTreeMap<SkillId, i64> = BTreeMap::new();
+    for pick in input.chosen.ability_selections.iter().filter(|pick| pick.subtab == misc) {
+        let Some(skill) = pick.target.as_deref().filter(|target| target.starts_with("skill:")) else { continue };
+        let Ok(package) = crate::rules_core::sheet_rule_package::package().as_ref() else { break };
+        let Some(rule) = package.rule(&pick.record_key) else { continue };
+        let (Some(BonusTarget::Chosen(own)), SheetValue::Number(Expr::Const(value)), Some(Choice { from: OptionSet::Skills(_), .. })) =
+            (&rule.target, &rule.value, &rule.offers)
+        else {
+            continue;
+        };
+        if *own == rule.id {
+            *added.entry(skill.to_owned()).or_insert(0) += i64::from(*value);
+        }
+    }
+    let hit_dice = i64::from(character_level(input));
+    added
+        .into_iter()
+        .filter_map(|(skill, ranks)| {
+            let bought: i64 = input.chosen.skill_allocations.iter().filter(|held| held.skill_id == skill).map(|held| i64::from(held.ranks)).sum();
+            let ranks = u8::try_from(ranks.min(hit_dice - bought)).ok().filter(|ranks| *ranks > 0)?;
+            Some((skill, ranks))
+        })
+        .collect()
+}
+
 fn character_level(input: &CharacterInput) -> u16 {
     input
         .chosen
@@ -1231,6 +1263,25 @@ mod wizard_and_rogue_class_skill_grounding_tests {
             },
             selection_provenance: Vec::new(),
         }
+    }
+
+    /// A GM award's `+1 Skill Rank` (a Misc sub-tab pick naming its skill) adds one rank in that skill per saved
+    /// pick, and "won't exceed max ranks": the bought ranks and these together stop at the Hit Dice.
+    #[test]
+    fn a_saved_misc_skill_rank_pick_adds_one_rank_up_to_the_hit_dice() {
+        const SKILL_RANK_AWARD: &str = "core_rulebook:ability:1_skill_rank__40f367562f28f03e";
+        let mut input = single_class_with_skill("class:fighter", 2, "skill:diplomacy", 2);
+        for (subtab, skill) in [("misc", "skill:diplomacy"), ("misc", "skill:bluff"), ("misc", "skill:bluff"), ("misc", "skill:bluff"), ("class_features", "skill:climb")] {
+            input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+                subtab: subtab.to_owned(),
+                pool: "gm_awards".to_owned(),
+                record_key: SKILL_RANK_AWARD.to_owned(),
+                level: 2,
+                target: Some(skill.to_owned()),
+            });
+        }
+        let added = super::misc_pick_skill_ranks(&input);
+        assert_eq!(added.into_iter().collect::<Vec<_>>(), [("skill:bluff".to_owned(), 2)], "Diplomacy is at 2 of 2 ranks; Bluff stops at 2");
     }
 
     #[test]
