@@ -1353,6 +1353,22 @@ mod wizard_and_rogue_class_skill_grounding_tests {
         assert_eq!(added.into_iter().collect::<Vec<_>>(), [("skill:bluff".to_owned(), 2)], "Diplomacy is at 2 of 2 ranks; Bluff stops at 2");
     }
 
+    /// A GM award's `+1 Skill Bonus` (PCGen `BONUS:SKILL|%LIST|1`) is a bonus on its skill, not a rank: a pick naming
+    /// Bluff adds no rank in Bluff.
+    #[test]
+    fn a_saved_misc_skill_bonus_pick_adds_no_rank() {
+        const SKILL_BONUS_AWARD: &str = "core_rulebook:ability:1_skill_bonus__6bfecb98dbc84877";
+        let mut input = single_class_with_skill("class:fighter", 2, "skill:diplomacy", 0);
+        input.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+            subtab: "misc".to_owned(),
+            pool: "gm_awards".to_owned(),
+            record_key: SKILL_BONUS_AWARD.to_owned(),
+            level: 2,
+            target: Some("skill:bluff".to_owned()),
+        });
+        assert!(super::misc_pick_skill_ranks(&input).is_empty(), "{:?}", super::misc_pick_skill_ranks(&input));
+    }
+
     #[test]
     fn wizard_cross_class_over_allocation_is_now_capped_and_flagged() {
         // Real gap this test guards: before grounding Wizard, this exact

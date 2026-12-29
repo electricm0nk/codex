@@ -14423,6 +14423,38 @@ mod tests {
         assert_eq!(part_row(&after, "skill.ranks.diplomacy"), part_row(&before, "skill.ranks.diplomacy"), "only the named skill");
     }
 
+    /// A GM award `+1 Skill Bonus` on Bluff adds +1 to Bluff's total as a bonus, named in its words, and no rank; a
+    /// `-1 Skill Rank` on a skill with three bought ranks leaves two, also when it is the skill's only pick.
+    #[test]
+    fn a_gm_award_skill_bonus_is_a_bonus_and_a_minus_one_skill_rank_takes_a_rank_away() {
+        let mut input = compose_character_input(&request_for_class("race:human", "class:fighter", 3));
+        input.chosen.skill_allocations.retain(|held| held.skill_id != "skill:climb");
+        input.chosen.skill_allocations.push(codex::rules_core::character_input::SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 3 });
+        let mut awarded = input.clone();
+        for (record, skill) in [("1_skill_bonus__6bfecb98dbc84877", "skill:bluff"), ("1_skill_rank__be3b859e4676fe18", "skill:climb")] {
+            awarded.chosen.ability_selections.push(codex::rules_core::character_input::AbilitySelection {
+                subtab: "misc".to_owned(),
+                pool: "gm_awards".to_owned(),
+                record_key: format!("core_rulebook:ability:{record}"),
+                level: 3,
+                target: Some(skill.to_owned()),
+            });
+        }
+        let sheet = |label: &str, input: CharacterInput| {
+            let root = saved_root_for(label, input);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            loaded
+        };
+        let (before, after) = (sheet("gm-award-skill-bonus-before", input), sheet("gm-award-skill-bonus-after", awarded));
+        assert_eq!(part_row(&after, "skill.ranks.bluff"), part_row(&before, "skill.ranks.bluff"), "a bonus is not a rank");
+        assert_eq!(part_row(&after, "skill.total.bluff"), part_row(&before, "skill.total.bluff").map(|value| value + 1));
+        let words = after.explanations.iter().find(|row| row.id == "skill.trait_modifier.bluff").map(|row| row.detail.clone()).unwrap_or_default();
+        assert!(words.contains("+1 Skill Bonus"), "the award's name is in the row's words: {words:?}");
+        assert_eq!(part_row(&before, "skill.ranks.climb"), Some(3));
+        assert_eq!(part_row(&after, "skill.ranks.climb"), Some(2), "-1 Skill Rank takes one of the three away");
+    }
+
     /// A dwarf's darkvision is a row of the held records (`senses.darkvision`, 60 ft.), and Slow and
     /// Steady keeps its 20 ft. in heavy armor.
     #[test]

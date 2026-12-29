@@ -4604,6 +4604,22 @@ mod token_lowering_tests {
         }
     }
 
+    /// The GM awards `+1 Skill Rank` (`BONUS:SKILLRANK|%LIST|1`) and `+1 Skill Bonus` (`BONUS:SKILL|%LIST|1`,
+    /// `cr_abilities.lst:438`, `:439`) both offer a skill; the record says which one adds ranks: the rank award targets
+    /// the ranks of the chosen skill, the bonus award the chosen skill itself.
+    #[test]
+    fn a_skill_rank_bonus_on_the_chosen_skill_targets_its_ranks_and_a_skill_bonus_the_skill() {
+        let index = index_of(vec![record("book:ability:award", "Award", "GM Award", "")]);
+        let target = |bonus: &str| {
+            let c = convert(&empty_tree(), &index, "book:ability:award", vec![row(&[("CHOOSE", "SKILL|ALL"), ("BONUS", bonus)], ClosureRowKind::Base, None)]);
+            c.rules.into_iter().find_map(|r| r.target).expect("a target")
+        };
+        let rank = target("SKILLRANK|%LIST|1");
+        let bonus = target("SKILL|%LIST|1");
+        assert_eq!(bonus, BonusTarget::Chosen("book:ability:award".into()));
+        assert_ne!(rank, bonus, "the rank award and the bonus award must not share a record shape");
+    }
+
     /// Psionic Body's `BONUS:HP|CURRENTMAX|2*COUNT[FEATTYPE=Psionic]` (`up_feats.lst:249`): +2 hit
     /// points per held feat typed Psionic, a hit-point row over a held count.
     #[test]
