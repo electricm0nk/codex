@@ -3213,6 +3213,27 @@ mod carried_weapon_tests {
         assert_eq!((words[0].base_dice.as_ref(), words[0].damage_override.as_deref()), (None, Some("1d6 fire")), "{words:#?}");
     }
 
+    /// A copy whose file writes its die with a flat term (`_DAMAGE|1d6+3`, `1d4-1`) rolls the die and
+    /// adds the term to its damage total; its base damage row prints the die as written.
+    #[test]
+    fn a_written_die_with_a_flat_term_rolls_the_die_and_adds_the_term() {
+        let sword = || vec![select("Longsword (Base)", ActiveState::EquippedActive, &[])];
+        let first = || CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 };
+        let plus = rows(sword(), |i, c, e, s| resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 }, "1d6+3".to_owned())], &[]));
+        let minus = rows(sword(), |i, c, e, s| resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 }, "1d4-1".to_owned())], &[]));
+        assert_eq!(plus[0].copy, Some(first()));
+        for (held, written, die, flat) in [(plus, "1d6+3", DiceExpression { count: 1, die_size: 6 }, 3_i16), (minus, "1d4-1", DiceExpression { count: 1, die_size: 4 }, -1)] {
+            assert_eq!(held[0].base_dice.as_ref().map(|dice| dice.base_dice), Some(die), "{written}: {held:#?}");
+            let strength = held[0].str_modifier.as_ref().map(|part| (part.str_damage_modifier, "OneHanded".to_owned()));
+            let str_value = strength.as_ref().map_or(0, |(value, _)| *value);
+            let bonuses: Vec<(String, i16)> = held[0].feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+            let total = weapon_damage_total_row("Longsword (Base)", Some(die), strength, None, None, &bonuses).expect("a die, a total");
+            assert_eq!(total.value, str_value + flat, "{written}: {}", total.detail);
+            let base = weapon_base_damage_row("longsword", &held[0]).expect("a base damage row");
+            assert!(base.detail.starts_with(&format!("{written}:")), "{written}: {}", base.detail);
+        }
+    }
+
     /// SD-42 E4.2: with no override for a copy — none at all, or one naming another copy — the rows,
     /// the carried weight and the listed price are what they were.
     #[test]
