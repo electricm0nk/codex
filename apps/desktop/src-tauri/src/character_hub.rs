@@ -3872,9 +3872,12 @@ fn push_skill_total_rows(
         .find(|row| row.id == "class_chassis.character_level")
         .map_or_else(|| input.chosen.class_levels.iter().map(|held| i16::from(held.level)).sum(), |row| row.value);
     let mut rows = Vec::new();
+    // The ranks a Misc pick adds (a GM award's `+1 Skill Rank`), already held under the max-rank rule; they are not bought.
+    let awarded = codex::rules_core::skill_allocation::misc_pick_skill_ranks(input);
     for skill_id in sheet_skill_row_ids_and(codex::rules_core::skill_allocation::allocated_specialty_ids(input)) {
         let skill = skill_id.trim_start_matches("skill:");
-        let bought: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
+        let bought: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum::<i16>()
+            + awarded.get(&skill_id).copied().map_or(0, i16::from);
         // A worn item's ranks equal the Hit Dice and do not stack with the ranks bought.
         let item_ranks = item_skill_ranks.iter().find(|(granted, _)| *granted == skill_id).filter(|_| hit_dice > bought);
         let ranks = if item_ranks.is_some() { hit_dice } else { bought };
