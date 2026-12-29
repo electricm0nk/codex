@@ -157,7 +157,21 @@ impl DiceExpression {
         }
         Some(DiceExpression { count, die_size })
     }
+
+    /// A die as a copy's file writes it, with an optional flat term: `1d6+3` -> (1d6, 3),
+    /// `1d4-1` -> (1d4, -1), `2d4` -> (2d4, 0). `None` for anything else (`1d6 fire`).
+    pub fn parse_with_flat(raw: &str) -> Option<(DiceExpression, i16)> {
+        let raw = raw.trim();
+        let (die, flat) = match raw.find(['+', '-']) {
+            Some(at) => (&raw[..at], raw[at..].strip_prefix('+').unwrap_or(&raw[at..]).parse().ok()?),
+            None => (raw, 0),
+        };
+        Some((DiceExpression::parse(die)?, flat))
+    }
 }
+
+/// The source name of the flat term a copy's written die adds (`1d6+3`: +3), on its damage parts.
+pub const WRITTEN_DIE_FLAT_TERM: &str = "the flat term of the die its file writes";
 
 /// One resolved weapon's base damage dice, with its corpus provenance.
 /// This is the base-dice slice of the eventual `DamageRoll`
@@ -2277,8 +2291,9 @@ fn weapon_rows(
             let size = sizes.iter().find(|(copy, _)| *copy == key).map(|(_, size)| *size);
             let damage_override = damage_overrides.iter().find(|(copy, _)| *copy == key).map(|(_, die)| die.clone());
             // The copy's own die is its size's already (PCGen writes the die the copy deals).
+            let written = damage_override.as_deref().and_then(DiceExpression::parse_with_flat);
             let die = match (&damage_override, size) {
-                (Some(written), _) => DiceExpression::parse(written.trim()),
+                (Some(_), _) => written.map(|(die, _)| die),
                 (None, None) => Some(base_dice.base_dice),
                 (None, Some(size)) => weapon_damage_for_size(base_dice.base_dice, size),
             };
@@ -2295,6 +2310,13 @@ fn weapon_rows(
             let held_by = Some(character).filter(|_| !both_hands.contains(&key));
             let strength = str_damage_modifier_held(held_by, weapon_item_id, corpus, str_modifier, hand);
             let mut feat_effects = feat_effects.clone();
+            if let Some((_, flat)) = written.filter(|(_, flat)| *flat != 0) {
+                feat_effects.push(DamageRollFeatEffect {
+                    feat_key: WRITTEN_DIE_FLAT_TERM.to_owned(),
+                    damage_bonus: flat,
+                    table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "equipment".to_owned(), row_key: weapon_item_id.to_owned(), column_key: "damage_override".to_owned() },
+                });
+            }
             if let Some(record) = equipment_converted_resolve(weapon_item_id, corpus) {
                 let wield = strength.as_ref().map(|part| part.wield_category);
                 let bow_rating = bow_ratings.iter().find(|(copy, _)| *copy == key).map(|(_, rating)| *rating);
@@ -2441,7 +2463,9 @@ pub fn weapon_copy_lines(breakdowns: &[WeaponDamageBreakdown]) -> Vec<String> {
 /// `None` when the row states no die.
 pub fn weapon_base_damage_row(line: &str, breakdown: &WeaponDamageBreakdown) -> Option<ComputationExplanation> {
     let (die, key) = match (&breakdown.base_dice, &breakdown.damage_override) {
-        (Some(dice), _) => (format!("{}d{}", dice.base_dice.count, dice.base_dice.die_size), dice.weapon_record_key.clone()),
+        // The die as its file writes it, flat term and all (`1d6+3`).
+        (Some(dice), Some(written)) => (written.trim().to_owned(), dice.weapon_record_key.clone()),
+        (Some(dice), None) => (format!("{}d{}", dice.base_dice.count, dice.base_dice.die_size), dice.weapon_record_key.clone()),
         (None, Some(written)) => (written.trim().to_owned(), breakdown.weapon_item_id.clone()),
         (None, None) => return None,
     };
