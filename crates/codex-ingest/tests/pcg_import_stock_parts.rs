@@ -263,6 +263,19 @@ EQUIPNAME:Light Dart|OUTPUTORDER:2|COST:0.5|WT:0.02|QUANTITY:1.0|NOTE:|CUSTOMIZA
     assert!(properties.iter().all(|property| !property.contains("_WEIGHTADD")), "{properties:?}");
 }
 
+/// A shot PCGen builds on `Dart (Base)` (a custom name, `_DAMAGE|1d6+3` on both heads) is its own copy:
+/// it keeps its own name and the die as written, so the Weapons tab reads the shot, not a dart.
+#[test]
+fn a_coin_shot_line_maps_to_its_own_record() {
+    let file = import(
+        "EQUIPNAME:Lead Pellet Shot|OUTPUTORDER:1|COST:0.5|WT:0.02|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Dart (Base)|DATA:NAME=Lead Pellet Shot$SIZE=S$EQMOD=_WEIGHTADD&pipe;-0,23._DAMAGE&pipe;1d6+3$ALTEQMOD=_DAMAGE&pipe;1d6+3$SPROP=Lead Pellet Shot]\n",
+    );
+    assert!(custom_feats(&file).is_empty(), "{:?}", custom_feats(&file));
+    let copies: Vec<(Option<&str>, Option<&str>)> =
+        file.equipment_sets.copies.values().map(|facts| (facts.name.as_deref(), facts.damage_override.as_deref())).collect();
+    assert_eq!(copies, [(Some("Lead Pellet Shot"), Some("1d6+3"))], "{:?}", file.equipment_sets.copies);
+}
+
 /// `CHRONICLEENTRY` is a campaign log entry, not a feat: an empty entry (PCGen writes `Y` and empty fields)
 /// keeps nothing; an entry with text keeps it in the notes, as the file says.
 #[test]
