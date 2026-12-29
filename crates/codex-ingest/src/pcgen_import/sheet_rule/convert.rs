@@ -4624,6 +4624,21 @@ mod token_lowering_tests {
         assert_ne!(rank, bonus, "the rank award and the bonus award must not share a record shape");
     }
 
+    /// Starfinder's `+1 Skill Rank` (`BONUS:SKILLRANK|%LIST|1`, `scr_abilities.lst:2414`) is a rank in the chosen
+    /// skill as Pathfinder's is; its `+1 Skill Bonus` shape (`BONUS:SKILL|%LIST|1`) stays a bonus on the skill.
+    #[test]
+    fn a_starfinder_skill_rank_bonus_on_the_chosen_skill_targets_its_ranks() {
+        let index = index_of(vec![record("book:ability:award", "Award", "GM Award", "")]);
+        let mut tree = empty_tree();
+        tree.system = GameSystem::Starfinder1e;
+        let target = |bonus: &str| {
+            let c = convert(&tree, &index, "book:ability:award", vec![row(&[("CHOOSE", "SKILL|ALL"), ("BONUS", bonus)], ClosureRowKind::Base, None)]);
+            c.rules.into_iter().find_map(|r| r.target).expect("a target")
+        };
+        assert_eq!(target("SKILLRANK|%LIST|1"), BonusTarget::ChosenSkillRanks("book:ability:award".into()));
+        assert_eq!(target("SKILL|%LIST|1"), BonusTarget::Chosen("book:ability:award".into()));
+    }
+
     /// Psionic Body's `BONUS:HP|CURRENTMAX|2*COUNT[FEATTYPE=Psionic]` (`up_feats.lst:249`): +2 hit
     /// points per held feat typed Psionic, a hit-point row over a held count.
     #[test]

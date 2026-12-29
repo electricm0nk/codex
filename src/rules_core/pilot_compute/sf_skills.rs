@@ -247,4 +247,30 @@ mod sf_seed {
         // 1 rank + Int 0; Computers is not a soldier class skill, so no +3.
         assert_eq!(t.total, 1, "{t:?}");
     }
+
+    /// The GM award `+1 Skill Rank` (`BONUS:SKILLRANK|%LIST|1`, `scr_abilities.lst:2414`) is a rank in each chosen
+    /// skill, not a bonus: it opens a trained-only skill, it earns the trained class-skill +3, it is counted once, and
+    /// "won't exceed max ranks" stops it at the character level.
+    #[test]
+    fn sf_seed_a_skill_rank_award_is_a_rank_in_the_chosen_skill() {
+        let (_, mut soldier) = seeds().remove(0);
+        let award = "core:ability:1_skill_rank".to_string();
+        soldier.picks.push(award.clone());
+        soldier.choices.insert(award.clone(), vec!["engineering".into(), "computers".into(), "athletics".into()]);
+        let skills = compute(package(), &soldier).unwrap();
+        let terms = |label: &str| skills.by_label(label).and_then(|k| k.total.clone()).unwrap_or_else(|| panic!("{label}: no total")).terms;
+        let rank_of = |label: &str| terms(label).iter().filter(|t| t.label == "ranks").map(|t| t.value).sum::<i64>();
+        let plus_three = |label: &str| terms(label).iter().any(|t| t.label == "trained class skill" && t.value == 3);
+        // Engineering: trained only, a soldier class skill, no bought rank.
+        assert_eq!(rank_of("Engineering"), 1, "{:?}", terms("Engineering"));
+        assert!(plus_three("Engineering"), "{:?}", terms("Engineering"));
+        // Computers: trained only, not a soldier class skill.
+        assert_eq!(rank_of("Computers"), 1, "{:?}", terms("Computers"));
+        assert!(!plus_three("Computers"), "{:?}", terms("Computers"));
+        // Athletics: 3 bought ranks at level 3 already; the award adds none.
+        assert_eq!(rank_of("Athletics"), 3, "{:?}", terms("Athletics"));
+        for label in ["Engineering", "Computers", "Athletics"] {
+            assert!(!terms(label).iter().any(|t| t.label != "ranks" && t.source == award), "{label}: the award is a bonus term: {:?}", terms(label));
+        }
+    }
 }
