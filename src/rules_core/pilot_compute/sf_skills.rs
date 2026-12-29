@@ -9,7 +9,7 @@
 //!
 //! | Term | Source |
 //! |---|---|
-//! | ranks | the build ([`SfBuild::skill_ranks`]) |
+//! | ranks | the build ([`SfBuild::skill_ranks`]) and each held rank award on the skill (`BonusTarget::ChosenSkillRanks`, the GM award `+1 Skill Rank`), together at most the character level |
 //! | ability modifier | the skill record's key-ability tag (oracle `KEYSTAT:` / `TYPE:Base.<Ability>`) |
 //! | +3 trained class skill | system rule, SRD Skills (<https://www.aonsrd.com/Rules.aspx?ID=78>), when a held rule grants the skill as a class skill (class, theme) and it has a rank |
 //! | armour check penalty | the worn armour's `StatBlock "Armor check penalty"` row, on a skill tagged `ACHECK` (oracle `ACHECK:YES`) |
@@ -24,6 +24,8 @@
 //! Each total is one number with every term that resolves added in (`decisions.md §5`). A row
 //! that resolves to words, or holds only in a situation, is printed by its own line and listed
 //! in [`SfSkills::not_folded`], never added.
+
+use std::collections::BTreeMap;
 
 use super::sf_chassis::{SfChassisRefusal, SfTerm, SfTotal};
 use super::sf_defense::{fold, held, held_rows, SfBuild, SfHeld, SfNotFolded};
@@ -110,6 +112,28 @@ pub fn skill_records(package: &SheetRulePackage) -> Vec<&SheetRule> {
     out
 }
 
+/// The ranks the held rank awards add (PCGen `BONUS:SKILLRANK|%LIST`, `BonusTarget::ChosenSkillRanks`: the GM award
+/// `+1 Skill Rank`), package skill id -> ranks, once per option chosen on the record. "Won't exceed max ranks": the
+/// bought ranks and these together stop at the character level, and never go below 0 ranks. A skill they leave
+/// unchanged is not listed.
+fn award_ranks(package: &SheetRulePackage, build: &SfBuild, sf: &SfHeld, not_folded: &mut Vec<SfNotFolded>) -> BTreeMap<String, i64> {
+    let mut added: BTreeMap<String, i64> = BTreeMap::new();
+    for row in held_rows(package, sf, &|t| matches!(t, BonusTarget::ChosenSkillRanks(_)), not_folded) {
+        let Some(BonusTarget::ChosenSkillRanks(choice)) = package.rule(&row.term.source).and_then(|r| r.target.as_ref()) else { continue };
+        for (option, _) in sf.facts.choices.get(choice).into_iter().flatten() {
+            *added.entry(option.clone()).or_insert(0) += row.term.value;
+        }
+    }
+    added
+        .into_iter()
+        .filter_map(|(skill, n)| {
+            let bought = build.skill_ranks.get(&skill).copied().unwrap_or(0);
+            let n = n.min(sf.facts.level - bought).max(-bought);
+            (n != 0).then_some((skill, n))
+        })
+        .collect()
+}
+
 /// Every skill total of `build`, read from `package` (the Starfinder package).
 pub fn compute(package: &SheetRulePackage, build: &SfBuild) -> Result<SfSkills, SfChassisRefusal> {
     let sf = held(package, build)?;
@@ -121,6 +145,12 @@ pub fn compute_with(package: &SheetRulePackage, build: &SfBuild, sf: &SfHeld) ->
     let acp = super::sf_defense::armor_check_penalty(package, build)?;
     let mut not_folded = Vec::new();
     let mut skills = Vec::new();
+    // The award ranks count as ranks everywhere a rank is read, the trained-only gate included.
+    let award = award_ranks(package, build, sf, &mut not_folded);
+    let mut facts = sf.facts.clone();
+    for (skill, n) in &award {
+        *facts.skill_ranks.entry(skill.clone()).or_insert(0) += n;
+    }
     for record in skill_records(package) {
         let (book, _, slug) = split_rule_id(&record.id);
         let ability = key_ability(record)?;
@@ -130,8 +160,8 @@ pub fn compute_with(package: &SheetRulePackage, build: &SfBuild, sf: &SfHeld) ->
             .ok_or_else(|| refuse(REFUSED_SKILL_DISPLAY, format!("{}: no {display_id} record", record.id)))?;
         let class_skill =
             sf.class_skills.contains(slug) || record.tags.iter().any(|t| sf.class_skill_groups.contains(t));
-        let ranks = build.skill_ranks.get(slug).copied().unwrap_or(0);
-        let open = evaluate_applies(&display.applies, &sf.held, package, &sf.facts, Default::default());
+        let ranks = facts.skill_ranks.get(slug).copied().unwrap_or(0);
+        let open = evaluate_applies(&display.applies, &sf.held, package, &facts, Default::default());
         if matches!(open, Gate::Exclude) {
             skills.push(SfSkill { skill: slug.to_string(), label: display.label.clone(), ability, class_skill, total: None });
             continue;
