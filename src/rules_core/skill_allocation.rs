@@ -776,6 +776,145 @@ fn has_grounded_class_skill_posture(input: &CharacterInput) -> bool {
     })
 }
 
+/// The skill bonuses of `selected_traits`, summed per skill over every trait table.
+fn trait_skill_bonus_map(
+    selected_traits: &[String],
+    selected_choices: &[crate::rules_core::character_input::SelectedChoice],
+    ability_modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
+) -> BTreeMap<String, i8> {
+    // **AT-34-E4-002**: the character's real, computed trait skill bonuses
+    // (the 31-of-59 `ultimate_campaign` flat `BONUS:SKILL` traits --
+    // `trait_effects`'s own doc comment names the exact shape and what is
+    // deliberately not yet covered). Empty for any character with no
+    // `selected_traits` or none this module recognizes -- byte-identical
+    // to pre-cycle behavior for every existing fixture.
+    let mut trait_skill_bonuses =
+        crate::rules_core::trait_effects::skill_bonuses_from_traits(selected_traits);
+    // Second slice: fixed-choice `%LIST` traits (`trait_effects`'s own
+    // "Second slice" doc-comment section) -- summed into the same map, not
+    // double-applied, because `no_trait_id_appears_in_both_tables` proves
+    // no trait id is ever a member of both tables.
+    for (skill_id, bonus) in crate::rules_core::trait_effects::skill_choice_bonuses_from_traits(
+        selected_traits,
+        selected_choices,
+    ) {
+        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
+        *slot = slot.saturating_add(bonus);
+    }
+    // Third slice (`AT-34-E4-002`): `%LIST` traits whose `CHOOSE:SKILL`
+    // names an open `TYPE=<Family>` subtype family (Craft/Perform/
+    // Profession) rather than a fixed list of concrete skills -- folded
+    // into the same map, not double-applied, because a trait id can only
+    // ever be a member of one of the three tables (enforced by
+    // `no_trait_id_appears_in_more_than_one_table`).
+    for (skill_id, bonus) in crate::rules_core::trait_effects::family_choice_bonuses_from_traits(
+        selected_traits,
+        selected_choices,
+    ) {
+        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
+        *slot = slot.saturating_add(bonus);
+    }
+    // Sixth slice (`AT-34-E4-002`): `BONUS:SKILL` traits whose magnitude
+    // is an ability-score DIFFERENCE ("use the higher of two ability
+    // modifiers on this skill"), evaluated as converted arithmetic by the
+    // sheet renderer's own evaluator (SD-35 `AT-35-E6-001`) against
+    // `chassis.ability_modifiers` -- folded into the same map,
+    // never double-applied, because a trait id can only ever appear in
+    // one of the four tables (enforced by
+    // `no_ability_diff_trait_id_appears_in_any_other_skill_table`).
+    for (skill_id, bonus) in crate::rules_core::trait_effects::ability_diff_skill_bonuses_from_traits(
+        selected_traits,
+        ability_modifiers,
+    ) {
+        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
+        *slot = slot.saturating_add(bonus);
+    }
+    // Seventh slice (`AT-34-E4-002`): `Trait ~ Trustworthy`'s SEPARATE,
+    // different-skill flat `BONUS:SKILL|Diplomacy|1` token -- its own
+    // situational Bluff clause grounds through a different channel
+    // entirely (`pilot_compute::ground_orphan_trait_facts`'s standalone-
+    // fact vector, never a skill total). Folded into the same map, never
+    // double-applied, because a trait id can only ever appear in one of
+    // the five tables (enforced by
+    // `no_situational_trait_id_appears_in_any_other_skill_table`).
+    for (skill_id, bonus) in
+        crate::rules_core::trait_effects::situational_flat_skill_bonuses_from_traits(
+            selected_traits,
+        )
+    {
+        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
+        *slot = slot.saturating_add(bonus);
+    }
+    // Eighth slice (`AT-34-E4-002`): `Trait ~ Eldritch Delver`'s separate
+    // flat multi-skill `BONUS:SKILL|Knowledge (dungeoneering),Knowledge
+    // (history)|1` token -- its own `BONUS:CASTERLEVEL|SUBSCHOOL` half
+    // grounds through a different channel entirely
+    // (`pilot_compute::ground_orphan_trait_facts`'s standalone-fact
+    // vector, never a skill total). Folded into the same map, never
+    // double-applied, because a trait id can only ever appear in one of
+    // the six tables (kept in its own dedicated table specifically so it
+    // is never a member of `FLAT_SKILL_TRAIT_BONUSES` -- see that table's
+    // own doc comment).
+    for (skill_id, bonus) in
+        crate::rules_core::trait_effects::caster_level_skill_bonuses_from_traits(
+            selected_traits,
+        )
+    {
+        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
+        *slot = slot.saturating_add(bonus);
+    }
+    trait_skill_bonuses
+}
+
+/// Two traits' bonuses of one type on a skill do not stack (most trait bonuses are of the Trait
+/// type): only the higher counts, as every other skill bonus folds (`fold_skill_lines`). A trait's
+/// type is its converted record's; the package is read only where two traits reach one skill.
+fn fold_trait_skill_bonuses_by_type(
+    totals: &mut BTreeMap<String, i8>,
+    selected_traits: &[String],
+    selected_choices: &[crate::rules_core::character_input::SelectedChoice],
+    ability_modifiers: &crate::rules_core::pilot_compute::AbilityModifiers,
+) {
+    use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{fold_skill_lines, FeatSkillContribution};
+    use crate::rules_core::sheet_rule::BonusTarget;
+    if selected_traits.len() < 2 {
+        return;
+    }
+    let per_trait: Vec<(&String, BTreeMap<String, i8>)> = selected_traits
+        .iter()
+        .map(|id| (id, trait_skill_bonus_map(std::slice::from_ref(id), selected_choices, ability_modifiers)))
+        .collect();
+    for (skill_id, total) in totals.iter_mut() {
+        let from: Vec<(&String, i8)> = per_trait.iter().filter_map(|(id, map)| map.get(skill_id).map(|value| (*id, *value))).collect();
+        if from.len() < 2 {
+            continue;
+        }
+        let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { continue };
+        let skill = skill_id.trim_start_matches("skill:");
+        let bonus_type = |trait_id: &str| {
+            let principal = package.find("trait", trait_id.trim_start_matches("trait:"))?;
+            std::iter::once(principal.clone())
+                .chain((1..).map(|n| format!("{principal}#bonus{n}")))
+                .map_while(|id| package.rule(&id))
+                .find(|rule| matches!(&rule.target, Some(BonusTarget::Skill(target)) if target == skill))
+                .and_then(|rule| rule.bonus_type.as_ref().map(|t| t.name.clone()))
+        };
+        let lines: Vec<FeatSkillContribution> = from
+            .iter()
+            .map(|(id, value)| FeatSkillContribution {
+                skill: skill.to_owned(),
+                group: false,
+                value: i32::from(*value),
+                rule_id: (*id).clone(),
+                label: (*id).clone(),
+                bonus_type: bonus_type(id),
+            })
+            .collect();
+        let (folded, _) = fold_skill_lines(&lines.iter().collect::<Vec<_>>());
+        *total = i8::try_from(folded).unwrap_or(*total);
+    }
+}
+
 /// Computes per-skill rank totals for every skill the character both
 /// allocated ranks to and that this module's bounded, cited posture
 /// recognizes. Applies PF1's class-skill cap, cross-class half-cap, and
@@ -801,87 +940,9 @@ pub fn allocate_skill_ranks(input: &CharacterInput) -> SkillTotals {
     // philosophy `class_skill_set` already follows.
     let has_grounded_class_skill_posture = has_grounded_class_skill_posture(input);
 
-    // **AT-34-E4-002**: the character's real, computed trait skill bonuses
-    // (the 31-of-59 `ultimate_campaign` flat `BONUS:SKILL` traits --
-    // `trait_effects`'s own doc comment names the exact shape and what is
-    // deliberately not yet covered). Empty for any character with no
-    // `selected_traits` or none this module recognizes -- byte-identical
-    // to pre-cycle behavior for every existing fixture.
-    let mut trait_skill_bonuses =
-        crate::rules_core::trait_effects::skill_bonuses_from_traits(&input.chosen.selected_traits);
-    // Second slice: fixed-choice `%LIST` traits (`trait_effects`'s own
-    // "Second slice" doc-comment section) -- summed into the same map, not
-    // double-applied, because `no_trait_id_appears_in_both_tables` proves
-    // no trait id is ever a member of both tables.
-    for (skill_id, bonus) in crate::rules_core::trait_effects::skill_choice_bonuses_from_traits(
-        &input.chosen.selected_traits,
-        &input.chosen.selected_choices,
-    ) {
-        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
-        *slot = slot.saturating_add(bonus);
-    }
-    // Third slice (`AT-34-E4-002`): `%LIST` traits whose `CHOOSE:SKILL`
-    // names an open `TYPE=<Family>` subtype family (Craft/Perform/
-    // Profession) rather than a fixed list of concrete skills -- folded
-    // into the same map, not double-applied, because a trait id can only
-    // ever be a member of one of the three tables (enforced by
-    // `no_trait_id_appears_in_more_than_one_table`).
-    for (skill_id, bonus) in crate::rules_core::trait_effects::family_choice_bonuses_from_traits(
-        &input.chosen.selected_traits,
-        &input.chosen.selected_choices,
-    ) {
-        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
-        *slot = slot.saturating_add(bonus);
-    }
-    // Sixth slice (`AT-34-E4-002`): `BONUS:SKILL` traits whose magnitude
-    // is an ability-score DIFFERENCE ("use the higher of two ability
-    // modifiers on this skill"), evaluated as converted arithmetic by the
-    // sheet renderer's own evaluator (SD-35 `AT-35-E6-001`) against
-    // `chassis.ability_modifiers` -- folded into the same map,
-    // never double-applied, because a trait id can only ever appear in
-    // one of the four tables (enforced by
-    // `no_ability_diff_trait_id_appears_in_any_other_skill_table`).
-    for (skill_id, bonus) in crate::rules_core::trait_effects::ability_diff_skill_bonuses_from_traits(
-        &input.chosen.selected_traits,
-        &chassis.ability_modifiers,
-    ) {
-        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
-        *slot = slot.saturating_add(bonus);
-    }
-    // Seventh slice (`AT-34-E4-002`): `Trait ~ Trustworthy`'s SEPARATE,
-    // different-skill flat `BONUS:SKILL|Diplomacy|1` token -- its own
-    // situational Bluff clause grounds through a different channel
-    // entirely (`pilot_compute::ground_orphan_trait_facts`'s standalone-
-    // fact vector, never a skill total). Folded into the same map, never
-    // double-applied, because a trait id can only ever appear in one of
-    // the five tables (enforced by
-    // `no_situational_trait_id_appears_in_any_other_skill_table`).
-    for (skill_id, bonus) in
-        crate::rules_core::trait_effects::situational_flat_skill_bonuses_from_traits(
-            &input.chosen.selected_traits,
-        )
-    {
-        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
-        *slot = slot.saturating_add(bonus);
-    }
-    // Eighth slice (`AT-34-E4-002`): `Trait ~ Eldritch Delver`'s separate
-    // flat multi-skill `BONUS:SKILL|Knowledge (dungeoneering),Knowledge
-    // (history)|1` token -- its own `BONUS:CASTERLEVEL|SUBSCHOOL` half
-    // grounds through a different channel entirely
-    // (`pilot_compute::ground_orphan_trait_facts`'s standalone-fact
-    // vector, never a skill total). Folded into the same map, never
-    // double-applied, because a trait id can only ever appear in one of
-    // the six tables (kept in its own dedicated table specifically so it
-    // is never a member of `FLAT_SKILL_TRAIT_BONUSES` -- see that table's
-    // own doc comment).
-    for (skill_id, bonus) in
-        crate::rules_core::trait_effects::caster_level_skill_bonuses_from_traits(
-            &input.chosen.selected_traits,
-        )
-    {
-        let slot = trait_skill_bonuses.entry(skill_id).or_insert(0);
-        *slot = slot.saturating_add(bonus);
-    }
+    // The character's trait skill bonuses over every trait table, folded by type across traits.
+    let mut trait_skill_bonuses = trait_skill_bonus_map(&input.chosen.selected_traits, &input.chosen.selected_choices, &chassis.ability_modifiers);
+    fold_trait_skill_bonuses_by_type(&mut trait_skill_bonuses, &input.chosen.selected_traits, &input.chosen.selected_choices, &chassis.ability_modifiers);
 
     // Brief 1 F3: a drawback's penalty on every skill the character has no ranks in (Meticulous,
     // -2) -- `0` unless one is selected. Applied below to each total reported at 0 ranks.
