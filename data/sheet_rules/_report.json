@@ -1,13 +1,13 @@
 {
-  "records": 67290,
-  "converted": 67286,
+  "records": 67299,
+  "converted": 67295,
   "refused": 4,
-  "rules_written": 101459,
+  "rules_written": 101468,
   "var_tables": 7734,
   "by_kind": {
     "ability": {
-      "records": 6660,
-      "converted": 6660,
+      "records": 6669,
+      "converted": 6669,
       "refused": 0
     },
     "class": {

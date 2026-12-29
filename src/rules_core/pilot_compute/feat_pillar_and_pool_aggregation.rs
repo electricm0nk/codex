@@ -962,47 +962,7 @@ pub(crate) enum SelectedClassSkill {
     Unknown(Vec<String>),
 }
 
-/// The classes whose converted record the class-skill reader cannot answer, with the verified
-/// oracle row for the three selected skills (`[climb, intimidate, swim]`). Each is a named
-/// converter remainder: the class line's `ABILITY:Class|AUTOMATIC|<Class>` grant is an
-/// unresolved reference (`_defects/unresolved-references.json`, `<book>:class:<slug>: Class|<Class>`),
-/// so the walk never reaches the class's own `<Class> ~ Class Skills` record, which the package
-/// does carry. A row is consulted ONLY when the reader answers Unknown for the class;
-/// `every_fallback_row_is_a_class_the_reader_cannot_answer` fails the day the converter closes
-/// the edge, and the row must then be deleted.
-const UNREAD_RECORD_SELECTED_CLASS_SKILLS: [(&str, [bool; 3], &str); 9] = [
-    // CSKILL:Appraise|TYPE=Craft|Fly|TYPE=Knowledge|Linguistics|TYPE=Profession|Spellcraft|Use Magic Device
-    ("class:arcanist", [false, false, false], "acg_abilities_class.lst:65"),
-    // CSKILL:Acrobatics|Climb|TYPE=Craft|Escape Artist|Handle Animal|Intimidate|...|Swim
-    ("class:brawler", [true, true, true], "acg_abilities_class.lst:891"),
-    // CSKILL:Climb|TYPE=Craft|Handle Animal|Heal|Intimidate|...|Survival|Swim
-    ("class:hunter", [true, true, true], "acg_abilities_class.lst:1169"),
-    // CSKILL:Acrobatics|Appraise|Bluff|Climb|...|Intimidate|...|Use Magic Device (no Swim)
-    ("class:investigator", [true, true, false], "acg_abilities_class.lst:1241"),
-    // CSKILL:TYPE=Craft|Diplomacy|Fly|Handle Animal|Heal|Knowledge (Nature)|...|Survival
-    ("class:shaman", [false, false, false], "acg_abilities_class.lst:1384"),
-    // CSKILL:Acrobatics|Appraise|Bluff|Climb|...|Intimidate|...|Swim|Use Magic Device
-    ("class:skald", [true, true, true], "acg_abilities_class.lst:1720"),
-    // CSKILL:Acrobatics|Bluff|Climb|...|Intimidate|...|Survival|Swim
-    ("class:slayer", [true, true, true], "acg_abilities_class.lst:1786"),
-    // CSKILL:Acrobatics|Bluff|Climb|...|Intimidate|...|Sleight of Hand|Swim
-    ("class:swashbuckler", [true, true, true], "acg_abilities_class.lst:1951"),
-    // CSKILL:Climb|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intimidate|...|Survival|Swim
-    ("class:warpriest", [true, true, true], "acg_abilities_class.lst:2133"),
-];
-
 const SELECTED_SKILLS: [&str; 3] = ["climb", "intimidate", "swim"];
-
-/// The oracle fallback row for `class_id`, when it has one ([`UNREAD_RECORD_SELECTED_CLASS_SKILLS`]).
-pub(crate) fn unread_record_selected_class_skills(class_id: &str) -> Option<[bool; 3]> {
-    UNREAD_RECORD_SELECTED_CLASS_SKILLS.iter().find(|(id, ..)| *id == class_id).map(|(_, row, _)| *row)
-}
-
-/// The class ids the fallback table covers (for the test that retires a row).
-#[cfg(test)]
-pub(crate) fn unread_record_selected_class_skill_ids() -> impl Iterator<Item = &'static str> {
-    UNREAD_RECORD_SELECTED_CLASS_SKILLS.iter().map(|(id, ..)| *id)
-}
 
 /// Whether `skill` (`"climb"`, `"intimidate"` or `"swim"`) is a class skill for the character:
 /// PF1's union rule (CRB p.87 -- a skill is a class skill when ANY of the character's classes
@@ -1010,24 +970,16 @@ pub(crate) fn unread_record_selected_class_skill_ids() -> impl Iterator<Item = &
 /// character's own Path-A picks linked to the converted options they name (SD-36 F3c4:
 /// [`class_skill_sheet_rules::class_skill_view_for`]; an Aquatic sorcerer's bloodline grants
 /// Swim). One rule for every class. A class the
-/// reader cannot answer falls back to its verified oracle row
-/// ([`UNREAD_RECORD_SELECTED_CLASS_SKILLS`]) when it has one; otherwise it is Unknown, named, and
-/// the +3 is never silently withheld (nor granted).
+/// reader cannot answer is Unknown, named, and the +3 is never silently withheld (nor granted).
 pub(crate) fn selected_skill_class_skill(input: &CharacterInput, skill: &str) -> SelectedClassSkill {
-    let index = SELECTED_SKILLS.iter().position(|s| *s == skill);
     let mut unknown = Vec::new();
     for class_level in &input.chosen.class_levels {
         let slug = class_level.class_id.strip_prefix("class:").unwrap_or(&class_level.class_id);
         let grants = match class_skill_sheet_rules::class_skill_view_for(input, slug, class_level.level) {
             class_skill_sheet_rules::ClassSkillAnswer::Known(view) => view.contains(skill),
             class_skill_sheet_rules::ClassSkillAnswer::Unknown { reason } => {
-                match (unread_record_selected_class_skills(&class_level.class_id), index) {
-                    (Some(row), Some(i)) => row[i],
-                    _ => {
-                        unknown.push(format!("{} {}: {reason}", class_level.class_id, class_level.level));
-                        continue;
-                    }
-                }
+                unknown.push(format!("{} {}: {reason}", class_level.class_id, class_level.level));
+                continue;
             }
         };
         if grants {
