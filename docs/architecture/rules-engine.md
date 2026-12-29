@@ -342,9 +342,8 @@ were already unions over `class_levels`; F3b made the weapon union decidable by 
 Class skills for the selected Climb / Intimidate / Swim lines (SD-36 F3b3) come from each class's
 CONVERTED record: `pilot_compute::class_skill_sheet_rules` walks the class principal's held set (the
 proficiency reader's walk) and collects `Fact::ClassSkill` / `ClassSkillGroup`. Union over classes; a class
-the reader cannot answer uses its cited oracle row only if it has one (`UNREAD_RECORD_SELECTED_CLASS_SKILLS`,
-the 9 ACG classes whose `ABILITY:Class|AUTOMATIC|<Class>` edge is unresolved; a test retires each row when
-the converter closes it); otherwise the lines are refused by name
+the reader cannot answer has no fallback row (the 9 Advanced Class Guide classes once had one, until the
+converter gave their globalvar `CATEGORY:Class` ability a record of its own); its lines are refused by name
 (`skill.selected_modifier.class_skill_unknown`; no census class since SD-36 F3c3). A class whose
 class skills sit on a sub-class line (Psion: its disciplines' `SUBCLASS:` lines carry the base class
 skills, `up_classes.lst:221-256`) answers through the converted sub-class choice (SD-36 F3c3): the
