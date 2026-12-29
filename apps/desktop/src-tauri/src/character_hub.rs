@@ -19151,8 +19151,8 @@ mod tests {
         let root = slot_conflict_character("estoc-slashing-grace", &["Estoc"]);
         let mut envelope = SavedCharacterStore::load(&root).unwrap();
         let input = &mut envelope.character_input;
-        input.ability_scores.dexterity = 18;
-        input.ability_scores.strength = 10;
+        input.chosen.ability_scores.dexterity = 18;
+        input.chosen.ability_scores.strength = 10;
         for feat in ["Exotic Weapon Proficiency", "Weapon Finesse", "Slashing Grace"] {
             input.chosen.selected_feats.push(feat.to_owned());
         }
