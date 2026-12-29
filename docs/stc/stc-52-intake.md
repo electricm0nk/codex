@@ -13,6 +13,15 @@ build, not here.
   unwired game systems where we prepped the data. We also have a plan to move even the existing core into the pack
   system. I want to get to a place where each game system can be worked on independently."*
 
+- **Expanded (operator, 2026-12-29).** *"i want to move as rapidly as possible to get to the game system
+  compartmentalization. I recognize that pathfinder 1e is a huge system with tons of books. Part of the migration to
+  the pack system is to identify achieve a state where we can even run concurrent sessions there. And then we want to
+  build a plan that let's us do 6 day long sessions. They run all week while i'm at work, then i get a day to package
+  and start the next run."*
+  The lead's reading: (a) the split into game systems comes as fast as possible; (b) Pathfinder first edition itself
+  is cut into parts that several sessions can work on at the same time; (c) the rhythm after STC-52 is a run of 6
+  days and 1 day for the operator to close it and start the next.
+
 The lead's reading, to be confirmed item by item: STC-52 is a short package. It fixes Pathfinder first edition screen
 and print problems. It makes the plan and the tools for the long run of STC-53. It does not wire a new game system
 into the app.
