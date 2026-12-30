@@ -491,14 +491,21 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
 /// "correctly absent" at the character's level is a feature not held. The Class Features list shows a
 /// feature's row under its magnitude's name (`derring_do_uses_per_day`, `deed.kip_up_grant`): the
 /// feature is that name less the magnitude's words, the name PCGen prints (`Derring-Do`, `Kip-Up`).
+/// A row that words the feature "with a light or one-handed ... weapon" also holds each weapon kind it
+/// names, which PCGen prints as its own line (`Precise Strike (Light)`, `Precise Strike (One-Handed)`).
 fn feature_ability_view(rows: &[ExplanationDto]) -> BTreeMap<String, String> {
     const MAGNITUDE_WORDS: [&str; 6] = ["_uses_per_day", "_dodge_bonus", "_critical_damage", "_damage", "_grant", "_bonus"];
+    const WEAPON_KINDS: [&str; 3] = ["light", "one-handed", "two-handed"];
     let mut out = BTreeMap::new();
     for row in rows.iter().filter(|row| ["class_feature.", "race.", "multiclass."].iter().any(|prefix| row.id.starts_with(prefix)) && !row.detail.contains("correctly absent")) {
+        let wielded: Vec<&str> = row.detail.split_once("with a ").and_then(|(_, rest)| rest.split_once(" weapon")).map_or_else(Vec::new, |(kinds, _)| kinds.split(' ').collect());
         for segment in row.id.split('.').skip(1) {
             out.insert(format!("ability.{}", ability_name(segment)), "held".to_owned());
             if let Some(feature) = MAGNITUDE_WORDS.iter().find_map(|words| segment.strip_suffix(words)).filter(|feature| !feature.is_empty()) {
                 out.insert(format!("ability.{}", fold(feature)), "held".to_owned());
+                for kind in WEAPON_KINDS.iter().filter(|kind| wielded.contains(kind)) {
+                    out.insert(format!("ability.{}{}", fold(feature), fold(kind)), "held".to_owned());
+                }
             }
         }
     }
@@ -1565,6 +1572,18 @@ fn pcg_import_parity_desktop_a_class_features_magnitude_row_is_the_ability_pcgen
     let field = |key: &str| view.get(key).map_or("absent", String::as_str);
     assert_eq!([field("ability.derringdo"), field("ability.kipup"), field("ability.precisestrike")], ["held"; 3], "{view:?}");
     assert_eq!(field("ability.superiorfeint"), "absent");
+}
+
+/// One sheet row for a feature that works "with a light or one-handed ... weapon" holds each weapon kind
+/// PCGen prints as its own line (`Precise Strike (Light)`, `Precise Strike (One-Handed)`); a kind the row
+/// does not name is not held.
+#[test]
+fn pcg_import_parity_desktop_a_feature_row_naming_weapon_kinds_holds_each_kinds_line() {
+    let rows = [row("multiclass.swashbuckler.class_feature.acg.swashbuckler.precise_strike_damage", 3, "Swashbuckler level 3 Precise Strike: +3 bonus damage with a light or one-handed piercing melee weapon, equal to swashbuckler level.")];
+    let view = feature_ability_view(&rows);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("ability.precisestrike"), field("ability.precisestrikelight"), field("ability.precisestrikeonehanded")], ["held"; 3], "{view:?}");
+    assert_eq!(field("ability.precisestriketwohanded"), "absent");
 }
 
 /// A skill used through a Perform skill: the sheet's Versatile Performance line names the skill and its
