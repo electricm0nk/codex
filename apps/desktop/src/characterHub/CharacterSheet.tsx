@@ -1706,6 +1706,8 @@ function GearTab(props: {
  * indented to the old column.
  */
 const CLASS_FEATURE_GUTTER = '9.5rem';
+/** How many Class Features reference rows are made at once (`ClassFeatureDescriptionReferenceSection`). */
+const REFERENCE_ROWS_PER_BATCH = 40;
 
 /**
  * The character's racial traits, in the engine's own words.
@@ -1855,6 +1857,22 @@ function ClassFeatureDescriptionReferenceSection(props: {
     props.descriptions,
     props.selectedFeats
   );
+  // A held multiclass caster has over a thousand of these rows, and making them all costs a Class Features click
+  // more than a second: the rows are made as the list scrolls near them, a batch at a time.
+  const [shown, setShown] = useState(() => (typeof IntersectionObserver === 'undefined' ? Infinity : REFERENCE_ROWS_PER_BATCH));
+  const more = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sentinel = more.current;
+    if (sentinel === null) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShown((count) => count + REFERENCE_ROWS_PER_BATCH);
+      },
+      { rootMargin: '800px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [shown, unmatched.length]);
   if (unmatched.length === 0) {
     return null;
   }
@@ -1868,9 +1886,8 @@ function ClassFeatureDescriptionReferenceSection(props: {
         Real rulebook text for this build's classes that the rules engine has not computed a
         derivation for yet. Shown so this content is never lost, only unwired.
       </p>
-      {unmatched.map((description) => (
-        // A held multiclass caster lists over a thousand rows: a row out of view is not laid out or painted.
-        <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', containIntrinsicSize: 'auto 4rem', contentVisibility: 'auto', padding: '0.4rem 0' }}>
+      {unmatched.slice(0, shown).map((description) => (
+        <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.4rem 0' }}>
           <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem' }}>
             <span style={{ color: 'var(--color-text-muted)', flexShrink: 0, fontSize: '0.72rem', width: CLASS_FEATURE_GUTTER }}>
               {heldLabels.get(description.classSlug) ?? description.classSlug}
@@ -1888,6 +1905,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
           </p>
         </div>
       ))}
+      {shown < unmatched.length ? <div ref={more} aria-hidden="true" style={{ height: 1 }} /> : null}
     </div>
   );
 }
