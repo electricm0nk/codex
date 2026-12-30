@@ -1269,3 +1269,147 @@ docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+
 - The plan now holds 58 cards:
   `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
   prints `found_cards` 26 and `all` 58, and the command of D-32 prints `25 36 3`.
+
+## D-71. A PCGen line whose record states no rule is not an ability: the gate reads "No Racial Subtype" as none (lead, 2026-12-30)
+
+Lead's ruling on Q-18 (E9.25, CODEX-509), option (A), after run 8 (wf_b0df64ea-d80). The lead has told the operator,
+who may overturn it.
+
+- **The row.** `ability.noracialsubtype`, the second sample (Swashbuckler 10 / Gunslinger 1). PCGen prints the line
+  "No Racial Subtype". Its record is line 2152 of `arg_abilities_race.lst` in the Advanced Race Guide data under
+  `$PCGEN_CORPUS_ROOT` (`KEY:Racial Subtype ~ None`), and its whole text is "You have chosen no racial subtype."
+  (E9.25's receipt, group (2)). The sheet holds the human racial subtype pool with 0 spent, and no line by that name.
+- **The ruling.** A PCGen line whose record states no rule of the book is not an ability. The gate reads it as no
+  ability, as it already does for a class's bonus-feat bookkeeping line
+  (`grep -n bookkeeping apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`). Nothing is added to the sheet, and
+  no row is added to the list outside the repo.
+- **A test pins it.** Inline, in `pcg_import_parity_desktop.rs`, beside the test for the race's name and the
+  bonus-feat bookkeeping. Red first: today the export side holds the field.
+- **How narrow.** The rule is applied to this one record. Another line of this kind gets its own proof in a receipt:
+  the record's file and line, and its whole text. The gate reads PCGen's export, and the export does not hold a
+  record's text, so the gate cannot guess "no text, no ability" by itself.
+- **Why not (B) or (C).** (B) A `codex-rule` row says Codex follows a rule of its own; here no rule is on either
+  side. (C) The sheet prints rules. This line is PCGen's note that a pool is empty, and the sheet already shows that
+  pool.
+- Q-18 is closed.
+
+## D-72. Q-19, the grit, panache and luck pool: the lead rules by the book; the printed text is not found, so the row stays open for the operator (lead, 2026-12-30)
+
+Lead's ruling on Q-19 (E9.25, CODEX-509), and the search it ordered first.
+
+- **The ruling as given.** Option (A), by the book. The lead states that the Advanced Class Guide has a sidebar on
+  grit, luck and panache: a character with more than one of them pools them into one combined pool and may spend from
+  it for any of them. If that printed text is found, an engine card makes the sheet and the print show one combined
+  pool line. If it is not found, nothing is guessed.
+- **The search (2026-12-30), in the two places the ruling names.**
+  - The repo's corpus: 20 files hold both words within one passage
+    (`git grep -l -i -E 'grit.{0,200}panache|panache.{0,200}grit' -- data/corpus | awk 'END{print NR}'`). None holds
+    a sentence that pools them. The phrase search
+    `git grep -n -i -E 'grit, luck|luck,? and panache|pool (the|these|their) (resources|points)|mix of grit|combined (grit|panache|luck)' -- data/corpus data/sheet_rules data/rules_tables`
+    prints 4 lines, and all 4 are the key of PCGen's own display record (`Display Combined Grit Panache Luck`), not
+    text of the book.
+  - The pinned PCGen data: 8 files hold both words on one line
+    (`grep -rl -i -E 'grit.*panache|panache.*grit' "$PCGEN_CORPUS_ROOT/pathfinder" | awk 'END{print NR}'`). The same
+    phrase search with `grep -rn -i -E` over `"$PCGEN_CORPUS_ROOT/pathfinder"` prints 2 lines: lines 4130 and 4131 of
+    `acg_abilities_class.lst` in the Advanced Class Guide data, which are the display record itself.
+  - What those two lines are. PCGen gives the line "Grit, Panache & Luck" to a character that holds 2 abilities of the
+    type `GritShared`. Its text is "Shared Pool = " and a number: the panache cap plus the grit limit. The record has
+    no rule text and no `SOURCEPAGE`. It shows that PCGen's authors pool the points. It is not the printed text, and it
+    names no page.
+  - Why the search may miss it. PCGen's data holds records: classes, abilities, feats, gear. A sidebar of a book is
+    not a record. So its absence from both places says nothing about the book.
+- **So: not found, and nothing is guessed.** The lead's statement of the sidebar is a recollection, not a page that
+  was read. The row `ability.gritpanacheluck` stays open: not fixed, not ruled, and not read away by the gate. No
+  engine card is filed, and none is in run 9.
+- **CODEX-509 keeps the tag `needs-todd`, for Q-19 only.** The question to the operator is narrower now: the page of
+  that sidebar and its wording, or the word that the book has none. With the page, option (A) is planned at once: a
+  new engine card (the next free E9 id, tier opus, test first) makes the sheet and the print show one combined pool
+  line for a character that holds more than one of grit, panache and luck, with the summed points, as a rule the sheet
+  prints and not as a counter it plays. The gate row then closes as equal.
+- **One stated exception to the tag rule.** A card with the tag is not dispatched (`workflow-instruction.md` §2.1 and
+  §2.5; prefix step 1). E9.25 is dispatched in run 9 with the tag on, for the row of D-71 only. The exception is in
+  the card's Notes and in `workflow-instruction.md` §2.5, and it ends with that attempt.
+- **What waits.** E9.25 cannot be `Done` while the row is open, so E7.7, E8.1 and E8.2 wait for the operator's answer
+  (D-75). This is a blocker on the Definition of Done. It is not a deferral.
+
+## D-73. The first Gear visit is a card: CODEX-512, card E7.9 (lead, 2026-12-30)
+
+Lead's ruling, option (b), on the question D-67 and the planning step after run 7 left for the lead.
+
+- **The figures.** `grep -a 'TAB-TIMING.*| Gear' $HOME/smoke-e7-7.log` (a log on this host; 3 limited rows, 3 Gear
+  visits each) reads for the first Gear visit 40766 ms (default), 5515 ms (committed) and 12704 ms (heavy). The later
+  visits read 114 to 331 ms. E7.8's page reads 35284, 2377 and 12785 ms after its change
+  (`artifacts/E7/tab-switch-first-click.md`, "The open and the first Gear visit").
+- **What the same lines show; not yet a proven cause.** On the default row the time is `list_equipment_catalog`,
+  40615 ms, and the line holds no `move_equipment_copy`. On the other two rows the line holds one
+  `move_equipment_copy` (1145 and 5080 ms) and one `load_saved_character` (3050 and 7197 ms). So the guard's
+  exemption today also hides a visit where no move ran.
+- **CODEX-512 is a found card of run 9: E7.9, tier opus, in epic E7.** The lead filed it as "Found in E7.7": a
+  `Task`, subtask of CODEX-439, on the board, State `Open`.
+- **It measures first.** For each command of the first Gear visit: is it the one-time move, which is saved and never
+  runs again for that character, or does it run on the first Gear visit of every load?
+- **Criterion.** (1) A first Gear visit of a load whose move is already saved is under 1000 ms on the three limited
+  rows. (2) The one-time move, when it must run, does not block the other tabs, and its measured time is in the
+  receipt and in the page E7.8 wrote. (3) The guard's exemption covers only a load where the move really runs. The
+  full text is the card in `epic-breakdown.md` §3.
+- **Files.** The Gear screen, the one-time move, the equipment catalog's load and, for (3), the guard's files. The
+  guard's files are E7.7's too. E7.7 waits on E7.9, so one card writes them at a time (D-75).
+- **One thing the card keeps.** The timing rows wait for the made-ready work of a load before their first judged
+  data-tab click. Today the Gear step's quiet window of 15000 ms does that. If the Gear step gets shorter, the rows
+  still wait for that work (D-74).
+- **E7.7 and E8.1 wait on this card.**
+
+## D-74. A data-tab click during the made-ready work of a fresh load waits for it: accepted and written down, not fixed (lead, 2026-12-30)
+
+Lead's ruling on the gap E7.8's checker named (the checker's comment on CODEX-508; `progress.md`, the E7.8 line of
+run 8).
+
+- **The gap.** After a load, E7.8 makes the tab answers ready off the load's thread. That work takes 3283, 6715 and
+  7928 ms of release wall time on the three characters of the engine timing
+  (`grep -a ready_tab_answers $HOME/e7-8-engine-after.log`, a log on this host). A click on a data tab sent before it
+  ends waits for it. On the timing rows the work ends during the first Gear visit, so the `3/3 green` of E7.8 does not
+  cover such a click.
+- **Accepted.** It is load time. The operator accepts several seconds to load a character
+  (`docs/stc/stc-51-intake.md` item 11: "I get it taking several seconds to load the character"). The limit of D-7
+  is for a tab switch on a loaded character. Nothing is built for the gap.
+- **Written down.** E7.7's receipt and the guard page state it under "Does not cover". E8.2 states it in the release
+  notes in plain words. The guard does not judge a click in that window: its rows wait for the work first.
+- **A limit, stated.** The three figures are one run each, of a release build, on a shared host. The screen rows run
+  a dev build. "3 to 8 s" is the range of those three figures. It is not a bound.
+- **If the operator reads it otherwise** (the wait feels like a slow tab, not like load), it is a card of a later
+  run: the answers made ready before the load returns, or a tab that shows it is still loading.
+
+## D-75. The waits of run 9; closure in run 9 (lead, 2026-12-30)
+
+Lead's ruling, after D-71 to D-74. This table replaces the table of D-70. The check is the one of D-41. On 2026-12-30
+it printed `6 open cards; 5 pairs share a file; 0 without a wait`, run from the repo root as `python3
+docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f'
+docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+
+| Card | In run 9 | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|---|
+| E9.25 | yes | nothing | it runs again for its last rows: the row of D-71 now; the row of Q-19 after the operator's answer (D-72) |
+| E7.9 | yes | nothing | CODEX-512, the first Gear visit (D-73); it shares no file with E9.25 |
+| E7.7 | yes | E7.9, E9.25 | it measures after every other code card; the guard's files are E7.9's first |
+| E8.1 | yes | E9.25, E7.9, E7.7 | closure: every other card of the run |
+| E8.2 | yes | E8.1 | closure; it states the gap of D-74 in the release notes |
+| E8.3 | no | E8.2 | the lead does it (D-51, D-65) |
+
+- **Run 9 dispatches** E9.25, E7.9, E7.7, E8.1 and E8.2. Ready at its start: E9.25 and E7.9 (two lanes of the three,
+  `workflow-instruction.md` §2.1). The longest chain is E7.9 -> E7.7 -> E8.1 -> E8.2.
+- **E9.25 and E7.9 share no file,** so they run side by side. E9.25 writes the gate's file and builds the desktop
+  crate; E7.9 writes other files of that crate. Each has its own tree and its own build folder.
+- **E7.7 measures after every other code card.** It runs the three limited rows once, on the code that holds E7.9 and
+  E9.25. It waits on E9.25 by the rule of D-39 and D-52: an answer to Q-19 under option (A) is an engine card, and
+  that changes what a tab's compute reads.
+- **E8.1 waits on every other card of the run.** Its scan (`workflow-instruction.md` §11) is unchanged. CODEX-512 is
+  a subtask of CODEX-439, so the scan counts it.
+- **The run stops short while Q-19 is open.** E9.25 ends its attempt blocked-escalated with one failing line. E7.7,
+  E8.1 and E8.2 are not dispatched before CODEX-509 is `Done`. The lead does not close E9.25 over that line, and no
+  card is moved past it.
+- **Open for the operator:** Q-19 only. The query `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns
+  CODEX-509 (read by REST on 2026-12-30).
+- **After run 9:** E8.3, by the lead.
+- The plan now holds 59 cards:
+  `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 27 and `all` 59.

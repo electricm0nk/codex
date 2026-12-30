@@ -1150,12 +1150,13 @@
             "E7.6",
             "E9.2",
             "E7.8",
-            "E9.25"
+            "E9.25",
+            "E7.9"
           ],
           "parallel": "no",
           "tier": "sonnet",
           "size": "small",
-          "notes": "The screen tests run locally, not in the PR workflow, on a dev build at opt-level 2, and a test guest is not the operator's machine: the limit guards that build. If a tab is still over the limit after E7.1 to E7.6, that is a blocker: the card names the tab, its split and what was tried, and stops for the lead. A screen share that the measure shows (the whole sheet component re-renders on a tab change, a guess today) has no card yet: it is raised here with its number. Lead ruling 2026-12-28 (D-30): waits for E9.2 too (the Gear one-time move). Lead rulings D-67 and D-70 (2026-12-29): this card runs again in run 8, after E7.8 (CODEX-508) and E9.25. That attempt only measures and pins the limit: the three limited rows once, on the code that holds both cards; the numbers, the log path and the commit go into the receipt and `artifacts/E7/tab-switch-guard.md`. It changes no guard code unless the run shows a defect in the guard. If a tab is over the limit it fixes nothing: it names the tab and its split, stays partial and tells the lead. The tree `.worktrees/stc51-e7-7` and the branch `stc51/e7-7` exist from run 7: the card uses them and takes in `tranche-51` by a merge (prefix step 20)."
+          "notes": "The screen tests run locally, not in the PR workflow, on a dev build at opt-level 2, and a test guest is not the operator's machine: the limit guards that build. If a tab is still over the limit after E7.1 to E7.6, that is a blocker: the card names the tab, its split and what was tried, and stops for the lead. A screen share that the measure shows (the whole sheet component re-renders on a tab change, a guess today) has no card yet: it is raised here with its number. Lead ruling 2026-12-28 (D-30): waits for E9.2 too (the Gear one-time move). Lead rulings D-67 and D-70 (2026-12-29): this card runs again in run 8, after E7.8 (CODEX-508) and E9.25. That attempt only measures and pins the limit: the three limited rows once, on the code that holds both cards; the numbers, the log path and the commit go into the receipt and `artifacts/E7/tab-switch-guard.md`. It changes no guard code unless the run shows a defect in the guard. If a tab is over the limit it fixes nothing: it names the tab and its split, stays partial and tells the lead. The tree `.worktrees/stc51-e7-7` and the branch `stc51/e7-7` exist from run 7: the card uses them and takes in `tranche-51` by a merge (prefix step 20). Lead rulings D-73 to D-75 (2026-12-30): this card runs again in run 9 and waits for E7.9 (CODEX-512) too. It measures after every other code card of the run (E7.9 and E9.25): the three limited rows once, on the code that holds them. The first Gear visit is judged by the rule E7.9 lands: exempt only when the click's record holds the one-time move's write. The guard's files are E7.9's until it is `Done`; then they are this card's again, and this attempt changes none of them unless the run shows a defect in the guard. The receipt and `artifacts/E7/tab-switch-guard.md` state, under \"Does not cover\", the gap D-74 accepts: a data-tab click sent while the made-ready work of a fresh load still runs waits for that work. If a tab or a judged first Gear visit is over the limit, the card fixes nothing: it names it with its split, stays partial and tells the lead."
         },
         {
           "id": "E7.8",
@@ -1212,6 +1213,65 @@
           "tier": "opus",
           "size": "large",
           "notes": "Lead ruling D-67 (2026-12-29): CODEX-508, found by E7.7. E7.7's run (`grep -a TAB-LIMIT $HOME/smoke-e7-7.log`, a log on this host; denominator 3 rows, 3 clicks of each tab) reads, worst click in ms on the default, committed and heavy rows: Class Features 2424, 5674, 9357; Spells 1615, 3198, 6146; Traits 1056, 1041, 1540; and on the heavy row Background 2836 and Misc 1997. By E7.7's split the time is the first compute of `list_ability_options` (Class Features, Traits, Background, Misc) and of `list_progression_ledger` (Spells), plus screen work of 625 to 680 ms on Traits. That split is the card's first thing to prove again, per click. E7.6's kept answers serve a second ask of one saved state; the worst click is still the first. The dev build mounts the screen under React's StrictMode and sends each command twice; the kept answer already serves the second call. Taking StrictMode out is not a fix: `apps/desktop/src/main.tsx` is read, not owned, and the alpha does not run effects twice. One card, not two: no other open card owns one of its files (the check of D-41), so one writer holds each file. A cause proven in a file outside Owns (an engine file under `src/rules_core/`, for one): the claim rule (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card. The guard does not judge the open or the first Gear visit (`firstExempt` in the spec: the one-time move of E9.2). The card writes the first Gear visit's ms of each row on its page (E7.7's run: `grep -a 'TAB-TIMING.*| Gear' $HOME/smoke-e7-7.log`); it does not fix it and does not change the spec. The operator samples' rows are not judged; the card may run them and write their numbers. E7.7 and E8.1 wait on this card. Screen rows the change breaks or needs are E8.1's: name them in the receipt."
+        },
+        {
+          "id": "E7.9",
+          "title": "Speed: the first Gear visit of a load is under the limit when the one-time move is already saved; the move, when it runs, blocks no other tab",
+          "youtrack": "CODEX-512",
+          "items": [
+            "CODEX-512",
+            "item 11",
+            "answer 3"
+          ],
+          "criterion": "The card measures first, on the three limited rows of `apps/desktop/scripts/ui-smoke/tab-timing.json` (`tab-timing-default-character`, `tab-timing-committed-character`, `tab-timing-heavy-oracle`) and with the engine timing (`tab_command_timing`, release build): for the first Gear visit of each row, each command of that click with its ms, and for each command whether it is the one-time move (the write `move_equipment_copy` and the reload after it: saved, and never run again for that character) or work that runs on the first Gear visit of every load (a catalog's first load, a read of the held list). The measure includes a second load of the same character, where the move is already saved. Then: (1) a first Gear visit of a load whose move is already saved, or of a character with nothing to move, is under 1000 ms on the three limited rows; (2) the one-time move, when it must run, does not block the other tabs: a click on another tab while the move runs settles under the limit and does not wait for the move's writes or its reload, shown by a test or a timed row, and the move's measured time on each row is in the receipt and in the page `docs/stc/stc-51-ui-testing-fixes/artifacts/E7/tab-switch-first-click.md`, with its command, its log path and the commit; (3) the guard's exemption (`firstExempt`) covers only a first Gear visit whose command record holds the move's write; every other first Gear visit is judged like any click, and a test of the guard shows both cases. The run of the three limited rows prints no `TAB-LIMIT` line that says a row is over (`grep -a TAB-LIMIT <log>`), and its summary line reads `3/3 green`. The move keeps its contract (once per character, a refusal named, no copy key reused: `docs/stc/stc-49-gear-tabs-and-campaign-screens/decisions.md` D-10, D-11). No number on a sheet changes: the tests the picker names for the changed files stay green. If work moves to the open, the page says by how many ms the open gets slower on each row. Each cause the card fixes is one it proved, test first; a cause it did not prove is written as a guess.",
+          "owned_files": [
+            "apps/desktop/src/characterHub/gearOneTimeMove.tsx",
+            "apps/desktop/src/characterHub/gearOneTimeMove.test.ts",
+            "apps/desktop/src/characterHub/GearScreen.tsx",
+            "apps/desktop/src/characterHub/CharacterSheet.tsx (only the Gear tab's reads and where the one-time move starts)",
+            "apps/desktop/src/boundary/loadEquipmentCatalog.ts",
+            "apps/desktop/src/boundary/listEquipment.ts",
+            "apps/desktop/src/boundary/moveEquipmentCopy.ts (only if the move's write changes)",
+            "apps/desktop/src/equipmentCatalog/equipmentCatalogRuntime.ts",
+            "apps/desktop/src-tauri/src/equipment_catalog.rs",
+            "apps/desktop/src-tauri/src/character_hub.rs (only the move's write, the held-list read and the load's made-ready call)",
+            "apps/desktop/src-tauri/src/sheet_compute_cache.rs (only if an answer the Gear tab reads is made ready after the load)",
+            "apps/desktop/src-tauri/src/tab_command_timing.rs",
+            "apps/desktop/src-tauri/src/main.rs (only if a command is added or renamed)",
+            "apps/desktop/src-tauri/tests/commands_off_main_thread.rs (only if a command is added)",
+            "apps/desktop/scripts/ui-smoke/tab-timing.json (only the reach of the first-visit exemption and a second load of a row's character)",
+            "apps/desktop/scripts/ui-smoke/run.mjs (the same)",
+            "apps/desktop/scripts/ui-smoke/lib/tabTiming.mjs (the same)",
+            "apps/desktop/scripts/ui-smoke/lib/tabTiming.test.mjs",
+            "apps/desktop/src/testSupport/uiSmokeSpecSchema.test.ts",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E7/tab-switch-first-click.md (made by E7.8; this card adds its own section)",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_7/E7.9_cycle_receipt.md (new)",
+            "docs/testing/test-inventory.tsv",
+            "docs/testing/test-inventory.md"
+          ],
+          "read_files": [
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_7/E7.7_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_7/E7.8_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/epic_9/E9.2_cycle_receipt.md",
+            "docs/stc/stc-51-ui-testing-fixes/artifacts/E7/tab-switch-guard.md",
+            "docs/stc/stc-49-gear-tabs-and-campaign-screens/decisions.md",
+            "apps/desktop/src/characterHub/gearWear.ts",
+            "apps/desktop/src/boundary/catalogOnce.ts"
+          ],
+          "tests_first": "In `apps/desktop/scripts/ui-smoke/lib/tabTiming.test.mjs`: a_first_gear_visit_with_no_move_is_judged_and_one_with_a_move_is_exempt. Red today: the exemption leaves every first Gear visit unjudged. In `apps/desktop/src/characterHub/gearOneTimeMove.test.ts`: for a character whose move is saved, the first Gear visit sends no write and asks for no sheet reload; if that is green today the card says so and keeps the test as a pin. Then, for each cause the measure proves (on E7.7's default row the first Gear visit is `list_equipment_catalog`, with no move on the line), its own test comes first, red for its stated reason.",
+          "tests_run": [
+            "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
+            "RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --release --locked --manifest-path apps/desktop/src-tauri/Cargo.toml tab_command_timing -- --ignored --nocapture (this host, before and after: the engine time of each command the Gear tab sends, first call and again)",
+            "RUN_DESKTOP_LAUNCH_TIMEOUT=3600 RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e7-9 node scripts/ui-smoke/run.mjs --spec tab-timing.json --only tab-timing-default-character,tab-timing-committed-character,tab-timing-heavy-oracle --out $HOME/smoke-stc51-e7-9' (this host, before and after: the three limited rows)",
+            "the node and frontend test commands affected_tests.py prints for lib/tabTiming.test.mjs, uiSmokeSpecSchema.test.ts and gearOneTimeMove.test.ts",
+            "npm run typecheck (apps/desktop)",
+            "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
+          ],
+          "depends_on": [],
+          "parallel": "yes-always",
+          "tier": "opus",
+          "size": "medium",
+          "notes": "Lead ruling D-73 (2026-12-30): CODEX-512, found by E7.7 and filed by the lead. E7.7's run (`grep -a 'TAB-TIMING.*| Gear' $HOME/smoke-e7-7.log`, a log on this host; 3 limited rows, 3 Gear visits each) reads for the first Gear visit 40766 ms (default), 5515 ms (committed) and 12704 ms (heavy); the later visits read 114 to 331 ms. E7.8's page reads 35284, 2377 and 12785 ms after its change. The same lines show, and this is not yet a proven cause: on the default row the time is `list_equipment_catalog`, 40615 ms, with no `move_equipment_copy` on the line; on the other two rows one `move_equipment_copy` (1145 and 5080 ms) and one `load_saved_character` (3050 and 7197 ms). So the exemption today also hides a visit where no move ran. That split is the card's first thing to prove again. The rows start from a fresh copy of each character, so a load whose move is already saved needs a second load in the row, or a row of its own: the card takes the smallest change of the spec and says which. Keep one thing: the rows wait for the made-ready work of a load (E7.8; 3283 to 7928 ms, `grep -a ready_tab_answers $HOME/e7-8-engine-after.log`) before their first judged data-tab click; today the Gear step's quiet window of 15000 ms does that. If the Gear step gets shorter, each load of a row still waits for that work first: a click during it is load time and is not judged (D-74). The guard's files are E7.7's too; E7.7 waits on this card, so one card writes them at a time, and this card changes only what (3) needs. A command that moves many copies in one save, or a catalog made ready at the open, is inside Owns. A cause proven in a file outside Owns: the claim rule (workflow-instruction.md §2.2 step 5a, D-40); a file another open card owns stops the card. No operator sample is read. E7.7 and E8.1 wait on this card. Screen rows the change breaks or needs are E8.1's: name them in the receipt; `spec.json` is not edited."
         }
       ]
     },
@@ -2145,7 +2205,7 @@
             "CODEX-511",
             "ruling 2"
           ],
-          "criterion": "The desktop operator gate (`pcg_import_parity_desktop_operator_file`) exits 0 on this host with both operator samples: its log has no \"does not hold\" line and no \"no longer measured\" line (`awk '/does not hold|no longer measured/{n++} END{print n+0}' <log>` prints 0). The card measures first: one gate run with `PCG_PARITY_OUT` set, and the count of those lines by group with its command (E9.10's run of 2026-12-29 counted 18 + 4 + 3 = 25 with that awk; the card counts again and works from its own count). Then, by group. (1) CODEX-510, the `spell.knownspells.*.times` rows of the first sample (Skald 8 / Shifter 1): each row whose spell is a known spell of a spontaneous caster becomes a `ruled` row of the desktop list outside the repo, under the operator's answer 1 of `docs/stc/stc-47-pcgen-import/decisions.md` §7.11 and D-68, with the reason the committed list gives for the same shape and the book rule with its page. The card reads one committed row of that shape first (`awk -F'\\t' '$2 ~ /knownspells.*\\.times$/' scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | head -1`) and writes the same form. A row of another shape is not ruled here: the receipt names it as open. (2) CODEX-509, the `ability.*` rows of the second sample (Swashbuckler 10 / Gunslinger 1; E9.10 named `gritpanacheluck`, `noracialsubtype`, `precisestrikelight`, `precisestrikeonehanded`): the cause is not known. For each row the receipt states what PCGen prints, the book rule with its page, and what the sheet holds (the run's `<build>.lines.tsv` and the engine rows). Then the first of these that is true: (a) the sheet states the same rule under another name, or in one line where PCGen prints two: the gate's view reads it (`feature_ability_view`), test first, and the receipt quotes the sheet line and the PCGen line; (b) the book gives the character something the sheet does not show: an engine or data fix, test first, in a file taken by the claim rule; (c) PCGen departs from the printed rule: a `ruled` row under §7.11 answer 1 and D-47, with the book rule and its page; (d) none of these (a PCGen line that states no rule of the book, or a doubt): the card stops with a question for the operator (prefix step 18). No row is ruled without a printed rule that PCGen departs from. (3) CODEX-511, the rows of the second sample marked `fixable` that the gate reports as no longer measured (E9.10 named `skill.sensemotive`, `skill.knowledgeplanes`, `skill.knowledgenobility`): the card shows that each covers no difference now (its field is not in the run's differences file), then deletes it (D-45). Every edit of the list is one command under the lock of D-52, after a `.pre-e9-25` copy. The receipt gives the list's rows by kind before and after (`awk -F'\\t' 'NR>1{n[$5]++} END{for(k in n) print k, n[k]}' <list>`) and the gate's exit code before and after. No sample content enters the repo: the receipt names field kinds and counts.",
+          "criterion": "The desktop operator gate (`pcg_import_parity_desktop_operator_file`) exits 0 on this host with both operator samples: its log has no \"does not hold\" line and no \"no longer measured\" line (`awk '/does not hold|no longer measured/{n++} END{print n+0}' <log>` prints 0). The card measures first: one gate run with `PCG_PARITY_OUT` set, and the count of those lines by group with its command (E9.10's run of 2026-12-29 counted 18 + 4 + 3 = 25 with that awk; the card counts again and works from its own count). Then, by group. (1) CODEX-510, the `spell.knownspells.*.times` rows of the first sample (Skald 8 / Shifter 1): each row whose spell is a known spell of a spontaneous caster becomes a `ruled` row of the desktop list outside the repo, under the operator's answer 1 of `docs/stc/stc-47-pcgen-import/decisions.md` §7.11 and D-68, with the reason the committed list gives for the same shape and the book rule with its page. The card reads one committed row of that shape first (`awk -F'\\t' '$2 ~ /knownspells.*\\.times$/' scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv | head -1`) and writes the same form. A row of another shape is not ruled here: the receipt names it as open. (2) CODEX-509, the `ability.*` rows of the second sample (Swashbuckler 10 / Gunslinger 1; E9.10 named `gritpanacheluck`, `noracialsubtype`, `precisestrikelight`, `precisestrikeonehanded`): the cause is not known. For each row the receipt states what PCGen prints, the book rule with its page, and what the sheet holds (the run's `<build>.lines.tsv` and the engine rows). Then the first of these that is true: (a) the sheet states the same rule under another name, or in one line where PCGen prints two: the gate's view reads it (`feature_ability_view`), test first, and the receipt quotes the sheet line and the PCGen line; (b) the book gives the character something the sheet does not show: an engine or data fix, test first, in a file taken by the claim rule; (c) PCGen departs from the printed rule: a `ruled` row under §7.11 answer 1 and D-47, with the book rule and its page; (d) none of these (a PCGen line that states no rule of the book, or a doubt): the card stops with a question for the operator (prefix step 18). No row is ruled without a printed rule that PCGen departs from. (3) CODEX-511, the rows of the second sample marked `fixable` that the gate reports as no longer measured (E9.10 named `skill.sensemotive`, `skill.knowledgeplanes`, `skill.knowledgenobility`): the card shows that each covers no difference now (its field is not in the run's differences file), then deletes it (D-45). Every edit of the list is one command under the lock of D-52, after a `.pre-e9-25` copy. The receipt gives the list's rows by kind before and after (`awk -F'\\t' 'NR>1{n[$5]++} END{for(k in n) print k, n[k]}' <list>`) and the gate's exit code before and after. No sample content enters the repo: the receipt names field kinds and counts. Run 9 (D-71, D-72). `ability.noracialsubtype`, option (A) of Q-18: a PCGen line whose record states no rule is not an ability. The gate reads the line \"No Racial Subtype\" as no ability, in the place where it already leaves out a class's bonus-feat bookkeeping line; the receipt cites the record (its file and line under `$PCGEN_CORPUS_ROOT`, and its whole text). `ability.gritpanacheluck`, Q-19: not closed by this attempt. The printed rule was not found (D-72), so the row is not fixed, not ruled and not read away by the gate; it stays a failing line until the operator answers. This attempt is done when the gate's log holds that one line and no other (`awk '/does not hold|no longer measured|stale ruled row/{n++} END{print n+0}' <log>` prints 1, and the line names `ability.gritpanacheluck`), with exit 101. Its status is then blocked-escalated on Q-19, and the tag `needs-todd` stays on CODEX-509. The card's own criterion (exit 0) holds only after Q-19 is answered and its answer is built.",
           "owned_files": [
             "apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs",
             "outbox:parity/explained_desktop.tsv (the desktop list beside the operator samples, outside the repo)",
@@ -2158,7 +2218,7 @@
             "docs/stc/stc-47-pcgen-import/decisions.md",
             "scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv"
           ],
-          "tests_first": "For each `ability.*` row closed by (a): an inline test in `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs` over engine rows of the shape the sample gives (no sample content), red because the field reads `absent`. For a row closed by (b): the engine test its cause names, red for that reason. Groups (1) and (3) change no code: their proof is the gate run before and after.",
+          "tests_first": "For each `ability.*` row closed by (a): an inline test in `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs` over engine rows of the shape the sample gives (no sample content), red because the field reads `absent`. For a row closed by (b): the engine test its cause names, red for that reason. Groups (1) and (3) change no code: their proof is the gate run before and after. Run 9 (D-71): an inline test beside `pcg_import_parity_desktop_the_races_name_and_bonus_feat_bookkeeping_are_no_abilities`: an export whose special-ability lines hold \"No Racial Subtype\" gives no ability field for it. Red first: today the export side holds the field `ability.noracialsubtype`.",
           "tests_run": [
             "python3 scripts/affected_tests.py --base origin/tranche-51 (run what it prints; a cargo run that reads no sample goes to the test broker first, then scripts/run_tests.sh)",
             "PCG_PARITY_OUT=<scratch> RUN_TESTS_GUESTS= scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml pcg_import_parity_desktop_operator_file -- --ignored --nocapture (this host; once before and once after)",
@@ -2168,7 +2228,7 @@
           "parallel": "yes-always",
           "tier": "opus",
           "size": "medium",
-          "notes": "Lead ruling D-68 (2026-12-29). Three found cards, one card: all three groups are lines of one gate run and rows of one list outside the repo, so one card holds the list and builds the desktop crate once. CODEX-510 and CODEX-511 are set `Done` with CODEX-509. Nothing was run to plan it: every figure here is E9.10's (its receipt, \"Attempt 4\") or E9.8's. E9.8 proved for group (1) that the sheet holds no number of uses for a spell that is only known, and that the committed list holds that shape as ruled rows under §7.11 answer 1; a gate arm that read 1 for each made those ruled rows stale, so the gate's code is not the way for group (1). For group (2) E9.8 wrote that the sheet has one Precise Strike row where PCGen prints a line for each weapon kind, and no line named for the grit, panache and luck line; neither is proven as a cause. The package rule stands: every difference on an operator sample is open work until it is fixed or ruled. A ruled row needs an operator ruling that exists (§7.11 answer 1, D-47): the card makes no new one. The root gate is not run unless (b) changes a file it reads. E7.7 waits on this card: a fix under (b) changes what a tab's compute reads, and E7.7 measures last. E8.1 waits on it. A file another open card owns (E7.8 owns `abilities.rs`, `character_hub.rs` and `character_ledger.rs`) stops the card, and the lead sets the order."
+          "notes": "Lead ruling D-68 (2026-12-29). Three found cards, one card: all three groups are lines of one gate run and rows of one list outside the repo, so one card holds the list and builds the desktop crate once. CODEX-510 and CODEX-511 are set `Done` with CODEX-509. Nothing was run to plan it: every figure here is E9.10's (its receipt, \"Attempt 4\") or E9.8's. E9.8 proved for group (1) that the sheet holds no number of uses for a spell that is only known, and that the committed list holds that shape as ruled rows under §7.11 answer 1; a gate arm that read 1 for each made those ruled rows stale, so the gate's code is not the way for group (1). For group (2) E9.8 wrote that the sheet has one Precise Strike row where PCGen prints a line for each weapon kind, and no line named for the grit, panache and luck line; neither is proven as a cause. The package rule stands: every difference on an operator sample is open work until it is fixed or ruled. A ruled row needs an operator ruling that exists (§7.11 answer 1, D-47): the card makes no new one. The root gate is not run unless (b) changes a file it reads. E7.7 waits on this card: a fix under (b) changes what a tab's compute reads, and E7.7 measures last. E8.1 waits on it. A file another open card owns (E7.8 owns `abilities.rs`, `character_hub.rs` and `character_ledger.rs`) stops the card, and the lead sets the order. Lead rulings D-71, D-72 and D-75 (2026-12-30): the card runs again in run 9 for its last rows. Q-18 is closed by D-71, option (A). Q-19 stays with the operator: the tag `needs-todd` on CODEX-509 is for Q-19 only, and prefix step 1's stop on the tag does not hold for this one attempt (D-72). The card leaves the tag on and does not ask Q-19 again. One gate run after the change, on this host. The tree `.worktrees/stc51-e9-25` and the branch `stc51/e9-25` exist from run 8: the card uses them and takes in `tranche-51` by a merge (prefix step 20). If the operator answers Q-19 before the card ends, the card still does only the row of D-71: the lead plans the answer. E7.7 and E8.1 wait on this card until it is `Done`, and that needs Q-19's answer."
         }
       ]
     },
@@ -2241,12 +2301,13 @@
             "E9.23",
             "E9.24",
             "E7.8",
-            "E9.25"
+            "E9.25",
+            "E7.9"
           ],
           "parallel": "no",
           "tier": "opus",
           "size": "medium",
-          "notes": "The only card that writes spec.json, so no work card waits on it. This is the one long local run of the package (AGENTS.md rule 10: the screen tests are what no workflow runs). Rows that break by design before this card: pack-load-character-opens-pack-character, sheet-weapons-rifle-attacks-and-range-bands, sheet-languages-stored-aldric, sheet-gear-enter-on-worn-item. Count the rows with python, not by hand. Lead ruling 2026-12-28 (D-26): the two sample rows of the languages come from E4.1. A sample row reads the sample from a folder outside the repo, given by an environment variable as the timing rows do (`CODEX_TAB_TIMING_SAMPLE_DIR`); spec.json holds no name and no content of a sample, and the row is skipped where the folder is absent. The card waits for every E9 card too (D-32). Lead ruling D-34 (2026-12-28): this card carries E9.1's screen and print evidence: the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page, and an estoc held in both hands with Exotic Weapon Proficiency sits in the both-hands slot of the Gear screen. It also waits for E9.14 (D-35). Lead ruling D-51 (2026-12-29): this card is in run 5 and waits on every other card of that run (E1.3, E1.4, E7.6, E7.7, E9.4 to E9.7, E9.10, E9.14 to E9.19). Its scan (`workflow-instruction.md` §11) may return, beside the closure cards, only CODEX-501 (E8.2 closes it, D-49) and CODEX-473 (no card, D-31). Rows named for this card by run 4, each listed in that card's receipt: E2.3 (its screen-test rows), E9.3 (its screen-test row), E9.13 (the picker's title), E9.1 (D-34). Lead ruling D-59 (2026-12-29): waits for E9.20, E9.21, E9.22 and E9.23 too, and takes the rows their receipts name. Lead ruling D-65 (2026-12-29): this card is in run 7 and waits on every other card of that run (E9.10, E9.19, E9.24, E7.6, E7.7); E8.2 waits on it; E8.3 is the lead's. Row list (D-65), every screen and print row an earlier receipt handed to this card (the receipts: `grep -rl 'E8\\.1' docs/stc/stc-51-ui-testing-fixes/artifacts --include='*_cycle_receipt.md' | sort`; read each at the line `grep -n 'E8\\.1'` gives): (1) E2.1: the row `sheet-weapons-rifle-attacks-and-range-bands` reads the new words (the Attack cell holds the full attack; a band is a distance and a value). (2) E2.2: Weapons tab, Exotic Weapon Proficiency (Estoc) with an estoc in hand: Wield `One Handed`, damage Strength x1. (3) E2.3, four rows: the create form's forced weapon pick and its refusal words; the sheet's Add Feat weapon step, with Slashing Grace listing Estoc only after Exotic Weapon Proficiency (Estoc); the level-up weapon step; the Weapons tab's damage words `Slashing Grace: Dexterity`. (4) E3.1: `pack-load-character-opens-pack-character` becomes select the row then Load; a Delete row for a rule-pack character. (5) E3.2: Clone, Export and Import for a rule-pack character on the built app. (6) E4.1: `sheet-languages-stored-aldric` repaired; each sample's whole language list wrapped in the Skills panel and in the Biography tab; an edit in one place read in the other without reopening. (7) E6.1 (offered, not required): a book chip's title. (8) E6.2: the row `import-fighter-fixture-gear-gauntlet`, written out in that receipt. (9) E6.3 (offered): a printed rules 1.2 pack with marks; this card decides and says why. (10) E7.2: the waits of `sheet-gear-enter-on-worn-item` at the values CODEX-150 names. (11) E7.4: a click on a tab while a long command runs lands. (12) E9.1 (D-34): the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page; an estoc in both hands with Exotic Weapon Proficiency sits in the Gear screen's both-hands slot. (13) E9.2: a check, not a new row: no row counts one reload per item on a first Gear visit. (14) E9.3: a Weapons-tab row for a weapon and a light shield in hand (`(two-weapon ` in the Attack cell), and one for a light crossbow beside a light shield. (15) E9.5 and E9.14: an Advanced Class Guide class's class-skill total on the Skills panel. (16) E9.6, E9.20 and E9.23: on the second sample the Skills panel and the printed skills table read Bluff +16 with the rank figure 7, and Perform (Oratory) +10. (17) E9.10 (D-60): the first sample's Weapons tab holds a line named for the coin shot with damage 1d6+4. (18) E9.13: the spell picker's detail shows the book's title. (19) E9.16: Misc sub-tab, `+1 Skill Rank`: Add is disabled until a skill is chosen, then the skill's rank and total read 1 higher on the Skills panel and on the printed table; `Add Language`: the chosen language shows in the Biography tab and in the Skills panel. (20) E9.21: a `+1 Skill Bonus` pick leaves the rank figure and raises the total by 1; a `-1 Skill Rank` pick lowers the rank figure by 1. (21) E9.22: the second sample's Misc Selected list and the printed list name each award's skill, never a saved id; `sheet-abilities-repeatable-pick-taken-twice-reads-x2` stays green. (22) E1.2: the first sample's Abilities tab favored class, both samples' Traits sub-tab, the charged item's property line and the import log's lists. (23) E1.3: the Misc sub-tab's GM awards on the second sample. (24) E1.4 (offered): after a sample's import the Skills panel reads `fully allocated`. (25) E7.1 names the Biography rows of `tab-timing.json`: that file is E7.7's, not this card's. (26) The rows the receipts of run 7 name for this card (E9.19: both ioun stones worn on the Gear screen; E9.24 and E7.6, if they name one). A row that reads a sample reads it from the folder outside the repo (D-26) and holds no name and no content of a sample. Lead ruling D-70 (2026-12-29): in run 8; waits for E7.8 and E9.25 too. E7.7's three timing rows must be green before this card starts; they are rows of `tab-timing.json`, not of `spec.json`."
+          "notes": "The only card that writes spec.json, so no work card waits on it. This is the one long local run of the package (AGENTS.md rule 10: the screen tests are what no workflow runs). Rows that break by design before this card: pack-load-character-opens-pack-character, sheet-weapons-rifle-attacks-and-range-bands, sheet-languages-stored-aldric, sheet-gear-enter-on-worn-item. Count the rows with python, not by hand. Lead ruling 2026-12-28 (D-26): the two sample rows of the languages come from E4.1. A sample row reads the sample from a folder outside the repo, given by an environment variable as the timing rows do (`CODEX_TAB_TIMING_SAMPLE_DIR`); spec.json holds no name and no content of a sample, and the row is skipped where the folder is absent. The card waits for every E9 card too (D-32). Lead ruling D-34 (2026-12-28): this card carries E9.1's screen and print evidence: the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page, and an estoc held in both hands with Exotic Weapon Proficiency sits in the both-hands slot of the Gear screen. It also waits for E9.14 (D-35). Lead ruling D-51 (2026-12-29): this card is in run 5 and waits on every other card of that run (E1.3, E1.4, E7.6, E7.7, E9.4 to E9.7, E9.10, E9.14 to E9.19). Its scan (`workflow-instruction.md` §11) may return, beside the closure cards, only CODEX-501 (E8.2 closes it, D-49) and CODEX-473 (no card, D-31). Rows named for this card by run 4, each listed in that card's receipt: E2.3 (its screen-test rows), E9.3 (its screen-test row), E9.13 (the picker's title), E9.1 (D-34). Lead ruling D-59 (2026-12-29): waits for E9.20, E9.21, E9.22 and E9.23 too, and takes the rows their receipts name. Lead ruling D-65 (2026-12-29): this card is in run 7 and waits on every other card of that run (E9.10, E9.19, E9.24, E7.6, E7.7); E8.2 waits on it; E8.3 is the lead's. Row list (D-65), every screen and print row an earlier receipt handed to this card (the receipts: `grep -rl 'E8\\.1' docs/stc/stc-51-ui-testing-fixes/artifacts --include='*_cycle_receipt.md' | sort`; read each at the line `grep -n 'E8\\.1'` gives): (1) E2.1: the row `sheet-weapons-rifle-attacks-and-range-bands` reads the new words (the Attack cell holds the full attack; a band is a distance and a value). (2) E2.2: Weapons tab, Exotic Weapon Proficiency (Estoc) with an estoc in hand: Wield `One Handed`, damage Strength x1. (3) E2.3, four rows: the create form's forced weapon pick and its refusal words; the sheet's Add Feat weapon step, with Slashing Grace listing Estoc only after Exotic Weapon Proficiency (Estoc); the level-up weapon step; the Weapons tab's damage words `Slashing Grace: Dexterity`. (4) E3.1: `pack-load-character-opens-pack-character` becomes select the row then Load; a Delete row for a rule-pack character. (5) E3.2: Clone, Export and Import for a rule-pack character on the built app. (6) E4.1: `sheet-languages-stored-aldric` repaired; each sample's whole language list wrapped in the Skills panel and in the Biography tab; an edit in one place read in the other without reopening. (7) E6.1 (offered, not required): a book chip's title. (8) E6.2: the row `import-fighter-fixture-gear-gauntlet`, written out in that receipt. (9) E6.3 (offered): a printed rules 1.2 pack with marks; this card decides and says why. (10) E7.2: the waits of `sheet-gear-enter-on-worn-item` at the values CODEX-150 names. (11) E7.4: a click on a tab while a long command runs lands. (12) E9.1 (D-34): the committed samurai's keen katana reads 1d8+10 on the Weapons tab and on the printed page; an estoc in both hands with Exotic Weapon Proficiency sits in the Gear screen's both-hands slot. (13) E9.2: a check, not a new row: no row counts one reload per item on a first Gear visit. (14) E9.3: a Weapons-tab row for a weapon and a light shield in hand (`(two-weapon ` in the Attack cell), and one for a light crossbow beside a light shield. (15) E9.5 and E9.14: an Advanced Class Guide class's class-skill total on the Skills panel. (16) E9.6, E9.20 and E9.23: on the second sample the Skills panel and the printed skills table read Bluff +16 with the rank figure 7, and Perform (Oratory) +10. (17) E9.10 (D-60): the first sample's Weapons tab holds a line named for the coin shot with damage 1d6+4. (18) E9.13: the spell picker's detail shows the book's title. (19) E9.16: Misc sub-tab, `+1 Skill Rank`: Add is disabled until a skill is chosen, then the skill's rank and total read 1 higher on the Skills panel and on the printed table; `Add Language`: the chosen language shows in the Biography tab and in the Skills panel. (20) E9.21: a `+1 Skill Bonus` pick leaves the rank figure and raises the total by 1; a `-1 Skill Rank` pick lowers the rank figure by 1. (21) E9.22: the second sample's Misc Selected list and the printed list name each award's skill, never a saved id; `sheet-abilities-repeatable-pick-taken-twice-reads-x2` stays green. (22) E1.2: the first sample's Abilities tab favored class, both samples' Traits sub-tab, the charged item's property line and the import log's lists. (23) E1.3: the Misc sub-tab's GM awards on the second sample. (24) E1.4 (offered): after a sample's import the Skills panel reads `fully allocated`. (25) E7.1 names the Biography rows of `tab-timing.json`: that file is E7.7's, not this card's. (26) The rows the receipts of run 7 name for this card (E9.19: both ioun stones worn on the Gear screen; E9.24 and E7.6, if they name one). A row that reads a sample reads it from the folder outside the repo (D-26) and holds no name and no content of a sample. Lead ruling D-70 (2026-12-29): in run 8; waits for E7.8 and E9.25 too. E7.7's three timing rows must be green before this card starts; they are rows of `tab-timing.json`, not of `spec.json`. Lead ruling D-75 (2026-12-30): in run 9; waits for E7.9 (CODEX-512) too, and so on every other card of the run (E9.25, E7.9, E7.7). It takes the rows the receipts of E7.9 and E9.25 name for it. E7.8's receipt names one: a `spec.json` row that reads a Class Features reference row past the first 40 must scroll to it first; this card searches `spec.json` for such a row and says what it found."
         },
         {
           "id": "E8.2",
@@ -2257,7 +2318,7 @@
             "ruling 1",
             "CODEX-501"
           ],
-          "criterion": "docs/architecture/desktop-app.md, rule-packs.md and persistence.md describe the one Load list, the pack commands and the form marks as built; the package's progress, decisions and release notes are complete; each figure carries its command; brief_check reports no path that does not exist in the pages this card wrote. The version surfaces read 0.51.0, the build workflow stamps 0.51.<run number>, and docs/stc/current-release.json reads tranche 51 and points at this package's release notes (D-9; the STC-50 move is the model: `git show --stat 21a12009220`). If origin/develop already holds a higher version, the higher one stays. CODEX-501 (D-49): the name guard on the whole branch prints 0 hits (`git diff $(git merge-base HEAD origin/develop)...HEAD | python3 scripts/name_term_guard.py --scan-stdin`): each guarded word in a receipt or in `progress.md` is replaced by the plain word for the same thing, and no figure, command or verdict of a receipt changes. The count of hits before (10 at 57e1dc8b3d2, on the card) and after is in this card's report.",
+          "criterion": "docs/architecture/desktop-app.md, rule-packs.md and persistence.md describe the one Load list, the pack commands and the form marks as built; the package's progress, decisions and release notes are complete; each figure carries its command; brief_check reports no path that does not exist in the pages this card wrote. The version surfaces read 0.51.0, the build workflow stamps 0.51.<run number>, and docs/stc/current-release.json reads tranche 51 and points at this package's release notes (D-9; the STC-50 move is the model: `git show --stat 21a12009220`). If origin/develop already holds a higher version, the higher one stays. CODEX-501 (D-49): the name guard on the whole branch prints 0 hits (`git diff $(git merge-base HEAD origin/develop)...HEAD | python3 scripts/name_term_guard.py --scan-stdin`): each guarded word in a receipt or in `progress.md` is replaced by the plain word for the same thing, and no figure, command or verdict of a receipt changes. The count of hits before (10 at 57e1dc8b3d2, on the card) and after is in this card's report. Run 9 (D-74, D-73): the release notes say in plain words that a click on a data tab in the first seconds after a character loads waits until the load's background work is done, with the measured range and its command from D-74, and that this is load time, which intake item 11 accepts; and they give the measured time of the Gear screen's one-time move from E7.9's receipt.",
           "owned_files": [
             "docs/architecture/desktop-app.md",
             "docs/architecture/rule-packs.md",
@@ -2299,7 +2360,7 @@
           "parallel": "yes-after-E8.1",
           "tier": "sonnet",
           "size": "small",
-          "notes": "Docs, plus the version move of D-9: the picker's tests run for the version files; no long run follows it (AGENTS.md rule 10). docs/architecture/pcg-import.md is not here: the import cards change it with the code, because a test reads it. Lead ruling D-49 (2026-12-29): CODEX-501 (the name guard's hits in earlier receipts and `progress.md`) is docs-only and is this card's; it is set `Done` with CODEX-470. Lead ruling D-51: this card is in run 5 and waits on E8.1. The retrospective (`workflow-instruction.md` §11) holds CODEX-473 (the test guest drops the lease, D-31). Lead ruling D-65 (2026-12-29): in run 7, after E8.1. Lead ruling D-70 (2026-12-29): in run 8, after E8.1.",
+          "notes": "Docs, plus the version move of D-9: the picker's tests run for the version files; no long run follows it (AGENTS.md rule 10). docs/architecture/pcg-import.md is not here: the import cards change it with the code, because a test reads it. Lead ruling D-49 (2026-12-29): CODEX-501 (the name guard's hits in earlier receipts and `progress.md`) is docs-only and is this card's; it is set `Done` with CODEX-470. Lead ruling D-51: this card is in run 5 and waits on E8.1. The retrospective (`workflow-instruction.md` §11) holds CODEX-473 (the test guest drops the lease, D-31). Lead ruling D-65 (2026-12-29): in run 7, after E8.1. Lead ruling D-70 (2026-12-29): in run 8, after E8.1. Lead rulings D-74 and D-75 (2026-12-30): in run 9, after E8.1; the two release-note sentences of the criterion are new.",
           "also_closes": [
             "CODEX-501"
           ]
@@ -2411,9 +2472,10 @@
         "E9.15",
         "E9.16",
         "E9.23",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
-      "order": "E4.1 -> E7.2 -> E9.2 -> E2.1 -> E2.3 -> E9.15 -> E9.16 (D-49) -> E9.23 (the Skills panel's rank figure only, D-57) -> E7.8 (only the reads a tab starts, D-67)"
+      "order": "E4.1 -> E7.2 -> E9.2 -> E2.1 -> E2.3 -> E9.15 -> E9.16 (D-49) -> E9.23 (the Skills panel's rank figure only, D-57) -> E7.8 (only the reads a tab starts, D-67) -> E7.9 (only the Gear tab's reads and where the one-time move starts, D-73)"
     },
     {
       "file": "apps/desktop/src-tauri/src/character_hub.rs",
@@ -2426,9 +2488,10 @@
         "E7.6",
         "E9.20",
         "E9.21",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
-      "order": "E7.4 -> E9.1 -> E9.3 -> E2.3 -> E1.3 (the prepared lines only, D-46) -> E9.20 (the skill rows only, D-54) -> E9.21 (D-55) -> E7.6 (D-34) -> E7.8 (D-67)"
+      "order": "E7.4 -> E9.1 -> E9.3 -> E2.3 -> E1.3 (the prepared lines only, D-46) -> E9.20 (the skill rows only, D-54) -> E9.21 (D-55) -> E7.6 (D-34) -> E7.8 (D-67) -> E7.9 (only the move's write, the held-list read and the load's made-ready call, D-73)"
     },
     {
       "file": "apps/desktop/src-tauri/src/main.rs",
@@ -2438,9 +2501,10 @@
         "E3.2",
         "E2.3",
         "E7.6",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
-      "order": "E0.4 -> E3.1 -> E3.2 -> E2.3 -> E7.6 -> E7.8 (only if a command is added or renamed, D-67)"
+      "order": "E0.4 -> E3.1 -> E3.2 -> E2.3 -> E7.6 -> E7.8 (only if a command is added or renamed, D-67) -> E7.9 (only if a command is added or renamed, D-73)"
     },
     {
       "file": "apps/desktop/src-tauri/src/feat_catalog.rs",
@@ -2516,9 +2580,10 @@
       "file": "apps/desktop/scripts/ui-smoke/run.mjs (and tab-timing.json, lib/tabTiming.mjs, lib/tabTiming.test.mjs, uiSmokeSpecSchema.test.ts)",
       "cards": [
         "E0.4",
-        "E7.7"
+        "E7.7",
+        "E7.9"
       ],
-      "order": "E0.4 -> E7.7"
+      "order": "E0.4 -> E7.7 (the guard, run 7) -> E7.9 (only the reach of the first-visit exemption and a second load of a row's character, D-73) -> E7.7 again (its last attempt measures, and changes no guard code unless the run shows a defect, D-75)"
     },
     {
       "file": "src/rules_core/ (one writer at a time across the folder)",
@@ -2561,7 +2626,8 @@
         "E7.3",
         "E7.4",
         "E7.6",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
       "order": "landing order: the lead lands one card at a time on tranche-51; each card merges in tranche-51 (never a rebase, D-69), adds or changes its own row, and re-renders the .md with scripts/test_inventory.py (never merge the .md by hand); an E9 card that makes a new test file adds its row the same way (D-32)"
     },
@@ -2784,25 +2850,28 @@
       "file": "apps/desktop/src-tauri/src/sheet_compute_cache.rs",
       "cards": [
         "E7.6",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
-      "order": "E7.6 makes it -> E7.8 (D-67)"
+      "order": "E7.6 makes it -> E7.8 (D-67) -> E7.9 (only if an answer the Gear tab reads is made ready after the load, D-73)"
     },
     {
       "file": "apps/desktop/src-tauri/src/tab_command_timing.rs",
       "cards": [
         "E0.4",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
-      "order": "E0.4 -> E7.8 (D-67)"
+      "order": "E0.4 -> E7.8 (D-67) -> E7.9 (D-73)"
     },
     {
       "file": "apps/desktop/src-tauri/tests/commands_off_main_thread.rs",
       "cards": [
         "E7.4",
-        "E7.8"
+        "E7.8",
+        "E7.9"
       ],
-      "order": "E7.4 -> E7.8 (only if a command is added, D-67)"
+      "order": "E7.4 -> E7.8 (only if a command is added, D-67) -> E7.9 (only if a command is added, D-73)"
     },
     {
       "file": "apps/desktop/src/characterHub/AbilitiesTab.tsx",
@@ -2843,6 +2912,30 @@
         "E7.8"
       ],
       "order": "E7.3 -> E7.8 (D-67)"
+    },
+    {
+      "file": "apps/desktop/src/characterHub/gearOneTimeMove.tsx",
+      "cards": [
+        "E9.2",
+        "E7.9"
+      ],
+      "order": "E9.2 -> E7.9 (and its test; D-73)"
+    },
+    {
+      "file": "apps/desktop/src/characterHub/GearScreen.tsx",
+      "cards": [
+        "E9.2",
+        "E7.9"
+      ],
+      "order": "E9.2 -> E7.9 (D-73)"
+    },
+    {
+      "file": "docs/stc/stc-51-ui-testing-fixes/artifacts/E7/tab-switch-first-click.md",
+      "cards": [
+        "E7.8",
+        "E7.9"
+      ],
+      "order": "E7.8 makes it -> E7.9 (its own section, D-73)"
     }
   ],
   "rulings_needed": [
@@ -2961,9 +3054,9 @@
   "items_without_card_note": "Answer 6 (no graph refresh) orders no work; it is carried as a rule of E8.3. Answer 4 is carried by E8.3.",
   "card_count": {
     "work_cards": 29,
-    "found_cards": 26,
+    "found_cards": 27,
     "closure_cards": 3,
-    "all": 58
+    "all": 59
   },
   "found_cards_not_planned": [
     {

@@ -60,8 +60,8 @@ card.
 | E7.4 | CODEX-465 | E0.4, E7.1 | CODEX-150 |
 | E7.5 | CODEX-466 | E0.4, E2.2, E6.2 | CODEX-411, CODEX-412 |
 | E7.6 | CODEX-467 | E7.1, E7.2, E7.3, E7.4, E7.5, E2.3, E1.4, E9.1, E9.2, E9.3, E9.4, E9.5, E9.6, E9.10, E9.12, E9.14 (E9.7 removed, D-39), E1.3, E9.15, E9.16, E9.19 (D-52) | CODEX-150 |
-| E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2, E7.8, E9.25 (D-70) | — |
-| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14, E1.3, E7.6, E9.15 to E9.19 (D-51), E9.20 to E9.24, E7.8, E9.25 (D-70) | CODEX-150 |
+| E7.7 | CODEX-468 | E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, E9.2, E7.8, E9.25 (D-70), E7.9 (D-75) | — |
+| E8.1 | CODEX-469 | E1.4, E2.3, E3.2, E3.3, E4.1, E5.4, E6.1, E6.2, E6.3, E7.7, E9.1 to E9.14, E1.3, E7.6, E9.15 to E9.19 (D-51), E9.20 to E9.24, E7.8, E9.25 (D-70), E7.9 (D-75) | CODEX-150 |
 | E8.2 | CODEX-470 (also closes CODEX-501, D-49) | E8.1 | CODEX-135 |
 | E8.3 | CODEX-471 | E8.2 | CODEX-424, CODEX-143, CODEX-135, CODEX-150, CODEX-411, CODEX-412 |
 
@@ -164,6 +164,7 @@ set `Done` with it.
 | E9.24 | CODEX-507 | — | — | opus |
 | E9.25 | CODEX-509 | CODEX-510, CODEX-511 | — | opus |
 | E7.8 (epic E7) | CODEX-508 | — | — | opus |
+| E7.9 (epic E7) | CODEX-512 | — | — | opus |
 
 Not planned:
 
@@ -307,3 +308,32 @@ planning step after run 6 (wf_a7acbfc9-514), done by REST and the MCP tools.
   (`GET /api/agiles/218-22?fields=sprints(id,issues(idReadable,customFields(name,value(name))))`) holds 73 issues in
   sprint `233-18`: the Epic and the 72, with none missing; by State `Done` 62 and `Open` 11.
 - **Waiting for the operator:** nothing. `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns no card.
+
+**Run 9 (lead rulings D-71 to D-75, all of 2026-12-30).** The lead's reconcile and planning step after run 8
+(wf_b0df64ea-d80), done by REST and the MCP tools.
+
+- **Reconcile.** Read by State before the changes, the Epic's subtasks were `Done` 63 and `Open` 9 (72 in all), with
+  none `In Progress` (the command of "Run 7" above; the key is in the shell variable only). CODEX-508 (E7.8) is
+  `Done`. CODEX-509 (E9.25) is `Open` with the tag `needs-todd`: its receipt is blocked-escalated.
+- **Found card filed and placed.** The lead filed CODEX-512, `Task`, subtask of CODEX-439, summary "Found in E7.7":
+  the first Gear visit of a load, which the guard does not judge. It is card E7.9 (D-73). It was set `Open` and added
+  to the board (`POST /api/agiles/218-22/sprints/233-18/issues`).
+- **Card text.** The description of CODEX-512 is the card from `epic-breakdown.md` §3, with the finding as filed
+  below a line. The description of CODEX-509 is the card from `epic-breakdown.md` §3 again (the text of D-71, D-72
+  and D-75), with its finding as filed kept below the line. The descriptions of CODEX-468, CODEX-469 and CODEX-470
+  are not rewritten: each has the ruling as a comment, and `epic-breakdown.md` §3 holds the full card.
+- **Tags.** `needs-todd` stays on CODEX-509, for Q-19 only (D-72). Q-18 is closed by D-71.
+- **Links.** New `depends on`: CODEX-468 and CODEX-469 each on CODEX-512. New `relates to`: CODEX-512 to CODEX-468.
+  No link was removed. Read back (`GET /api/issues/<id>/links?fields=direction,linkType(name),issues(idReadable)`,
+  counting `Depend` links of direction `INWARD`): 10 on CODEX-468 and 39 on CODEX-469, equal to the plan
+  (`python3 -c "import json;d=json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'));c={x['id']:x for e in d['epics'] for x in e['cards']};print(len(c['E7.7']['depends_on']), len(c['E8.1']['depends_on']))"`
+  prints `10 39`).
+- **Comments:** 7-3213 (CODEX-509), 7-3214 (CODEX-512), 7-3215 (CODEX-468), 7-3216 (CODEX-469), 7-3217 (CODEX-470),
+  7-3218 (CODEX-508, the ruling D-74).
+- **Read back by REST on 2026-12-30, after the changes.** By State the Epic's subtasks read `Done` 63 and `Open` 10
+  (73 in all), with none `In Progress` or `Submitted`; the `Open` ones are CODEX-468 to CODEX-471, CODEX-473,
+  CODEX-501 and CODEX-509 to CODEX-512. The board
+  (`GET /api/agiles/218-22?fields=sprints(id,issues(idReadable,customFields(name,value(name))))`) holds 74 issues in
+  sprint `233-18`: the Epic and the 73, with none missing; by State `Done` 63 and `Open` 11.
+- **Waiting for the operator:** CODEX-509, for Q-19. `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns
+  CODEX-509 only.
