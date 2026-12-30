@@ -245,7 +245,7 @@ log `$HOME/smoke-stc51-e7-10.before.log`, `1/1 green`. Load average by `uptime` 
 - **The sheet does not render on the click.** The active sub-tab is state of `AbilitiesTab`
   (`apps/desktop/src/characterHub/AbilitiesTab.tsx` line 17, `useState`), so a sub-tab click renders that bar and
   the one panel it shows; the sheet's panel elements are made once by `CharacterSheet.tsx` and are not made again.
-  E7.7's guess of run 7 (the whole sheet renders again) is not the cause (read from the code; no profile was taken).
+  E7.7's guess of run 7 (the whole sheet renders again) is not the cause (read from the code; the counted test below does not mount the sheet).
 - **The panel mounts fresh on each click** (`AbilitiesTab.tsx` line 43, `props.panels[active]`): `TraitsSubTab` and
   `AbilitySubTab` mount, show `Loading traits…`, ask `list_ability_options` (twice: the dev build's React StrictMode
   runs each effect twice, `apps/desktop/src/main.tsx` line 11) and the trait roster (asked once a load, cached by
@@ -256,10 +256,31 @@ log `$HOME/smoke-stc51-e7-10.before.log`, `1/1 green`. Load average by `uptime` 
   `eprintln!` of `listed.options.len()` in the test `abilities::tests::abilities_traits_add_until_the_pool_is_full_then_refuse_and_remove`
   (fixture `tests/fixtures/old-save`, the default row's character), run once on this host and taken out again, log
   `$HOME/stc51-e7-10.measure-count.log`, line `MEASURE traits options 1719 qualified 1462 selected 0`. The view
-  renders the list at least once more when the roster's answer sets `TraitsSubTab`'s state (a new `info`), and
-  StrictMode renders each component twice in the dev build: so a click builds the 1719 rows two to four times (a
-  reading of the code; the order of the two answers is not pinned). The other sub-tabs on this view (Archetype,
-  Background, Misc) list fewer options and cost 66 to 206 ms of screen work in the same run.
+  renders the list once more when the roster's answer sets `TraitsSubTab`'s state (a new `info`), and StrictMode
+  calls each render twice in the dev build. The other sub-tabs on this view (Archetype, Background, Misc) list fewer
+  options and cost 66 to 206 ms of screen work in the same run.
+- **Counted in a test.** `apps/desktop/src/characterHub/AbilitiesTab.test.ts`, the case "A click on the Traits
+  sub-tab, counted": the sheet's real `TraitsSubTab` (exported for it, `e4ccf78d57b`) mounted in `AbilitiesTab` on a
+  small DOM in memory, in StrictMode as the dev build runs, with 1719 options as the engine's `list_ability_options`
+  answer and the roster answering 5 ms after the list. A `Profiler` around the bar and one around the Traits panel
+  count commits; a getter on the first option counts the builds of the list model; `setAttribute('data-qualified')`
+  counts the Available rows made. The click prints one `TRAITS-CLICK` line:
+
+  | Code | Commits (bar, Traits panel) | List model builds | Available rows built | Log |
+  |---|---|---|---|---|
+  | `715c91ef716` + the test case (before) | 3, 3 | 4 | **1719** | `$HOME/stc51-e7-10.red-count.log` |
+  | `e4ccf78d57b` (after) | 3, 3 | 4 | **40** | `$HOME/stc51-e7-10.green2.log` |
+
+  Command, both through the door, this host:
+  `RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm test -- src/characterHub/AbilitiesTab.test.ts'`
+  (the after run adds the typecheck and the other picked test files), then `grep -a TRAITS-CLICK <log>`. The three
+  commits are the Loading line, the list's answer and the roster's answer; the four builds are the two commits with
+  the list, each called twice by StrictMode. So before the change a Traits click made 1719 rows in one commit and
+  rendered them again in two more (each render called twice), and the fix leaves the count of renders as it was and
+  cuts the rows made from 1719 to 40. Not covered by the count: the sheet above the bar (the test does not mount
+  `CharacterSheet`; that it does not render on the click is read from the code, above), the webview's own layout and
+  paint, and an order where the roster answers first (two answers in one tick are batched into one commit: a draft of the
+  case with both answers at once read 2 commits, a direct `npx tsx` run with no log kept).
 - **Cause, named:** the Available list built a row for every option on every click,
   `apps/desktop/src/characterHub/AbilitySubTab.tsx` (the Available `map`). The test pins it:
   `apps/desktop/src/characterHub/AbilitiesTab.test.ts`, the case "a Traits click builds one batch of its 1000
