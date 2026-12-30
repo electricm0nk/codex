@@ -3681,6 +3681,75 @@ mod swashbuckler_dispatch_widening_safety_tests {
             receipt.computation.explanations
         );
     }
+
+    /// A made-up Human Swashbuckler 8 with Charisma 18 (modifier 4) whose favored class is swashbuckler,
+    /// holding `picks` of the human favored class bonus to panache, one per level.
+    fn favored_panache_swashbuckler(picks: u8) -> CharacterInput {
+        use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
+        let mut input = human_swashbuckler_input(8);
+        input.chosen.ability_scores.charisma = 18;
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: crate::rules_core::ability_budget::FAVORED_CLASS_CHOICE_ID.to_owned(),
+            selection_id: SWASHBUCKLER_CLASS_ID.to_owned(),
+        });
+        input.chosen.ability_selections.extend((1..=picks).map(|level| AbilitySelection {
+            subtab: "favored_class".to_owned(),
+            pool: crate::rules_core::ability_budget::FAVORED_BONUS_POOL.to_owned(),
+            record_key: "advanced_class_guide:race_trait:human_favored_class_bonus_panache".to_owned(),
+            level,
+            target: None,
+        }));
+        input
+    }
+
+    /// The panache maximum on every row a user reads: the hand-written Class Features row, the converted
+    /// "Panache" points line and the "[Max Points = N]" of the converted Panache text line.
+    fn panache_figures(input: &CharacterInput) -> (Option<i16>, Option<i32>, Option<String>) {
+        use crate::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue};
+        let receipt = build_pilot_headless_receipt(input);
+        let row = receipt.computation.explanations.iter().find(|e| e.id == "class_feature.acg.swashbuckler.panache_max").map(|e| e.value);
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet rule package loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input);
+        let seed = HeldSeed::from_character(input, &computation);
+        let facts = CharacterFacts::from_character(input, &computation).with_linked_picks(package, &seed);
+        let lines = render_sheet(package, &seed, &facts);
+        let points = lines.iter().find(|l| l.id == "advanced_class_guide:class_feature:display_panache_points").and_then(|l| {
+            l.also.iter().find_map(|(_, v)| match v {
+                SheetLineValue::Resolved(n) => Some(*n),
+                _ => None,
+            })
+        });
+        let max_text = lines
+            .iter()
+            .find(|l| l.id == "advanced_class_guide:class_feature:swashbuckler_panache")
+            .and_then(|l| l.prose.find("Max Points = ").map(|at| l.prose[at..].chars().take_while(|c| *c != ']').collect()));
+        (row, points, max_text)
+    }
+
+    /// Eight picks of the human favored class bonus to panache add floor(8/4) = 2 to the panache maximum
+    /// (`acg_abilities_class.lst:1974`, `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`): every row
+    /// a user reads says 4 + 2 = 6, the hand-written Class Features row included.
+    #[test]
+    fn the_favored_class_bonus_to_panache_reaches_every_panache_maximum_row() {
+        assert_eq!(
+            panache_figures(&favored_panache_swashbuckler(8)),
+            (Some(6), Some(6), Some("Max Points = 6".to_owned())),
+            "Charisma modifier 4 + floor(8 favored class picks / 4)"
+        );
+    }
+
+    /// With no favored class bonus to panache, every row reads max(1, Charisma modifier 4) = 4, as before;
+    /// three picks are under one point (floor(3/4) = 0).
+    #[test]
+    fn without_a_whole_point_of_favored_class_bonus_the_panache_maximum_reads_as_before() {
+        for picks in [0, 3] {
+            assert_eq!(
+                panache_figures(&favored_panache_swashbuckler(picks)),
+                (Some(4), Some(4), Some("Max Points = 4".to_owned())),
+                "{picks} picks"
+            );
+        }
+    }
 }
 
 /// v0.6 alpha swarm, task #6 (Cavalier, 2026-07-27): the five named
