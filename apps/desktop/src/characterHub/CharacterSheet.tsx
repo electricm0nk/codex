@@ -1869,7 +1869,8 @@ function ClassFeatureDescriptionReferenceSection(props: {
         derivation for yet. Shown so this content is never lost, only unwired.
       </p>
       {unmatched.map((description) => (
-        <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.4rem 0' }}>
+        // A held multiclass caster lists over a thousand rows: a row out of view is not laid out or painted.
+        <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', containIntrinsicSize: 'auto 4rem', contentVisibility: 'auto', padding: '0.4rem 0' }}>
           <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem' }}>
             <span style={{ color: 'var(--color-text-muted)', flexShrink: 0, fontSize: '0.72rem', width: CLASS_FEATURE_GUTTER }}>
               {heldLabels.get(description.classSlug) ?? description.classSlug}
@@ -2853,6 +2854,14 @@ export function CharacterSheet(props: {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.row.characterId]);
+
+  // The catalogs the Spells tab and the Class Features sub-tab read, asked at the open: each loads once per app
+  // run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
+  useEffect(() => {
+    void listSpells({ nameContains: null, school: null }).catch(() => undefined);
+    void loadClassFeatureDescriptions().catch(() => undefined);
+    void loadClassFeatureFeatBridgeDescriptions().catch(() => undefined);
+  }, []);
 
   // SD-36 F7a: the persisted allocation, re-read with the engine records -- never a constant.
   const [skillAllocation, setSkillAllocation] = useState<Record<string, number>>(() =>

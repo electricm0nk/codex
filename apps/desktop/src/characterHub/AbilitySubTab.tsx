@@ -82,7 +82,8 @@ export function AbilitySubTabView(props: {
           </div>
           <ul style={{ border: '1px solid var(--color-border)', listStyle: 'none', margin: 0, maxHeight: '22rem', overflowY: 'auto', padding: 0 }}>
             {props.model.available.map((row) => (
-              <li key={row.id} data-qualified={String(row.qualified)}>
+              // A sub-tab may list a thousand options: an option out of view is not laid out or painted.
+              <li key={row.id} data-qualified={String(row.qualified)} style={{ containIntrinsicSize: 'auto 1.8rem', contentVisibility: 'auto' }}>
                 <button
                   type="button"
                   aria-pressed={row.id === props.focusedId}
