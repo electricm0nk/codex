@@ -122,7 +122,7 @@ import { purchaseCustomEquipment, type CustomEquipmentBuild } from '../boundary/
 import { createCustomItem } from '../boundary/createCustomItem';
 import { moveEquipmentCopy } from '../boundary/moveEquipmentCopy';
 import { GearScreen, loadGearCatalog } from './GearScreen';
-import { ONE_TIME_MOVE_LOADING, oneTimeMoveAtOpen } from './gearOneTimeMove';
+import { OneTimeMovePending, oneTimeMoveAtOpen } from './gearOneTimeMove';
 import type { CustomizeTarget } from './CustomizeCopyDialog';
 import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
@@ -2885,6 +2885,14 @@ export function CharacterSheet(props: {
   const [moveNote, setMoveNote] = useState<string[]>([]);
   const [moveDoneFor, setMoveDoneFor] = useState<string | null>(null);
   const moveStartedFor = useRef<string | null>(null);
+  // Set on close: the move stops before its next write; what it saved stays, and the next open goes on from the data.
+  const sheetClosed = useRef(false);
+  useEffect(() => {
+    sheetClosed.current = false;
+    return () => {
+      sheetClosed.current = true;
+    };
+  }, []);
   useEffect(() => {
     const characterId = props.row.characterId;
     if (props.detail === null || customLoading || moveStartedFor.current === characterId) {
@@ -2902,9 +2910,10 @@ export function CharacterSheet(props: {
       move: (copy, location, quantity) => handleGearChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
       reread: () => listHeldEquipment(characterId),
       refresh: handleGearRefresh,
+      stopped: () => sheetClosed.current,
     })
       .then((result) => setMoveNote(result.lines))
-      .catch(() => undefined)
+      .catch((cause: unknown) => setMoveNote([`Loose items may not have been moved: ${cause instanceof Error ? cause.message : String(cause)}. They move the next time the sheet opens.`]))
       .finally(() => setMoveDoneFor(characterId));
     // The detail, the custom record and the character are what can start the move; it starts once per character.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -4581,7 +4590,7 @@ export function CharacterSheet(props: {
   }
 
   if (movePending) {
-    return <p style={{ color: 'var(--color-text-muted)', padding: '1.25rem' }}>{ONE_TIME_MOVE_LOADING}</p>;
+    return <OneTimeMovePending onClose={props.onClose} />;
   }
 
   return (
