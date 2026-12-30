@@ -3742,7 +3742,7 @@ mod swashbuckler_dispatch_widening_safety_tests {
     }
 
     /// Eight picks of the human favored class bonus to panache add floor(8/4) = 2 to the panache maximum
-    /// (`acg_abilities_class.lst:1974`, `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`): every row
+    /// (`acg_abilities_class.lst:1975`, `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`): every row
     /// a user reads says 4 + 2 = 6, the hand-written Class Features row included.
     #[test]
     fn the_favored_class_bonus_to_panache_reaches_every_panache_maximum_row() {

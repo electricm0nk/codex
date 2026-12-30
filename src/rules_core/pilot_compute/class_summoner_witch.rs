@@ -2943,7 +2943,7 @@ pub(super) fn push_warpriest_other_features_deferred_diagnostic(
 ///
 /// A race's favored class bonus to panache adds a quarter point per pick:
 /// `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`
-/// (`acg_abilities_class.lst` line 1974), each pick raising
+/// (`acg_abilities_class.lst` line 1975), each pick raising
 /// `PanachePointsFavoredBonus` by 1 (the human's, `acg_abilities_race.lst`
 /// lines 283-284). `favored_bonus_picks` is that count.
 pub(super) fn swashbuckler_panache_max(charisma_modifier: i16, selected_feats: &[String], favored_bonus_picks: i16) -> i16 {
