@@ -4797,6 +4797,8 @@ export function CharacterSheet(props: {
         />
       ) : null}
       <ItemPickerModal
+        // A new kind (a feat's weapon step) mounts a fresh picker, which loads that kind's rows.
+        key={itemPickerOpen ?? 'closed'}
         open={itemPickerConfig !== null}
         title={itemPickerTitle}
         searchPlaceholder={itemPickerConfig?.searchPlaceholder ?? ''}

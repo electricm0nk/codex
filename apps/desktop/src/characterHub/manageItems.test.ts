@@ -55,12 +55,18 @@ const feat = (over: Partial<FeatCatalogEntryDto> = {}): FeatCatalogEntryDto => (
 } as FeatCatalogEntryDto);
 
 function verifiesFeatItemsCarryTheDraftsVerdicts() {
-  const [ok, no, chooser, plain] = featItems([
+  const [ok, no, chooser, plain, weapon, weaponUnmet] = featItems([
     feat(),
     feat({ key: 'feat:improved_crit', name: 'Improved Critical', eligibility: { eligible: false, unavailableReason: 'BAB +8 required', met: [], unmet: ['BAB +8'], unverified: [], prerequisiteCount: 1 } }),
-    feat({ key: 'feat:weapon_focus', name: 'Weapon Focus', chooserTargetKind: 'Weapon' }),
+    feat({ key: 'feat:skill_focus', name: 'Skill Focus', chooserTargetKind: 'Skill' }),
     feat({ key: 'feat:dodge', name: 'Dodge', eligibility: undefined }),
+    feat({ key: 'feat:weapon_focus', name: 'Weapon Focus', chooserTargetKind: 'Weapon' }),
+    feat({ key: 'feat:exotic_weapon_proficiency', name: 'Exotic Weapon Proficiency', chooserTargetKind: 'Weapon', eligibility: { eligible: false, unavailableReason: 'BAB +1 required', met: [], unmet: ['BAB +1'], unverified: [], prerequisiteCount: 1 } }),
   ]);
+  // The create form asks a weapon feat's weapon under Feats, so a qualified weapon feat can be selected here.
+  assertEqual(weapon.qualified, true, 'a weapon feat the character qualifies for is selectable');
+  assertEqual(weaponUnmet.qualified, false, 'a weapon feat the character does not qualify for is not');
+  assertEqual(weaponUnmet.unqualifiedReason, 'BAB +1 required', 'with the engine\'s reason');
   assertEqual(ok.qualified, true, 'an eligible feat is qualified');
   assert(ok.label.includes('Power Attack') && ok.label.includes('Core Rulebook') && !ok.label.includes('Crb'), 'label names the feat and its book by title');
   assert((ok.description ?? '').includes('powerful attacks'), 'the description is carried');
