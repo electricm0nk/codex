@@ -166,7 +166,7 @@ void (async () => {
     await runOneTimeMove(modelOf(WITH_BAG), slotlessWearable, rec.calls);
     const order: string[] = [];
     const later = await runOneTimeMove(modelOf(rec.now()), slotlessWearable, {
-      move: async () => void order.push('write') ?? null,
+      move: async () => (order.push('write'), null),
       reread: async () => (order.push('reread'), rec.now()),
       refresh: async () => void order.push('reload'),
     });

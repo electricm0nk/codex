@@ -166,6 +166,15 @@ function main() {
   assert(limit?.ms === 1000 && Number.isInteger(limit.clicks) && (limit.clicks as number) >= 3, 'tab-timing.json states the limit: 1000 ms, at least 3 clicks');
   const limited = timingRows.filter((row) => (row as { limited?: boolean }).limited).map((row) => row.id).sort();
   assert(limited.join() === 'tab-timing-committed-character,tab-timing-default-character,tab-timing-heavy-oracle', `the limited rows: ${limited.join()}`);
+  // A limited row that imports its character (its first Gear visit runs the one-time move) loads that character a
+  // second time, where the move is saved, and times that load's first Gear visit like any click (no firstExempt).
+  for (const row of timingRows.filter((r) => (r as { limited?: boolean }).limited && r.steps.some((s) => (s as { op?: string }).op === 'nativeFile'))) {
+    const steps = row.steps as Array<{ op?: string; target?: string; label?: string; once?: boolean; firstExempt?: boolean }>;
+    const second = steps.findIndex((s) => s.op === 'timeTab' && s.label === 'open (second load)' && s.once === true);
+    assert(second > 0 && steps[second - 2]?.target === 'Load\nCharacter', `tab-timing row '${row.id}': a second load ('Load\\nCharacter', the character, then the open labelled 'open (second load)')`);
+    const gear = steps.slice(second + 1).find((s) => s.op === 'timeTab' && s.target === 'Gear');
+    assert(gear?.label === 'Gear (second load)' && !gear.firstExempt, `tab-timing row '${row.id}': the second load's first Gear visit is timed and judged`);
+  }
 }
 
 main();

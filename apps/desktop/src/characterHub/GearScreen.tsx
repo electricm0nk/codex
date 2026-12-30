@@ -131,10 +131,10 @@ export interface GearPanelsProps {
 /** The Pack table's weight and type cells, fixed widths so the column headers line up over them. */
 const cellWidth: Record<'weight' | 'type', CSSProperties> = { weight: { display: 'inline-block', width: '5rem' }, type: { display: 'inline-block', width: '5.5rem' } };
 
-// The catalog is the same for every character: one load per app run, shared by every gear screen. A failed load is
-// not kept, so the next gear screen tries again.
+// The catalog is the same for every character: one load per app run, shared by every gear screen (the sheet asks it at
+// its open, so the first Gear visit finds it loaded). A failed load is not kept, so the next ask tries again.
 let catalogOnce: Promise<GearCatalog> | null = null;
-function loadGearCatalog(): Promise<GearCatalog> {
+export function loadGearCatalog(): Promise<GearCatalog> {
   catalogOnce ??= loadEquipmentCatalogWithNotice().then(
     (loaded) => {
       if (loaded.typesError) {

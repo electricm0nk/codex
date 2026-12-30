@@ -120,7 +120,7 @@ import { mapMarketTableRows } from './marketModel';
 import type { CreateItemFields } from './CreateItemDialog';
 import { purchaseCustomEquipment, type CustomEquipmentBuild } from '../boundary/purchaseCustomEquipment';
 import { createCustomItem } from '../boundary/createCustomItem';
-import { GearScreen } from './GearScreen';
+import { GearScreen, loadGearCatalog } from './GearScreen';
 import type { CustomizeTarget } from './CustomizeCopyDialog';
 import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
@@ -2873,10 +2873,11 @@ export function CharacterSheet(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.row.characterId]);
 
-  // The catalogs the Spells tab and the Class Features sub-tab read, asked at the open: each loads once per app
-  // run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
+  // The catalogs the Spells tab, the Class Features sub-tab and the Gear tab read, asked at the open: each loads once
+  // per app run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
   useEffect(() => {
     void listSpells({ nameContains: null, school: null }).catch(() => undefined);
+    void loadGearCatalog().catch(() => undefined);
     void loadClassFeatureDescriptions().catch(() => undefined);
     void loadClassFeatureFeatBridgeDescriptions().catch(() => undefined);
   }, []);
