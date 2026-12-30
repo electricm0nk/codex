@@ -242,6 +242,23 @@ operator tests the alpha that holds STC-51 (ruling 11).
 | # | Screen | What was seen | What is expected | Card |
 |---|---|---|---|---|
 
+## Cards moved from STC-51 with the tag `STC-52-intake`
+
+Query: `project: CODEX tag: STC-52-intake`, read 2026-12-30. The package build reads the tag again; this list is not
+the source. The STC-51 lead session pointed to these cards; the lead read each card and its comments.
+
+The rule the operator set for the rest of STC-51 (told by the STC-51 lead session, 2026-12-30): a new found bug
+stays in STC-51 only if it is on one of the operator's 16 intake items or on the two sample characters. Every other
+found bug gets the tag `STC-52-intake`. More cards can arrive this way.
+
+| Card | What | The card's own facts | The lead's sort |
+|---|---|---|---|
+| CODEX-516 | The luck pool of the sleuth has no points figure on the sheet and no share in the combined grit, panache and luck line | Found in STC-51 card E9.26. STC-51 `decisions.md` D-76: grit, panache and luck are one combined pool. Neither operator sample holds it. | **STC-52**, first goal: a Pathfinder player sees it |
+| CODEX-517 | Converted gates that ask for at least N of fewer than N terms, so no character can meet them | The card counts 51 gates in 23 files after E9.26, and holds the walk that derives the count. The lead did not run it again. The card: each shape needs its own reading before a fix. | **STC-52**, first goal: a player cannot take what the gate guards. Size not known; the package measures first. |
+
+Both cards (operator ruling of 2026-12-30, in each card's last comment): moved to the STC-52 intake. State `Open`,
+type `Task`, still under the STC-51 Epic CODEX-439 and on its board; the STC-51 lead takes them off at STC-51 closure.
+
 ## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
 
 Each figure is the scout's, with its command. The package build derives them again. Nothing was built or run.
