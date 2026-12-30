@@ -227,7 +227,7 @@
         },
         {
           "op": "click",
-          "target": "Load\nCharacter"
+          "target": "✕"
         },
         {
           "op": "click",
@@ -497,7 +497,7 @@
         },
         {
           "op": "click",
-          "target": "Load\nCharacter"
+          "target": "✕"
         },
         {
           "op": "click",

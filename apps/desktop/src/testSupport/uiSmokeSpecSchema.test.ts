@@ -171,7 +171,7 @@ function main() {
   for (const row of timingRows.filter((r) => (r as { limited?: boolean }).limited && r.steps.some((s) => (s as { op?: string }).op === 'nativeFile'))) {
     const steps = row.steps as Array<{ op?: string; target?: string; label?: string; once?: boolean; firstExempt?: boolean }>;
     const second = steps.findIndex((s) => s.op === 'timeTab' && s.label === 'open (second load)' && s.once === true);
-    assert(second > 0 && steps[second - 2]?.target === 'Load\nCharacter', `tab-timing row '${row.id}': a second load ('Load\\nCharacter', the character, then the open labelled 'open (second load)')`);
+    assert(second > 0 && steps[second - 2]?.target === '✕', `tab-timing row '${row.id}': a second load (the sheet's '✕' back to the character list, the character, then the open labelled 'open (second load)')`);
     const gear = steps.slice(second + 1).find((s) => s.op === 'timeTab' && s.target === 'Gear');
     assert(gear?.label === 'Gear (second load)' && !gear.firstExempt, `tab-timing row '${row.id}': the second load's first Gear visit is timed and judged`);
   }
