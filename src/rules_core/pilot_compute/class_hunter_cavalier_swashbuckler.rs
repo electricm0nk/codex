@@ -984,6 +984,18 @@ pub(super) fn swashbuckler_derring_do_uses(dexterity_modifier: i16) -> i16 {
     dexterity_modifier
 }
 
+/// The picks of a race's favored class bonus to panache the character holds: the converted
+/// `PanachePointsFavoredBonus` (`acg_abilities_class.lst` line 1968), which every held pick raises by 1
+/// (the human's, elf's and kitsune's records alike). The same input the converted Panache Cap reads.
+fn panache_favored_bonus_picks(input: &CharacterInput) -> i16 {
+    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, var_id, CharacterFacts, EvalContext, Expr, HeldSeed};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let facts = CharacterFacts::from_record(input);
+    let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    let picks = evaluate_expr(&Expr::Var(var_id("PanachePointsFavoredBonus")), &held, package, &facts, EvalContext::default());
+    i16::try_from(picks.trunc()).unwrap_or(0)
+}
+
 /// Dodging Panache's dodge bonus to Armor Class:
 /// `BONUS:VAR|DodgingPanacheBonus|CHA`. Tier 1.
 ///
@@ -1322,8 +1334,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
 
     ground_swashbuckler_deeds(level, ability_modifiers, explanations);
 
+    let favored_picks = panache_favored_bonus_picks(input);
     let panache_max =
-        swashbuckler_panache_max(ability_modifiers.charisma, &input.chosen.selected_feats);
+        swashbuckler_panache_max(ability_modifiers.charisma, &input.chosen.selected_feats, favored_picks);
     explanations.push(ComputationExplanation {
         id: "class_feature.acg.swashbuckler.panache_max".to_owned(),
         value: panache_max,
@@ -1334,14 +1347,16 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
             //   Panache_Cap by the Internal Panache Tracker -- the base ability record itself only
             //   DEFINEs these to 0 (see swashbuckler_panache_max's own doc comment).
             "Swashbuckler level {level} Panache: max(1, Charisma modifier ({})) + Extra Panache feat \
-             ({:+}) = {panache_max} points at the start of each day. This grounds only the flat \
+             ({:+}) + favored class bonus (floor({favored_picks} picks / 4) = {:+}) = {panache_max} \
+             points at the start of each day. This grounds only the flat \
              daily maximum; spending/regaining Panache on Deeds is not modeled",
             ability_modifiers.charisma,
             extra_resource_feat_bonus(
                 &input.chosen.selected_feats,
                 EXTRA_PANACHE_FEAT_KEY,
                 EXTRA_PANACHE_POINTS
-            )
+            ),
+            favored_picks.max(0) / 4
         ),
     });
 
