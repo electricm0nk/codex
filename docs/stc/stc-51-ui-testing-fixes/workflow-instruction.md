@@ -337,7 +337,8 @@ In order; each card waits for the one before.
 
 1. **E8.1 (CODEX-469):** the scan first: every work card `Done`, found cards included
    (`search_issues` `subtask of: CODEX-439 State: -Done, -Verified` returns only the three closure cards, CODEX-501,
-   which E8.2 closes (D-49), and CODEX-473, which has no card (D-31)). If it is
+   which E8.2 closes (D-49), CODEX-473, which has no card (D-31), and CODEX-516 and CODEX-517, which are not in a
+   run: the operator is asked to move them to the next package's intake (D-84)). If it is
    short, the card stops and reports; it opens nothing. Then the screen-test rows for every changed screen, and the
    one long local run of the package: the whole screen-test set once, on the final code (AGENTS.md rule 10).
 2. **E8.2 (CODEX-470):** architecture docs, `progress.md`, `release-notes.md`, `HANDOFF.md` (`decisions.md` it only

@@ -1567,3 +1567,130 @@ docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+
 - The plan now holds 62 cards: `python3 -c "import
   json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
   prints `found_cards` 30 and `all` 62.
+
+## D-82. Q-20 is closed: the combined line's number is the pool's size, and the grit limit has a minimum of 1 (lead, 2026-12-30)
+
+Lead's ruling on Q-20 (E9.26, CODEX-514). It is option (c) of the card's three: by the book.
+
+- **The question.** E9.26's criterion gave the combined line two definitions: "the size of the pool", and "the sum of
+  the points each held pool gives at the start of a day". On the second sample (Swashbuckler 10 / Gunslinger 1) the
+  first reads 6 and the second 7 (the receipt, section "Attempt 3: the ruling needed"). The sentence was the lead's
+  own.
+- **The ruling.** The line's number is the pool's size: the sum of each held pool's limit. The criterion sentence is
+  amended to say "limit". It is not the sum of the points gained at the start of a day.
+- **The rule of the book.** A gunslinger's grit, both the points gained each day and the limit, is the Wisdom modifier
+  with a minimum of 1 (Ultimate Combat, the Grit class feature). **The lead cites this from memory.** It is not a page
+  that was read. So the card first looks for the text, in the repo corpus and in the pinned data's own lines, and
+  cites what it finds with file and line. The pinned data gives the points `MAX(1,WIS)` and the limit `WIS`, and gives
+  the limit of Amateur Gunslinger `MAX(1,WIS)` (CODEX-519, read by E9.26 in attempt 3; the commands are in the card).
+  The card writes no page number it did not read.
+- **The authority.** The operator's standing answer: keep our numbers where PCGen looks to be incorrect
+  (`docs/stc/stc-47-pcgen-import/decisions.md` §7.11, answer 1), and the by-the-book rulings of this package (D-42,
+  D-47, D-60, D-72, D-76). The card does not wait for a page. It stops and asks only if it finds printed text that
+  says the limit has no minimum.
+- **CODEX-519 is merged into E9.26.** The converted Grit Limit gets its minimum of 1, test first, by a converter
+  change with the tree made again. The hand-written row `class_feature.uc.gunslinger.grit_limit` gets the same
+  minimum. The fix is for every character that holds grit. It is not a fix for one sample. CODEX-519 stays `Open` and
+  is set `Done` with CODEX-514.
+- **The second sample then reads 7.** The panache cap is 6 and the grit limit is 1. PCGen prints 6, because its limit
+  has no minimum. The figures are E9.26's readings of its scratch run `after3` (the receipt's table); the 7 is their
+  sum with the new limit, and the card reads it on its own gate run.
+- **The gate row is a ruled PCGen difference.** If the gate reports the line's number, or the grit line, as a
+  difference, each such field is a `ruled` row of the desktop list outside the repo. The row cites this entry and
+  §7.11 answer 1. It is written under the lock of D-52. If the gate compares no number on these lines, no row is
+  added, because a ruled row that covers no difference fails the gate as stale. This replaces, for the number only,
+  the words of D-77 "It is not a ruled row, and no list row is added". For the line itself D-77 stands: it is a fix.
+- **What it changes for a user.** The grit limit's text changes for every character with grit whose modifier is below
+  1. The combined line changes with it.
+- **Q-20 is closed.** The tag `needs-todd` is off CODEX-514. No question is open for the operator on a card of this
+  run (`tag: needs-todd subtask of: CODEX-439 #Unresolved` returns nothing, read by REST on 2026-12-30 after the
+  changes of this step).
+
+## D-83. CODEX-518 is card E9.27: every panache figure counts the race's favored class bonus (lead, 2026-12-30)
+
+Lead's ruling on a card E9.26 found in run 10.
+
+- **The finding.** On the second sample the hand-written row `class_feature.acg.swashbuckler.panache_max` reads 4
+  where PCGen prints a panache maximum of 6 (the desktop operator gate with `PCG_PARITY_OUT=<dir>`, then
+  `awk -F'\t' '$1 ~ /panache_max/' <dir>/operator-1.rows.tsv`; PCGen's figure is on the sample's printed sheet;
+  both on CODEX-518). The 2 that are missing are the race's favored class bonus to panache. The converted Panache Cap
+  reads 6 (E9.26's receipt, measure (2) and the table).
+- **Why it is a card of this run.** It is a difference on an operator sample. The package rule stands: every
+  difference on an operator sample is open work until it is fixed or ruled.
+- **CODEX-518 is card E9.27, tier opus, test first, in epic E9.** State `Open`, on the board.
+- **It measures first.** Which row that a user reads shows 4 where PCGen shows 6 is not known. E9.26 found the
+  hand-written row on neither the Class Features panel nor the print for a multiclass character, and CODEX-518 says
+  it is on both for a one-class swashbuckler. Neither is proven for every surface. The card lists every place a user
+  reads a panache figure, with its source.
+- **Criterion.** After the fix, every panache figure on the sheet and on the print is one number for one character,
+  and it counts the favored class bonus. The fix is at the source and for every character. The full text is the card
+  in `epic-breakdown.md` §3.
+- **The check with E9.26.** The combined line's panache term is the same cap as the Panache line's own figure.
+- **Order.** E9.27 waits for E9.26. It measures on the code that holds the grit limit's minimum, and E9.26's files
+  are free for the claim rule only when E9.26 is `Done`. E9.27 owns the hand-written panache files; E9.26 no longer
+  owns them (D-85).
+- **This card rules no row.** A gate row that moves is fixed or named for the lead.
+- **E9.25, E7.7 and E8.1 wait on this card.**
+
+## D-84. CODEX-516 and CODEX-517 are not in this run; the operator is asked to move them to the next package's intake (lead, 2026-12-30)
+
+Lead's ruling on two cards E9.26 found in run 10.
+
+- **CODEX-516:** the luck pool has no points figure and no share in the combined line.
+- **CODEX-517:** converted gates that ask for N of fewer than N terms, a count no character can meet (the count and
+  the walk that gives it are on the card).
+- **Neither is on an operator sample, and neither is one of the intake's items.** No difference of a sample's gate
+  comes from them: the desktop operator gate read 0 failing lines after E9.26 (its receipt, "Build scope verified").
+- **Not in run 11.** No card is planned for either, and no agent works on them.
+- **The lead has asked the operator to move both to the next package's intake.** This is a request. It is not a
+  ruling that they are out of the package.
+- **Until the operator answers,** both stay `Open` on the board, under the Epic, each with a comment that says so.
+  They get no tag, and they are not taken off the Epic.
+- **E8.1's open-card scan allows them.** The scan (`workflow-instruction.md` §11) may return, beside the three
+  closure cards, CODEX-501 (E8.2 closes it, D-49), CODEX-473 (no card, D-31), CODEX-516 and CODEX-517.
+- **E8.2 names both in the release notes** as known gaps that this package does not fix.
+- **E8.3 does not close the board over them.** Its criterion is "with no open card". Before E8.3 the operator's
+  answer must be there: the cards are moved to the next intake by the operator's word, or they become cards of a
+  later run of this package.
+
+## D-85. The waits of run 11; closure in run 11 (lead, 2026-12-30)
+
+Lead's ruling, after D-82 to D-84. This table replaces the table of D-81. The check is the one of D-41. On 2026-12-30
+it printed `7 open cards; 6 pairs share a file; 0 without a wait`, run from the repo root as `python3
+docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f'
+docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+
+| Card | In run 11 | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|---|
+| E9.26 | yes | nothing | CODEX-514 with CODEX-519: the grit limit's minimum of 1, and the ruled row for the line's number (D-82) |
+| E9.27 | yes | E9.26 | CODEX-518, the panache figure (D-83); it measures on the code that holds E9.26 |
+| E9.25 | yes | E9.26, E9.27 | it closes the gate on the code that holds both; E9.26 writes in the list outside the repo before it |
+| E7.7 | yes | E9.26, E9.27, E9.25 | it measures after every other code card |
+| E8.1 | yes | E9.26, E9.27, E9.25, E7.7 | closure: every other card of the run |
+| E8.2 | yes | E8.1 | closure; the release notes state D-74, D-80, D-82 and the two gaps of D-84 |
+| E8.3 | no | E8.2 | the lead does it (D-51, D-65), and not before the operator's answer on D-84 |
+
+- **Run 10 ended** with E7.10 (CODEX-513) and E7.11 (CODEX-515) `Done`, and E9.26 stopped on Q-20. E9.25, E7.7, E8.1
+  and E8.2 did not start.
+- **Run 11 dispatches** E9.26, E9.27, E9.25, E7.7, E8.1 and E8.2. Ready at its start: E9.26 alone. The run is one
+  chain: E9.26 -> E9.27 -> E9.25 -> E7.7 -> E8.1 -> E8.2.
+- **Two open cards never own one file without a wait.** E9.26's Owns is written again for what is left: the grit
+  rows, the converter's folder, `data/sheet_rules/`, the pin in `sheet_rule.rs`, the wire fixtures' folder (the files
+  it claimed in run 10, `artifacts/claims.tsv`), and its one row in the desktop list outside the repo. The
+  hand-written panache files are E9.27's. `feat_pillar_and_pool_aggregation.rs` has no open owner: run 10 wrote
+  nothing in it. E9.26 and E9.25 share the list outside the repo, and E9.25 waits for E9.26. E9.25 owns the gate's
+  file alone. The guard's files are E7.7's alone. E8.2 owns the receipts' folder and waits, through E8.1, for every
+  card that writes a receipt.
+- **Why E9.27 waits for E9.26 though their Owns lists share no file.** E9.27 checks E9.26's combined line, and a
+  cause it proves in a file of E9.26 goes by the claim rule, which needs E9.26 `Done`.
+- **E7.7 measures after every other code card.** The three limited rows once, on the code that holds E9.26, E9.27
+  and E9.25.
+- **E8.1 waits on every other card of the run.** Its scan allows CODEX-501, CODEX-473, CODEX-516 and CODEX-517
+  (D-84).
+- **E8.2 waits on E8.1.** It writes nothing new into `decisions.md`.
+- **E8.3 is not in this run.**
+- **Open for the operator:** no question on a card of this run. One request is with the operator: to move CODEX-516
+  and CODEX-517 to the next package's intake (D-84).
+- The plan now holds 63 cards: `python3 -c "import
+  json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 31 and `all` 63.
