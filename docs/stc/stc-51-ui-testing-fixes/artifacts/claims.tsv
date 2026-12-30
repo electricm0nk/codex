@@ -44,3 +44,4 @@ apps/desktop/src/characterHub/CharacterSheet.tsx	E8.1	2026-12-30
 apps/desktop/src/characterHub/buildItemPickerConfig.test.ts	E8.1	2026-12-30
 apps/desktop/src/characterHub/manageItems.ts	E8.1	2026-12-30
 apps/desktop/src/characterHub/manageItems.test.ts	E8.1	2026-12-30
+apps/desktop/src/characterHub/CreateCharacterForm.tsx	E8.1	2026-12-30
