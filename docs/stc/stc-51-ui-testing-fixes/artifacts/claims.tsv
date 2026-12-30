@@ -38,3 +38,4 @@ data/sheet_rules/ultimate_psionics/feat/power_perfection.json	E9.26	2026-12-30
 data/sheet_rules/ultimate_psionics/feat/terror_mastery.json	E9.26	2026-12-30
 data/sheet_rules/ultimate_wilderness/class_feature/composite_blast_positive_admixture.json	E9.26	2026-12-30
 data/sheet_rules/weapon_masters_handbook/feat/weapon_style_mastery.json	E9.26	2026-12-30
+src/rules_core/sheet_rule.rs	E9.26	2026-12-30
