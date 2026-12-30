@@ -316,11 +316,13 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
                 }
             }
             // The race's own name, a class's bonus-feat bookkeeping (`Monk Bonus Feat`) and a feat the
-            // export lists as a feat too are no ability the sheet holds.
+            // export lists as a feat too are no ability the sheet holds. Nor is a line whose record states
+            // no rule: `No Racial Subtype` (`KEY:Racial Subtype ~ None`, an empty subtype pick). Each such
+            // record is named here on its own proof; the export does not carry a record's text.
             ["SA", _, "NAME"] => {
                 let name = fold(text);
                 let a_feat = kv.iter().any(|(key, feat)| key.starts_with("FEAT.") && key.ends_with(".NAME") && fold(feat) == name);
-                let bookkeeping = name.strip_suffix("bonusfeat").is_some_and(|class| !class.is_empty());
+                let bookkeeping = name.strip_suffix("bonusfeat").is_some_and(|class| !class.is_empty()) || name == "noracialsubtype";
                 if name != fold(get("RACE")) && !a_feat && !bookkeeping {
                     put(format!("ability.{name}"), "held");
                 }
@@ -1686,6 +1688,16 @@ fn pcg_import_parity_desktop_the_races_name_and_bonus_feat_bookkeeping_are_no_ab
     let (view, _) = pcgen_view(export);
     let abilities: Vec<&str> = view.keys().filter(|key| key.starts_with("ability.")).map(String::as_str).collect();
     assert_eq!(abilities, ["ability.bonusfeat", "ability.evasion"]);
+}
+
+/// PCGen's "No Racial Subtype" line records an empty subtype pick (its record's whole text is "You have
+/// chosen no racial subtype."); it states no rule, so it is no ability the sheet holds.
+#[test]
+fn pcg_import_parity_desktop_a_line_whose_record_states_no_rule_is_no_ability() {
+    let export = "RACE=Human\nSA.0.NAME=No Racial Subtype\nSA.1.NAME=Evasion\n";
+    let (view, _) = pcgen_view(export);
+    let abilities: Vec<&str> = view.keys().filter(|key| key.starts_with("ability.")).map(String::as_str).collect();
+    assert_eq!(abilities, ["ability.evasion"]);
 }
 
 /// An item's spell the sheet holds as an `item_spell` row (the item's folded name, the spell) is
