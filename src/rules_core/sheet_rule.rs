@@ -3027,9 +3027,10 @@ pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFa
     }
     #[cfg(test)]
     held_set_builds::record(seed, facts);
-    let held = held_set_skipping(package, seed, facts, &BTreeSet::new());
+    let held = held_set_skipping(package, seed, facts, &BTreeSet::new(), &BTreeSet::new());
     let replaced = replaced_joins(package, seed, facts, &held);
-    let held = if replaced.is_empty() { held } else { held_set_skipping(package, seed, facts, &replaced) };
+    let closed = closed_negated_grants(package, facts, &held);
+    let held = if replaced.is_empty() && closed.is_empty() { held } else { held_set_skipping(package, seed, facts, &replaced, &closed) };
     if generation != 0 {
         HELD_SETS.with(|kept| {
             let mut kept = kept.borrow_mut();
@@ -3116,8 +3117,37 @@ fn below_its_class_level(package: &SheetRulePackage, id: &RuleId, class: &str, s
     at_levels.peek().is_some() && at_levels.all(|at| level < at)
 }
 
-/// [`held_set`], with the class-feature joins in `skip` left out of the seed.
-fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, skip: &BTreeSet<RuleId>) -> HeldSet {
+/// The records the fixpoint added through a grant that holds only while something is NOT held
+/// (`Not(Holds tag 2)`: the separate panache points line) and that no held granter grants once the
+/// fixpoint is done: a later round brought in what closes the gate. The fixpoint only adds, so they
+/// stay in it unless the second run leaves them out.
+/// shortcut: one second run; a record whose leaving opens its own gate again is not re-checked.
+fn closed_negated_grants(package: &SheetRulePackage, facts: &CharacterFacts, held: &HeldSet) -> BTreeSet<RuleId> {
+    fn negates(when: &Applies) -> bool {
+        match when {
+            Applies::Not(_) => true,
+            Applies::All(terms) | Applies::AtLeast { of: terms, .. } => terms.iter().any(negates),
+            _ => false,
+        }
+    }
+    held.rules
+        .iter()
+        .filter(|(id, entry)| {
+            let Some(rule) = package.rule(id) else { return false };
+            let from_held = |grant: &&Grant| matches!(&grant.by, Granter::Rule(g) if held.holds(g) || package.is_always_held(g));
+            if entry.via.is_none() || !rule.granted_by.iter().filter(from_held).any(|grant| negates(&grant.when)) {
+                return false;
+            }
+            let ev = Evaluator::new(package, held, facts, EvalContext { holder_class: entry.holder_class.clone(), ..Default::default() });
+            !rule.granted_by.iter().filter(from_held).any(|grant| ev.applies(&grant.when).includes())
+        })
+        .map(|(id, _)| id.clone())
+        .collect()
+}
+
+/// [`held_set`], with the class-feature joins in `skip` left out of the seed and the records in
+/// `closed` left out of the fixpoint.
+fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, skip: &BTreeSet<RuleId>, closed: &BTreeSet<RuleId>) -> HeldSet {
     let mut held = HeldSet::default();
     let add = |held: &mut HeldSet, id: &RuleId, entry: HeldRule| {
         if !held.rules.contains_key(id) {
@@ -3220,7 +3250,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
         }
         let mut additions: Vec<(RuleId, HeldRule)> = Vec::new();
         for id in candidates {
-            if held.rules.contains_key(&id) {
+            if held.rules.contains_key(&id) || closed.contains(&id) {
                 continue;
             }
             let Some(rule) = package.rule(&id) else { continue };
@@ -4708,6 +4738,44 @@ mod evaluate_tests {
         assert!(line("core_rulebook:class:duelist#bonus1").is_none(), "the line's own extra term still decides it");
         let rage = line("core_rulebook:class_feature:rage#bonus0").expect("prints");
         assert_eq!(rage.condition.as_deref(), Some("when active"), "a Situational term of the copy stays the line's condition");
+    }
+
+    /// A record held through a grant that holds only while a count stays low (`Not(Holds tag 2)`: the
+    /// separate panache points line, which leaves once grit and panache are both held) leaves the set
+    /// when a later round of the fixpoint brings the second tagged record in. Here panache is seeded
+    /// and grit arrives one round later, through the record that grants it.
+    #[test]
+    fn a_record_held_while_a_count_is_low_leaves_once_a_later_round_raises_the_count() {
+        let mut package = SheetRulePackage::new();
+        let shared = |id: &str| {
+            let mut r = rule_with_value(SheetValue::Text);
+            r.id = format!("book:class_feature:{id}");
+            r.tags = vec!["GritShared".into()];
+            r
+        };
+        let two = Applies::Holds { what: Holdable::RuleTag { pool: "special_ability".into(), tag: "GritShared".into() }, count: 2 };
+        let mut gunslinger = rule_with_value(SheetValue::Text);
+        gunslinger.id = "book:class_feature:gunslinger".into();
+        let mut grit = shared("grit");
+        grit.granted_by = vec![Grant { by: Granter::Rule(gunslinger.id.clone()), when: Applies::Always }];
+        let panache = shared("panache");
+        let mut points = rule_with_value(SheetValue::Number(Expr::Const(6)));
+        points.id = "book:class_feature:panache_points".into();
+        points.granted_by = vec![Grant { by: Granter::Rule(panache.id.clone()), when: Applies::Not(Box::new(two.clone())) }];
+        let mut combined = rule_with_value(SheetValue::Number(Expr::Const(6)));
+        combined.id = "book:class_feature:combined".into();
+        combined.granted_by = vec![Grant { by: Granter::Rule(panache.id.clone()), when: two }];
+        for r in [gunslinger, grit, panache, points, combined] {
+            package.insert_rule(r);
+        }
+        package.finish();
+        let held = |ids: &[&str]| {
+            let seed = HeldSeed { rule_ids: ids.iter().map(|id| format!("book:class_feature:{id}")).collect(), ..Default::default() };
+            let set = held_set(&package, &seed, &CharacterFacts { level: 11, ..Default::default() });
+            ["panache_points", "combined"].map(|id| set.holds(&format!("book:class_feature:{id}")))
+        };
+        assert_eq!(held(&["panache", "gunslinger"]), [false, true], "grit arrives a round later: the points line leaves");
+        assert_eq!(held(&["panache"]), [true, false], "panache alone keeps its points line");
     }
 
     /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
