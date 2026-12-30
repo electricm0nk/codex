@@ -4,7 +4,8 @@ import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } fro
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
 import { assert, assertEqual } from '../testSupport/asserts';
 import { gearPlaces } from './gearPlaces';
-import { OneTimeMoveNote, oneTimeMoves, runOneTimeMove, type OneTimeMoveCalls } from './gearOneTimeMove';
+import type { GearCatalog } from './gearKind';
+import { ONE_TIME_MOVE_LOADING, OneTimeMoveNote, oneTimeMoveAtOpen, oneTimeMoves, runOneTimeMove, type OneTimeMoveCalls } from './gearOneTimeMove';
 import { gearScreenModel, type GearModel, type GearRow } from './gearScreenModel';
 
 // The one-time move (`decisions.md` D-10, D-11): when the gear tabs open, every row carried in no container that is
@@ -174,7 +175,46 @@ void (async () => {
     assertEqual(later.lines.length, 0, 'move saved: no note');
   }
 
-  console.log('gearOneTimeMove.test.ts: 9 cases passed');
+  // 10. The move runs at the open, inside the load: the open reads the held list and the catalog, plans from them, and
+  // resolves only after the last write and the reload. The sheet shows its loading note until then, so no tab can be
+  // clicked while the move writes or reloads, and the first Gear visit holds no write.
+  {
+    const rec = recorder(WITH_BAG);
+    const order: string[] = [];
+    const catalog = new Map() as GearCatalog;
+    const opened = await oneTimeMoveAtOpen(
+      {
+        held: async () => (order.push('held'), rec.now()),
+        catalog: async () => (order.push('catalog'), catalog),
+      },
+      { perItem: [], containerLoads: LOADS },
+      {
+        move: async (copy, to) => (order.push('write'), rec.calls.move(copy, to)),
+        reread: async () => (order.push('reread'), rec.calls.reread()),
+        refresh: async () => void order.push('reload'),
+      },
+      (row, given) => given === catalog && slotlessWearable(row),
+    );
+    order.push('sheet shown');
+    assertEqual(order.join(' '), 'held catalog write reread reload sheet shown', 'at the open: the reads, the write and the reload all end before the sheet shows');
+    assertEqual(opened.lines.join(' | '), 'Short Sword: moved into Sack.', 'at the open: the note names the sword and the bag');
+
+    // A load whose move is saved: the open reads and plans, and sends no write and no reload.
+    const later: string[] = [];
+    const again = await oneTimeMoveAtOpen(
+      { held: async () => rec.now(), catalog: async () => catalog },
+      { perItem: [], containerLoads: LOADS },
+      { move: async () => (later.push('write'), null), reread: async () => (later.push('reread'), rec.now()), refresh: async () => void later.push('reload') },
+      (row) => slotlessWearable(row),
+    );
+    assertEqual(later.join(' '), '', 'at the open, move saved: no write, no re-read, no reload');
+    assertEqual(again.lines.length, 0, 'at the open, move saved: no note');
+
+    // The note the sheet shows while the move runs is a loading note, so the open waits for it.
+    assert(/^Loading\b[^\n]{0,60}[….]$/.test(ONE_TIME_MOVE_LOADING), `the open's note while the move runs is a loading note: '${ONE_TIME_MOVE_LOADING}'`);
+  }
+
+  console.log('gearOneTimeMove.test.ts: 10 cases passed');
 })().catch((error: unknown) => {
   console.error(error);
   process.exit(1);

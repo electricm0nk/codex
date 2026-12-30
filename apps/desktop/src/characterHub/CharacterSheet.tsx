@@ -120,7 +120,9 @@ import { mapMarketTableRows } from './marketModel';
 import type { CreateItemFields } from './CreateItemDialog';
 import { purchaseCustomEquipment, type CustomEquipmentBuild } from '../boundary/purchaseCustomEquipment';
 import { createCustomItem } from '../boundary/createCustomItem';
+import { moveEquipmentCopy } from '../boundary/moveEquipmentCopy';
 import { GearScreen, loadGearCatalog } from './GearScreen';
+import { ONE_TIME_MOVE_LOADING, oneTimeMoveAtOpen } from './gearOneTimeMove';
 import type { CustomizeTarget } from './CustomizeCopyDialog';
 import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
@@ -1631,7 +1633,9 @@ function GearTab(props: {
   /** The Armor Class the Defense block shows. */
   armorClass: number;
   onGearChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
-  onGearRefresh: () => Promise<void>;
+  /** The one-time move's note from the open (`oneTimeMoveAtOpen`); Close hides it. */
+  moveNote: ReadonlyArray<string>;
+  onCloseMoveNote: () => void;
   onGearSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   money: CharacterMoneyDto;
   moneyBusy: boolean;
@@ -1664,7 +1668,8 @@ function GearTab(props: {
         carriedLbs={encumbrance?.totalCarriedWeightLbs ?? null}
         sets={props.detail?.equipmentSets}
         onChange={props.onGearChange}
-        onRefresh={props.onGearRefresh}
+        moveNote={props.moveNote}
+        onCloseMoveNote={props.onCloseMoveNote}
         onSell={props.onGearSell}
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
@@ -2872,6 +2877,39 @@ export function CharacterSheet(props: {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.row.characterId]);
+
+  // The one-time move (`decisions.md` D-10, D-11) runs at the open, inside the load: the sheet
+  // shows its loading note in place of the tabs until the move's writes and its reload end, so no tab click waits for
+  // them. A load whose move is saved reads the held list and plans, and writes nothing. A failed read leaves the move
+  // for the next open; the Gear tab shows its own read errors.
+  const [moveNote, setMoveNote] = useState<string[]>([]);
+  const [moveDoneFor, setMoveDoneFor] = useState<string | null>(null);
+  const moveStartedFor = useRef<string | null>(null);
+  useEffect(() => {
+    const characterId = props.row.characterId;
+    if (props.detail === null || customLoading || moveStartedFor.current === characterId) {
+      return;
+    }
+    moveStartedFor.current = characterId;
+    const encumbrance = props.detail.corpusDerived?.encumbrance;
+    const context = {
+      perItem: encumbrance?.perItem ?? [],
+      containerLoads: props.detail.containerLoads ?? [],
+      ignoreContainerCapacity: props.detail.ignoreContainerCapacity,
+      ignoreSlotLimits: customOverrides(custom).ignoreSlotLimits,
+    };
+    void oneTimeMoveAtOpen({ held: () => listHeldEquipment(characterId), catalog: loadGearCatalog }, context, {
+      move: (copy, location, quantity) => handleGearChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
+      reread: () => listHeldEquipment(characterId),
+      refresh: handleGearRefresh,
+    })
+      .then((result) => setMoveNote(result.lines))
+      .catch(() => undefined)
+      .finally(() => setMoveDoneFor(characterId));
+    // The detail, the custom record and the character are what can start the move; it starts once per character.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.detail, customLoading, props.row.characterId]);
+  const movePending = props.detail !== null && moveDoneFor !== props.row.characterId;
 
   // The catalogs the Spells tab, the Class Features sub-tab and the Gear tab read, asked at the open: each loads once
   // per app run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
@@ -4420,7 +4458,8 @@ export function CharacterSheet(props: {
                     detail={props.detail}
                     armorClass={ac}
                     onGearChange={handleGearChange}
-                    onGearRefresh={handleGearRefresh}
+                    moveNote={moveNote}
+                    onCloseMoveNote={() => setMoveNote([])}
                     onGearSell={handleGearSell}
                     money={money}
                     moneyBusy={moneyBusy}
@@ -4539,6 +4578,10 @@ export function CharacterSheet(props: {
                   />
     )
     );
+  }
+
+  if (movePending) {
+    return <p style={{ color: 'var(--color-text-muted)', padding: '1.25rem' }}>{ONE_TIME_MOVE_LOADING}</p>;
   }
 
   return (

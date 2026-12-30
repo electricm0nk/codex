@@ -1,11 +1,12 @@
-import type { LocationDto } from '../boundary/listHeldEquipment';
+import type { LocationDto, PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
+import { isSlotlessWearable, type GearCatalog } from './gearKind';
 import { mostRoom } from './gearMoves';
 import { gearPlaces } from './gearPlaces';
-import type { GearModel, GearRow } from './gearScreenModel';
+import { gearScreenModel, type GearContext, type GearModel, type GearRow } from './gearScreenModel';
 import { find, type WearCalls } from './gearWear';
 
 /**
- * The one-time move (`decisions.md` D-10, D-11; `technical-design.md` §2.6): when the gear tabs open, each row whose
+ * The one-time move (`decisions.md` D-10, D-11; `technical-design.md` §2.6): when the sheet opens, each row whose
  * place is "to move" goes into the carried container with the most room (`mostRoom`), else to the Stash. "Once" is
  * held by the data: after the move no row is "to move", so the next open finds nothing and shows no note.
  */
@@ -66,6 +67,24 @@ export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: G
     }
   }
   return { lines };
+}
+
+/** What the sheet shows in place of its tabs while the move runs at the open: a loading note, so the open waits for it. */
+export const ONE_TIME_MOVE_LOADING = 'Loading: putting loose items away…';
+
+/**
+ * The move at the open, inside the load: reads the held list and the gear catalog (the slotless-wearable rule), plans
+ * from them and runs {@link runOneTimeMove}. The sheet shows {@link ONE_TIME_MOVE_LOADING} until this resolves, so no
+ * tab is clicked while the move writes or reloads; a load whose move is saved sends no write and no reload.
+ */
+export async function oneTimeMoveAtOpen(
+  reads: { held: () => Promise<PlacedEquipmentCopyDto[]>; catalog: () => Promise<GearCatalog> },
+  context: GearContext,
+  calls: OneTimeMoveCalls,
+  slotlessWearable: (row: GearRow, catalog: GearCatalog) => boolean = isSlotlessWearable,
+): Promise<{ lines: string[] }> {
+  const [held, catalog] = await Promise.all([reads.held(), reads.catalog()]);
+  return runOneTimeMove(gearScreenModel(held, context), (row) => slotlessWearable(row, catalog), calls);
 }
 
 /** The note after the move: each item and its new place, or why it did not move. Close hides it; the items stay moved. */

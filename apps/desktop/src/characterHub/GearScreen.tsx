@@ -37,7 +37,7 @@ import {
   type GearTreeItem,
   type GearTreeSection,
 } from './gearScreenModel';
-import { OneTimeMoveNote, runOneTimeMove } from './gearOneTimeMove';
+import { OneTimeMoveNote } from './gearOneTimeMove';
 import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './gearPlaces';
 import { LoadoutFigure, LoadoutSlotTable } from './LoadoutFigure';
 import { loadoutSlots, type LoadoutSlot } from './loadoutSlots';
@@ -894,14 +894,15 @@ export interface GearScreenProps {
    * false); resolves to the refusal, word for word, or null when it saved.
    */
   onChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
-  /** Re-reads the sheet: the one-time move's single reload after its last write. */
-  onRefresh: () => Promise<void>;
   /** Sells pieces of a stack for the sell window's gp total (none when no price is listed); resolves like `onChange`. */
   onSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   /** Customize's Attach modifier: opens the Equipmods picker for this copy. */
   onPickModifier: (target: CustomizeTarget) => void;
   /** Reads the detail panel's data for one held copy (`describe_held_equipment`). */
   describe: (copy: CopyKeyDto) => Promise<HeldEquipmentDetailDto>;
+  /** The one-time move's note, from the sheet's open (`oneTimeMoveAtOpen`): each item and its new place. */
+  moveNote?: ReadonlyArray<string>;
+  onCloseMoveNote?: () => void;
 }
 
 /**
@@ -950,16 +951,12 @@ export function GearScreen(props: GearScreenProps) {
     };
   }, []);
 
-  // The character the held list in `copies` belongs to: the one-time move acts only on its own character's list.
-  const loadedFor = useRef<string | null>(null);
   useEffect(() => {
     let current = true;
-    const forId = props.characterId;
     props
       .load()
       .then((loaded) => {
         if (current) {
-          loadedFor.current = forId;
           setCopies(loaded);
           setLoadError(null);
         }
@@ -986,29 +983,6 @@ export function GearScreen(props: GearScreenProps) {
   const write = (call: (savedAt: string) => Promise<unknown>) => act(props.onChange(call));
   const characterId = props.characterId;
 
-  // The one-time move (`decisions.md` D-10, D-11): on opening the gear tabs, loose carried items are put away and a
-  // note says where. It waits for the catalog (the slotless-wearable rule) and runs once per character while the
-  // screen is open, so a move the backend refuses is named in the note, not retried on every re-read.
-  const [moveNote, setMoveNote] = useState<string[]>([]);
-  const movedFor = useRef<string | null>(null);
-  useEffect(() => {
-    if (model === null || catalog === null || loadedFor.current !== characterId || movedFor.current === characterId) {
-      return;
-    }
-    movedFor.current = characterId;
-    const calls = {
-      move: (copy: CopyKeyDto, location: LocationDto, quantity?: number) => props.onChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
-      reread: props.load,
-      refresh: props.onRefresh,
-    };
-    setBusy(true);
-    void runOneTimeMove(model, (row) => isSlotlessWearable(row, catalog), calls)
-      .then((result) => setMoveNote(result.lines))
-      .catch((cause: unknown) => setRefusal(cause instanceof Error ? cause.message : String(cause)))
-      .finally(() => setBusy(false));
-    // `model` is rebuilt each render; the held list, the catalog and the character are what can start the move.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [copies, catalog, characterId]);
   const active = props.sets?.active ?? '';
 
   if (loadError) {
@@ -1029,7 +1003,7 @@ export function GearScreen(props: GearScreenProps) {
           {catalogError}
         </p>
       ) : null}
-      <OneTimeMoveNote lines={moveNote} onClose={() => setMoveNote([])} />
+      <OneTimeMoveNote lines={props.moveNote ?? []} onClose={() => props.onCloseMoveNote?.()} />
       <GearPanels
         model={model}
         tab={tab}
