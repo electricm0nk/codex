@@ -114,3 +114,83 @@ each). The first Gear visit is the one-time move (E9.2) and E7.7's to judge; thi
 operator samples' rows (not run); the alpha's release build of the screen (the operator's reading is item 11's
 acceptance); a click before the made-ready work has started (a click sent within the few ms between the load's answer
 and the threads' first ask computes its answer itself, as before).
+
+## The first Gear visit (E7.9, CODEX-512, 2026-12-30)
+
+Added by E7.9. Same two commands as above, with `RUN_DESKTOP_AGENT=stc51-e7-9` and `--out $HOME/smoke-stc51-e7-9`.
+Logs (this host, not in the repo): screen before = E7.8's after run `$HOME/smoke-stc51-e7-8.after2.log` (code
+`bf58ae06759`; E7.9 changed nothing it ran before measuring, so that run stands as the before, AGENTS.md rule 10);
+screen after `$HOME/smoke-stc51-e7-9.after1.log` (code `10789589772`) and `$HOME/smoke-stc51-e7-9.after2.log` (code
+`d065ef91d56`); engine before `$HOME/e7-9-engine-before.log` (code `446f232ceb0`), engine after
+`$HOME/e7-9-engine-after.log` (code `10789589772`).
+
+Re-derive the open and the first Gear visit of each load, per log:
+`grep -a '^TAB-TIMING' <log> | awk -F' [|] ' '{row=$1; sub(/^TAB-TIMING /,"",row)} ($2 ~ /^open/ || $2 ~ /^Gear/) && !seen[row"|"$2]++ {match($3,/total [0-9]+/); print row, "|", $2, "|", substr($3,RSTART+6,RLENGTH-6)}'`
+The move's own time (its writes, the reload and the custom read on that line):
+`grep -a '^TAB-TIMING' <log> | awk -F' [|] ' '$2=="Gear" {n=split($4,x,", "); s=0; for(i=1;i<=n;i++){split(x[i],y," "); if(y[1] ~ /^(move_equipment_copy|load_saved_character|load_character_custom)$/) s+=y[2]}; if(s>0) print $1, s}'`
+
+### What each command of the first Gear visit is (measured before)
+
+| Row | First Gear visit, ms | Its commands, and what each is |
+|---|---:|---|
+| default | 35284 | `list_equipment_catalog` 35125 ms: the catalog's first load of the app run (runs on the first Gear visit of every app run); `list_held_equipment` x2 (every load). No move. |
+| committed | 2377 | `list_held_equipment` x2 (every load); the one-time move: `move_equipment_copy` 279 ms, `list_held_equipment` (its re-read), `load_saved_character` 1377 ms and `load_character_custom` 55 ms (the one reload). |
+| heavy | 12785 | the same shape: `move_equipment_copy` 5106 ms, `load_saved_character` 7275 ms. |
+
+Engine timing before, release (`grep -a 'ENGINE.*list_equipment_catalog' $HOME/e7-9-engine-before.log`):
+`list_equipment_catalog` first 31727 / 30732 / 32034 ms on fighter / rogue / oracle, again 32442 / 27762 / 36513 ms:
+the command built the whole catalog on every call.
+
+**Proven cause (the default row).** The build spends its time in the description join: a one-off probe (a release
+test added for the measure and taken out again, so not re-derivable from a repo command) read the build at 56541 ms, of
+which `converted_description` for every row was 50317 ms (37756 ms on a second run), the body slots 8 ms, the names 4
+ms. In that join, the disambiguated-variant step (`src/rules_core/converted_prose.rs`) walked every rule of the
+converted package for each row it reached. With the step reading only the ids under its `<bare>__` prefix (a range of
+the ordered map), the same probe read the build at 4294 ms cold (the package and the corpus walk of the body slots,
+once per process), `converted_description` 82 ms, and a second build 136 ms.
+
+### What changed
+
+- `converted_prose.rs`: the disambiguated-variant step reads the range of its prefix, not every rule (claimed,
+  `artifacts/claims.tsv`). A test pins that the range holds exactly the ids a walk of every rule finds.
+- `list_equipment_catalog` serves the one build of the app run (`built_catalog`, already used by the Market).
+- The sheet asks the gear catalog at its open (`loadGearCatalog`, once per app run), like the spell catalog.
+- The guard: `firstExempt` leaves a first Gear visit unjudged only when its command record holds
+  `move_equipment_copy` (`lib/tabTiming.mjs` `judgedTimings`); every other first Gear visit is judged.
+- The two imported limited rows load their character a second time (the sheet's close button, the character, the
+  open labelled `open (second load)`) and time `Gear (second load)`, judged, with the same 15000 ms quiet window, so
+  the made-ready work of that load is still waited for (D-74).
+
+### Measure after
+
+Engine timing after, release (`grep -a 'ENGINE.*list_equipment_catalog' $HOME/e7-9-engine-after.log`): first 21 / 16
+/ 21 ms, again 24 / 16 / 16 ms (the package and the body slots are already read by the import in that process).
+
+| Row | First Gear before | First Gear after (run 1 / run 2) | Judged? | Second load: open / first Gear | Move's own time (run 2) |
+|---|---:|---:|---|---|---:|
+| default | 35284 | 361 / 478 | yes, no move on its line | (no second load: nothing to move) | none |
+| committed | 2377 | 5138 / 2327 | no: its line holds `move_equipment_copy` | 326 / **403** ms, judged | 1693 ms (`move_equipment_copy` 294) |
+| heavy | 12785 | 15613 / 12887 | no: its line holds `move_equipment_copy` | 423 / **364** ms, judged | 12325 ms (`move_equipment_copy` 3118) |
+
+Summary lines: run 1 `1/3 green, 2 red` (the default row `ok`; the two other rows failed at the second load's first
+step, a step fixed in `d065ef91d56`); run 2 `2/3 green, 1 red`: the committed and heavy rows `ok`, every `Gear
+(second load)` click 265 to 403 ms; the default row `OVER | Traits 1031 ms` (Traits clicks 857, 1031, 804 ms, screen
+766 to 987 ms of each). On run 1, with the same code for the default row, its Traits clicks were 736, 683, 654 ms and
+the row was `ok`. Traits is no file of this card; the run-2 open of the default row reads
+`list_class_creation_roster` 12756 ms (775 ms on run 1), and the host's load average read 11.47 just after the run
+(`uptime`): a loaded host, a guess, one run each.
+
+**The open gets slower by the catalog ask:** `list_equipment_catalog` is on the open line at 957 ms (default, run 1),
+1117 ms (default, run 2) and 836 ms (heavy, run 1); the committed row's open line does not hold it (it ended before
+that click). The open's total moved 3747 -> 3686 / 14734 ms (default), 1390 -> 1462 / 1660 ms (committed), 8241 ->
+9670 / 9278 ms (heavy); the catalog runs beside `load_saved_character`, not after it, so the open's change is not the
+catalog's time added (a guess from the overlap on the lines).
+
+### Not done: the move blocks the other tabs (criterion part 2)
+
+The move, when it runs, is 1693 ms (committed) and 12325 ms (heavy) of commands on run 2. A click on another data tab
+while it runs waits for it: `move_equipment_copy` and the reload `load_saved_character` hold the character-files lock
+(`grep -n 'lock_character_files' apps/desktop/src-tauri/src/character_hub.rs`), and so does every data tab's ask
+(`list_progression_ledger`, `list_ability_options`, `apps/desktop/src-tauri/src/abilities.rs`); the write also changes
+the saved state, so the tab's kept answer is computed again. No row times such a click yet. This stays open on the
+card (CODEX-512, `partial`).
