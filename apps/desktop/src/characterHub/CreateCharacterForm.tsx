@@ -527,7 +527,7 @@ export function CreateCharacterFields(props: {
     if (!featDialogOpen) {
       return undefined;
     }
-    const draft = buildRequest();
+    const draft = buildRequest(true);
     if (draft === null) {
       setDraftFeats(null);
       return undefined;
@@ -574,7 +574,7 @@ export function CreateCharacterFields(props: {
     if (!spellDialogOpen && selectedSpellIds.length === 0) {
       return undefined;
     }
-    const draft = buildRequest();
+    const draft = buildRequest(true);
     if (draft === null) {
       setSpellDialog(null);
       return undefined;
@@ -607,9 +607,9 @@ export function CreateCharacterFields(props: {
   // Brief 2 L5: the engine's Initiative and Encumbrance for the unsaved draft (`draft_sheet_preview`),
   // recomputed whenever the request changes (levels, abilities, race, traits, feats, equipment). A
   // refusal is shown in the boxes, never replaced by a number.
-  const previewKey = draftPreviewKey(buildRequest());
+  const previewKey = draftPreviewKey(buildRequest(true));
   useEffect(() => {
-    const draft = buildRequest();
+    const draft = buildRequest(true);
     if (draft === null) {
       setDraftPreview({ kind: 'noLevels' });
       setFeats(null);
@@ -866,7 +866,8 @@ export function CreateCharacterFields(props: {
    * The creation request for the form as it stands, or `null` when there is no level yet. Used to
    * create the character and, unsaved, to ask the backend what the draft qualifies for.
    */
-  function buildRequest(): CreateCharacterRequest | null {
+  /** `forPreview`: a weapon feat whose weapon is not chosen yet is left out, so the drafts compute; Create keeps it and is refused. */
+  function buildRequest(forPreview = false): CreateCharacterRequest | null {
     const levelShape = creationRequestShape(levels);
     if (levelShape === null) {
       return null;
@@ -913,7 +914,9 @@ export function CreateCharacterFields(props: {
         selectedAlternateTraitKeys,
         selectedTraits,
         traitSkillChoices: resolvedTraitSkillChoices,
-        selectedFeats: selectedFeats.map((featId) => ({ featId, target: featTargetKind(featId) === 'Weapon' ? featTargets[featId] || null : null })),
+        selectedFeats: selectedFeats
+          .filter((featId) => !forPreview || featTargetKind(featId) !== 'Weapon' || Boolean(featTargets[featId]))
+          .map((featId) => ({ featId, target: featTargetKind(featId) === 'Weapon' ? featTargets[featId] || null : null })),
         selectedSpells: spellSelectionsFromIds(selectedSpellIds),
         selectedEquipment: chosenEquipment.map((item) => ({ itemId: item.itemId })),
         priceMode,
