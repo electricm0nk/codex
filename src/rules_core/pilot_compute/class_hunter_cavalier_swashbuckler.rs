@@ -3765,6 +3765,33 @@ mod swashbuckler_dispatch_widening_safety_tests {
             );
         }
     }
+
+    /// A made-up Swashbuckler 10 / Gunslinger 1 (Wisdom 12, modifier 1) with the same eight picks: the
+    /// hand-written row (prefixed `multiclass.`) reads 6, the "Grit, Panache & Luck" line reads the panache
+    /// cap plus the grit limit, 6 + 1 = 7, and no separate panache points line is left.
+    #[test]
+    fn the_combined_pool_line_counts_the_same_panache_cap_as_the_panache_row() {
+        use crate::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue};
+        let mut input = favored_panache_swashbuckler(8);
+        input.chosen.class_levels = vec![
+            CharacterClassLevel { class_id: SWASHBUCKLER_CLASS_ID.to_owned(), level: 10 },
+            CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+        ];
+        let receipt = build_pilot_headless_receipt(&input);
+        let row = receipt.computation.explanations.iter().find(|e| e.id.ends_with("class_feature.acg.swashbuckler.panache_max")).map(|e| e.value);
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet rule package loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        let seed = HeldSeed::from_character(&input, &computation);
+        let facts = CharacterFacts::from_character(&input, &computation).with_linked_picks(package, &seed);
+        let lines = render_sheet(package, &seed, &facts);
+        let points = |id: &str| lines.iter().find(|l| l.id == id).map(|l| l.also.iter().filter_map(|(_, v)| match v {
+            SheetLineValue::Resolved(n) => Some(*n),
+            _ => None,
+        }).collect::<Vec<_>>());
+        assert_eq!(row, Some(6), "the hand-written row: 4 + floor(8 / 4)");
+        assert_eq!(points("advanced_class_guide:class_feature:display_combined_grit_panache_luck"), Some(vec![6 + 1]), "panache cap 6 + grit limit 1");
+        assert_eq!(points("advanced_class_guide:class_feature:display_panache_points"), None, "no separate panache points line");
+    }
 }
 
 /// v0.6 alpha swarm, task #6 (Cavalier, 2026-07-27): the five named
