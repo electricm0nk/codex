@@ -2491,7 +2491,7 @@ export function FeatsTab(props: {
  * (`list_available_character_traits`, see `traitsTabModel.ts`) adds each computed trait's prose,
  * its grants line and, for an open-choice trait, the skills Add asks for.
  */
-function TraitsSubTab(props: {
+export function TraitsSubTab(props: {
   characterId: string;
   selectedTraits: string[];
   onAdd: (traitId: string, skillChoice: string | null) => Promise<void>;
