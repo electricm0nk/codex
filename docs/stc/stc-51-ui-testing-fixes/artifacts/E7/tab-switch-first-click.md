@@ -186,11 +186,39 @@ that click). The open's total moved 3747 -> 3686 / 14734 ms (default), 1390 -> 1
 9670 / 9278 ms (heavy); the catalog runs beside `load_saved_character`, not after it, so the open's change is not the
 catalog's time added (a guess from the overlap on the lines).
 
-### Not done: the move blocks the other tabs (criterion part 2)
+### The move at the open: no tab waits for it (criterion part 2; attempt 2, code `a573af0c1ad`)
 
-The move, when it runs, is 1693 ms (committed) and 12325 ms (heavy) of commands on run 2. A click on another data tab
-while it runs waits for it: `move_equipment_copy` and the reload `load_saved_character` hold the character-files lock
-(`grep -n 'lock_character_files' apps/desktop/src-tauri/src/character_hub.rs`), and so does every data tab's ask
-(`list_progression_ledger`, `list_ability_options`, `apps/desktop/src-tauri/src/abilities.rs`); the write also changes
-the saved state, so the tab's kept answer is computed again. No row times such a click yet. This stays open on the
-card (CODEX-512, `partial`).
+**Cause, from the code.** The move started on the first Gear visit. Its write `move_equipment_copy` and its reload
+`load_saved_character` hold the character-files lock, and so does every data tab's ask (`list_ability_options`,
+`list_progression_ledger`): `grep -n 'lock_character_files' apps/desktop/src-tauri/src/character_hub.rs
+apps/desktop/src-tauri/src/abilities.rs`. A click on another tab during the move waited for its write and its reload.
+The write also changes the saved state, so each tab's kept answer is computed again after it.
+
+**What changed.** The move runs at the sheet's open, inside the load (`oneTimeMoveAtOpen` in
+`apps/desktop/src/characterHub/gearOneTimeMove.tsx`, started by `CharacterSheet.tsx`). The sheet shows the loading
+note `Loading: putting loose items away…` in place of its tabs until the move's writes and its reload end. So while
+the move runs there is no tab to click, and once the tabs show, the move has ended: no click waits for its writes or
+its reload. The Gear tab shows the note the open made. A load whose move is saved reads the held list and plans, and
+writes nothing. The move's contract is the same code (`runOneTimeMove`): one write per item, a re-read after each, one
+reload after the last, a refusal named.
+
+**Measure after.** Log `$HOME/smoke-stc51-e7-9.after3.log` (this host, not in the repo), code `a573af0c1ad`, the
+command of this section. Summary `3/3 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 3 rows)`; `grep -a OVER
+<log> | wc -l` prints 0. `move_equipment_copy` is on the open lines only (`grep -a '^TAB-TIMING' <log> | awk -F' [|] '
+'$4 ~ /move_equipment_copy/ {print $1, "|", $2}'` prints the committed and heavy `open (Load)`), so no first Gear
+visit holds it and the exemption judges every one.
+
+| Row | open before (run 2) | open after | the move on the open line (write + re-read + reload + custom) | first Gear visit after (judged) | second load: open / first Gear |
+|---|---:|---:|---:|---:|---|
+| default | 14734 (loaded host) | 3451 | none: nothing to move; the check adds `list_held_equipment` 23 ms | 157 | (no second load) |
+| committed | 1660 | 3116 | 494 + 3 + 1217 + 6 = 1720 ms | 145 | 272 / 102 |
+| heavy | 9278 | 16868 | 2139 + 3 + 7111 + 5 = 9258 ms | 142 | 231 / 116 |
+
+The open gets slower by the move, on a load where it runs: 3116 - 1660 = 1456 ms (committed), 16868 - 9278 = 7590 ms
+(heavy), one run each on a dev build. The worst judged click of the run is 777 ms (Traits, default row):
+`grep -a '^TAB-TIMING' <log> | awk -F' [|] ' '{match($3,/total [0-9]+/); t=substr($3,RSTART+6,RLENGTH-6)+0; if ($2 !~ /^open/ && t>max) {max=t; w=$1" | "$2}} END{print max, w}'`.
+
+**Reading, stated.** This is the D-74 reading of part (2): the move is load time, like the made-ready work. It is
+shown by the test `gearOneTimeMove.test.ts` case 10 (the open's reads, the write and the reload all end before the
+sheet shows its tabs; the note is a loading note) and by the timed rows above. It does not make a tab's ask lock-free:
+a tab click during the made-ready work that the move's reload starts waits for that work, the gap D-74 accepts.
