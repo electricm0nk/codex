@@ -2,30 +2,24 @@
 
 Made by E7.7 (CODEX-468), 2026-12-29. The guard is `apps/desktop/scripts/ui-smoke/tab-timing.json` (`limit`, rows with
 `limited`) with `run.mjs` `judgeRowLimit` and `lib/tabTiming.mjs` `judgeTabLimits`. A row clicks every timed tab 3 times
-in all; the worst click of a tab decides; the open (`once`) and the first Gear visit (`firstExempt`, the one-time move)
-are not judged; fewer clicks than stated fails the row.
+in all; the worst click of a tab decides; the open (`once`) is not judged, and a first Gear visit (`firstExempt`) is exempt only when its
+command record holds the one-time move's write; a second load's first Gear visit is judged; fewer clicks than stated fails the row.
 
-## Run
+## Run (run 11, attempt 1)
 
-Code `b1c016785f5` on origin/tranche-51 base `d412373170e`, this host, a dev build at opt-level 2 (not the alpha), through the door:
-`RUN_DESKTOP_LAUNCH_TIMEOUT=3600 RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && RUN_DESKTOP_AGENT=stc51-e7-7 node scripts/ui-smoke/run.mjs --spec tab-timing.json --only tab-timing-default-character,tab-timing-committed-character,tab-timing-heavy-oracle --out $HOME/smoke-stc51-e7-7'`
-Result: `0/3 green, 3 red, 0 blocked, 0 manual, 0 not-run (M = 3 rows)`. The guard did its job: every red row is a tab over the limit.
+Code `3f0e9615f52` (origin/tranche-51, holds E7.8, E7.9, E7.10, E7.11, E9.25, E9.26, E9.27), this host, a dev build at opt-level 2 (not the alpha), host load average 0.70 at the start (`uptime`), through the door:
+`RUN_DESKTOP_LAUNCH_TIMEOUT=3600 RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e7-7 node scripts/ui-smoke/run.mjs --spec tab-timing.json --only tab-timing-default-character,tab-timing-committed-character,tab-timing-heavy-oracle --out $HOME/smoke-stc51-e7-7'`
+Log (this host only): `$HOME/smoke-e7-7.run11.log`. Result: `3/3 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 3 rows)`; `grep -a TAB-LIMIT` prints three `ok` lines (limit 1000 ms, 3 clicks, worst click decides). No guard code changed in this attempt.
 
-Worst click per over-limit tab, ms (the open and the first Gear visit not counted); re-derive:
-`grep -a TAB-LIMIT $HOME/smoke-e7-7.log`; split of the worst click: `grep -a TAB-TIMING $HOME/smoke-e7-7.log | awk -F' [|] ' '{split($3,a," "); k=$1" | "$2; if(a[2]>w[k]){w[k]=a[2]; c[k]=a[6]; s[k]=a[10]}} END{for(k in w) print k, w[k], "cmd", c[k], "screen", s[k]}'`
+Judged clicks (every `TAB-TIMING` line that is not an open): 159 lines, 0 over 1000 ms, worst 480 ms (default row, Biography):
+`awk '/^TAB-TIMING/ && !/open \(/{split($0,a," [|] "); if(match(a[3],/total [0-9]+/)){v=substr(a[3],RSTART+6,RLENGTH-6)+0; c++; if(v>1000)o++; if(v>w){w=v;l=a[1]" | "a[2]}}} END{print c,o+0,w,l}' $HOME/smoke-e7-7.run11.log`
+Worst click per tab, the tabs that were over the limit in attempt 1 (ms; default / committed / heavy-oracle): Class Features 183 / 154 / 185; Spells 137 / 101 / 83; Traits 83 / 67 / 66; Background 67 / 64 / 59; Misc 48 / 57 / 62. First Gear visit: 168 / 143 / 173. Attempt 1 read Class Features 2424 / 5674 / 9357, Spells 1615 / 3198 / 6146, Traits 1056 / 1041 / 1540, Background 2836 and Misc 1997 on the heavy row, first Gear visit 40766 / 5515 / 12704.
+Per-tab table: `awk '/^TAB-TIMING/{split($0,a," [|] "); if(match(a[3],/total [0-9]+/)){v=substr(a[3],RSTART+6,RLENGTH-6)+0; k=a[1]"|"a[2]; if(v>m[k])m[k]=v}} END{for(k in m) print k, m[k]}' $HOME/smoke-e7-7.run11.log | sort`
+Opens (not judged, `once`): default 3585 ms, committed 2941 ms, heavy-oracle 20457 ms (the heavy open holds `load_saved_character` twice, 10884 and 7196 ms, and one `move_equipment_copy`, 2155 ms). Second loads of the committed and heavy characters (the move already saved): 243 and 247 ms.
 
-| Tab | default | committed | heavy-oracle | Where the time is |
-|---|---:|---:|---:|---|
-| Class Features | 2424 | 5674 | 9357 | backend `list_ability_options` (screen 69 to 235 ms) |
-| Spells | 1615 | 3198 | 6146 | backend `list_progression_ledger` (screen 48 to 65 ms) |
-| Traits | 1056 | 1041 | 1540 | screen 625 to 680 ms and `list_ability_options` |
-| Background | under | under | 2836 | backend (screen 148 ms) |
-| Misc | under | under | 1997 | backend (screen 138 ms) |
+## Does not cover
 
-Denominator: 3 rows, 3 clicks of each tab per row. Gear (not judged on its first visit) reads, on its first visit, default 40766 ms, committed 5515 ms and heavy-oracle 12704 ms; whether a later Gear visit is under the limit is in the log (`grep -a 'TAB-TIMING.*| Gear' $HOME/smoke-e7-7.log`: the later visits are 114 to 331 ms, from `awk` over those lines).
-
-## Blocker (D-7)
-
-Tabs still over 1000 ms after E7.1 to E7.6: Class Features, Spells, Traits on all three rows; Background and Misc on the heavy row. E7.6's re-measure listed the same tabs (`tab-switch-after.md`). What was tried: nothing in this card (it owns the check only; its Owns hold no engine or command file). The kept answers of E7.6 serve a repeat click only in part: the worst of 3 clicks is still the first. The found card is CODEX-508 (filed 2026-12-29, subtask of CODEX-439, relates to CODEX-468): a card on `list_ability_options` and `list_progression_ledger` first-compute cost (and Traits' screen work, about 650 ms), owned by the lead.
-
-The acceptance of item 11 is the operator's reading on the alpha, not this run (dev build, shared host).
+- A data-tab click sent while the made-ready work of a fresh load still runs waits for that work; the rows wait for it before their first judged click, so it is load time and is not judged (accepted, D-74).
+- The one-time move at the open, behind a loading note: the open is not judged and gets slower by the move (heavy row: `move_equipment_copy` 2155 ms in the open line); accepted as load time (D-80).
+- The operator's two samples (not on these rows); the alpha's release build; any tab or click shape outside the 3 rows and 3 clicks.
+- A dev build on one host at a load of 0.70: one run is not a bound. The acceptance of item 11 is the operator's reading on the alpha, not this run.
