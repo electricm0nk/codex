@@ -41,8 +41,57 @@ prints `Counter({'green': 314, 'red': 6, 'manual': 3})`). The six reds, each a p
 | `level-up-f7c-prestige-skill-labels` | `no <select> named 'Aldori Swordlord'` | CODEX-523 |
 
 CODEX-522: after a weapon feat is picked, the picker's title changes to "<feat> — choose a weapon" but its list stays
-the feat list (`ItemPickerModal.tsx` reloads only when `open` changes). CODEX-523: level up no longer offers Aldori
-Swordlord.
+the feat list (`ItemPickerModal.tsx` reloads only when `open` changes). CODEX-523: the row selected the class by a name
+the class roster no longer carries (see §1.3).
+
+### 1.3 Attempt 2: the six reds closed, the create-form rows added, the rows that read the changed code run again
+
+Code: `origin/tranche-51` plus this card's three code commits on `stc51/e8-1` (claims of D-40 in
+`artifacts/claims.tsv`: `CharacterSheet.tsx`, `buildItemPickerConfig.test.ts`, `manageItems.ts`, `manageItems.test.ts`,
+`CreateCharacterForm.tsx`):
+
+- CODEX-522: the sheet keys the item picker on its kind (`key={itemPickerOpen ?? 'closed'}`), so the step after a weapon
+  feat mounts a fresh picker that loads the feat's weapons. Unit test `buildItemPickerConfig.test.ts`.
+- CODEX-520: the create form's Feats dialog no longer marks a weapon feat unqualified (`manageItems.ts`, its weapon is
+  asked under Feats; skill and school chooser feats keep the old rule). Unit test `manageItems.test.ts`.
+- CODEX-524 (found here): with the weapon feat selected and no weapon yet, the draft previews failed ("Failed to load the
+  draft ... preview", the harness's global forbid); they now leave that feat out until its weapon is chosen
+  (`CreateCharacterForm.tsx`, `buildRequest(true)`); Create still sends it and is refused.
+- CODEX-523 is not a code defect: the class ids were renamed on 2026-12-19 (`2514d2c5ba3`, before the package base
+  `95a0a22eb43`: `git merge-base --is-ancestor 2514d2c5ba3 95a0a22eb43` exits 0), and the class the row picks is offered
+  under its renamed name and id (`tests/fixtures/desktop_wire/level-up-fighter6-wire.json`, the prestige option with id
+  `class:codex_named_unit_class_adventurers_guide_ag_classes_lst_3`, whose gate holds the two skill lines the row reads).
+  The row now selects it by that name and id.
+
+Rows changed in attempt 2 (`spec.json`, 326 rows): two new create-form rows
+(`create-weapon-feat-asks-for-its-weapon-before-creating`, `create-weapon-feat-with-its-weapon-creates`);
+`level-up-f7c-prestige-skill-labels` (the renamed class); the three sheet rows that add feats
+(`sheet-add-feat-slashing-grace-lists-estoc-only-with-its-proficiency`, `sheet-weapons-estoc-with-its-proficiency-one-handed`,
+`sheet-weapons-estoc-slashing-grace-dexterity`) now make their own Human Fighter 6: the committed Aldric's feat slots are
+shared by every row of a run, and in the first run after the fix rows before them had filled his slots
+(`sheet-override-tag-feat` keeps Improved Two-Weapon Fighting; dump: "No feat pool has room."). The estoc rows read the
+real figures: the estoc is 2d4 (`Estoc (carried)\n+10/+5\n2d4\n+4`, forbid `2d4\n+6`), and the Slashing Grace words
+show only when Dexterity is above Strength (the row types Strength 10, Dexterity 18; the dump reads `Feat damage:
+Slashing Grace: Dexterity +4 in place of Strength +1 +3`).
+
+The rows that read the changed code, run once on the final code (`afd92acbe12`): the rows whose steps name a picker or
+the Feats dialog (Add Feat, Add Spell, Attach Modifier, the picker searches, Move to selected, a create-form Manage),
+21 rows, plus `level-up-f7c-prestige-skill-labels`; the list is `$HOME/smoke-stc51-e8-1-a2green.rows`, made by the
+python filter in the receipt. Command: `scripts/run_tests.sh -- bash -c "cd apps/desktop && RUN_DESKTOP_AGENT=stc51-e8-1
+node scripts/ui-smoke/run.mjs --only <the 22 ids> --out $HOME/smoke-stc51-e8-1-final"` (`RUN_TESTS_GUESTS=` empty,
+this host). Result line: `22/22 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 22 rows)`
+(`grep -a 'green,' $HOME/smoke-stc51-e8-1-final.log`).
+
+The other 304 rows (326 - 22) stand on the run of §1 (code `913bb48e3c5`): the three code changes reach no other row.
+The picker key changes only what happens when the picker's kind changes; the create form's feat items and draft
+request differ only when a weapon feat is selected on the form, and no other row selects a feat there (the filter of
+the receipt finds no other row naming `Move to selected` or a create-form `Manage`).
+
+### 1.4 Final state
+
+326 rows: **323 green, 0 red, 3 manual** (the 3 manual rows of §1). Derivation: §1.1's results file holds 324 rows, 314
+green, 6 red, 3 manual, plus pass 5's 1 green row; the 22 rows of §1.3 are green on the final code, and they hold the
+six reds and the two new rows (`python3 -c "import json,os;a={r['id']:r['status'] for r in json.load(open(os.path.expanduser('~/smoke-stc51-e8-1/results.json')))};a.update({r['id']:r['status'] for r in json.load(open(os.path.expanduser('~/smoke-stc51-e8-1-pass4/results.json')))});a.update({r['id']:r['status'] for r in json.load(open(os.path.expanduser('~/smoke-stc51-e8-1-final/results.json')))});import collections;print(len(a),collections.Counter(a.values()))"`).
 
 ### 1.2 Every red of pass 1, attributed
 
@@ -68,11 +117,11 @@ New rows are named; "changed" rows existed at the base. Green means green in the
 | Item | Row(s) | State |
 | --- | --- | --- |
 | (1) E2.1 full attack and band words | `sheet-weapons-rifle-attacks-and-range-bands` (changed) | green |
-| (2) E2.2 estoc with its proficiency: One Handed, Strength x1 | `sheet-weapons-estoc-with-its-proficiency-one-handed` (new) | red: its Exotic Weapon Proficiency pick cannot pick the estoc (CODEX-522). The second sample's estoc reads `One Handed` (`sheet-sample-second-sample-skills-and-weapons`, green), but its Strength is +0, so x1 and x1.5 read alike there |
-| (3a) E2.3 create form's forced weapon pick and refusal | no row | the create form's Feats dialog refuses every weapon feat ("Not qualified: Choose this feat's weapon target on the sheet after creation."), so the pick under Feats and its refusal never show: found card CODEX-520 (evidence: scratch row on the built app, `$HOME/smoke-stc51-e8-1-x6/e6-create-ewp-unqualified.txt`) |
-| (3b) E2.3 sheet Add Feat weapon step; Slashing Grace lists the estoc only after Exotic Weapon Proficiency (Estoc) | `sheet-add-feat-weapon-feat-asks-for-its-weapon`, `sheet-add-feat-slashing-grace-lists-estoc-only-with-its-proficiency` (new) | red: the step's title changes but its list stays the feat list (CODEX-522) |
-| (3c) E2.3 level-up weapon step | `level-up-weapon-feat-asks-for-its-weapon` (new) | red: the same defect after level up's feat pick (CODEX-522). Its first text read a weapon name the sheet itself shows and went green on the bug; it now reads the weapon's picker line |
-| (3d) E2.3 `Slashing Grace: Dexterity` on the Weapons tab | `sheet-sample-second-sample-skills-and-weapons` (new, green); `sheet-weapons-estoc-slashing-grace-dexterity` (new) | the sample row green; the Aldric row red (CODEX-522) |
+| (2) E2.2 estoc with its proficiency: One Handed, Strength x1 | `sheet-weapons-estoc-with-its-proficiency-one-handed` (new) | green in attempt 2 (§1.3): `One Handed`, damage +4 with Strength +4 (two-handed would read +6) |
+| (3a) E2.3 create form's forced weapon pick and refusal | `create-weapon-feat-asks-for-its-weapon-before-creating`, `create-weapon-feat-with-its-weapon-creates` (new, attempt 2) | green after CODEX-520 and CODEX-524 (§1.3). The refusal is the browser's check of the required weapon select: Create stays on the form, nothing is saved; its bubble is not page text, and the form's own words ("Choose a weapon for ... under Feats before creating.") are the guard behind it and do not show while the select is required |
+| (3b) E2.3 sheet Add Feat weapon step; Slashing Grace lists the estoc only after Exotic Weapon Proficiency (Estoc) | `sheet-add-feat-weapon-feat-asks-for-its-weapon`, `sheet-add-feat-slashing-grace-lists-estoc-only-with-its-proficiency` (new) | green in attempt 2 (§1.3) |
+| (3c) E2.3 level-up weapon step | `level-up-weapon-feat-asks-for-its-weapon` (new) | green in attempt 2 (§1.3); it reads the weapon's picker line, which no other line of the sheet shows |
+| (3d) E2.3 `Slashing Grace: Dexterity` on the Weapons tab | `sheet-sample-second-sample-skills-and-weapons` (new, green); `sheet-weapons-estoc-slashing-grace-dexterity` (new) | both green; the second one, in attempt 2, on its own Human Fighter 6 with Dexterity above Strength (§1.3) |
 | (4) E3.1 select then Load; Delete | `pack-load-character-opens-pack-character` (changed), `pack-load-character-deletes-pack-character` (new) | green |
 | (5) E3.2 Clone, Export and Import back | `pack-load-character-clones-pack-character`, `pack-load-character-export-then-import` (new) | green |
 | (6) E4.1 languages | `sheet-languages-stored-aldric` (changed); `sheet-languages-biography-edit-reads-in-skills-panel`, `sheet-languages-skills-edit-reads-in-biography`, `sheet-sample-second-sample-biography-languages`, `sheet-sample-first-sample-biography-languages` (Biography tab, the field does not scroll), the two `...-skills-and-weapons` rows (Skills panel, does not scroll) (new) | green |
@@ -110,8 +159,8 @@ The four changed rows ran alone with `--only` on the card's base `913bb48e3c5` b
 (`$HOME/smoke-stc51-e8-1-red`): `1/4 green, 3 red`; `pack-load-character-opens-pack-character` red at the
 `Open Lantern Road character (Lantern Road)` click; `sheet-weapons-rifle-attacks-and-range-bands` red on
 `Full attack: +9/+4/-1` and the two band lines; `sheet-languages-stored-aldric` red at the `Languages` click;
-`sheet-gear-enter-on-worn-item` green with its old 20 s and 30 s waits (its red would need the short waits on the
-code before the gear fix, not run).
+`sheet-gear-enter-on-worn-item` green with its old 20 s and 30 s waits. Its short waits (0.8 s, 4 s) on the code before
+the gear fix: §3.1.
 
 The new rows ran with `--only` on the code before the package: a scratch tree at
 `95a0a22eb43` (the merge base of `tranche-51` and `develop`) with the screen harness of `tranche-51` laid over it
@@ -135,6 +184,20 @@ Not run on the old code: the sample rows after the first five (the old app stall
 pid to save the host), and the rows added after that run (`sheet-sample-second-sample-tab-click-while-the-open-runs`,
 `sheet-sample-first-sample-gear-pack-charged-item`).
 
+### 3.1 Attempt 2: red before the fixes
+
+- The two create-form rows, on the card branch with the two frontend fixes set aside (the tree of `origin/tranche-51`
+  for those files; `$HOME/smoke-stc51-e8-1-a2red`): `0/2 green, 2 red`, both `target not found: 'Exotic Weapon
+  Proficiency (Core Rulebook)' at row step 11`: the Feats dialog is open (`Options (781)`, Qualified ticked) and the
+  weapon feat is not listed (CODEX-520). With CODEX-520's fix and before CODEX-524's, the refusal row was red on
+  `forbidden string present: 'Failed to load'` (`$HOME/smoke-stc51-e8-1-a2g4`).
+- The five rows of CODEX-522 and the prestige row: red in the run of §1 (§1.1), on the code before the fix.
+- The unit tests: `buildItemPickerConfig.test.ts` red `the sheet keys the item picker on its kind, so the weapon step
+  reloads its list`; `manageItems.test.ts` red `a weapon feat the character qualifies for is selectable: expected true,
+  got false` (`npm test -- buildItemPickerConfig manageItems.test`, `0/2 test files passed`); green after the fix
+  (`2/2 test files passed`).
+- `sheet-gear-enter-on-worn-item` with its short waits on the code before the gear fix: red on the code before the gear fix: scratch tree at `95a0a22eb43` with the screen harness of the card branch laid over it (`run.mjs`, `lib/`, `src/testSupport/uiProbe.ts`), its own build folder, the final `spec.json` passed by `--spec`; `RUN_DESKTOP_AGENT=stc51-e8-1o node scripts/ui-smoke/run.mjs --spec <final spec.json> --only sheet-gear-enter-on-worn-item --out $HOME/smoke-stc51-e8-1-gearred`: `0/1 green, 1 red`, exit 1, `expected string missing: 'In Backpack'; forbidden string present: 'LongswordWorn'; forbidden string present: 'Main hand\tLongsword'` (after 0.8 s and 4 s the longsword is still worn: the old Gear screen had not finished the move). Green on the final code in attempt 1's run (§1). Tree and build folder removed after.
+
 ## 4. Printed pages (Save PDF on the built app, read with `pdftotext -layout`; the PDFs deleted after)
 
 - The committed samurai: `+3 keen katana  +24/+19/+14  1d8+10  15-20/x2  —`.
@@ -152,4 +215,5 @@ pid to save the host), and the rows added after that run (`sheet-sample-second-s
 - A row that is green proves its marker and expected strings on that screen, nothing between them; a Weapons-tab row
   reads the damage parts, not a sum (the tab shows no sum).
 - Sample rows are skipped where `$CODEX_TAB_TIMING_SAMPLE_DIR` is unset; the PR check does not run screen tests.
-- Rows the card did not reach: item (3a) and the rows waiting on CODEX-522 and CODEX-523 (§2).
+- The 304 rows outside §1.3 ran on `913bb48e3c5`, not on the final code; §1.3 says why the change reaches none of them.
+- The create form's own refusal words do not show while the weapon select is required (the browser's check comes first).
