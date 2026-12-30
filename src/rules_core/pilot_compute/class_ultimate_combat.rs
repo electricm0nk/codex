@@ -119,12 +119,13 @@ fn gunslinger_grit_points(ability_modifier: i16) -> i16 {
 }
 
 /// Gunslinger's Grit limit (the ceiling grit normally cannot exceed):
-/// `WIS` on the base progression, `CHA` under Mysterious Stranger. Unlike
-/// the points formula this has no floor -- a genuinely low ability score
-/// can produce a non-positive limit, transcribed as-is rather than
-/// smoothed to a RAW assumption the corpus token does not state.
+/// `WIS` on the base progression, `CHA` under Mysterious Stranger, with a
+/// minimum of 1 as the points have. The pinned data's token
+/// (`BONUS:VAR|GunslingerGritLimit|WIS`) states no minimum; the rule does
+/// (the package's lead ruling of 2026-12-30), and the converted Grit Limit
+/// takes the same minimum, so the two cannot differ.
 fn gunslinger_grit_limit(ability_modifier: i16) -> i16 {
-    ability_modifier
+    ability_modifier.max(1)
 }
 
 /// Gunslinger's Nimble dodge bonus to AC: `(level+2)/4`, starting at 2nd
@@ -186,7 +187,7 @@ fn ground_or_block_gunslinger_class_features(
                      which replaces the base grant. {}'s own text: \"{text}\". At level {level}, \
                      {grit_ability_name} modifier {grit_ability} gives {grit_points} grit \
                      point(s) at the start of each day (max(1,{grit_ability_name})), with a \
-                     grit limit of {grit_limit} ({grit_ability_name})",
+                     grit limit of {grit_limit} (max(1,{grit_ability_name}))",
                     entry.archetype_name, entry.key, entry.archetype_name
                 ),
                 None => format!(
@@ -201,8 +202,8 @@ fn ground_or_block_gunslinger_class_features(
         None => format!(
             "Gunslinger level {level} Grit: at the start of each day, a gunslinger gains \
              max(1, {grit_ability_name} modifier) grit points ({grit_ability_name} modifier \
-             {grit_ability} -> {grit_points}), capped at a grit limit of {grit_ability_name} \
-             modifier ({grit_limit}). Grit is spent on deeds and regained on a firearm critical \
+             {grit_ability} -> {grit_points}), capped at a grit limit of max(1, \
+             {grit_ability_name} modifier) ({grit_limit}). Grit is spent on deeds and regained on a firearm critical \
              hit or killing blow -- this engine tracks no per-encounter combat log, so only the \
              daily-refresh points and the limit are grounded here, not the mid-combat regain \
              triggers"
@@ -217,7 +218,7 @@ fn ground_or_block_gunslinger_class_features(
         id: "class_feature.uc.gunslinger.grit_limit".to_owned(),
         value: grit_limit,
         detail: format!(
-            "Gunslinger level {level} Grit limit: {grit_ability_name} modifier = {grit_limit}"
+            "Gunslinger level {level} Grit limit: max(1, {grit_ability_name} modifier) = {grit_limit}"
         ),
     });
 
@@ -418,7 +419,7 @@ mod gunslinger_tests {
     }
 
     /// Grit, superseded by Mysterious Stranger: CHA modifier (-1) drives
-    /// both figures instead (max(1,-1)=1 points, -1 limit) and the
+    /// both figures instead (max(1,-1)=1 points and limit) and the
     /// archetype's own real corpus text is quoted, not the base grant's.
     #[test]
     fn grit_is_superseded_by_mysterious_stranger_using_charisma_instead_of_wisdom() {
@@ -429,7 +430,20 @@ mod gunslinger_tests {
         assert!(grit.detail.contains("Mysterious Stranger"), "{grit:?}");
         assert!(grit.detail.contains("Instead of using her Wisdom"), "{grit:?}");
         let limit = find(&receipt, "class_feature.uc.gunslinger.grit_limit").expect("limit");
-        assert_eq!(limit.value, -1, "CHA modifier -1, transcribed as-is");
+        assert_eq!(limit.value, 1, "CHA modifier -1, with the limit's minimum of 1");
+    }
+
+    /// The grit limit is the ability modifier with a minimum of 1, as the
+    /// points are: a Wisdom modifier of 0 or -1 gives a limit of 1.
+    #[test]
+    fn the_grit_limit_has_a_minimum_of_one_below_a_wisdom_modifier_of_one() {
+        for (wisdom, modifier) in [(10, 0), (8, -1)] {
+            let mut input = character(1);
+            input.chosen.ability_scores.wisdom = wisdom;
+            let receipt = build_pilot_headless_receipt(&input);
+            let limit = find(&receipt, "class_feature.uc.gunslinger.grit_limit").expect("limit");
+            assert_eq!(limit.value, 1, "Wisdom modifier {modifier}: {limit:?}");
+        }
     }
 
     /// Nimble, base case: +1 dodge bonus at level 2 ((2+2)/4).
