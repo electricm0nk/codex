@@ -31,6 +31,8 @@ export function oneTimeMoves(model: GearModel, slotlessWearable: (row: GearRow) 
 /** The move's calls: `move` writes without reloading the sheet; `refresh` reloads it once, after the last write. */
 export interface OneTimeMoveCalls extends WearCalls {
   refresh: () => Promise<void>;
+  /** True once the sheet is closed: the move sends no further write, and the items left stay "to move" for the next open. */
+  stopped?: () => boolean;
 }
 
 /**
@@ -43,7 +45,10 @@ export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: G
   const moves = oneTimeMoves(model, slotlessWearable);
   let list = model.rows.map((row) => row.held);
   const lines: string[] = [];
-  for (const move of moves) {
+  for (const [index, move] of moves.entries()) {
+    if (calls.stopped?.()) {
+      break;
+    }
     const now = find(list, move.row, move.row.held.location);
     let refusal: string | null;
     if (!now) {
@@ -54,11 +59,18 @@ export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: G
       } catch (cause: unknown) {
         refusal = cause instanceof Error ? cause.message : String(cause);
       }
-      list = await calls.reread();
+      try {
+        list = await calls.reread();
+      } catch (cause: unknown) {
+        // The write is saved; the list cannot be read, so no further write is sent on a list that may be stale.
+        lines.push(refusal === null ? `${move.row.label}: moved ${move.where}.` : `${move.row.label}: not moved. ${refusal}`);
+        lines.push(`The held list could not be read again: ${cause instanceof Error ? cause.message : String(cause)}. The ${moves.length - index - 1} items left are not moved; they move the next time the sheet opens.`);
+        break;
+      }
     }
     lines.push(refusal === null ? `${move.row.label}: moved ${move.where}.` : `${move.row.label}: not moved. ${refusal}`);
   }
-  if (moves.length > 0) {
+  if (moves.length > 0 && !calls.stopped?.()) {
     try {
       await calls.refresh();
     } catch (cause: unknown) {
@@ -72,6 +84,18 @@ export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: G
 /** What the sheet shows in place of its tabs while the move runs at the open: a loading note, so the open waits for it. */
 export const ONE_TIME_MOVE_LOADING = 'Loading: putting loose items away…';
 
+/** The view while the move runs: the loading note and a Close button, so the character can be closed at any time. */
+export function OneTimeMovePending(props: { onClose: () => void }) {
+  return (
+    <div style={{ padding: '1.25rem' }}>
+      <p style={{ color: 'var(--color-text-muted)' }}>{ONE_TIME_MOVE_LOADING}</p>
+      <button type="button" data-testid="one-time-move-pending-close" onClick={props.onClose}>
+        Close
+      </button>
+    </div>
+  );
+}
+
 /**
  * The move at the open, inside the load: reads the held list and the gear catalog (the slotless-wearable rule), plans
  * from them and runs {@link runOneTimeMove}. The sheet shows {@link ONE_TIME_MOVE_LOADING} until this resolves, so no
@@ -83,7 +107,13 @@ export async function oneTimeMoveAtOpen(
   calls: OneTimeMoveCalls,
   slotlessWearable: (row: GearRow, catalog: GearCatalog) => boolean = isSlotlessWearable,
 ): Promise<{ lines: string[] }> {
-  const [held, catalog] = await Promise.all([reads.held(), reads.catalog()]);
+  let held: PlacedEquipmentCopyDto[];
+  let catalog: GearCatalog;
+  try {
+    [held, catalog] = await Promise.all([reads.held(), reads.catalog()]);
+  } catch (cause: unknown) {
+    return { lines: [`Loose items were not moved: ${cause instanceof Error ? cause.message : String(cause)}. They move the next time the sheet opens.`] };
+  }
   return runOneTimeMove(gearScreenModel(held, context), (row) => slotlessWearable(row, catalog), calls);
 }
 
