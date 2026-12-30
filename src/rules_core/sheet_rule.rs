@@ -4778,6 +4778,33 @@ mod evaluate_tests {
         assert_eq!(held(&["panache"]), [true, false], "panache alone keeps its points line");
     }
 
+    /// On the live package, a made-up Swashbuckler 10 / Gunslinger 1 (Charisma 18, Wisdom 14) prints one
+    /// "Grit, Panache & Luck" line whose points are the panache cap plus the grit limit (4 + 2), and no
+    /// separate grit or panache points line. A Swashbuckler 10 alone prints no combined line and its
+    /// panache points line reads 4.
+    #[test]
+    fn the_live_combined_pool_line_sums_the_panache_cap_and_the_grit_limit() {
+        use crate::rules_core::character_input::CharacterClassLevel;
+        let lines_for = |classes: &[(&str, u8)]| {
+            let (mut input, _) = fighter();
+            input.chosen.class_levels = classes.iter().map(|(c, l)| CharacterClassLevel { class_id: format!("class:{c}"), level: *l }).collect();
+            (input.chosen.ability_scores.charisma, input.chosen.ability_scores.wisdom) = (18, 14);
+            let computation = compute_pilot_base_chassis(&input);
+            let seed = HeldSeed::from_character(&input, &computation);
+            let facts = CharacterFacts::from_character(&input, &computation).with_linked_picks(package(), &seed);
+            render_sheet(package(), &seed, &facts)
+        };
+        let points = |lines: &[SheetLine], id: &str| lines.iter().find(|l| l.id == id).map(|l| l.also.iter().map(|(_, v)| v.clone()).collect::<Vec<_>>());
+        const COMBINED: &str = "advanced_class_guide:class_feature:display_combined_grit_panache_luck";
+        const PANACHE: &str = "advanced_class_guide:class_feature:display_panache_points";
+        const GRIT: &str = "ultimate_combat:class_feature:display_grit_points";
+        let both = lines_for(&[("swashbuckler", 10), ("gunslinger", 1)]);
+        assert_eq!(both.iter().find(|l| l.id == COMBINED).map(|l| l.label.as_str()), Some("Grit, Panache & Luck"));
+        assert_eq!([points(&both, COMBINED), points(&both, PANACHE), points(&both, GRIT)], [Some(vec![SheetLineValue::Resolved(6)]), None, None]);
+        let alone = lines_for(&[("swashbuckler", 10)]);
+        assert_eq!([points(&alone, COMBINED), points(&alone, PANACHE)], [None, Some(vec![SheetLineValue::Resolved(4)])]);
+    }
+
     /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
     /// counts three times toward a gate that counts held records; a record that is not repeatable, seeded twice,
     /// counts once. PCGen applies a held ability's every `BONUS` once per association
