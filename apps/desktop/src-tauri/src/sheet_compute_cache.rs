@@ -9,7 +9,7 @@
 use std::any::Any;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 
 use sha2::{Digest, Sha256};
 
@@ -27,9 +27,18 @@ struct Kept {
 struct Answers {
     kept: BTreeMap<(PathBuf, String), Kept>,
     next_stamp: u64,
+    /// The answers a thread is computing now, with the saved state it computes for: another ask of that
+    /// state waits for it instead of computing the same answer again.
+    computing: BTreeMap<(PathBuf, String), [u8; 32]>,
 }
 
-static ANSWERS: Mutex<Answers> = Mutex::new(Answers { kept: BTreeMap::new(), next_stamp: 0 });
+static ANSWERS: Mutex<Answers> = Mutex::new(Answers { kept: BTreeMap::new(), next_stamp: 0, computing: BTreeMap::new() });
+/// Woken each time a compute ends, kept or not.
+static COMPUTED: Condvar = Condvar::new();
+
+fn answers() -> MutexGuard<'static, Answers> {
+    ANSWERS.lock().unwrap_or_else(PoisonError::into_inner)
+}
 
 #[cfg(test)]
 thread_local! {
@@ -82,7 +91,8 @@ fn collect_files(dir: &Path, files: &mut Vec<PathBuf>) -> std::io::Result<()> {
 /// `answer` of the character at `root`: the kept one when the root's files are what they were when it
 /// was computed, else `compute`'s. A result is kept only when the files did not change while it
 /// computed (a first load that migrates an old save writes, so its result is not kept; the next is).
-/// An error is never kept.
+/// An error is never kept. While another thread computes the same answer for the same saved state,
+/// this one waits for it and takes its result.
 pub(crate) fn kept_answer<T: Clone + Send + Sync + 'static>(
     root: &Path,
     answer: &str,
@@ -90,12 +100,23 @@ pub(crate) fn kept_answer<T: Clone + Send + Sync + 'static>(
 ) -> Result<T, String> {
     let key = (root.to_path_buf(), answer.to_owned());
     let before = saved_state(root);
-    if let Some(state) = before {
-        let answers = ANSWERS.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(value) = answers.kept.get(&key).filter(|kept| kept.state == state).and_then(|kept| kept.value.downcast_ref::<T>()) {
-            return Ok(value.clone());
+    let _computing = match before {
+        Some(state) => {
+            let mut answers = answers();
+            loop {
+                if let Some(value) = answers.kept.get(&key).filter(|kept| kept.state == state).and_then(|kept| kept.value.downcast_ref::<T>()) {
+                    return Ok(value.clone());
+                }
+                if answers.computing.get(&key) != Some(&state) {
+                    break;
+                }
+                answers = COMPUTED.wait(answers).unwrap_or_else(PoisonError::into_inner);
+            }
+            answers.computing.insert(key.clone(), state);
+            Some(Computing { key: key.clone(), state })
         }
-    }
+        None => None,
+    };
     // The lock is not held here: a compute may ask for another kept answer.
     let value = compute()?;
     match before {
@@ -105,18 +126,49 @@ pub(crate) fn kept_answer<T: Clone + Send + Sync + 'static>(
     Ok(value)
 }
 
-/// After a load: the answers of the tabs that only show data, made ready off the caller's thread.
-pub(crate) fn ready_tab_answers(_root: &Path) -> Vec<std::thread::JoinHandle<()>> {
-    Vec::new()
+/// A compute in progress; dropped when it ends (an error or a panic included), after its result is kept.
+struct Computing {
+    key: (PathBuf, String),
+    state: [u8; 32],
+}
+
+impl Drop for Computing {
+    fn drop(&mut self) {
+        let mut answers = answers();
+        if answers.computing.get(&self.key) == Some(&self.state) {
+            answers.computing.remove(&self.key);
+        }
+        COMPUTED.notify_all();
+    }
+}
+
+/// After a load: the answers of the tabs that only show data (the Spells tab's ledger, each Abilities
+/// sub-tab's options) are computed now, each on a thread of its own, so a tab's first click finds its
+/// answer kept, or waits for the compute already under way. Each is a read of the files under the root:
+/// no write, so they run without the character files lock, and a write while one computes leaves that
+/// result unkept. An error is the tab's to show when it asks, so it is dropped here.
+pub(crate) fn ready_tab_answers(root: &Path) -> Vec<std::thread::JoinHandle<()>> {
+    let mut asks: Vec<Box<dyn FnOnce(&Path) + Send>> = vec![Box::new(|root| drop(crate::character_ledger::list_progression_ledger_at_root(root)))];
+    for subtab in crate::abilities::ability_subtabs_at_root(root) {
+        asks.push(Box::new(move |root| drop(crate::abilities::list_ability_options_at_root(root, subtab))));
+    }
+    asks.into_iter()
+        .map(|ask| {
+            let root = root.to_path_buf();
+            std::thread::spawn(move || ask(&root))
+        })
+        .collect()
 }
 
 #[cfg(test)]
 fn being_computed_or_kept(root: &Path, answer: &str) -> bool {
-    ANSWERS.lock().unwrap_or_else(PoisonError::into_inner).kept.contains_key(&(root.to_path_buf(), answer.to_owned()))
+    let key = (root.to_path_buf(), answer.to_owned());
+    let answers = answers();
+    answers.computing.contains_key(&key) || answers.kept.contains_key(&key)
 }
 
 fn keep<T: Send + Sync + 'static>(key: (PathBuf, String), state: [u8; 32], value: T) {
-    let mut answers = ANSWERS.lock().unwrap_or_else(PoisonError::into_inner);
+    let mut answers = answers();
     let stamp = answers.next_stamp;
     answers.next_stamp += 1;
     answers.kept.insert(key, Kept { state, stamp, value: Arc::new(value) });
@@ -127,7 +179,7 @@ fn keep<T: Send + Sync + 'static>(key: (PathBuf, String), state: [u8; 32], value
 }
 
 fn forget(key: &(PathBuf, String)) {
-    ANSWERS.lock().unwrap_or_else(PoisonError::into_inner).kept.remove(key);
+    answers().kept.remove(key);
 }
 
 #[cfg(test)]

@@ -3055,7 +3055,9 @@ pub fn list_saved_characters(
 }
 
 /// Loads through the adapter the character's own envelope names
-/// (`rule_system_adapter::load_saved_character_via_envelope`).
+/// (`rule_system_adapter::load_saved_character_via_envelope`), then makes the answers of the tabs that only
+/// show data ready off this thread (`sheet_compute_cache::ready_tab_answers`), so a tab's first click runs no
+/// compute.
 #[tauri::command(async)]
 pub fn load_saved_character(
     app: tauri::AppHandle,
@@ -3063,7 +3065,9 @@ pub fn load_saved_character(
 ) -> Result<LoadSavedCharacterResponse, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
-    crate::rule_system_adapter::load_saved_character_via_envelope(&root)
+    let loaded = crate::rule_system_adapter::load_saved_character_via_envelope(&root)?;
+    crate::sheet_compute_cache::ready_tab_answers(&root);
+    Ok(loaded)
 }
 
 /// PF1 character level: the SUM of the character's class levels (a
