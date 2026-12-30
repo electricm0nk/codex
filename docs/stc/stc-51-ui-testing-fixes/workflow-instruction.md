@@ -190,10 +190,6 @@ the go asks the operator for Q-1 to Q-7 too. When the operator answers (a commen
 `risks-and-open-questions.md` §3 (Q-1 to Q-7) were posted on their cards at package build (`youtrack.md` §1). The
 operator answered all seven on 2026-12-27 (D-16); the answers are on the cards and the tag is off all six.
 
-One stated exception, for one attempt (D-72, 2026-12-30): E9.25 (CODEX-509) is dispatched in run 9 with the tag
-`needs-todd` on. The tag stands for Q-19 only; the attempt does the row of D-71 and leaves the tag on. Prefix step
-1's stop on the tag does not hold for that attempt, and for no other card.
-
 ### 2.6 Found work
 
 Real work outside a card's criterion: `create_issue` project `CODEX`, type `Task`, parent CODEX-439, summary
@@ -281,7 +277,7 @@ files, the files it claimed (prefix step 5a; each is a line of `artifacts/claims
 ## 8. Receipt
 
 Path: `docs/stc/stc-51-ui-testing-fixes/artifacts/epic_<n>/<card id>_cycle_receipt.md` (`<n>` = the epic digit,
-`epic_0` to `epic_8`). A card that also owns a named receipt (E0.3, E0.4, E7.6, E7.7, E7.8, E7.9: under `artifacts/E0/` and `artifacts/E7/`,
+`epic_0` to `epic_8`). A card that also owns a named receipt (E0.3, E0.4, E7.6, E7.7, E7.8, E7.9, E7.10: under `artifacts/E0/` and `artifacts/E7/`,
 folders those cards make) writes that one too. The `epic_<n>` folders are made by the first card of each epic.
 
 ```markdown
@@ -344,7 +340,8 @@ In order; each card waits for the one before.
    which E8.2 closes (D-49), and CODEX-473, which has no card (D-31)). If it is
    short, the card stops and reports; it opens nothing. Then the screen-test rows for every changed screen, and the
    one long local run of the package: the whole screen-test set once, on the final code (AGENTS.md rule 10).
-2. **E8.2 (CODEX-470):** architecture docs, `progress.md`, `decisions.md`, `release-notes.md`, `HANDOFF.md`; the
+2. **E8.2 (CODEX-470):** architecture docs, `progress.md`, `release-notes.md`, `HANDOFF.md` (`decisions.md` it only
+   cites: it writes nothing new there, D-81); the
    retrospective `docs/retro/stc-51-ui-testing-fixes-retrospective.md` from
    `python3 scripts/retro.py summary --since 2026-12-27`, with a section on how the YouTrack steps worked, cited from
    `references/README.md` in the same commit; the version move of D-9 (`0.51.0`, `docs/stc/current-release.json`);

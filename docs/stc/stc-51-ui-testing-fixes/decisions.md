@@ -1297,6 +1297,10 @@ who may overturn it.
 
 Lead's ruling on Q-19 (E9.25, CODEX-509), and the search it ordered first.
 
+**Superseded in part by D-76 (operator, 2026-12-30).** The operator confirmed the ruling: one combined pool. The
+condition below (the printed text must be found first; until then the row stays open for the operator) no longer
+holds, and the one-attempt exception has ended. The search record stands as written. The engine card is D-77.
+
 - **The ruling as given.** Option (A), by the book. The lead states that the Advanced Class Guide has a sidebar on
   grit, luck and panache: a character with more than one of them pools them into one combined pool and may spend from
   it for any of them. If that printed text is found, an engine card makes the sheet and the print show one combined
@@ -1413,3 +1417,153 @@ docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+
 - The plan now holds 59 cards:
   `python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
   prints `found_cards` 27 and `all` 59.
+## D-76. Q-19 is closed: grit, panache and luck are one combined pool; a PCGen line whose record states no rule is not an ability (operator, 2026-12-30)
+
+Operator's ruling on CODEX-509 (E9.25). It closes Q-19 and confirms D-71.
+
+- **What the operator was told.** The lead told the operator its two rulings on CODEX-509. Q1: a PCGen line whose
+  record states no rule is not an ability (D-71). Q2: grit, panache and luck are one combined pool, by the book
+  (D-72). The lead also said that the printed text still had to be found.
+- **The operator's answer, verbatim:** "your rulings are correct". It is the comment of 2026-12-30 02:36 on CODEX-509,
+  and it is copied into `progress.md` "Operator replies".
+- **What it rules.** Both questions. Q1: D-71 stands, now as the operator's ruling. Q2: a character that holds more
+  than one of grit, panache and luck has one combined pool.
+- **No page is needed, and none is cited.** The printed sidebar was not found in the repo or in the pinned PCGen data:
+  the search and its commands are in D-72. The authority for the combined pool is the operator's ruling. It is not a
+  page. No doc, card, receipt or list row of this package gives a page for it, and no card searches for one.
+- **The condition of D-72 is superseded.** D-72 said that the printed text had to be found before anything was built,
+  and that the row stayed open for the operator until then. That condition no longer holds. The search record of D-72
+  stands as written.
+- **What follows.** The tag `needs-todd` is off CODEX-509. Q-19 is closed in `progress.md` "Open blockers". The
+  exception of D-72 (E9.25 dispatched once with the tag on) ended with run 9: its text is removed from
+  `workflow-instruction.md` §2.5 and from the card. The engine card is D-77.
+- **No question is open for the operator.** The query `tag: needs-todd subtask of: CODEX-439 #Unresolved` returns
+  nothing (read by REST on 2026-12-30, after the changes of this step).
+
+## D-77. The combined pool is card E9.26 (CODEX-514); E9.25 waits on it and closes its last line (lead, 2026-12-30)
+
+Lead's ruling, on D-76. This is the engine card D-72 described.
+
+- **CODEX-514 is a found card of run 10: E9.26, tier opus, test first, in epic E9.** The lead filed it as "Found in
+  E9.25": a `Task`, subtask of CODEX-439, on the board, State `Open`.
+- **Criterion.** A character that holds more than one of grit, panache and luck shows ONE combined pool line on the
+  sheet and on the print, with the summed points. A character that holds one of them is unchanged. The full text is
+  the card in `epic-breakdown.md` §3.
+- **A rule the sheet prints.** The line states the size of the pool and that a point may be spent for any of the
+  abilities that use it. It holds no counter of points spent or won back. Nothing is simulated.
+- **It measures first.** Which lines PCGen prints for such a character; which engine rows hold each pool's points; how
+  the Grit and Panache lines reach the sheet and the print; whether the engine holds a luck pool at all. One thing is
+  a guess and not proven: why the converted rule for PCGen's display record, which is in the repo
+  (`data/sheet_rules/advanced_class_guide/class_feature/display_combined_grit_panache_luck.json`), gives no line
+  today.
+- **The gate row then reads equal.** `ability.gritpanacheluck` is on both sides. It is a fix. It is not a ruled row,
+  and no list row is added.
+- **E9.25 waits on E9.26.** It then closes its last line: the gate exits 0. It also fixes the two defects its checker
+  named in the receipt of run 9: the wrong file list (the sentence on `git diff --name-only 3463f0216e0 6e8d42989b0`)
+  and the exit codes that the red and the green run did not record. For the second it writes no exit code that was not
+  recorded: it says so and points to the broker run, which has one.
+- **Files.** E9.26 owns the engine files where the grit and panache rows are made; E9.25 keeps the gate's file. The
+  Owns list is the planner's reading (`git grep -n -E 'panache_max|grit_limit' -- src/rules_core/pilot_compute`); a
+  cause proven elsewhere goes by the claim rule (D-40).
+- **E9.25, E7.7 and E8.1 wait on this card.**
+
+## D-78. CODEX-513 is card E7.10: the Traits sub-tab's screen work per click is under 500 ms on the default row (lead, 2026-12-30)
+
+Lead's ruling on the card E7.9 found.
+
+- **The finding.** On the default row a Traits click is nearly all screen work. `grep -a 'TAB-TIMING
+  tab-timing-default-character | Traits' $HOME/smoke-stc51-e7-9.after1.log $HOME/smoke-stc51-e7-9.after2.log` (logs on
+  this host) reads 736, 683 and 654 ms in the first log, and 857, 1031 and 804 ms in the second, on a loaded host and
+  the same code for this row. The second log holds one `OVER` line. The commands of each click take 23 to 44 ms
+  (CODEX-513).
+- **The risk.** E7.7's and E8.1's runs of the three limited rows can read over the limit on Traits by host load alone.
+- **CODEX-513 is a card of run 10: E7.10, tier opus, in epic E7.** State `Open`, on the board.
+- **Criterion.** The screen work of each Traits click on the default row is under 500 ms, so the limit of 1000 ms
+  holds on a loaded host too. The card measures first, names the cause, fixes it test first, and measures again. The
+  full text is the card in `epic-breakdown.md` §3.
+- **Why 500 ms.** It is half the limit. It is the lead's target, not a measured bound: one run each on a shared host
+  proves no bound, so the receipt gives the host's load beside each figure.
+- **The cause is not known.** E7.7 raised one guess in run 7: the whole sheet component renders again on a tab change.
+  The card proves a cause before it fixes one.
+- **Files.** The Abilities tab, its sub-tab, the Traits model, and `CharacterSheet.tsx` for what the sheet renders
+  again on such a click. The guard's files stay E7.7's: this card changes none of them.
+- **It waits for E7.11** (D-79, D-81). **E7.7 and E8.1 wait on it.**
+
+## D-79. The two gaps of E7.9's check are card E7.11 (CODEX-515): the move's error is shown, and the Close button stays (lead, 2026-12-30)
+
+Lead's ruling on the two gaps the checker of E7.9 named on CODEX-512 ("Small gaps, not blocking").
+
+- **Gap (i): a dropped error.** Since E7.9 the one-time gear move runs at the sheet's open. `CharacterSheet.tsx` drops
+  an error the move throws (`grep -n -A1 'setMoveNote(result.lines)' apps/desktop/src/characterHub/CharacterSheet.tsx`
+  shows `.catch(() => undefined)`). A failed read after a saved write then shows no note. Before the change the Gear
+  screen showed that error as a refusal.
+- **Gap (ii): no Close button.** While the loading note shows, the sheet has no Close button.
+- **CODEX-515 is a found card of run 10: E7.11, tier sonnet, test first, in epic E7.** The lead filed it as "Found in
+  E7.9": a `Task`, subtask of CODEX-439, on the board, State `Open`.
+- **Criterion.** (i) An error from the move at the open is shown to the user as it was before the change. A failed
+  move never leaves the user with no note. (ii) The Close button stays on the screen while the loading note shows. The
+  full text is the card in `epic-breakdown.md` §3.
+- **Why a card of this run and not a later one.** Gap (i) can hide a failed write of the user's gear. That is not a
+  small thing to leave in a release.
+- **Tier sonnet.** Two small behaviours, both stated, in files the card names.
+- **Order.** E7.11 and E7.10 both write `CharacterSheet.tsx`. E7.11 goes first: its part is small, and E7.10 then
+  measures on the code that holds it (D-81).
+- **E7.10, E7.7 and E8.1 wait on this card.**
+
+## D-80. The open of a character whose gear move is not yet saved is slower: accepted and written down, not fixed (lead, 2026-12-30)
+
+Lead's ruling on the load-time growth E7.9 brought.
+
+- **What changed.** E7.9 moved the one-time move of loose gear from the first Gear visit to the sheet's open. The
+  sheet shows a loading note until the move's writes and its reload end, so no tab click waits for them.
+- **The cost, measured.** `grep -a 'TAB-TIMING.*| open (Load)' $HOME/smoke-stc51-e7-9.after2.log
+  $HOME/smoke-stc51-e7-9.after3.log` (logs on this host; the first log is the code before the change, the second the
+  code after it) reads for the heavy row 9278 ms before and 16868 ms after, and for the committed row 1660 ms before
+  and 3116 ms after. The default row has nothing to move. One run each, of a development build, on a shared host:
+  these are two readings, not a bound.
+- **Only once for a character.** The move runs only for a character whose move is not yet saved. A second load of the
+  same character opens in 231 ms (heavy) and 272 ms (committed): `grep -a 'TAB-TIMING.*| open (second load)'
+  $HOME/smoke-stc51-e7-9.after3.log`.
+- **Accepted.** It is load time, and it comes once. The operator accepts several seconds to load a character
+  (`docs/stc/stc-51-intake.md` item 11). The limit of D-7 is for a tab switch on a loaded character. Nothing is built
+  to make this open faster.
+- **Written down.** E8.2 states it in the release notes in plain words, with the figures and their command. E7.7's
+  receipt and the guard page name it under "Does not cover".
+- **What is still built.** The open must be safe while it waits: E7.11 shows a failed move's error and keeps the Close
+  button (D-79).
+- **If the operator reads it otherwise** (several more seconds at one open are too slow), it is a card of a later run.
+
+## D-81. The waits of run 10; closure in run 10 (lead, 2026-12-30)
+
+Lead's ruling, after D-76 to D-80. This table replaces the table of D-75. The check is the one of D-41. On 2026-12-30
+it printed `8 open cards; 7 pairs share a file; 0 without a wait`, run from the repo root as `python3
+docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/wait_check.py $(awk '/^## DONE/{f=1;next} /^## /{f=0} f'
+docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+\.[0-9]+$/{print $1}')`.
+
+| Card | In run 10 | Waits for, among the cards that are not `Done` | Why |
+|---|---|---|---|
+| E9.26 | yes | nothing | CODEX-514, the combined pool line (D-77) |
+| E7.11 | yes | nothing | CODEX-515, the move's error and the Close button (D-79); it shares no file with E9.26 |
+| E9.25 | yes | E9.26 | it closes its last gate line on the code that holds E9.26, and fixes its receipt (D-77) |
+| E7.10 | yes | E7.11 | CODEX-513, the Traits sub-tab (D-78); both write `CharacterSheet.tsx`, E7.11 first |
+| E7.7 | yes | E9.26, E9.25, E7.11, E7.10 | it measures after every other code card |
+| E8.1 | yes | E9.26, E9.25, E7.11, E7.10, E7.7 | closure: every other card of the run |
+| E8.2 | yes | E8.1 | closure; the release notes state D-74 and D-80 |
+| E8.3 | no | E8.2 | the lead does it (D-51, D-65) |
+
+- **Run 10 dispatches** E9.26, E9.25, E7.10, E7.11, E7.7, E8.1 and E8.2. Ready at its start: E9.26 and E7.11, two
+  lanes of the three (`workflow-instruction.md` §2.1). The longest chain is E7.11 -> E7.10 -> E7.7 -> E8.1 -> E8.2.
+- **Two open cards never own one file without a wait.** E9.26 owns engine files, and no other open card owns one of
+  them. E9.25 owns the gate's file. E7.11 and E7.10 share `CharacterSheet.tsx` and are in order. The guard's files are
+  E7.7's alone now that E7.9 is `Done`.
+- **E7.7 measures after every other code card.** It runs the three limited rows once, on the code that holds E9.26,
+  E9.25, E7.11 and E7.10.
+- **E8.1 waits on every other card of the run.** Its scan (`workflow-instruction.md` §11) is unchanged: CODEX-513,
+  CODEX-514 and CODEX-515 are subtasks of CODEX-439, so the scan counts them.
+- **E8.2 waits on E8.1.** It writes nothing new into `decisions.md`: it only cites entries that exist. A ruling it
+  finds missing goes to the lead.
+- **E8.3 is not in this run.** The lead does it after E8.2.
+- **Open for the operator:** nothing (D-76).
+- The plan now holds 62 cards: `python3 -c "import
+  json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
+  prints `found_cards` 30 and `all` 62.
