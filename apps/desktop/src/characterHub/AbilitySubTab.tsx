@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { AdmittedRecordDto, OverrideFlagDto } from '../boundary/loadSavedCharacterDetail';
 import { OverrideTag, flagsOf } from './OverrideTag';
 import { listAbilityOptions, TARGET_SEPARATOR, type AbilityOptionsDto, type AbilitySubTabId } from '../boundary/abilities';
@@ -27,6 +27,8 @@ const OVERRIDABLE = (subtab: string): boolean => subtab !== 'racial_abilities';
 
 const label = { color: 'var(--color-text-muted)', fontSize: '0.66rem', letterSpacing: '0.06em', margin: '0 0 0.4rem', textTransform: 'uppercase' } as const;
 const muted = { color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: '0.25rem 0 0' } as const;
+/** How many Available rows are made at once: the Traits sub-tab lists every trait record, and making them all cost each click most of its screen time. */
+const AVAILABLE_ROWS_PER_BATCH = 40;
 
 /**
  * The generic Abilities sub-tab (SD-43 E3.3), PCGen's layout: Available (search, a Qualified
@@ -60,6 +62,23 @@ export function AbilitySubTabView(props: {
     ? `Choose ${parameter.words} first.`
     : parameter.values.length > 0 && !parameter.values.includes(choice.trim()) ? `Choose one of ${parameter.words}.` : null;
   const blockedBy = focused?.addBlockedBy ?? (needsChoice && choice === '' ? 'Choose one first.' : parameterBlocked);
+  // The rows are made as the list scrolls near its end, a batch at a time.
+  const [shown, setShown] = useState(() => (typeof IntersectionObserver === 'undefined' ? Infinity : AVAILABLE_ROWS_PER_BATCH));
+  const list = useRef<HTMLUListElement>(null);
+  const more = useRef<HTMLLIElement>(null);
+  const available = props.model.available;
+  useEffect(() => {
+    const sentinel = more.current;
+    if (sentinel === null) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShown((count) => count + AVAILABLE_ROWS_PER_BATCH);
+      },
+      { root: list.current, rootMargin: '400px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [shown, available.length]);
 
   return (
     <div style={{ marginTop: '0.5rem' }}>
@@ -80,8 +99,8 @@ export function AbilitySubTabView(props: {
               <input type="checkbox" checked={props.qualifiedOnly} onChange={(event) => props.onQualifiedOnly(event.target.checked)} /> Qualified
             </label>
           </div>
-          <ul style={{ border: '1px solid var(--color-border)', listStyle: 'none', margin: 0, maxHeight: '22rem', overflowY: 'auto', padding: 0 }}>
-            {props.model.available.map((row) => (
+          <ul ref={list} style={{ border: '1px solid var(--color-border)', listStyle: 'none', margin: 0, maxHeight: '22rem', overflowY: 'auto', padding: 0 }}>
+            {available.slice(0, shown).map((row) => (
               <li key={row.id} data-qualified={String(row.qualified)}>
                 <button
                   type="button"
@@ -109,6 +128,7 @@ export function AbilitySubTabView(props: {
                 </button>
               </li>
             ))}
+            {shown < available.length ? <li ref={more} data-more-rows aria-hidden="true" style={{ height: 1 }} /> : null}
           </ul>
         </section>
         <section aria-label={`${props.title} info`}>

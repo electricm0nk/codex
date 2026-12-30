@@ -222,3 +222,72 @@ The open gets slower by the move, on a load where it runs: 3116 - 1660 = 1456 ms
 shown by the test `gearOneTimeMove.test.ts` case 10 (the open's reads, the write and the reload all end before the
 sheet shows its tabs; the note is a loading note) and by the timed rows above. It does not make a tab's ask lock-free:
 a tab click during the made-ready work that the move's reload starts waits for that work, the gap D-74 accepts.
+
+## The Traits sub-tab's screen work (E7.10, CODEX-513, 2026-12-30)
+
+Target (D-78): the screen work of each Traits click on the default row is under 500 ms. One run per code state on a
+shared host: the figures are readings, not a bound; the host's load is beside each.
+
+### Measure before (code `715c91ef716`, origin/tranche-51, E7.11 in it)
+
+Command: `RUN_DESKTOP_LAUNCH_TIMEOUT=3600 RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && RUN_DESKTOP_AGENT=stc51-e7-10 node scripts/ui-smoke/run.mjs --spec tab-timing.json --only tab-timing-default-character --out $HOME/smoke-stc51-e7-10'`,
+log `$HOME/smoke-stc51-e7-10.before.log`, `1/1 green`. Load average by `uptime` before the run 9.79, after it 5.51.
+`grep -a 'TAB-TIMING tab-timing-default-character | Traits' $HOME/smoke-stc51-e7-10.before.log`:
+
+| Click | Total | Commands | Screen |
+|---|---|---|---|
+| 1 | 756 ms | 35 ms | 721 ms |
+| 2 | 736 ms | 31 ms | 705 ms |
+| 3 | 627 ms | 20 ms | 607 ms |
+
+### What the screen does in that time
+
+- **The sheet does not render on the click.** The active sub-tab is state of `AbilitiesTab`
+  (`apps/desktop/src/characterHub/AbilitiesTab.tsx` line 17, `useState`), so a sub-tab click renders that bar and
+  the one panel it shows; the sheet's panel elements are made once by `CharacterSheet.tsx` and are not made again.
+  E7.7's guess of run 7 (the whole sheet renders again) is not the cause (read from the code; no profile was taken).
+- **The panel mounts fresh on each click** (`AbilitiesTab.tsx` line 43, `props.panels[active]`): `TraitsSubTab` and
+  `AbilitySubTab` mount, show `Loading traits…`, ask `list_ability_options` (twice: the dev build's React StrictMode
+  runs each effect twice, `apps/desktop/src/main.tsx` line 11) and the trait roster (asked once a load, cached by
+  `catalogOnce`).
+- **The rows.** When the answer comes, `AbilitySubTabView` made one `<li>` with its button for every Available
+  option (`apps/desktop/src/characterHub/AbilitySubTab.tsx`, the `props.model.available.map` of the Available list,
+  line 84 before the change). On the default character that is **1719 rows** per render (1462 of them qualified):
+  `eprintln!` of `listed.options.len()` in the test `abilities::tests::abilities_traits_add_until_the_pool_is_full_then_refuse_and_remove`
+  (fixture `tests/fixtures/old-save`, the default row's character), run once on this host and taken out again, log
+  `$HOME/stc51-e7-10.measure-count.log`, line `MEASURE traits options 1719 qualified 1462 selected 0`. The view
+  renders the list at least once more when the roster's answer sets `TraitsSubTab`'s state (a new `info`), and
+  StrictMode renders each component twice in the dev build: so a click builds the 1719 rows two to four times (a
+  reading of the code; the order of the two answers is not pinned). The other sub-tabs on this view (Archetype,
+  Background, Misc) list fewer options and cost 66 to 206 ms of screen work in the same run.
+- **Cause, named:** the Available list built a row for every option on every click,
+  `apps/desktop/src/characterHub/AbilitySubTab.tsx` (the Available `map`). The test pins it:
+  `apps/desktop/src/characterHub/AbilitiesTab.test.ts`, the case "a Traits click builds one batch of its 1000
+  Available rows", red at `715c91ef716` with `1000 built`, green after.
+
+### What changed (`3053aafad42`)
+
+`AbilitySubTabView` makes its Available rows 40 at a time, as E7.8 did for the Class Features reference rows: a
+marker at the end of the list (`data-more-rows`), watched by an `IntersectionObserver` whose root is the list,
+makes the next 40 as the list scrolls near its end. Search, the Qualified filter, the Info pane, Selected and Add
+are unchanged; a row past the first 40 shows when the list is scrolled to it or found by the search.
+
+### Measure after (code `3053aafad42`)
+
+Command: the same, with `--only tab-timing-default-character,tab-timing-committed-character,tab-timing-heavy-oracle`,
+log `$HOME/smoke-stc51-e7-10.after.log`, summary `3/3 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 3 rows)`,
+three `TAB-LIMIT ... | ok` lines (`grep -a TAB-LIMIT $HOME/smoke-stc51-e7-10.after.log`). Load average by `uptime`
+before the run 6.14, after it 11.48. `grep -a 'TAB-TIMING .* | Traits' $HOME/smoke-stc51-e7-10.after.log`:
+
+| Row | Screen per click (after) | Screen per click (before) |
+|---|---|---|
+| default | 49, 37, 31 ms | 721, 705, 607 ms (`$HOME/smoke-stc51-e7-10.before.log`) |
+| committed | 38, 32, 36 ms | 753, 727, 789 ms (`$HOME/smoke-stc51-e7-9.after2.log`); 649, 617, 624 ms (`$HOME/smoke-stc51-e7-9.after3.log`) |
+| heavy | 42, 34, 36 ms | 695, 743, 704 ms (`$HOME/smoke-stc51-e7-9.after2.log`); 683, 685, 581 ms (`$HOME/smoke-stc51-e7-9.after3.log`) |
+
+The before figures of the committed and heavy rows are E7.9's runs (code `d065ef91d56` and later; E7.11 changed no
+Traits code). On the default row the other sub-tabs of this view fell too: Archetype 78, 78, 66 to 28, 23, 23 ms,
+Background 198, 206, 179 to 44, 46, 48 ms, Misc 96, 95, 93 to 29, 27, 29 ms of screen work
+(`grep -a 'TAB-TIMING tab-timing-default-character | \(Archetype\|Background\|Misc\)' <log>`). Judged clicks over
+1000 ms after: 0 of 156, worst 620 ms (heavy Actions), by the awk of E7.8's headline on
+`$HOME/smoke-stc51-e7-10.after.log` (prints `156 0`).

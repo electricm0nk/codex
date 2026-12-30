@@ -91,4 +91,29 @@ assert(/aria-selected="true"[^>]*>Class Features</.test(starfinder) && starfinde
   assert(miscHtml.includes('+1 Skill Rank (Bluff)') && !miscHtml.includes('skill:bluff)'), 'the held pick reads its skill by name');
 }
 
+// A long Available list (the default character's Traits sub-tab lists every trait record) makes its rows a part at a
+// time: a click builds the first batch, not one row per option, and a marker at the end asks for the next batch.
+{
+  const options = Array.from({ length: 1000 }, (_, index) => ({
+    id: `trait:trait_${index}`, label: `Trait ${index}`, pool: 'traits', category: 'Combat', qualified: true, unmet: [],
+  }));
+  const model = buildAbilitySubTabModel({ subtab: 'traits', budget: [], options, selectedIds: [], search: '', qualifiedOnly: false });
+  const none = () => undefined;
+  const view = (title: string) => createElement(AbilitySubTabView, {
+    title, model, search: '', qualifiedOnly: false, focusedId: null, info: () => null, busy: false, error: null,
+    onSearch: none, onQualifiedOnly: none, onFocus: none, onAdd: none, onRemove: none,
+  });
+  const scope = globalThis as { IntersectionObserver?: unknown };
+  const before = scope.IntersectionObserver;
+  scope.IntersectionObserver = class { observe() {} disconnect() {} };
+  try {
+    const traitsHtml = renderToStaticMarkup(view('Traits'));
+    const rows = traitsHtml.split('data-qualified=').length - 1;
+    assert(rows > 0 && rows <= 40, `a Traits click builds one batch of its 1000 Available rows, not all of them: ${rows} built`);
+    assert(traitsHtml.includes('data-more-rows'), 'the list ends in the marker that asks for the next batch');
+  } finally {
+    scope.IntersectionObserver = before;
+  }
+}
+
 console.log('AbilitiesTab tests passed');
