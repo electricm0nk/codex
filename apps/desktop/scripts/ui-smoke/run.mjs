@@ -62,7 +62,7 @@ import {
 } from './lib/probe.mjs';
 import { applyResult, buildResumeState, buildSkeleton, hasNotRun, summaryLine } from './lib/resultsSkeleton.mjs';
 import { selectRows } from './lib/rowSelection.mjs';
-import { expandSamples, formatTiming, judgeTabLimits, SAMPLE_DIR_VAR, quietBetween, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
+import { expandSamples, formatTiming, judgedTimings, judgeTabLimits, SAMPLE_DIR_VAR, quietBetween, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // A stray folder is removed only when everything in it is newer than this (lib/folderPickGuard.mjs).
@@ -737,7 +737,7 @@ function judgeRowLimit(row, limit) {
   }
   const once = new Set(timed.filter((s) => s.once).map((s) => s.label ?? s.tab ?? s.target));
   const exempt = new Set(timed.filter((s) => s.firstExempt).map((s) => s.label ?? s.tab ?? s.target));
-  const judged = rowTimings.map((t) => ({ ...t, exempt: once.has(t.tab) || (exempt.has(t.tab) && t.round === 1) })).filter((t) => !once.has(t.tab));
+  const judged = judgedTimings(rowTimings, { once, firstExempt: exempt });
   const verdict = judgeTabLimits(judged, { limitMs: limit.ms, clicks: limit.clicks });
   console.log(`TAB-LIMIT ${row.id} | ${verdict.ok ? 'ok' : 'OVER'} | limit ${limit.ms} ms, ${limit.clicks} clicks, worst click decides${verdict.over.map((o) => ` | ${o.tab} ${o.worstMs} ms${o.clicks ? ` (${o.clicks} clicks)` : ''}`).join('')}`);
   if (!verdict.ok) throw new Error(`tab switch over ${limit.ms} ms (worst of ${limit.clicks} clicks): ${verdict.over.map((o) => `${o.tab} ${o.worstMs} ms`).join(', ')}`);

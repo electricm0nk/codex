@@ -159,7 +159,22 @@ void (async () => {
     assertEqual(renderToStaticMarkup(createElement(OneTimeMoveNote, { lines: [], onClose: noop })), '', 'note: renders nothing with no lines');
   }
 
-  console.log('gearOneTimeMove.test.ts: 8 cases passed');
+  // 9. A character whose move is saved: a later load's first Gear visit plans from the saved list and sends no write
+  // and asks for no sheet reload.
+  {
+    const rec = recorder(WITH_BAG);
+    await runOneTimeMove(modelOf(WITH_BAG), slotlessWearable, rec.calls);
+    const order: string[] = [];
+    const later = await runOneTimeMove(modelOf(rec.now()), slotlessWearable, {
+      move: async () => void order.push('write') ?? null,
+      reread: async () => (order.push('reread'), rec.now()),
+      refresh: async () => void order.push('reload'),
+    });
+    assertEqual(order.join(' '), '', 'move saved: the next load sends no write, no re-read and no reload');
+    assertEqual(later.lines.length, 0, 'move saved: no note');
+  }
+
+  console.log('gearOneTimeMove.test.ts: 9 cases passed');
 })().catch((error: unknown) => {
   console.error(error);
   process.exit(1);
