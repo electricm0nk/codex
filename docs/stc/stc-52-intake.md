@@ -244,7 +244,8 @@ operator tests the alpha that holds STC-51 (ruling 11).
 
 ## Cards moved from STC-51 with the tag `STC-52-intake`
 
-Query: `project: CODEX tag: STC-52-intake`, read 2026-12-30. The package build reads the tag again; this list is not
+Query: `project: CODEX tag: STC-52-intake`, read 2026-12-30 (two times; the second read gave 5 cards: these 4 and
+CODEX-368, which is `Done`). The package build reads the tag again; this list is not
 the source. The STC-51 lead session pointed to these cards; the lead read each card and its comments.
 
 The rule the operator set for the rest of STC-51 (told by the STC-51 lead session, 2026-12-30): a new found bug
@@ -255,8 +256,14 @@ found bug gets the tag `STC-52-intake`. More cards can arrive this way.
 |---|---|---|---|
 | CODEX-516 | The luck pool of the sleuth has no points figure on the sheet and no share in the combined grit, panache and luck line | Found in STC-51 card E9.26. STC-51 `decisions.md` D-76: grit, panache and luck are one combined pool. Neither operator sample holds it. | **STC-52**, first goal: a Pathfinder player sees it |
 | CODEX-517 | Converted gates that ask for at least N of fewer than N terms, so no character can meet them | The card counts 51 gates in 23 files after E9.26, and holds the walk that derives the count. The lead did not run it again. The card: each shape needs its own reading before a fix. | **STC-52**, first goal: a player cannot take what the gate guards. Size not known; the package measures first. |
+| CODEX-521 | Two screen-test agent names can get the same display, and the second run then drives the app of the first | Found in STC-51 card E8.1. The card names the line (`apps/desktop/.claude/skills/run-desktop/driver.sh` line 43) and a command that shows two names on one display. The lead did not run it. State `Submitted`, which no board column shows; the package build sets it to `Open`. | **STC-52**, second goal: two sessions that test screens at one time must not share an app |
+| CODEX-473 | A test guest closes the lease connection in the middle of a run (exit 255) | The card: the guest and the lease tool are outside this repo. STC-51 `decisions.md` D-31 made it a retrospective item. | **Not sorted. Waits for the operator.** The operator's brief for this intake says: "CODEX-473 is a retrospective item, not a package item." The STC-51 lead tagged it by its own reading of the rule; the operator did not name it. |
 
-Both cards (operator ruling of 2026-12-30, in each card's last comment): moved to the STC-52 intake. State `Open`,
+CODEX-521 and CODEX-473 arrived on 2026-12-30 (second note of the STC-51 lead session). The lead of STC-51 tagged
+them by its reading of the operator's rule; the operator did not name them. Both are off the STC-51 Epic and board
+(each card's last comment).
+
+CODEX-516 and CODEX-517 (operator ruling of 2026-12-30, in each card's last comment): moved to the STC-52 intake. State `Open`,
 type `Task`, still under the STC-51 Epic CODEX-439 and on its board; the STC-51 lead takes them off at STC-51 closure.
 
 ## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
