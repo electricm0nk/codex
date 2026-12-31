@@ -266,6 +266,26 @@ them by its reading of the operator's rule; the operator did not name them. Both
 CODEX-516 and CODEX-517 (operator ruling of 2026-12-30, in each card's last comment): moved to the STC-52 intake. State `Open`,
 type `Task`, still under the STC-51 Epic CODEX-439 and on its board; the STC-51 lead takes them off at STC-51 closure.
 
+## Second refresh of item 5 (2026-12-31, STC-51 closed)
+
+Read with `origin/develop` at `338a7284eaa` merged into this branch. STC-51 is in `develop` by pull request #471.
+
+- **The list `later_package` did not change in content.** It holds the same 10 entries as rows 5.1 to 5.10
+  (`python3 -c "import json;print(len(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['later_package']))"`).
+- **`forward-scope-register.md` did not change** (`git diff b8112a857e6 HEAD -- docs/stc/stc-51-ui-testing-fixes/forward-scope-register.md` is empty).
+- **Known issues of the STC-51 release notes** (`docs/stc/stc-51-ui-testing-fixes/release-notes.md`, section "Known
+  Issues"): CODEX-516, CODEX-517, CODEX-521, CODEX-473. All four are in the cards table above. For CODEX-517 the
+  release notes count 51 gates in 21 files, the card says 23 files; the 51 gates agree. The lead ran neither count.
+- **From the STC-51 retrospective** (`docs/retro/stc-51-ui-testing-fixes-retrospective.md`, section 2), things that
+  happened again and again and have no fix yet:
+  - The lease of a test guest dropped in the middle of a run: 17 incidents, by the retrospective's own count and
+    command (not run again by the lead). This is CODEX-473. Each time the run fell back to the host; no result was lost.
+  - A cold desktop build ran past the 900 s launch limit of the screen run, so no row ran and the run was repeated.
+    The retrospective names no card for it. **Candidate for STC-52, second goal** (a session that runs alone starts
+    cold); the package build makes the card if the operator agrees.
+- **One more card is announced** by the STC-51 lead session (the tool `ruled_rows.py` can put back 4 removed parity
+  rows). It is not in the query yet; the package build reads the tag again.
+
 ## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
 
 Each figure is the scout's, with its command. The package build derives them again. Nothing was built or run.
@@ -313,11 +333,13 @@ Each figure is the scout's, with its command. The package build derives them aga
 
 1. The Pathfinder first edition problems of the first goal: none is listed yet. They wait for the operator's test
    of the alpha that holds STC-51 (ruling 11).
-2. The second refresh of item 5, when the STC-51 run is complete.
+2. CODEX-473: a package item or a retrospective item (see the cards table and the second refresh).
 3. What else the operator wants in STC-52.
 
 ## Not done at intake
 
 - The package folder `docs/stc/stc-52-<description>/` and the branch `tranche-52` are made at package build.
-- No pull request before `tranche-51` is merged into `develop`. After that merge: merge `develop` into
-  `docs/stc52-intake` first, then open the pull request.
+- The pull request of this intake. `tranche-51` is in `develop` (pull request #471, state `MERGED`:
+  `gh pr view 471 --json state,mergedAt`), and `origin/develop` is merged into this branch
+  (`git rev-list --left-right --count HEAD...origin/develop` prints 0 on the right). The pull request is allowed now.
+  The lead holds it until the operator's Pathfinder problems are in, or the operator says to open it.
