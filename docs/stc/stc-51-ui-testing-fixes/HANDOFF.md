@@ -16,8 +16,7 @@ date: 2026-12-27
 > The procedure is `workflow-instruction.md`.
 
 Owner: the operator (user `todd` in YouTrack).
-Status: built 2026-12-27. The operator's go and his answers to Q-1 to Q-7 came on 2026-12-27 (`decisions.md` D-16,
-D-17; `progress.md` "Operator replies", with the preflight). No card started yet. Run 1 covers E0 to E7 (D-21).
+Status: **final state at closure, 2026-12-30 (E8.2).** Every work card and E8.1 and E8.2 are complete (`progress.md`, "Status matrix"). What is left is E8.3, the lead's: the board, the sweep of branches and worktrees, the pull request `tranche-51 -> develop`, the build watch, and the alpha that holds each fix. Read `release-notes.md` for what the package changed and what it leaves open, and `docs/retro/stc-51-ui-testing-fixes-retrospective.md` for how it went. The text below is the handoff as written at package build (2026-12-27); its State table is a record of that day, not of now.
 
 ## Purpose
 
