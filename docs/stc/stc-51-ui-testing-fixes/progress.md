@@ -318,6 +318,27 @@ run (E8.2 and E8.3 write it at closure). Card state lives in YouTrack (`youtrack
 - 2026-12-30 E8.2 (CODEX-470) run 11, checker attempt 2: verdict partial. Commit 299e1573f31 is an ancestor of origin/tranche-51 (`git merge-base --is-ancestor 299e1573f31 origin/tranche-51` exits 0). Met: the doubled phrase is gone (`grep -c 'before STC-46 at' docs/architecture/desktop-app.md` prints 0); name guard on the whole branch `name-terms: stdin 44356 lines, 0 hits`; the filters `pr_adapter:: pr_creation:: pr_improve:: pr_sheet_print::` match only the third system's modules of `main.rs`, and the glob `src/characterHub/*SheetModel.test.ts` matches one file. Defect 1: the filter `print::layout::c::` matches no test (the module is the third system's layout module; its test paths start with that module's name), in the E1.3, E5.1, E5.2, E9.1 and E8.2 receipts (`git grep -n 'print::layout::c::' origin/tranche-51 -- docs`); fix: `print::layout::c` with no trailing `::`. Defect 2: the receipt's "9 of the changed lines" has a command that prints 0 (its range ends at a3b16ac421e, before the replacement forms); fix: `awk '/<third-system>|third-systemSheetModel/{n++} END{print n}'` on the same range, which prints 9. Defect 3: the attempt-1 checker line above was rewritten by the card: its awk now prints 4, not 9, and it calls the existing glob a file that does not exist; fix: restore it to its text at 87f133f87dd. YouTrack CODEX-470 stays `In Progress`, comment 7-3347. Receipt: `artifacts/epic_8/E8.2_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E8.2"` gives 0). Worktree `.worktrees/stc51-e8-2` and branch `stc51/e8-2` kept for the next attempt.
 - 2026-12-30 E8.2 (CODEX-470) run 11, checker attempt 3: verdict partial. Commits 6bb9e91ec0e and b1cc5099d22 are ancestors of origin/tranche-51 (`git merge-base --is-ancestor b1cc5099d22 origin/tranche-51` exits 0). Met: `git grep -n 'print::layout::c::' origin/tranche-51 -- docs` lists only the attempt-2 checker line of this file, no receipt; the receipt's figure command now prints 9; the attempt-1 checker line equals its text at 87f133f87dd; the card's two commits add 0 name guard hits. Defect 1: the criterion's CODEX-501 sentence is not met on the branch: `git diff $(git merge-base origin/tranche-51 origin/develop)...origin/tranche-51 | python3 scripts/name_term_guard.py --scan-stdin | tail -1` prints `name-terms: stdin 44357 lines, 3 hits`, all on the attempt-2 checker line above (commit d640cb86d49), which names the third system's short module code three times; fix: write those three spots in plain words, with no command, figure or verdict changed, and re-run the guard for 0 hits. Defect 2: the receipt's "44270 lines, 0 hits" is stale at this head; fix: re-run the guard after defect 1 and write the new reading with its head. YouTrack CODEX-470 stays `In Progress`, comment 7-3349. Receipt: `artifacts/epic_8/E8.2_cycle_receipt.md`. Found cards: none (`subtask of: CODEX-439 summary: "Found in E8.2"` gives 0). Worktree `.worktrees/stc51-e8-2` and branch `stc51/e8-2` kept for the next attempt.
 
+## Closure (lead, E8.3, 2026-12-31)
+
+- **Pull request.** #471, `tranche-51 -> develop`. Round 1 of the check on `f164e0b8246` was red (run 52870606429 and
+  run 52870606371): one root test (a pinned class count), three desktop slow-tier tests (a print helper that read only
+  page 1, and five stale ruled parity rows) and the release-notes validator (two headings missing). No shipping code was
+  wrong. One agent fixed all five on branch `stc51/pr-fix`; the receipt is
+  `artifacts/epic_8/pr-check-fix_cycle_receipt.md`. Round 2 on `7b63aad83a8` was green on every check
+  (`gh pr checks 471`). Merged with `scripts/merge_pr.sh 471`; merge commit `338a7284eaa`.
+- **Build.** `publish-tester-release.yml` run 52889614798 on `338a7284eaa`: success (Linux and macOS; Windows is built
+  only on `test` and `main`). Release `alpha-v0.51.209-338a7284` (`gh release list --limit 1`).
+- **Board.** CODEX-516, CODEX-517, CODEX-521 and CODEX-473 carry tag `STC-52-intake` and are off this Epic and board
+  (D-86). CODEX-525 (the ruled-rows tool can put back 4 removed parity rows) is new, with the same tag. The Epic
+  CODEX-439 and CODEX-471 are Done; the board shows only Done.
+- **Sweep.** No `stc51/*` branch or tree is left, local or remote (`git branch -a | grep stc51` prints nothing).
+  `tranche-51` stays (a protected branch name).
+- **Left for the operator.** Coin shot damage stays 1d6+4. The operator, 2026-12-30, verbatim: "we'll just leave
+  coinshot as is for now.  i'll evaluate that after we have a merge". The combined pool line reads 7 where PCGen reads 6
+  (D-82), a lead ruling the operator can overturn.
+- **Not run.** No release check and no graph refresh (D-86). The lead did not read the code diffs; the checkers did,
+  without a second test run. The pull request check is the full test run.
+
 ## TODO
 
 Every card of the plan, 32 of 32
