@@ -86,7 +86,19 @@ set ran once on the final code: `artifacts/E8/screen-test-run.md`.
 - The totals check reads every operator sample and fails on a difference its open-work list does not hold (E0.1).
 - The root-writer mirror scan reads the live code after a file's first test module (E9.12).
 
-## Known Gaps
+## Operational Notes
+
+- The build stamps `0.51.<run number>` (`grep -n 'VERSION=' .github/workflows/publish-tester-release.yml`).
+- The retrospective is `docs/retro/stc-51-ui-testing-fixes-retrospective.md`.
+
+## Verification Evidence
+
+The pull request check is the gate (`AGENTS.md` rule 10). No release check and no local full suite ran at closure. The one
+long local run is E8.1's screen-test set (`artifacts/E8/screen-test-run.md`). E8.2's own runs: the version files'
+frontend tests (7 of 7 files), 54 release-tool and workflow tests, and `cargo metadata --locked` on the desktop crate
+(`artifacts/epic_8/E8.2_cycle_receipt.md`).
+
+## Known Issues
 
 Not fixed in this package:
 
@@ -102,14 +114,8 @@ Not fixed in this package:
 - Rows ruled PCGen differences stay as the operator ruled them under `decisions.md` D-42,
   D-47, D-60, D-61, D-72 and D-82.
 
-## Operational Notes
+## Update Eligibility
 
-- The build stamps `0.51.<run number>` (`grep -n 'VERSION=' .github/workflows/publish-tester-release.yml`).
-- The retrospective is `docs/retro/stc-51-ui-testing-fixes-retrospective.md`.
-
-## Verification Evidence
-
-The pull request check is the gate (`AGENTS.md` rule 10). No release check and no local full suite ran at closure. The one
-long local run is E8.1's screen-test set (`artifacts/E8/screen-test-run.md`). E8.2's own runs: the version files'
-frontend tests (7 of 7 files), 54 release-tool and workflow tests, and `cargo metadata --locked` on the desktop crate
-(`artifacts/epic_8/E8.2_cycle_receipt.md`).
+Apps on 0.45 or newer read the new update files; this package changes no update file, channel file or update code
+(`git diff --name-only origin/develop...HEAD | grep -iE 'updat|channel|release-manifest'` prints nothing). The update is
+for testers on the alpha channel; the channel manifest is `docs/stc/stc-16/tranche-2.5/manifest.yaml`.
