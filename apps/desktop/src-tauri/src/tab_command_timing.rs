@@ -5,7 +5,9 @@
 //! `import_pcg_json` into a fresh root), then each command a tab sends when it opens is called by its
 //! body, without the window and without the command transport. One line per command:
 //! `ENGINE <character> | <tab> | <command> | first <ms> ms, again <ms> ms` (`first` is that command's
-//! first call in this process, which builds what is kept once per app run; `again` is the second).
+//! first call in this process, which builds what is kept once per app run; `again` is the second). After
+//! the open, the line `ready_tab_answers` is the wall time of the work the load command starts off its
+//! thread; the tab lines after it are timed once that work is done, as a click after it finds them.
 //!
 //! The tabs and their commands are the ones the screen-test timing rows record
 //! (`apps/desktop/scripts/ui-smoke/tab-timing.json`); a tab that sends no engine command (Weapons,
@@ -58,6 +60,15 @@ fn import(name: &str, scratch: &Path) -> PathBuf {
 
 fn time_tabs(name: &str, root: &Path) {
     time(name, "open (Load)", "load_saved_character", || crate::rule_system_adapter::load_saved_character_via_envelope(root));
+    // The command `load_saved_character` makes the data tabs' answers ready after its load, off its thread; the
+    // lines after this one are the asks a tab's first click sends once that work is done.
+    let start = Instant::now();
+    let made_ready = crate::sheet_compute_cache::ready_tab_answers(root);
+    let threads = made_ready.len();
+    for thread in made_ready {
+        thread.join().expect("the answers are made ready");
+    }
+    println!("ENGINE {name} | open (Load) | ready_tab_answers ({threads} threads, off the load's thread) | {} ms", ms(start));
     time(name, "Gear", "list_held_equipment", || crate::character_hub::list_held_equipment_stacks_at_root(root));
     time(name, "Gear", "list_equipment_catalog", || Ok::<_, String>(crate::equipment_catalog::list_equipment_catalog()));
     time(name, "Spells", "list_spells", || Ok::<_, String>(crate::spell_catalog::list_spells(Default::default())));

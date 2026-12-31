@@ -3055,7 +3055,9 @@ pub fn list_saved_characters(
 }
 
 /// Loads through the adapter the character's own envelope names
-/// (`rule_system_adapter::load_saved_character_via_envelope`).
+/// (`rule_system_adapter::load_saved_character_via_envelope`), then makes the answers of the tabs that only
+/// show data ready off this thread (`sheet_compute_cache::ready_tab_answers`), so a tab's first click runs no
+/// compute.
 #[tauri::command(async)]
 pub fn load_saved_character(
     app: tauri::AppHandle,
@@ -3063,7 +3065,9 @@ pub fn load_saved_character(
 ) -> Result<LoadSavedCharacterResponse, String> {
     let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
-    crate::rule_system_adapter::load_saved_character_via_envelope(&root)
+    let loaded = crate::rule_system_adapter::load_saved_character_via_envelope(&root)?;
+    crate::sheet_compute_cache::ready_tab_answers(&root);
+    Ok(loaded)
 }
 
 /// PF1 character level: the SUM of the character's class levels (a
@@ -3211,8 +3215,18 @@ pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<
 }
 
 /// [`load_saved_character_at_root`], and beside it the copy each `weapon_damage` row is (`None` for
-/// the Unarmed row), for the gear detail panel (SD-42 E4.10).
+/// the Unarmed row), for the gear detail panel (SD-42 E4.10). One compute per saved state: the sheet
+/// and the gear description read the same kept answer until a file of the character changes.
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    let (mut sheet, copies) = crate::sheet_compute_cache::kept_answer(root, "sheet", || compute_saved_character_and_weapon_copies_at_root(root))?;
+    // The latest campaign-copy warnings are kept in memory, not in the files: read them now.
+    (sheet.campaigns, sheet.mirror_warnings) = campaign_state_at_root(root);
+    Ok((sheet, copies))
+}
+
+fn compute_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
     // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
     migrate_old_creature_scores(root, &mut envelope)?;
@@ -25953,12 +25967,14 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    /// The printed Weapons block's line labels (page 1), as `sheet_document_at_root` builds them.
+    /// The printed weapon line labels, as `sheet_document_at_root` builds them: page 1's Weapons block
+    /// (the weapons in hand), then the Other Weapons block (a carried weapon prints there).
     fn weapon_copy_name_print_labels(root: &Path) -> Vec<String> {
         let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
         let document = crate::print::sheet_document_at_root(root, &request).expect("the document builds");
-        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
-        weapons.rows.iter().map(|row| row.label.clone()).collect()
+        assert!(document.blocks.iter().any(|block| block.id == "weapons"), "the Weapons block");
+        let weapons = document.blocks.iter().filter(|block| block.id == "weapons" || block.id == "otherWeapons");
+        weapons.flat_map(|block| block.rows.iter().map(|row| row.label.clone())).collect()
     }
 
     /// SD-42 E4.21 (`decisions.md §6`): a Market `Flail (Heavy)` carries its own record name,

@@ -858,7 +858,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 2 of: requires 1 Metapsionic from feat"
+          "text": "requires 2 Metapsionic from feat"
         },
         {
           "condition": null,
@@ -1483,7 +1483,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 2 of: requires 1 Teamwork from feat"
+          "text": "requires 2 Teamwork from feat"
         },
         {
           "condition": null,
@@ -1493,7 +1493,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 1 of: Sneak Attack Dice at least 2, at least 2 of: requires 1 Vigilante Talent from special ability"
+          "text": "at least 1 of: Sneak Attack Dice at least 2, requires 2 Vigilante Talent from special ability"
         }
       ],
       "hitDie": 8,

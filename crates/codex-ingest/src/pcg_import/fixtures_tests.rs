@@ -863,6 +863,74 @@ fn pcg_import_fixtures_a_line_in_two_places_is_two_copies_at_their_places() {
     assert_eq!(places(&rogue, "Rapier"), ["inside Dog (Riding)", "worn"]);
 }
 
+/// Two different ioun stone lines of one piece each, one a renamed custom copy, are two gear lines of
+/// one piece each, both worn, even where the set's entry states 2 for the first: the entry places at
+/// most the pieces its line holds (`decisions.md` D-61 of the UI-testing package).
+#[test]
+fn pcg_import_fixtures_two_ioun_stone_lines_are_two_worn_pieces_whatever_the_entry_count() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Fighter|LEVEL:1\n\
+EQUIPNAME:Ioun Stone (Dusty Rose Prism)|OUTPUTORDER:1|COST:5000|WT:0.0|QUANTITY:1.0|NOTE:\n\
+EQUIPNAME:Zzinvented Green Stone|OUTPUTORDER:2|COST:30000|WT:0.0|QUANTITY:1.0|NOTE:|CUSTOMIZATION:[BASEITEM:Ioun Stone (Pale Green Prism)|DATA:NAME=Zzinvented Green Stone$KEY=Ioun Stone (Pale Green Prism)]\n\
+CALCEQUIPSET:0.1\nEQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y\n\
+EQUIPSET:Equipped|ID:0.1.01|VALUE:Ioun Stone (Dusty Rose Prism)|QUANTITY:2.0|USETEMPMODS:Y\n\
+EQUIPSET:Equipped|ID:0.1.02|VALUE:Zzinvented Green Stone|QUANTITY:1.0|USETEMPMODS:Y\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let set = file.equipment_sets.active_set();
+    let mut copies: Vec<(String, Option<u32>, String)> = file
+        .equipment_sets
+        .copies
+        .iter()
+        .map(|(key, facts)| {
+            let parts: Vec<&str> = key.rsplitn(3, '|').collect();
+            let copy = codex::saved_character::equipment_sets::CopyKey { item_id: parts[2].to_owned(), bonus: parts[1].parse().unwrap(), ordinal: parts[0].parse().unwrap() };
+            let at = codex::saved_character::equipment_sets::location_of(set, &copy);
+            (copy.item_id, facts.quantity, format!("{at:?}"))
+        })
+        .collect();
+    copies.sort();
+    assert_eq!(copies.len(), 2, "two stacks: {copies:?}");
+    assert_ne!(copies[0].0, copies[1].0, "two different gear lines: {copies:?}");
+    assert!(copies.iter().all(|(_, pieces, at)| *pieces == Some(1) && at == "Equipped"), "one piece each, both worn, in no slot: {copies:?}");
+}
+
+/// An ioun stone takes no body slot and has no limit (`decisions.md` D-61 of the UI-testing package):
+/// every ioun record the engine holds is slotless, and the engine's slot check lets one more ioun
+/// stone on beside a full set of slotted items and five stones already worn.
+#[test]
+fn pcg_import_fixtures_ioun_stones_take_no_slot_and_are_worn_beside_a_full_set() {
+    use codex::rules_core::body_slots::{slot_conflict, slot_of, BodySlot};
+    let package = codex::rules_core::corpus_loader::live_sheet_rules().expect("the sheet rules load");
+    let iouns: Vec<_> = package.rules.values().filter(|rule| rule.id.as_str().contains(":equipment:") && rule.tags.iter().any(|tag| tag == "Ioun")).collect();
+    assert!(iouns.len() >= 10, "the ioun stone records: {}", iouns.len());
+    for rule in &iouns {
+        assert_eq!(slot_of(rule).unwrap(), BodySlot::None, "{}", rule.id.as_str());
+    }
+    let full = [
+        ("armor", BodySlot::Armor),
+        ("shield", BodySlot::Shield),
+        ("sword", BodySlot::WieldMain),
+        ("belt", BodySlot::Belt),
+        ("body", BodySlot::Body),
+        ("chest", BodySlot::Chest),
+        ("eyes", BodySlot::Eyes),
+        ("feet", BodySlot::Feet),
+        ("hands", BodySlot::Hands),
+        ("head", BodySlot::Head),
+        ("headband", BodySlot::Headband),
+        ("neck", BodySlot::Neck),
+        ("ring", BodySlot::Ring),
+        ("ring", BodySlot::Ring),
+        ("shoulders", BodySlot::Shoulders),
+        ("wrist", BodySlot::Wrist),
+    ];
+    let mut worn: Vec<(&str, BodySlot)> = full.to_vec();
+    worn.extend(std::iter::repeat(("ioun stone", BodySlot::None)).take(5));
+    for (name, slot) in full {
+        assert!(slot_conflict(&worn, slot).unwrap().is_some(), "the set is full: one more {name} is refused");
+    }
+    assert_eq!(slot_conflict(&worn, BodySlot::None).unwrap(), None, "one more ioun stone goes on");
+}
+
 /// A fighter's bonus-feat pick is tried as each Weapon Focus the file holds, in file order, before the
 /// longsword it is given: the file's own weapon, never one it does not name, when the engine takes it.
 #[test]

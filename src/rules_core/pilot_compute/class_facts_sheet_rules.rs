@@ -480,7 +480,10 @@ mod tests {
         // 37 -> 39 casters (land of batches 2 to 4): arcane_anthology's `CLASS:Rogue.MOD` rows (arca_classes.lst:6, 8)
         // give the Rogue a caster level (`Caster_Level_Rogue`, `BONUS:CASTERLEVEL|Rogue`) and an Int spell stat for its
         // magic talents, held unconditionally as PCGen holds them; the Unchained Rogue casts on the Rogue's line.
-        assert_eq!((weapons_known, skills_known, caster_known, casters), (59, 50, 59, 39));
+        // 50 -> 59 class skills known: the converter now resolves `ABILITY:Class|AUTOMATIC|<Class>` for the nine
+        // Advanced Class Guide classes (arcanist, brawler, hunter, investigator, shaman, skald, slayer, swashbuckler,
+        // warpriest), so each reaches its class-skill record (`class_skill_sheet_rules` pins each one).
+        assert_eq!((weapons_known, skills_known, caster_known, casters), (59, 59, 59, 39));
         // F6 merge-readiness B1: the level each gated caster first casts at is the sheet's own
         // line gate -- Bloodrager 1 and 3 cast nothing, Bloodrager 4 casts (a class-level gate);
         // Paladin/Ranger/Antipaladin from 4 (value below 1 before it); an alignment leaf the

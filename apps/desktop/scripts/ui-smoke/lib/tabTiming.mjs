@@ -102,3 +102,29 @@ export function expandSamples(text, samples) {
     return isName ? sample.name : sample.path;
   });
 }
+
+/**
+ * A limited row's timings as the guard judges them: the `once` steps (the open) left out, and the first visit of a
+ * `firstExempt` step marked `exempt` only when its command record holds the one-time move's write
+ * (`move_equipment_copy`); a first visit with nothing to move, or whose move is already saved, is judged like any click.
+ */
+export function judgedTimings(timings, { once, firstExempt }) {
+  const moved = (t) => (t.commands ?? []).some((c) => c.cmd === 'move_equipment_copy');
+  return timings.filter((t) => !once.has(t.tab)).map((t) => ({ ...t, exempt: firstExempt.has(t.tab) && t.round === 1 && moved(t) }));
+}
+
+/**
+ * The limit on a tab switch: each tab's worst click decides (not the best, not the mean). `timings` are a row's
+ * timed switches ({tab, totalMs, round, exempt?}); an exempt click (the first Gear visit's one-time move) is not
+ * judged. Fewer judged clicks of a tab than `clicks` fails the row: a short run proves nothing.
+ */
+export function judgeTabLimits(timings, { limitMs, clicks }) {
+  const byTab = new Map();
+  for (const t of timings.filter((x) => !x.exempt)) byTab.set(t.tab, [...(byTab.get(t.tab) ?? []), t.totalMs]);
+  const over = [];
+  for (const [tab, times] of byTab) {
+    const worstMs = Math.max(...times);
+    if (worstMs > limitMs || times.length < clicks - (timings.some((x) => x.exempt && x.tab === tab) ? 1 : 0)) over.push({ tab, worstMs, ...(worstMs > limitMs ? {} : { clicks: times.length }) });
+  }
+  return { ok: over.length === 0, over };
+}

@@ -120,7 +120,9 @@ import { mapMarketTableRows } from './marketModel';
 import type { CreateItemFields } from './CreateItemDialog';
 import { purchaseCustomEquipment, type CustomEquipmentBuild } from '../boundary/purchaseCustomEquipment';
 import { createCustomItem } from '../boundary/createCustomItem';
-import { GearScreen } from './GearScreen';
+import { moveEquipmentCopy } from '../boundary/moveEquipmentCopy';
+import { GearScreen, loadGearCatalog } from './GearScreen';
+import { OneTimeMovePending, oneTimeMoveAtOpen } from './gearOneTimeMove';
 import type { CustomizeTarget } from './CustomizeCopyDialog';
 import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
@@ -1631,7 +1633,9 @@ function GearTab(props: {
   /** The Armor Class the Defense block shows. */
   armorClass: number;
   onGearChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
-  onGearRefresh: () => Promise<void>;
+  /** The one-time move's note from the open (`oneTimeMoveAtOpen`); Close hides it. */
+  moveNote: ReadonlyArray<string>;
+  onCloseMoveNote: () => void;
   onGearSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   money: CharacterMoneyDto;
   moneyBusy: boolean;
@@ -1664,7 +1668,8 @@ function GearTab(props: {
         carriedLbs={encumbrance?.totalCarriedWeightLbs ?? null}
         sets={props.detail?.equipmentSets}
         onChange={props.onGearChange}
-        onRefresh={props.onGearRefresh}
+        moveNote={props.moveNote}
+        onCloseMoveNote={props.onCloseMoveNote}
         onSell={props.onGearSell}
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
@@ -1706,6 +1711,8 @@ function GearTab(props: {
  * indented to the old column.
  */
 const CLASS_FEATURE_GUTTER = '9.5rem';
+/** How many Class Features reference rows are made at once (`ClassFeatureDescriptionReferenceSection`). */
+const REFERENCE_ROWS_PER_BATCH = 40;
 
 /**
  * The character's racial traits, in the engine's own words.
@@ -1855,6 +1862,22 @@ function ClassFeatureDescriptionReferenceSection(props: {
     props.descriptions,
     props.selectedFeats
   );
+  // A held multiclass caster has over a thousand of these rows, and making them all costs a Class Features click
+  // more than a second: the rows are made as the list scrolls near them, a batch at a time.
+  const [shown, setShown] = useState(() => (typeof IntersectionObserver === 'undefined' ? Infinity : REFERENCE_ROWS_PER_BATCH));
+  const more = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sentinel = more.current;
+    if (sentinel === null) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShown((count) => count + REFERENCE_ROWS_PER_BATCH);
+      },
+      { rootMargin: '800px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [shown, unmatched.length]);
   if (unmatched.length === 0) {
     return null;
   }
@@ -1868,7 +1891,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
         Real rulebook text for this build's classes that the rules engine has not computed a
         derivation for yet. Shown so this content is never lost, only unwired.
       </p>
-      {unmatched.map((description) => (
+      {unmatched.slice(0, shown).map((description) => (
         <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.4rem 0' }}>
           <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem' }}>
             <span style={{ color: 'var(--color-text-muted)', flexShrink: 0, fontSize: '0.72rem', width: CLASS_FEATURE_GUTTER }}>
@@ -1887,6 +1910,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
           </p>
         </div>
       ))}
+      {shown < unmatched.length ? <div ref={more} aria-hidden="true" style={{ height: 1 }} /> : null}
     </div>
   );
 }
@@ -2467,7 +2491,7 @@ export function FeatsTab(props: {
  * (`list_available_character_traits`, see `traitsTabModel.ts`) adds each computed trait's prose,
  * its grants line and, for an open-choice trait, the skills Add asks for.
  */
-function TraitsSubTab(props: {
+export function TraitsSubTab(props: {
   characterId: string;
   selectedTraits: string[];
   onAdd: (traitId: string, skillChoice: string | null) => Promise<void>;
@@ -2853,6 +2877,57 @@ export function CharacterSheet(props: {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.row.characterId]);
+
+  // The one-time move (`decisions.md` D-10, D-11) runs at the open, inside the load: the sheet
+  // shows its loading note in place of the tabs until the move's writes and its reload end, so no tab click waits for
+  // them. A load whose move is saved reads the held list and plans, and writes nothing. A failed read leaves the move
+  // for the next open; the Gear tab shows its own read errors.
+  const [moveNote, setMoveNote] = useState<string[]>([]);
+  const [moveDoneFor, setMoveDoneFor] = useState<string | null>(null);
+  const moveStartedFor = useRef<string | null>(null);
+  // Set on close: the move stops before its next write; what it saved stays, and the next open goes on from the data.
+  const sheetClosed = useRef(false);
+  useEffect(() => {
+    sheetClosed.current = false;
+    return () => {
+      sheetClosed.current = true;
+    };
+  }, []);
+  useEffect(() => {
+    const characterId = props.row.characterId;
+    if (props.detail === null || customLoading || moveStartedFor.current === characterId) {
+      return;
+    }
+    moveStartedFor.current = characterId;
+    const encumbrance = props.detail.corpusDerived?.encumbrance;
+    const context = {
+      perItem: encumbrance?.perItem ?? [],
+      containerLoads: props.detail.containerLoads ?? [],
+      ignoreContainerCapacity: props.detail.ignoreContainerCapacity,
+      ignoreSlotLimits: customOverrides(custom).ignoreSlotLimits,
+    };
+    void oneTimeMoveAtOpen({ held: () => listHeldEquipment(characterId), catalog: loadGearCatalog }, context, {
+      move: (copy, location, quantity) => handleGearChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
+      reread: () => listHeldEquipment(characterId),
+      refresh: handleGearRefresh,
+      stopped: () => sheetClosed.current,
+    })
+      .then((result) => setMoveNote(result.lines))
+      .catch((cause: unknown) => setMoveNote([`Loose items may not have been moved: ${cause instanceof Error ? cause.message : String(cause)}. They move the next time the sheet opens.`]))
+      .finally(() => setMoveDoneFor(characterId));
+    // The detail, the custom record and the character are what can start the move; it starts once per character.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.detail, customLoading, props.row.characterId]);
+  const movePending = props.detail !== null && moveDoneFor !== props.row.characterId;
+
+  // The catalogs the Spells tab, the Class Features sub-tab and the Gear tab read, asked at the open: each loads once
+  // per app run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
+  useEffect(() => {
+    void listSpells({ nameContains: null, school: null }).catch(() => undefined);
+    void loadGearCatalog().catch(() => undefined);
+    void loadClassFeatureDescriptions().catch(() => undefined);
+    void loadClassFeatureFeatBridgeDescriptions().catch(() => undefined);
+  }, []);
 
   // SD-36 F7a: the persisted allocation, re-read with the engine records -- never a constant.
   const [skillAllocation, setSkillAllocation] = useState<Record<string, number>>(() =>
@@ -4392,7 +4467,8 @@ export function CharacterSheet(props: {
                     detail={props.detail}
                     armorClass={ac}
                     onGearChange={handleGearChange}
-                    onGearRefresh={handleGearRefresh}
+                    moveNote={moveNote}
+                    onCloseMoveNote={() => setMoveNote([])}
                     onGearSell={handleGearSell}
                     money={money}
                     moneyBusy={moneyBusy}
@@ -4511,6 +4587,10 @@ export function CharacterSheet(props: {
                   />
     )
     );
+  }
+
+  if (movePending) {
+    return <OneTimeMovePending onClose={props.onClose} />;
   }
 
   return (
@@ -4717,6 +4797,8 @@ export function CharacterSheet(props: {
         />
       ) : null}
       <ItemPickerModal
+        // A new kind (a feat's weapon step) mounts a fresh picker, which loads that kind's rows.
+        key={itemPickerOpen ?? 'closed'}
         open={itemPickerConfig !== null}
         title={itemPickerTitle}
         searchPlaceholder={itemPickerConfig?.searchPlaceholder ?? ''}

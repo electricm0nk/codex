@@ -1,6 +1,7 @@
 # Persistence
 
 > Scope: how saved characters (the built-in systems' and rule-pack characters) and campaigns are typed, stored on disk, and reached from the desktop shell.
+> Updated **2026-12-30 against `tranche-51` (STC-51 E8.2)** for §"`pack-characters/`: rule-pack characters": the Delete, Clone, Export and Import bullets, read from `apps/desktop/src-tauri/src/packs/character.rs`. No saved-file shape file changed in STC-51 (`git diff origin/develop...HEAD --name-only -- src crates apps/desktop/src-tauri/src | grep -i 'saved\|persist\|local_store\|envelope\|store'` prints nothing; a name search, not a proof that no saved field was added).
 > Last verified: **2026-12-15 against `tranche-49` (STC-49 E7.4)** for the `campaign.json` row and the Campaigns versioning bullet (the new `showAdventureLogDate` field; `git diff origin/develop...HEAD -- src/campaign/mod.rs`).
 > Earlier: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §"STC-47: save shapes the PCGen import package added"; The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
 > Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"`pack-characters/`: rule-pack characters" and its versioning bullet.
@@ -364,6 +365,16 @@ path only when it is 1 to 64 lowercase letters, digits and dashes; `new_characte
   warning row, never a load failure (`compute`).
 - **List** (`list_characters`, command `pack_list_characters`): the characters whose `game_system` is the pack, newest
   first; a file that does not parse as a `PackCharacter` is left out and not deleted.
+- **Delete** (`delete_character`, command `pack_delete_character`): checks the id with `character_path`, removes
+  `pack-characters/<character_id>.json`; a missing file is an error ("No saved character ..."), never a quiet success
+  (the core `delete_character` answers ok for a missing folder, so a pack row never reaches it).
+- **Clone** (`clone_character`, command `pack_clone_character`): a new `character_id`, the label `<name> (Copy)`, the
+  same choices; the original is unchanged.
+- **Export / Import** (`export_character`, `import_character`; commands `pack_export_character`,
+  `pack_import_character`): the export file is the saved character's own JSON; import gives it a fresh id and saves it
+  beside the others. A file that is not a pack character is answered `NotPackCharacter` and the Load screen then sends it
+  to the core import. A file whose pack is not stored saves nothing and returns the pack store's lines
+  (`<path>: <os error>`).
 - **No other store reads this folder.** `SavedCharacterStore` and the campaign folder never name `pack-characters`;
   the test `old_saves_of_every_existing_system_still_load_beside_a_pack_character` (in `packs/character.rs`) loads
   the built-in systems' saves beside a pack character.

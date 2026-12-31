@@ -301,7 +301,22 @@ pub fn list_ability_options(app: tauri::AppHandle, request: ListAbilityOptionsRe
     list_ability_options_at_root(&root, &request.subtab)
 }
 
+/// A sub-tab's options, computed once per saved state (`sheet_compute_cache`).
 pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    crate::sheet_compute_cache::kept_answer(root, &format!("ability_options:{subtab}"), || compute_ability_options_at_root(root, subtab))
+}
+
+/// The sub-tab ids `list_ability_options` answers for the character at `root`: Racial Abilities and the engine's
+/// sub-tabs for a Pathfinder character, the engine's sub-tabs of its system for another.
+pub(crate) fn ability_subtabs_at_root(root: &Path) -> Vec<&'static str> {
+    let Ok(system) = system_at_root(root) else { return Vec::new() };
+    let racial = (system == GameSystem::Pathfinder1e).then_some(RACIAL_ABILITIES);
+    racial.into_iter().chain(SubTab::of_system(system).iter().map(|subtab| subtab.id())).collect()
+}
+
+fn compute_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
     let system = system_at_root(root)?;
     if subtab == RACIAL_ABILITIES {
         if system != GameSystem::Pathfinder1e {

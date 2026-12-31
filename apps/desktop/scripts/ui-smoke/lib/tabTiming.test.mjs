@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expandSamples, formatTiming, quietBetween, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
+import { expandSamples, formatTiming, judgedTimings, judgeTabLimits, quietBetween, samplesIn, splitTabTiming, tabSettled } from './tabTiming.mjs';
 import { ipcCommandOf, recordingFetch } from '../../../src/testSupport/uiProbe.ts';
 
 const CLICK = 1000;
@@ -171,6 +171,36 @@ assert.equal(samplesIn(''), null, 'the variable empty: no samples');
   const failing = recordingFetch(() => Promise.reject(new Error('protocol refused')), log, () => { ends += 1; });
   await assert.rejects(failing('ipc://localhost/list_feats_for_character'), /protocol refused/, 'a failed request still fails for its caller');
   assert.ok(log[1].end != null && ends === 2, 'a failed request ends its record, so it never stays pending');
+}
+
+// --- a_row_over_its_limit_fails_and_a_row_under_it_passes: the worst of N clicks decides -------------
+{
+  const clicks = (tab, ...ms) => ms.map((totalMs, i) => ({ tab, totalMs, round: i + 1 }));
+  const under = [...clicks('Spells', 400, 900, 1000), ...clicks('Pets', 30, 40, 35)];
+  assert.deepEqual(judgeTabLimits(under, { limitMs: 1000, clicks: 3 }), { ok: true, over: [] }, 'every click at or under 1000 ms: the row passes');
+  const oneSlow = [...clicks('Spells', 400, 1001, 300), ...clicks('Pets', 30, 40, 35)];
+  const verdict = judgeTabLimits(oneSlow, { limitMs: 1000, clicks: 3 });
+  assert.equal(verdict.ok, false, 'one slow click of three fails the row, though the best and the mean are under');
+  assert.deepEqual(verdict.over, [{ tab: 'Spells', worstMs: 1001 }], 'the failure names the tab and its worst click');
+  const exempt = [{ tab: 'Gear', totalMs: 60000, round: 1, exempt: true }, ...clicks('Gear', 0, 200).slice(1)];
+  assert.equal(judgeTabLimits(exempt, { limitMs: 1000, clicks: 2 }).ok, true, 'the first Gear visit (the one-time move) is not judged');
+  assert.equal(judgeTabLimits(clicks('Spells', 10), { limitMs: 1000, clicks: 3 }).ok, false, 'fewer clicks than the spec states: the row fails, a short run proves nothing');
+}
+
+// --- a_first_gear_visit_with_no_move_is_judged_and_one_with_a_move_is_exempt --------------------------
+{
+  const gear = (round, totalMs, ...cmds) => ({ tab: 'Gear', totalMs, round, commands: cmds.map((cmd) => ({ cmd, ms: 1 })) });
+  const steps = { once: new Set(['open (Load)']), firstExempt: new Set(['Gear']) };
+  const open = { tab: 'open (Load)', totalMs: 9000, round: 1, commands: [] };
+  const noMove = judgedTimings([open, gear(1, 35000, 'list_equipment_catalog', 'list_held_equipment'), gear(2, 200, 'list_held_equipment'), gear(3, 210, 'list_held_equipment')], steps);
+  assert.equal(noMove.some((t) => t.tab === 'open (Load)'), false, 'the open (once) is left out');
+  assert.equal(noMove[0].exempt, false, 'a first Gear visit with no move_equipment_copy on its record is judged');
+  assert.deepEqual(judgeTabLimits(noMove, { limitMs: 1000, clicks: 3 }), { ok: false, over: [{ tab: 'Gear', worstMs: 35000 }] }, 'so a slow catalog load on it fails the row');
+  const moved = judgedTimings([open, gear(1, 12000, 'list_held_equipment', 'move_equipment_copy', 'load_saved_character'), gear(2, 200, 'list_held_equipment'), gear(3, 210, 'list_held_equipment')], steps);
+  assert.equal(moved[0].exempt, true, 'a first Gear visit whose record holds the move write is exempt');
+  assert.equal(judgeTabLimits(moved, { limitMs: 1000, clicks: 3 }).ok, true, 'and the later visits decide');
+  const laterMove = judgedTimings([gear(1, 200, 'list_held_equipment'), gear(2, 5000, 'move_equipment_copy')], steps);
+  assert.equal(laterMove[1].exempt, false, 'only the first visit can be exempt, whatever a later one sends');
 }
 
 console.log('tabTiming.test.mjs: ok');

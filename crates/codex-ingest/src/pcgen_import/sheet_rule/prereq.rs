@@ -344,7 +344,12 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             if !excluded.is_empty() {
                 of = of.into_iter().map(|term| exclude_from_tag_count(ctx, term, &excluded)).collect();
             }
-            at_least(n, of)
+            // One `TYPE.` item with a count: PCGen counts the held abilities of that type.
+            // shortcut: a count over several items (`PREABILITY:3,TYPE.A,TYPE.B`) still counts items, not abilities.
+            match of.as_slice() {
+                [Applies::Holds { what: what @ Holdable::RuleTag { .. }, count: 1 }] if n > 1 => Applies::Holds { what: what.clone(), count: n },
+                _ => at_least(n, of),
+            }
         }
         // Row PRECLASS: AtLeast{N, Compare{ClassLevel >= lvl}}; SPELLCASTER forms -> HighestSpellLevel.
         "PRECLASS" => {
@@ -1139,5 +1144,69 @@ mod tests {
                 Applies::Situational { text: "while wearing medium or heavy armor".into() },
             ])
         );
+    }
+
+    fn grit_shared(count: u8) -> Applies {
+        Applies::Holds { what: Holdable::RuleTag { pool: "special_ability".into(), tag: "GritShared".into() }, count }
+    }
+
+    /// `PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared` counts the held abilities of that
+    /// type (PCGen's combined grit and panache line): two of them, not two of one listed term,
+    /// which no character can meet. A count of 1 reads as before.
+    #[test]
+    fn an_ability_type_gate_with_a_count_asks_for_that_many_held_abilities_of_the_type() {
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        assert_eq!(convert_pre_token(&mut ctx, "PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared"), Ok(grit_shared(2)));
+        assert_eq!(convert_pre_token(&mut ctx, "PREABILITY:1,CATEGORY=Special Ability,TYPE.GritShared"), Ok(grit_shared(1)));
+    }
+
+    /// The converted gate on a made-up build: with grit and panache held, the combined pool line is
+    /// held once, its points the sum of the two pools, and the separate panache points line is gone;
+    /// with panache alone there is no combined line and the panache points line reads as before.
+    #[test]
+    fn a_character_with_grit_and_panache_holds_one_combined_pool_line_and_panache_alone_holds_none() {
+        use codex::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue, SheetRule, SheetRulePackage, VarTable};
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        let gate = serde_json::to_value(convert_pre_token(&mut ctx, "PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared").unwrap()).unwrap();
+        let rule = |id: &str, value: serde_json::Value, tags: &[&str], granted_by: serde_json::Value| -> SheetRule {
+            serde_json::from_value(serde_json::json!({
+                "id": format!("book:class_feature:{id}"), "label": id, "value": value, "applies": "Always", "print": true,
+                "pool": "special_ability", "tags": tags, "subject": "Character", "repeatable": false, "granted_by": granted_by,
+                "provenance": {"book": "book", "kind": "class_feature", "closure_rows": [], "oracle_pin": "", "converter_version": ""}
+            }))
+            .unwrap()
+        };
+        let by = |id: &str, when: serde_json::Value| serde_json::json!([{"by": {"Rule": format!("book:class_feature:{id}")}, "when": when}]);
+        let mut package = SheetRulePackage::new();
+        package.insert_rule(rule("default", serde_json::json!("Text"), &[], serde_json::json!([])));
+        package.insert_rule(rule("grit", serde_json::json!("Text"), &["GritShared"], serde_json::json!([])));
+        package.insert_rule(rule("panache", serde_json::json!("Text"), &["GritShared"], serde_json::json!([])));
+        package.insert_rule(rule("combined", serde_json::json!({"Number": {"Sum": [{"Var": "vpanache"}, {"Var": "vgrit"}]}}), &[], by("default", gate.clone())));
+        package.insert_rule(rule("panache_points", serde_json::json!({"Number": {"Var": "vpanache"}}), &[], by("panache", serde_json::json!({"Not": gate}))));
+        for (var, owner, points) in [("vgrit", "grit", 1), ("vpanache", "panache", 6)] {
+            package.insert_var(
+                serde_json::from_value::<VarTable>(serde_json::json!({
+                    "var": var, "declared_by": [format!("book:class_feature:{owner}")], "provenance": {},
+                    "contributions": [{"rule_id": format!("book:class_feature:{owner}"), "expr": {"Const": points}, "when": "Always"}]
+                }))
+                .unwrap(),
+            );
+        }
+        package.finish();
+        let render = |held: &[&str]| {
+            let seed = HeldSeed { rule_ids: held.iter().map(|id| format!("book:class_feature:{id}")).collect(), ..Default::default() };
+            let lines = render_sheet(&package, &seed, &CharacterFacts { level: 11, ..Default::default() });
+            ["combined", "panache_points"].map(|id| lines.iter().find(|l| l.id == format!("book:class_feature:{id}")).map(|l| l.value.clone()))
+        };
+        assert_eq!(render(&["default", "grit", "panache"]), [Some(SheetLineValue::Resolved(7)), None], "one combined line, the pools' sum");
+        assert_eq!(render(&["default", "panache"]), [None, Some(SheetLineValue::Resolved(6))], "panache alone reads as before");
     }
 }

@@ -67,6 +67,7 @@ mod sf_drone_print;
 mod sf_level_up;
 mod sf_oracle_parity;
 mod sf_sheet_print;
+mod sheet_compute_cache;
 mod spell_catalog;
 mod stub_adapter;
 mod trait_picker;

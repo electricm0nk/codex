@@ -147,7 +147,8 @@ export function featItems(entries: FeatCatalogEntryDto[]): TransferItem[] {
     if (verdict !== undefined && verdict.unverified.length > 0) {
       lines.push(`Could not be checked: ${verdict.unverified.join('; ')}.`);
     }
-    const needsTarget = entry.chooserTargetKind !== null;
+    // A weapon feat's weapon is asked under Feats on the create form; other targets are chosen on the sheet.
+    const needsTarget = entry.chooserTargetKind !== null && entry.chooserTargetKind !== 'Weapon';
     const eligible = verdict === undefined || verdict.eligible;
     items.push({
       id: entry.key,
