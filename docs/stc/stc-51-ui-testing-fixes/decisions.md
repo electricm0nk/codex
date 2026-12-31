@@ -1694,3 +1694,24 @@ docs/stc/stc-51-ui-testing-fixes/progress.md | tr ',' '\n' | awk '$1 ~ /^E[0-9]+
 - The plan now holds 63 cards: `python3 -c "import
   json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count'])"`
   prints `found_cards` 31 and `all` 63.
+
+## D-86. Closure by the lead: the operator's move of CODEX-516 and CODEX-517; the last defect of E8.2; the cards found by E8.1 (lead, 2026-12-30)
+
+- **CODEX-516 and CODEX-517 go to the STC-52 intake.** The lead asked the operator the question of D-84 with three
+  options. The operator's answer, verbatim: "1". Option 1 was: move both cards to the intake of STC-52. Both cards carry
+  tag `STC-52-intake` and a comment with the ruling. The lead takes them off this package's Epic and board. This closes
+  the open blocker of D-84.
+- **The rule the operator's answer sets for found work.** A found defect stays in this package only if it is on one of
+  the intake's items or on one of the two operator samples. Every other found defect goes to the next intake.
+  CODEX-521 (two screen-test agent names can share one display) is such a card: it gets tag `STC-52-intake` and leaves
+  this Epic and board.
+- **E8.2 is complete.** Its checker left one defect: 3 name-guard hits in `progress.md` line 318, a line the checker of
+  an earlier attempt wrote. `progress.md` is a planning document, so the lead reworded the line in `ca693a39e6f`. The
+  guard on the whole branch then prints 0 hits
+  (`git diff $(git merge-base origin/tranche-51 origin/develop)...origin/tranche-51 | python3 scripts/name_term_guard.py --scan-stdin | tail -1`).
+  The receipt's guard line is corrected to that head. No code changed.
+- **The cards E8.1 found.** CODEX-520, CODEX-522 and CODEX-524 were fixed inside E8.1 (commits `f5698bdfd15` and
+  `afd92acbe12`). CODEX-523 was a stale class id in a screen-test row, not a code defect; the row is corrected. The lead
+  sets all four to Done.
+- **E8.3.** No release check and no graph refresh. The gate is the pull request check and the build after the merge
+  (AGENTS.md rule 10).
