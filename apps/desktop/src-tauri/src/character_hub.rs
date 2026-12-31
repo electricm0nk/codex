@@ -25967,12 +25967,14 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    /// The printed Weapons block's line labels (page 1), as `sheet_document_at_root` builds them.
+    /// The printed weapon line labels, as `sheet_document_at_root` builds them: page 1's Weapons block
+    /// (the weapons in hand), then the Other Weapons block (a carried weapon prints there).
     fn weapon_copy_name_print_labels(root: &Path) -> Vec<String> {
         let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
         let document = crate::print::sheet_document_at_root(root, &request).expect("the document builds");
-        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
-        weapons.rows.iter().map(|row| row.label.clone()).collect()
+        assert!(document.blocks.iter().any(|block| block.id == "weapons"), "the Weapons block");
+        let weapons = document.blocks.iter().filter(|block| block.id == "weapons" || block.id == "otherWeapons");
+        weapons.flat_map(|block| block.rows.iter().map(|row| row.label.clone())).collect()
     }
 
     /// SD-42 E4.21 (`decisions.md §6`): a Market `Flail (Heavy)` carries its own record name,
