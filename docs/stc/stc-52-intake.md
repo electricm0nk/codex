@@ -244,7 +244,7 @@ operator tests the alpha that holds STC-51 (ruling 11).
 
 ## Cards moved from STC-51 with the tag `STC-52-intake`
 
-Query: `project: CODEX tag: STC-52-intake`, read 2026-12-30 (two times; the second read gave 5 cards: these 4 and
+Query: `project: CODEX tag: STC-52-intake`, read 2026-12-30 (two times; the third read, on 2026-12-31, gave 6 cards: these 5 and
 CODEX-368, which is `Done`). The package build reads the tag again; this list is not
 the source. The STC-51 lead session pointed to these cards; the lead read each card and its comments.
 
@@ -258,6 +258,7 @@ found bug gets the tag `STC-52-intake`. More cards can arrive this way.
 | CODEX-517 | Converted gates that ask for at least N of fewer than N terms, so no character can meet them | The card counts 51 gates in 23 files after E9.26, and holds the walk that derives the count. The lead did not run it again. The card: each shape needs its own reading before a fix. | **STC-52**, first goal: a player cannot take what the gate guards. Size not known; the package measures first. |
 | CODEX-521 | Two screen-test agent names can get the same display, and the second run then drives the app of the first | Found in STC-51 card E8.1. The card names the line (`apps/desktop/.claude/skills/run-desktop/driver.sh` line 43) and a command that shows two names on one display. The lead did not run it. State `Submitted`, which no board column shows; the package build sets it to `Open`. | **STC-52**, second goal: two sessions that test screens at one time must not share an app |
 | CODEX-473 | A test guest closes the lease connection in the middle of a run (exit 255) | The card: the guest and the lease tool are outside this repo. STC-51 `decisions.md` D-31 made it a retrospective item. | **Not sorted. Waits for the operator.** The operator's brief for this intake says: "CODEX-473 is a retrospective item, not a package item." The STC-51 lead tagged it by its own reading of the rule; the operator did not name it. |
+| CODEX-525 | The tool `scripts/oracle_harness/pcg_import_parity/ruled_rows.py` can put back 4 parity rows that were removed by hand; the parity gate then fails | Found at the close of STC-51. The card: `ruled_rows.py --check` exits 1 now, and no workflow runs it. The rulings file holds operator rulings, so the fix reads them first. The lead did not run the tool. Type `Feature`, state `Open`, arrived 2026-12-31. | **STC-52**, second goal: a session that runs the tool alone turns a gate red. Small. |
 
 CODEX-521 and CODEX-473 arrived on 2026-12-30 (second note of the STC-51 lead session). The lead of STC-51 tagged
 them by its reading of the operator's rule; the operator did not name them. Both are off the STC-51 Epic and board
@@ -283,8 +284,8 @@ Read with `origin/develop` at `338a7284eaa` merged into this branch. STC-51 is i
   - A cold desktop build ran past the 900 s launch limit of the screen run, so no row ran and the run was repeated.
     The retrospective names no card for it. **Candidate for STC-52, second goal** (a session that runs alone starts
     cold); the package build makes the card if the operator agrees.
-- **One more card is announced** by the STC-51 lead session (the tool `ruled_rows.py` can put back 4 removed parity
-  rows). It is not in the query yet; the package build reads the tag again.
+- **The announced card arrived on 2026-12-31: CODEX-525** (cards table above). `origin/develop` at `7a18d86bce4` is
+  merged into this branch. Newest alpha: `alpha-v0.51.210-7a18d86b` (`gh release list --limit 1`).
 
 ## Scout facts for ruling 1 (read-only agent, 2026-12-29, read at `cff0a6a298b`)
 
