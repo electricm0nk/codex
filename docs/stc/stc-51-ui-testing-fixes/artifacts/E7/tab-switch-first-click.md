@@ -110,7 +110,7 @@ returns before the made-ready work starts, so its own time does not include it; 
 141 and 266 ms more, which may be the catalogs the sheet now asks at its open, or the shared host (a guess: one run
 each). The first Gear visit is the one-time move (E9.2) and E7.7's to judge; this card changes nothing for it.
 
-**Does not cover:** a Starfinder or Cyberpunk RED character (their sub-tabs go through the same code; not run); the
+**Does not cover:** a Starfinder or third-system character (their sub-tabs go through the same code; not run); the
 operator samples' rows (not run); the alpha's release build of the screen (the operator's reading is item 11's
 acceptance); a click before the made-ready work has started (a click sent within the few ms between the load's answer
 and the threads' first ask computes its answer itself, as before).
