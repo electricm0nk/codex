@@ -575,6 +575,43 @@ mod tests {
         assert_eq!(worn_slot(ring, &[], Some(WieldCategory::TwoHanded)).unwrap(), BodySlot::Ring);
     }
 
+    /// Exotic Weapon Proficiency (Estoc) lets the estoc be used in one hand, but an estoc recorded
+    /// in both hands takes the both-hands slot at the wield category the engine holds it at there.
+    #[test]
+    fn an_estoc_with_the_exotic_pick_held_in_both_hands_takes_the_both_hands_slot() {
+        use crate::rules_core::character_input::{load_character_input_fixture, ActiveState, EquipmentSelection, SelectedChoice};
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        use crate::rules_core::damage_total::{recorded_both_hands_copies, resolve_weapon_damage_breakdown_with_grips};
+        use crate::saved_character::equipment_sets::{CopyKey, EquipmentSet, Location, SetEntry};
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "melee_tactics_toolbox", dir: std::path::Path::new("data/corpus/melee_tactics_toolbox") },
+        ]);
+        let mut input = load_character_input_fixture(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:6\n\
+             ability=strength:14\nability=dexterity:14\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:10\nability=charisma:10\n",
+        )
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.selected_feats = vec!["Exotic Weapon Proficiency".to_owned()];
+        input.chosen.selected_choices = vec![SelectedChoice {
+            choice_set_id: "choice:exotic_weapon_proficiency_target".to_owned(),
+            selection_id: "weapon:Estoc".to_owned(),
+        }];
+        input.chosen.equipment_selections =
+            vec![EquipmentSelection { item_id: "Estoc".to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers: Vec::new() }];
+        let key = CopyKey { item_id: "Estoc".to_owned(), bonus: 0, ordinal: 0 };
+        let set = EquipmentSet { name: "Default".to_owned(), locations: vec![SetEntry { copy: key.clone(), location: Location::Slot { slot: BodySlot::WieldTwoHanded } }] };
+        let effects = crate::rules_core::equipment_effects::compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
+        let both = recorded_both_hands_copies(&set, &[key]);
+        let rows = resolve_weapon_damage_breakdown_with_grips(&input, &corpus, &effects, 2, &[], &[], &[], &[], &[], &both);
+        let wield = rows[0].str_modifier.as_ref().map(|part| part.wield_category);
+        let rules = rules_in("equipment");
+        let estoc = by_id(&rules, "melee_tactics_toolbox:equipment:estoc");
+        assert_eq!(worn_slot(estoc, &[], wield).unwrap(), BodySlot::WieldTwoHanded, "held at {wield:?}");
+    }
+
     /// `worn_places` agrees with what `slot_conflict` counts: a third one-handed weapon is refused
     /// because the two before it fill the two hands the list names.
     #[test]

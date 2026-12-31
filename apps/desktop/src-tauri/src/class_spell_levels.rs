@@ -289,7 +289,7 @@ pub struct ClassSpellLevelsRequest {
 /// Returns the per-class spell levels for each requested `class:<id>`.
 /// See `ClassSpellLevelsDto`'s own doc comments for how an unknown class
 /// is reported.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_class_spell_levels(request: ClassSpellLevelsRequest) -> ClassSpellLevelsResponse {
     build_class_spell_levels(&request.class_ids)
 }

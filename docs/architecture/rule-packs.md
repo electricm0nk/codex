@@ -3,7 +3,9 @@
 > Scope: how the app takes a third-party game system as a data-only rule pack: the checker, the pack store and its
 > sources, the key store, the formula-sheet engine, the build screens, the saved pack character and its printed sheet.
 > Last verified: 2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3): every claim below was read from the
-> code at that commit; each names its file and symbol.
+> code at that commit; each names its file and symbol. Updated 2026-12-30 against `tranche-51`: the checker's rules
+> version (1.2), the form's `marks`, and the pack-character commands (Delete, Clone, Export, Import) were read from
+> `crates/codex-pack/src/lib.rs`, `apps/desktop/src-tauri/src/packs/form.rs` and `apps/desktop/src-tauri/src/main.rs`.
 
 A **rule pack** is a game system that does not ship with the app: one gzip tar file, `<pack_id>-<version>.codexpack`,
 holding JSON records, an optional sheet layout, an optional sheet form (one PDF) and images, never code. The rules a pack follows, and the pages a pack
@@ -54,7 +56,7 @@ of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`ap
 - **`check`** returns a `Report` whose `lines` hold every error of three checks, not the first, each
   `<member>:<record>:<field>: <what is wrong>. Fix: <how>`:
   - `check_manifest`: `MANIFEST.json` against `docs/packs/schema/manifest.schema.json`; a blank maker or licence
-    has its own error. `version_rule` compares the pack's `rules_version` with `RULES_VERSION` (1.1): a newer one
+    has its own error. `version_rule` compares the pack's `rules_version` with `RULES_VERSION` (1.2, `crates/codex-pack/src/lib.rs`): a newer one
     asks for a newer app, an older major asks the pack maker to update.
   - `check_records`: each top-level `<kind>.json` is one JSON array; each record is checked against
     `kinds/<kind>.schema.json`, or the record envelope `record.schema.json` for a kind with no schema of its own;
@@ -160,22 +162,31 @@ typesets it through the shared frame with `print::render_document_pdf`, which pr
 version, maker and licence) at the foot of every page. With no `filePath` the PDF goes to
 `<temp>/codex-print/<character_id>.pdf`; the command then opens it in the system's PDF viewer. A pack that carries a
 sheet form (`form/sheet.pdf`, rules 1.1) prints by filling a copy of the form with `packs/form.rs` instead, each mapped
-field, one named widget, check box and group of check boxes the engine row or track the screen shows. The example pack carries a small one, with one check box and one group, (`docs/packs/example/form/`, built by
+field, one named widget, check box and group of check boxes the engine row or track the screen shows. From rules 1.2 the
+form map may also hold `marks`: spots where the app draws marks of its own (`dot`, `box` or `cross`, up to `max` of
+them, the first at `x`, `y`, each next one 1.5 sizes to its right) on a page of the form, as page content that needs no
+form field (`draw_marks` in `packs/form.rs`; the map's shape is in `docs/packs/sheet-layout.md`). The checker refuses a
+mark on a page the form lacks, or one whose `max` marks do not all lie inside the page (`LinkError::FormMarkPlace`). A
+rules 1.1 pack loads under the 1.2 checker unchanged: the example pack stays at 1.1. The example pack carries a small one, with one check box and one group, (`docs/packs/example/form/`, built by
 `scripts/build_example_form.py`). Detail:
 [desktop-app.md](./desktop-app.md) §"Print: blocks, looks, layouts".
 
 ## Commands
 
-15 commands, all registered in `apps/desktop/src-tauri/src/main.rs` (`grep -c 'packs::' apps/desktop/src-tauri/src/main.rs`
-prints 16: the 15 entries and the start-up `check_sources` call):
+19 commands, all registered in `apps/desktop/src-tauri/src/main.rs` (`grep -c 'packs::' apps/desktop/src-tauri/src/main.rs`
+prints 20: the 19 entries and the start-up `check_sources` call):
 
 | Module | Commands | Frontend caller |
 |---|---|---|
 | `packs/store.rs` | `list_packs`, `upload_pack`, `remove_pack` | `apps/desktop/src/packs/packStore.ts` |
 | `packs/key.rs` | `save_pack_key`, `forget_pack_key` | `apps/desktop/src/packs/packStore.ts` |
 | `packs/github.rs` | `add_github_pack` | `apps/desktop/src/packs/packStore.ts` |
-| `packs/character.rs` | `pack_build_steps`, `pack_new_character`, `pack_apply_step`, `pack_save_character`, `pack_load_character`, `pack_list_characters`, `pack_sheet_inputs`, `pack_print` | `apps/desktop/src/packs/build/buildSteps.ts` |
+| `packs/character.rs` | `pack_build_steps`, `pack_new_character`, `pack_apply_step`, `pack_save_character`, `pack_load_character`, `pack_list_characters`, `pack_delete_character`, `pack_clone_character`, `pack_export_character`, `pack_import_character`, `pack_sheet_inputs`, `pack_print` | `apps/desktop/src/packs/build/buildSteps.ts`; the four character-management commands from `LoadCharacterScreen.tsx` |
 | `packs/character.rs` | `pack_compute` | none: registered, no `invoke('pack_compute')` in `apps/desktop/src` |
+
+The Load Character screen lists a saved pack character in the same list as every other character and offers Load, Delete,
+Clone, Export and Import for it (desktop-app.md, "Character flow"; persistence.md, "`pack-characters/`"). Delete, Clone, Export
+and Import are the four commands above that carry the character's own name; a pack row never reaches a core command.
 
 `removePack` (`packStore.ts`) calls `remove_pack`, then `forget_pack_key` for a GitHub pack's repo unless another
 stored pack pulls from the same repo (`keyToForget`). `addGithubPack` calls `save_pack_key` only when a key was typed.

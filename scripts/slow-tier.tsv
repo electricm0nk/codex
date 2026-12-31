@@ -88,6 +88,7 @@ root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	an_ambiguous_paren
 root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	wizards_own_level_one_self_grant_now_enters_its_closure	265.136
 root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	automatic_grants_are_never_dropped_silently	433.016
 root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	a_child_category_reference_resolves_through_its_parent_on_the_real_corpus	433.026
+root	tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]	a_globalvar_class_ability_grants_its_class_skills_and_the_class_grants_it	101.63
 root	tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]	chimera_two_head_bites_no_longer_collide_on_natural0	264.479
 root	tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]	glabrezu_three_way_collision_no_longer_collides_on_natural0	264.48
 root	tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]	single_simple_weapon_choice_stays_a_choice	260.555
@@ -377,3 +378,8 @@ desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::pr
 desktop	unittests src/main.rs [codex_desktop]	character_custom::tests::custom_item_long_name_prints_whole_and_wrapped	66.91
 root	unittests src/lib.rs [codex]	rules_core::pilot_compute::feat_skill_bonus_sheet_rules::tests::worn_bracers_add_perception_three_once_for_every_census_class	653.67
 desktop	unittests src/main.rs [codex_desktop]	pcg_sample_dir_import::every_committed_character_imports_with_no_import_errors	2207.30
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::a_stashed_weapon_does_not_print	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own	100
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::rest::tests::the_rest_text_from_the_saved_file_equals_the_rest_text_from_a_full_load	70
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::with_neither_primary_nor_abilities_and_feats_the_other_weapons_print_on_their_own_page	100

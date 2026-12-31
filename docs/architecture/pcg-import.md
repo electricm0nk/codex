@@ -38,7 +38,10 @@ Codex lacks, an item with no Codex record (held as a Create item), a `QUANTITY:0
 
 **Copies per place.** `EQUIPSET` lines are read first (`read_equipment_sets`, `map.rs`): each entry of the set
 `CALCEQUIPSET` names is matched to the `EQUIPNAME` line it names and takes up to that line's pieces; what no entry
-places is Not Carried (Carried in a file with no set). One line in two places is two stacks.
+places is Not Carried (Carried in a file with no set). One line in two places is two stacks. An entry that states
+more than its line holds (`QUANTITY:2.0` on a line of `QUANTITY:1.0`) places the line's pieces, never more: PCGen
+prints the entry's count, Codex keeps the line's. A slotless worn item (an ioun stone) lands as Equipped and takes
+no body slot, with no limit on how many are worn (`body_slots::slot_conflict` asks nothing of `BodySlot::None`).
 
 ## Import Errors and the report (STC-47)
 
@@ -130,7 +133,14 @@ past the first. The file's `MONEY` stays the credits remaining (`market.credits_
 - A companion file (a `MASTER` line, such as a mechanic's drone) read without its master's file beside it
   is refused by name, unless the SF engine computes it alone; with the master's file there, it imports onto
   the master (§"A companion file").
-- An alternate racial trait or character trait is a custom feat.
+- An alternate racial trait is a custom feat. A character trait is a selected trait when the engine
+  holds it (`Trait ~ <name>`, or the older `<name> ~ Trait`), with its `APPLIEDTO` skill as the trait's
+  pick; one the engine does not hold is a custom feat. A trait the engine holds only as a converted record
+  (no row of `trait_effects`' tables) is held and its pick saved, but its skill bonus is not in the skill
+  totals: the engine's skill fold reads the tables only.
+- A template line is no record when the package holds a template of its label or the name is PCGen's
+  bookkeeping (`Creature with Class Levels`, `Race Bonus Language ~ ...`); a template held only under a
+  neutral label, and any other name, is a custom feat.
 
 ## Key mapping
 
@@ -144,7 +154,7 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `CLASS` | mapped | classLevels |
 | `RACE` | mapped | raceId |
 | `STAT` | mapped | abilityScores, plus the race's adjustments |
-| `ABILITY` | mapped | CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; other categories to a custom feat |
+| `ABILITY` | mapped | CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; Region of Origin to the biography's Region line; a GM Awards line to the Misc sub-tab's gm_awards pick once per APPLIEDTO entry (Add Language: to bio.languages, and a gm_awards pick only for a language the LANGUAGE line lacks); a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat |
 | `FEAT` | mapped | selectedFeats + a target choice (the older form of ABILITY) |
 | `SKILL` | mapped | skillAllocations, ranks summed over CLASSBOUGHT |
 | `SPELLNAME` | mapped | spellsSelected |
@@ -184,15 +194,15 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `PHOBIAS` | mapped | bio.biography, one Label: value line |
 | `INTERESTS` | mapped | bio.biography, one Label: value line |
 | `CATCHPHRASE` | mapped | bio.biography, one Label: value line |
-| `REGION` | mapped | bio.biography, one Label: value line |
+| `REGION` | mapped | bio.biography, one Label: value line; None is no line |
 | `NOTE` | mapped | bio.notes, under Note: and its name, before the import block; an empty note is skipped |
-| `TEMPLATESAPPLIED` | custom | a custom feat per template |
-| `TEMPLATE` | custom | a custom feat per template |
+| `TEMPLATESAPPLIED` | custom | a custom feat per template, unless the package holds a template of that label or the name is PCGen's bookkeeping (Creature with Class Levels, Race Bonus Language ~ ...): then derived |
+| `TEMPLATE` | custom | a custom feat per template, unless the package holds a template of that label or the name is PCGen's bookkeeping (Creature with Class Levels, Race Bonus Language ~ ...): then derived |
 | `DOMAIN` | mapped | selectedChoices: its class's domain pick, in place of the default one; a domain the class cannot pick is a custom feat |
 | `KIT` | custom | a custom feat |
 | `MASTER` | custom | a custom feat |
 | `FOLLOWER` | custom | a custom feat |
-| `CHRONICLEENTRY` | custom | a custom feat |
+| `CHRONICLEENTRY` | mapped | bio.notes, under Chronicle:, its filled fields; an entry with none is skipped |
 | `TEMPBONUS` | custom | a custom feat |
 | `CLASSABILITIESLEVEL` | mapped | hitPoints: each level's HITPOINTS, when the file states every level's; skill points per level are derived |
 | `WEAPONPROF` | derived | proficiencies |
@@ -243,8 +253,16 @@ word for word under the same test. `PCGEN_SLOTS` there maps every location word 
 | `EQMOD PLUSnW/A/S` | applied_modifiers, the copy's +n |
 | `EQMOD material, masterwork, special ability` | eqmods: the Buy Custom option key (equipment_sets::eqmod_option_key) |
 | `EQMOD / ALTEQMOD _DAMAGE\|<die>` | CopyFacts.damage_override, the die as written |
+| `EQMOD Charged Item\|CHARGES[n]` | CopyFacts.properties, one 'Charges: n' line |
+| `EQMOD Uses per Day\|CHARGES[n]` | CopyFacts.properties, one 'Uses per day: n' line |
+| `EQMOD _WEIGHTADD\|<lb>` | nothing of its own when the line states WT: the line's WT holds it |
 | `SIZE` | CopyFacts.size (Medium is no size) |
 | `SPROP` | CopyFacts.properties, one line per '; '-separated part |
 | `COST (line)` | CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it |
 | `WT (line)` | CopyFacts.weight_override_lbs, when it differs from the record's weight and the line is customised or the record states none |
 | `KEY` | a lookup candidate for the record |
+
+A material that divides an item's weight (mithral, darkwood) is also an `applied_modifiers` entry, so the engine
+weighs the copy at its share, unless the record is already made of it: a line whose `WT` equals its record's
+weight (`Darkwood Buckler`, 2.5 lb) is weighed once, by the record: the material is then neither a modifier nor a
+Buy Custom part, since the app's Buy Custom build would divide the weight again.

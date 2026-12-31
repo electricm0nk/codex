@@ -40,6 +40,9 @@ mod authoring_workbench;
 mod corpus_bundle_parity_test;
 #[cfg(test)]
 mod pf_catalog_dump_hash;
+/// The engine time of each sheet tab's commands (an ignored measure, run in the release profile).
+#[cfg(test)]
+mod tab_command_timing;
 /// The local samples check, app half: every `.pcg` under `$CODEX_SAMPLE_DIR` imported and saved.
 #[cfg(test)]
 #[path = "pcg_sample_dir_import.rs"]
@@ -64,6 +67,7 @@ mod sf_drone_print;
 mod sf_level_up;
 mod sf_oracle_parity;
 mod sf_sheet_print;
+mod sheet_compute_cache;
 mod spell_catalog;
 mod stub_adapter;
 mod trait_picker;
@@ -108,7 +112,7 @@ use encounter_rating::rate_encounter;
 use class_spell_levels::list_class_spell_levels;
 use corpus_ingest_diagnostic::corpus_ingest_diagnostic;
 use equipment_catalog::{list_equipment, list_equipment_catalog, list_market};
-use feat_catalog::{list_feat_catalog, list_feats, list_weapon_targets};
+use feat_catalog::{list_feat_catalog, list_feats, list_weapon_targets, list_weapon_targets_for_feat};
 use companion_catalog::list_companion_catalog;
 use reference_library_catalog::list_reference_library_catalog;
 use intelligent_item_catalog::list_intelligent_item_catalog;
@@ -287,6 +291,10 @@ fn main() {
             packs::character::pack_save_character,
             packs::character::pack_load_character,
             packs::character::pack_list_characters,
+            packs::character::pack_delete_character,
+            packs::character::pack_clone_character,
+            packs::character::pack_export_character,
+            packs::character::pack_import_character,
             packs::character::pack_sheet_inputs,
             packs::character::pack_print,
             browser_handoff::handoff_defect_report_to_browser,
@@ -474,6 +482,7 @@ fn main() {
             character_custom::export_custom_items,
             character_custom::import_custom_items,
             list_weapon_targets,
+            list_weapon_targets_for_feat,
             list_class_catalog,
             list_class_spell_levels,
             list_race_catalog,

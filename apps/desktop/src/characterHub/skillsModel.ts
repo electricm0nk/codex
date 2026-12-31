@@ -202,6 +202,12 @@ export function sheetSkillTotal(explanations: readonly ExplanationDto[], skillNa
   return explanations.find((row) => row.id === id)?.value ?? null;
 }
 
+/** The ranks the engine states for `skillName`, its `skill.ranks.<id>` row (what `skill.total` counts); `null` with no row. */
+export function sheetSkillRanks(explanations: readonly ExplanationDto[], skillName: string): number | null {
+  const id = `skill.ranks.${skillIdFor(skillName).slice('skill:'.length)}`;
+  return explanations.find((row) => row.id === id)?.value ?? null;
+}
+
 /**
  * Folded feat bonuses whose skill has no row on the panel (`craft_alchemy`, `perform_oratory`,
  * `knowledge_psionics`, ...): printed as a note under the panel so no served bonus is dropped.

@@ -1172,7 +1172,7 @@ pub fn filter_spell_catalog(filter: &SpellCatalogFilter) -> SpellCatalogResponse
 
 /// Returns the spell catalog narrowed by `filter` — see
 /// `SpellCatalogFilter`'s own doc comment for the supported fields.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_spells(filter: SpellCatalogFilter) -> SpellCatalogResponse {
     filter_spell_catalog(&filter)
 }

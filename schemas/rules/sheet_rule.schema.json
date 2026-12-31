@@ -663,6 +663,19 @@
           "additionalProperties": false
         },
         {
+          "description": "Ranks in the skill the player chose on this rule (PCGen `BONUS:SKILLRANK|%LIST`), not a bonus on its total.",
+          "type": "object",
+          "required": [
+            "ChosenSkillRanks"
+          ],
+          "properties": {
+            "ChosenSkillRanks": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
           "type": "object",
           "required": [
             "Other"

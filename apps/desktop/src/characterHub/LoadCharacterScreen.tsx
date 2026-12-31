@@ -17,8 +17,9 @@ import { formatHeldClasses } from './characterProgression';
 import { toCharacterMutationRefresh } from './characterSheetRefresh';
 import { restoreStarterCharactersMessage, starterSeedErrorsMessage } from './starterCharactersModel';
 import { listPacks } from '../packs/packStore';
-import { packListCharacters } from '../packs/build/buildSteps';
-import { loadPackCharacterList, type PackCharacterRow } from '../packs/build/packCharacterList';
+import { packCloneCharacter, packDeleteCharacter, packExportCharacter, packImportCharacter, packListCharacters, packLoadCharacter, type PackImport } from '../packs/build/buildSteps';
+import { loadListRows, loadPackCharacterList, type LoadListRow, type PackCharacterRow } from '../packs/build/packCharacterList';
+import { errorLines, type PackRow } from '../packs/packStore';
 
 /**
  * Load Character screen, patterned after Pathbuilder's loader: a selectable
@@ -282,34 +283,116 @@ export function PcgImportReportPanel(props: { report: PcgImportReport; onClose: 
   );
 }
 
-/** The saved rule-pack characters, each with its pack's name and an Open that shows it on its pack's screen. */
-export function PackCharacterRows(props: { rows: PackCharacterRow[]; errors: string[]; onOpen: (row: PackCharacterRow) => void }) {
-  if (props.rows.length === 0 && props.errors.length === 0) return null;
+/** The Load screen's one list: core and rule-pack rows alike, each a button that selects it by kind and id. */
+export function LoadListRowsView(props: { rows: LoadListRow[]; selectedKey: string | null; onSelect: (key: string) => void; packErrors: string[] }) {
   return (
-    <section aria-label="Rule-pack characters" style={{ borderTop: '1px solid var(--color-border)', padding: '0.75rem 1rem' }}>
-      <h3 style={{ fontSize: '0.9rem', margin: '0 0 0.5rem' }}>Rule-pack characters</h3>
-      {props.errors.length ? (
-        <ul role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8rem', margin: '0 0 0.5rem', paddingLeft: '1.2rem' }}>
-          {props.errors.map((line) => (
+    <>
+      {props.packErrors.length ? (
+        <ul role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8rem', margin: 0, padding: '0.75rem 1rem 0.75rem 2.2rem' }}>
+          {props.packErrors.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
       ) : null}
-      {props.rows.map((row) => (
-        <div key={`${row.pack.packId}/${row.character.character_id}`} style={{ alignItems: 'center', display: 'flex', gap: '0.5rem', padding: '0.35rem 0' }}>
-          <div style={{ flex: 1 }}>
-            <p style={{ fontWeight: 700, margin: 0 }}>{row.character.label}</p>
-            <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.78rem', margin: '0.15rem 0 0' }}>
-              {row.packName} · saved {new Date(row.character.saved_at_ms).toLocaleString()}
+      {props.rows.map((row) => {
+        const selected = row.key === props.selectedKey;
+        return (
+          <button
+            key={row.key}
+            type="button"
+            onClick={() => props.onSelect(row.key)}
+            style={{
+              background: selected ? 'var(--color-surface-2)' : 'none',
+              border: 'none',
+              borderBottom: '1px solid var(--color-border)',
+              cursor: 'pointer',
+              padding: '0.75rem 1rem',
+              textAlign: 'left',
+            }}
+          >
+            <p style={{ color: selected ? 'var(--color-accent)' : 'var(--color-text)', fontWeight: 700, margin: 0 }}>{row.label}</p>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.82rem', margin: '0.2rem 0 0' }}>
+              {row.kind === 'core' ? `${row.core.raceLabel} ${formatHeldClasses(row.core.classSummary)}` : row.pack.packName}
             </p>
-          </div>
-          <button type="button" aria-label={`Open ${row.character.label} (${row.packName})`} onClick={() => props.onOpen(row)} style={barButton('default', true)}>
-            Open
+            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: '0.15rem 0 0' }}>Last modified: {row.savedAtLabel}</p>
           </button>
-        </div>
-      ))}
-    </section>
+        );
+      })}
+    </>
   );
+}
+
+/** The preview of a rule-pack row: its name, its pack's name and the engine rows `pack_load_character` gives. */
+export function PackPreview(props: { row: Extract<LoadListRow, { kind: 'pack' }>; detail: { rows: PackRow[]; errors: string[] } | null; error: string | null }) {
+  const { row, detail, error } = props;
+  return (
+    <div>
+      <h2 style={{ margin: 0 }}>{row.label}</h2>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', margin: '0.6rem 0' }}>
+        <span style={{ backgroundColor: 'var(--color-surface-2)', border: '1px solid var(--color-border)', borderRadius: 6, color: 'var(--color-text-secondary)', fontSize: '0.78rem', padding: '0.15rem 0.5rem' }}>
+          {row.pack.packName}
+        </span>
+      </div>
+      <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', margin: 0 }}>Last modified: {row.savedAtLabel}</p>
+      <hr style={{ border: 'none', borderTop: '1px solid var(--color-border)', margin: '0.75rem 0' }} />
+      {error ? (
+        <p style={{ color: 'var(--color-warn)', margin: 0 }}>{error}</p>
+      ) : detail ? (
+        <div style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
+          {detail.errors.map((line) => (
+            <p key={line} style={{ color: 'var(--color-warn)', margin: '0 0 0.3rem' }}>{line}</p>
+          ))}
+          {detail.rows.map((r) => (
+            <StatLine key={r.id} label={r.label}>{r.value}</StatLine>
+          ))}
+        </div>
+      ) : (
+        <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>Reading the character…</p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Deletes one row of the list with the command of its kind (a rule-pack id never reaches the core
+ * delete, which reports success for an id it has no folder for), then reads that list again.
+ * Gives the status line.
+ */
+export async function deleteLoadListRow(
+  row: LoadListRow,
+  deps: {
+    deleteCore: (characterId: string) => Promise<{ ok: boolean; error?: string }>;
+    deletePack: (characterId: string) => Promise<void>;
+    reloadCore: () => void;
+    reloadPack: () => void;
+  },
+): Promise<string> {
+  try {
+    if (row.kind === 'pack') {
+      await deps.deletePack(row.pack.character.character_id);
+      deps.reloadPack();
+    } else {
+      const response = await deps.deleteCore(row.core.characterId);
+      if (!response.ok) return response.error ?? 'Could not delete the character.';
+      deps.reloadCore();
+    }
+    return `Deleted ${row.label}.`;
+  } catch (cause: unknown) {
+    return errorLines(cause).join(' ') || 'Could not delete the character.';
+  }
+}
+
+/**
+ * Imports a Codex file: the pack import asks first, and only a file that is not a pack character
+ * goes on to the core import. A pack that is not stored rejects with the pack store's lines.
+ */
+export async function importCodexFile<T>(
+  filePath: string,
+  deps: { importPack: (filePath: string) => Promise<PackImport>; importCore: (filePath: string) => Promise<T> },
+): Promise<{ kind: 'pack'; view: Extract<PackImport, { kind: 'Imported' }>['view'] } | { kind: 'core'; outcome: T }> {
+  const pack = await deps.importPack(filePath);
+  if (pack.kind === 'Imported') return { kind: 'pack', view: pack.view };
+  return { kind: 'core', outcome: await deps.importCore(filePath) };
 }
 
 export function LoadCharacterScreen(props: {
@@ -321,7 +404,7 @@ export function LoadCharacterScreen(props: {
   /** Opens a saved rule-pack character on its pack's screen. */
   onOpenPackCharacter: (row: PackCharacterRow) => void;
 }) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [detail, setDetail] = useState<LoadSavedCharacterResponse | null>(null);
   const [detailError, setDetailError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
@@ -337,10 +420,18 @@ export function LoadCharacterScreen(props: {
   const [restoring, setRestoring] = useState(false);
   const [seedNotice, setSeedNotice] = useState<string | null>(null);
   const [packCharacters, setPackCharacters] = useState<{ rows: PackCharacterRow[]; errors: string[] }>({ rows: [], errors: [] });
+  const [packReads, setPackReads] = useState(0);
+  const [packDetail, setPackDetail] = useState<{ rows: PackRow[]; errors: string[] } | null>(null);
+  const [packDetailError, setPackDetailError] = useState<string | null>(null);
 
-  const rows = props.surface?.rows ?? [];
-  const selectedRow = rows.find((row) => row.characterId === selectedId) ?? null;
+  const listRows = loadListRows(props.surface?.rows ?? [], packCharacters.rows);
+  const selected = listRows.find((row) => row.key === selectedKey) ?? null;
+  const selectedRow = selected?.kind === 'core' ? selected.core : null;
+  const selectedPack = selected?.kind === 'pack' ? selected : null;
+  const selectedId = selectedRow?.characterId ?? null;
+  const selectedPackId = selectedPack?.pack.character.character_id ?? null;
 
+  // The portrait is read for a core row only; a rule-pack character has none.
   useEffect(() => {
     if (!selectedId || !hasTauriRuntime()) {
       setPortraitUrl(null);
@@ -386,7 +477,27 @@ export function LoadCharacterScreen(props: {
     };
   }, []);
 
-  // Every stored pack's saved characters (`pack_list_characters`), beside the others.
+  // A rule-pack row's preview: the character and its engine rows (`pack_load_character`).
+  useEffect(() => {
+    setPackDetail(null);
+    setPackDetailError(null);
+    if (!selectedPackId || !hasTauriRuntime()) {
+      return;
+    }
+    let cancelled = false;
+    packLoadCharacter(selectedPackId)
+      .then((view) => {
+        if (!cancelled) setPackDetail({ rows: view.rows, errors: view.errors });
+      })
+      .catch((cause: unknown) => {
+        if (!cancelled) setPackDetailError(errorLines(cause).join(' '));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedPackId]);
+
+  // Every stored pack's saved characters (`pack_list_characters`), in the one list; read again after a delete.
   useEffect(() => {
     if (!hasTauriRuntime()) {
       return;
@@ -406,20 +517,21 @@ export function LoadCharacterScreen(props: {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [packReads]);
 
-  function selectRow(characterId: string) {
-    setSelectedId(characterId);
+  function selectRow(key: string) {
+    setSelectedKey(key);
     setDetail(null);
     setDetailError(null);
     setStatus(null);
   }
 
   async function handleLoad() {
-    if (!selectedId) {
+    if (selectedPack) {
+      props.onOpenPackCharacter(selectedPack.pack);
       return;
     }
-    if (!selectedRow) {
+    if (!selectedId || !selectedRow) {
       return;
     }
     setDetailError(null);
@@ -441,7 +553,7 @@ export function LoadCharacterScreen(props: {
   }
 
   async function handleExport() {
-    if (!selectedRow) {
+    if (!selectedRow && !selectedPack) {
       return;
     }
 
@@ -453,7 +565,8 @@ export function LoadCharacterScreen(props: {
       return;
     }
 
-    const safeName = selectedRow.displayLabel.replace(/[^a-z0-9-_ ]/gi, '').trim() || 'character';
+    const label = selectedPack ? selectedPack.label : selectedRow!.displayLabel;
+    const safeName = label.replace(/[^a-z0-9-_ ]/gi, '').trim() || 'character';
     try {
       const filePath = await save({
         defaultPath: `${safeName}.json`,
@@ -462,15 +575,16 @@ export function LoadCharacterScreen(props: {
       if (!filePath) {
         return;
       }
-      await exportCharacter({ characterId: selectedRow.characterId, filePath });
-      setStatus(`Exported ${selectedRow.displayLabel} to ${filePath}.`);
+      if (selectedPack) await packExportCharacter(selectedPack.pack.character.character_id, filePath);
+      else await exportCharacter({ characterId: selectedRow!.characterId, filePath });
+      setStatus(`Exported ${label} to ${filePath}.`);
     } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not export the character.');
+      setStatus(errorLines(cause).join(' ') || 'Could not export the character.');
     }
   }
 
   async function handleDelete() {
-    if (!selectedRow) {
+    if (!selected) {
       return;
     }
     if (!hasTauriRuntime()) {
@@ -480,26 +594,24 @@ export function LoadCharacterScreen(props: {
     // Destructive and irreversible — this codebase has no existing
     // confirm-dialog/modal pattern to reuse, so a native confirm is the
     // simplest honest guard against an accidental click.
-    if (!window.confirm(`Delete "${selectedRow.displayLabel}"? This cannot be undone.`)) {
+    if (!window.confirm(`Delete "${selected.label}"? This cannot be undone.`)) {
       return;
     }
     setDeleting(true);
-    try {
-      const response = await loadDeleteCharacter(selectedRow.characterId);
-      if (response.ok) {
-        setStatus(`Deleted ${selectedRow.displayLabel}.`);
-        setSelectedId(null);
-        setDetail(null);
-        setDetailError(null);
-        props.onRefresh();
-      } else {
-        setStatus(response.error ?? 'Could not delete the character.');
-      }
-    } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not delete the character.');
-    } finally {
-      setDeleting(false);
+    let deleted = false;
+    const message = await deleteLoadListRow(selected, {
+      deleteCore: loadDeleteCharacter,
+      deletePack: packDeleteCharacter,
+      reloadCore: () => ((deleted = true), props.onRefresh()),
+      reloadPack: () => ((deleted = true), setPackReads((n) => n + 1)),
+    });
+    if (deleted) {
+      setSelectedKey(null);
+      setDetail(null);
+      setDetailError(null);
     }
+    setStatus(message);
+    setDeleting(false);
   }
 
   async function pickImportFile(filter: { name: string; extensions: string[] }): Promise<string | null> {
@@ -532,7 +644,7 @@ export function LoadCharacterScreen(props: {
       setImportReport(report);
       if (outcome.kind === 'Saved') {
         setStatus(pcgImportedStatus(outcome.summary.displayLabel, report));
-        setSelectedId(outcome.summary.characterId);
+        setSelectedKey(`core:${outcome.summary.characterId}`);
         props.onRefresh();
         if (report.importErrors.length > 0) {
           try {
@@ -573,7 +685,17 @@ export function LoadCharacterScreen(props: {
     setImporting(true);
     setImportReport(null);
     try {
-      const outcome = await loadImportCharacter({ filePath, savedAt: new Date().toISOString() });
+      const found = await importCodexFile(filePath, {
+        importPack: packImportCharacter,
+        importCore: (path) => loadImportCharacter({ filePath: path, savedAt: new Date().toISOString() }),
+      });
+      if (found.kind === 'pack') {
+        setStatus(`Imported "${found.view.character.display_label}".`);
+        setSelectedKey(`pack:${found.view.character.character_id}`);
+        setPackReads((n) => n + 1);
+        return;
+      }
+      const outcome = found.outcome;
       if (outcome.kind === 'Saved') {
         setStatus(`Imported "${outcome.summary.displayLabel}".`);
         props.onRefresh();
@@ -582,7 +704,7 @@ export function LoadCharacterScreen(props: {
         setStatus(refresh.kind === 'blocked' ? `Import failed: ${refresh.message}` : 'Import failed.');
       }
     } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not import the character.');
+      setStatus(errorLines(cause).join(' ') || 'Could not import the character.');
     } finally {
       setImporting(false);
     }
@@ -610,7 +732,7 @@ export function LoadCharacterScreen(props: {
   }
 
   async function handleClone() {
-    if (!selectedRow) {
+    if (!selectedRow && !selectedPack) {
       return;
     }
     if (!hasTauriRuntime()) {
@@ -619,20 +741,26 @@ export function LoadCharacterScreen(props: {
     }
     setCloning(true);
     try {
+      if (selectedPack) {
+        const copy = await packCloneCharacter(selectedPack.pack.character.character_id);
+        setStatus(`Cloned ${selectedPack.label} as "${copy.character.display_label}".`);
+        setPackReads((n) => n + 1);
+        return;
+      }
       const outcome = await cloneCharacter({
-        characterId: selectedRow.characterId,
+        characterId: selectedRow!.characterId,
         newCharacterId: crypto.randomUUID(),
-        newDisplayLabel: `${selectedRow.displayLabel} (Copy)`,
+        newDisplayLabel: `${selectedRow!.displayLabel} (Copy)`,
         savedAt: new Date().toISOString(),
       });
       if (outcome.kind === 'Saved') {
-        setStatus(`Cloned ${selectedRow.displayLabel} as "${outcome.summary.displayLabel}".`);
+        setStatus(`Cloned ${selectedRow!.displayLabel} as "${outcome.summary.displayLabel}".`);
         props.onRefresh();
       } else {
         setStatus('Clone failed: the copy no longer computes cleanly, so nothing was saved.');
       }
     } catch (cause: unknown) {
-      setStatus(cause instanceof Error ? cause.message : 'Could not clone the character.');
+      setStatus(errorLines(cause).join(' ') || 'Could not clone the character.');
     } finally {
       setCloning(false);
     }
@@ -657,43 +785,19 @@ export function LoadCharacterScreen(props: {
           }}
         >
           {props.error ? <p style={{ color: 'var(--color-error)', padding: '1rem' }}>{props.error}</p> : null}
-          {props.surface?.isEmpty ? (
+          {props.surface?.isEmpty && listRows.length === 0 ? (
             <p style={{ color: 'var(--color-text-secondary)', padding: '1rem' }}>{props.surface.emptyStateMessage}</p>
           ) : null}
-          {rows.map((row) => {
-            const selected = row.characterId === selectedId;
-            return (
-              <button
-                key={row.characterId}
-                type="button"
-                onClick={() => selectRow(row.characterId)}
-                style={{
-                  background: selected ? 'var(--color-surface-2)' : 'none',
-                  border: 'none',
-                  borderBottom: '1px solid var(--color-border)',
-                  cursor: 'pointer',
-                  padding: '0.75rem 1rem',
-                  textAlign: 'left',
-                }}
-              >
-                <p style={{ color: selected ? 'var(--color-accent)' : 'var(--color-text)', fontWeight: 700, margin: 0 }}>
-                  {row.displayLabel}
-                </p>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.82rem', margin: '0.2rem 0 0' }}>
-                  {row.raceLabel} {formatHeldClasses(row.classSummary)}
-                </p>
-                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: '0.15rem 0 0' }}>
-                  Last modified: {row.savedAtLabel}
-                </p>
-              </button>
-            );
-          })}
-          <PackCharacterRows rows={packCharacters.rows} errors={packCharacters.errors} onOpen={props.onOpenPackCharacter} />
+          <LoadListRowsView rows={listRows} selectedKey={selectedKey} onSelect={selectRow} packErrors={packCharacters.errors} />
         </div>
 
         {/* Detail pane */}
         <div style={{ border: '1px solid var(--color-border)', borderRadius: 12, flex: 1, overflowY: 'auto', padding: '1.25rem' }}>
-          <DetailPane row={selectedRow} detail={detail} detailError={detailError} portraitUrl={portraitUrl} />
+          {selectedPack ? (
+            <PackPreview row={selectedPack} detail={packDetail} error={packDetailError} />
+          ) : (
+            <DetailPane row={selectedRow} detail={detail} detailError={detailError} portraitUrl={portraitUrl} />
+          )}
         </div>
       </div>
 
@@ -712,21 +816,21 @@ export function LoadCharacterScreen(props: {
 
       {/* Action bar */}
       <div style={{ borderTop: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', marginTop: '1rem', paddingTop: '1rem' }}>
-        <button type="button" onClick={handleLoad} disabled={!selectedId} style={barButton('primary', Boolean(selectedId))}>
+        <button type="button" onClick={handleLoad} disabled={!selected} style={barButton('primary', Boolean(selected))}>
           Load
         </button>
         <button
           type="button"
           onClick={handleDelete}
-          disabled={!selectedId || deleting}
-          style={barButton('danger', Boolean(selectedId) && !deleting)}
+          disabled={!selected || deleting}
+          style={barButton('danger', Boolean(selected) && !deleting)}
         >
           {deleting ? 'Deleting…' : 'Delete'}
         </button>
-        <button type="button" onClick={handleExport} disabled={!selectedId} style={barButton('default', Boolean(selectedId))}>
+        <button type="button" onClick={handleExport} disabled={!selected} style={barButton('default', Boolean(selected))}>
           Export
         </button>
-        <button type="button" onClick={handleClone} disabled={!selectedId || cloning} style={barButton('default', Boolean(selectedId) && !cloning)}>
+        <button type="button" onClick={handleClone} disabled={!selected || cloning} style={barButton('default', Boolean(selected) && !cloning)}>
           {cloning ? 'Cloning…' : 'Clone'}
         </button>
         <button

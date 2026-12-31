@@ -66,7 +66,14 @@ import { cloneCharacter } from '../boundary/cloneCharacter';
 import { recomputeCharacter, type RecomputedCharacterSnapshotDto } from '../boundary/recomputeCharacter';
 import { buildRecomputeCharacterRequest } from './characterHubRuntime';
 import { ActionBanner, CAMPAIGN_MANAGER_ART, type RuleSetId } from './LandingScreen';
-import { blockedMessageFromDiagnostics, publishOneRead, toCharacterMutationRefresh } from './characterSheetRefresh';
+import {
+  blockedMessageFromDiagnostics,
+  detailHoldsEngineRecordsFor,
+  publishOneRead,
+  toCharacterMutationRefresh,
+  toEngineRecords,
+  type EngineRecords,
+} from './characterSheetRefresh';
 import { resolveSpellRouting } from './spellRoutingModel';
 import { getHideUnmetFeats, setHideUnmetFeats } from '../settings/featPickerPreference';
 import {
@@ -113,15 +120,18 @@ import { mapMarketTableRows } from './marketModel';
 import type { CreateItemFields } from './CreateItemDialog';
 import { purchaseCustomEquipment, type CustomEquipmentBuild } from '../boundary/purchaseCustomEquipment';
 import { createCustomItem } from '../boundary/createCustomItem';
-import { GearScreen } from './GearScreen';
+import { moveEquipmentCopy } from '../boundary/moveEquipmentCopy';
+import { GearScreen, loadGearCatalog } from './GearScreen';
+import { OneTimeMovePending, oneTimeMoveAtOpen } from './gearOneTimeMove';
 import type { CustomizeTarget } from './CustomizeCopyDialog';
 import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
 import { listHeldEquipment, sellableCopies, type CopyKeyDto, type HeldEquipmentCopyDto, type PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import { listMarket, type MarketCategory } from '../boundary/listMarket';
-import { listWeaponTargets } from '../boundary/listWeaponTargets';
+import { listWeaponTargetsForFeat } from '../boundary/listWeaponTargets';
 import type { AdmittedRecordDto, ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
 import {
+  exoticWeaponPicks,
   featTargetPickerTitle,
   powerTargetOptions,
   skillTargetOptions,
@@ -166,6 +176,7 @@ import {
   classSkillLookup,
   featSkillBonusesWithoutARow,
   isClassSkill,
+  sheetSkillRanks,
   sheetSkillTotal,
   type ClassSkillLookup,
   persistedFromAllocation,
@@ -174,6 +185,7 @@ import {
   totalSkillPointsAvailable,
 } from './skillsModel';
 import { AbilitiesPanel } from './panels/AbilitiesPanel';
+import { furtherAttacks } from './attackPanelModel';
 import { ArmorClassPanel, AttackPanel, SavingThrowsPanel, SpeedPanel } from './panels/CombatPanels';
 import { ResistancesPanel } from './panels/ResistancesPanel';
 import { conditionalBonusLines } from './conditionalBonusesModel';
@@ -186,12 +198,13 @@ import { SHEET_LAYOUT, SHEET_REGION_STYLES, boxesInColumn, type SheetBoxId, type
 import { SheetFrame } from './SheetFrame';
 import { ensureClassRosterLoaded, useClassCatalog } from './classRoster';
 import { setSkillAllocations, type SkillAllocationEntryDto } from '../boundary/setSkillAllocations';
-import { loadCharacterBio, parseLanguages, updateCharacterBio } from '../boundary/characterBio';
+import { loadCharacterBio, updateCharacterBio } from '../boundary/characterBio';
 import { adjustCharacterMoney, copperToGp, gpToCopper, loadCharacterMoney, type CharacterMoneyDto } from '../boundary/characterMoney';
 import type { ActiveStateDto } from '../boundary/addEquipmentSelection';
 import type { CampaignMembershipDto } from '../boundary/setCharacterCampaigns';
 import { CampaignMembershipDialog } from './CampaignMembershipDialog';
 import { RestTextPanel } from './RestText';
+import { LanguagesField } from './LanguagesField';
 import { AbilitiesTab } from './AbilitiesTab';
 import { AbilityOverridesContext, AbilitySubTab, type AbilityOptionInfo } from './AbilitySubTab';
 import { activeCampaigns, campaignFieldText, standInCampaigns } from './campaignMembershipModel';
@@ -445,15 +458,6 @@ function IdentityPanel(props: { name: string; campaign: string; onEditCampaigns:
   );
 }
 
-/** The engine's known languages (`languages.known`), then a positive Int modifier's bonus language slots. */
-function spokenLanguages(known: readonly string[], intelligenceModifier: number): string[] {
-  const languages = [...known];
-  if (intelligenceModifier > 0) {
-    languages.push(`+${intelligenceModifier} bonus language slot${intelligenceModifier > 1 ? 's' : ''} (not yet selectable)`);
-  }
-  return languages;
-}
-
 function SkillsPanel(props: {
   abilities: AbilityScoresDto;
   heldClasses: HeldClass[];
@@ -480,9 +484,6 @@ function SkillsPanel(props: {
   onOpenDialog: () => void;
   custom: CharacterCustom;
 }) {
-  const shownLanguages = props.knownLanguages.join(', ');
-  const [languagesDraft, setLanguagesDraft] = useState(shownLanguages);
-  useEffect(() => setLanguagesDraft(shownLanguages), [shownLanguages]);
   const spent = skillPointsSpent(props.allocation);
   const budgetIntelligence = savedIntelligenceModifier(props.abilities.intelligence, props.explanations);
   const available = withFavoredSkillRanks(withCustomSkillPoints(totalSkillPointsAvailable(props.heldClasses, budgetIntelligence, props.isHuman), props.custom), props.explanations);
@@ -534,13 +535,13 @@ function SkillsPanel(props: {
       <div className="skill-rows" style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
         {skillRows(props.allocation).map((skill) => {
           const classSkill = isClassSkill(props.classSkills, skill.name);
-          const ranks = props.allocation[skill.name] ?? 0;
+          const ranks = sheetSkillRanks(props.explanations, skill.name);
           const total = sheetSkillTotal(props.explanations, skill.name);
           return (
             <div key={skill.name} style={{ alignItems: 'center', display: 'flex', fontSize: '0.85rem', gap: '0.4rem' }}>
               <span style={{ color: 'var(--color-text-secondary)', width: 34 }}>{total === null ? '—' : fmt(total)}</span>
               <span style={{ color: classSkill ? 'var(--color-text)' : 'var(--color-text-secondary)' }}>{skill.name}</span>
-              {ranks > 0 ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem' }}>({ranks})</span> : null}
+              {ranks !== null && ranks > 0 ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem' }}>({ranks})</span> : null}
               {classSkill && props.classSkills.isDefaultPick(skill.name) ? (
                 <span style={{ color: 'var(--color-text-muted)', fontSize: '0.66rem' }}>({DEFAULT_PICK_MARKER})</span>
               ) : null}
@@ -564,19 +565,9 @@ function SkillsPanel(props: {
         Languages
       </p>
       <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.8rem', margin: 0 }}>
-        {spokenLanguages(props.knownLanguages, budgetIntelligence).join(', ')}
+        {props.knownLanguages.join(', ')}
       </p>
-      <input
-        aria-label="Languages"
-        style={{ ...bioFieldInputStyle, marginTop: '0.3rem' }}
-        value={languagesDraft}
-        onChange={(event) => setLanguagesDraft(event.target.value)}
-        onBlur={() => {
-          if (languagesDraft !== shownLanguages) {
-            props.onLanguagesCommit(parseLanguages(languagesDraft));
-          }
-        }}
-      />
+      <LanguagesField known={props.knownLanguages} onCommit={props.onLanguagesCommit} />
     </StatBox>
   );
 }
@@ -899,7 +890,7 @@ function WeaponsTab(props: {
                   <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}> {row.mark}</span>
                 ) : null}
               </span>
-              <span style={{ color: 'var(--color-text)' }}>{row.attack}</span>
+              <span style={{ color: 'var(--color-text)' }}>{row.attackCell}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.baseDice}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.strDamage}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.enhancementDamage}</span>
@@ -908,16 +899,12 @@ function WeaponsTab(props: {
               <span style={{ color: 'var(--color-text)' }}>{row.range}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.wield}</span>
             </div>
-            {row.attacks === ABSENT_FACET ? null : (
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
-                Full attack: {row.attacks}
-              </p>
-            )}
             {row.bands.length > 0 ? (
               <div aria-label={`${row.name} range bands`} style={{ color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', fontSize: '0.72rem', gap: '0.2rem 0.9rem', marginTop: '0.25rem' }}>
+                {row.bandAttacks === ABSENT_FACET ? null : <span>Full attack {row.bandAttacks}</span>}
                 {row.bands.map((band) => (
                   <span key={band.band}>
-                    Band {band.band} ({band.reach}): {band.attacks}
+                    {band.distance} {band.value}
                     {band.touch ? ' vs touch AC' : ''}
                   </span>
                 ))}
@@ -1645,7 +1632,10 @@ function GearTab(props: {
   detail: LoadSavedCharacterResponse | null;
   /** The Armor Class the Defense block shows. */
   armorClass: number;
-  onGearChange: (write: (savedAt: string) => Promise<unknown>) => Promise<string | null>;
+  onGearChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
+  /** The one-time move's note from the open (`oneTimeMoveAtOpen`); Close hides it. */
+  moveNote: ReadonlyArray<string>;
+  onCloseMoveNote: () => void;
   onGearSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   money: CharacterMoneyDto;
   moneyBusy: boolean;
@@ -1678,6 +1668,8 @@ function GearTab(props: {
         carriedLbs={encumbrance?.totalCarriedWeightLbs ?? null}
         sets={props.detail?.equipmentSets}
         onChange={props.onGearChange}
+        moveNote={props.moveNote}
+        onCloseMoveNote={props.onCloseMoveNote}
         onSell={props.onGearSell}
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
@@ -1719,6 +1711,8 @@ function GearTab(props: {
  * indented to the old column.
  */
 const CLASS_FEATURE_GUTTER = '9.5rem';
+/** How many Class Features reference rows are made at once (`ClassFeatureDescriptionReferenceSection`). */
+const REFERENCE_ROWS_PER_BATCH = 40;
 
 /**
  * The character's racial traits, in the engine's own words.
@@ -1868,6 +1862,22 @@ function ClassFeatureDescriptionReferenceSection(props: {
     props.descriptions,
     props.selectedFeats
   );
+  // A held multiclass caster has over a thousand of these rows, and making them all costs a Class Features click
+  // more than a second: the rows are made as the list scrolls near them, a batch at a time.
+  const [shown, setShown] = useState(() => (typeof IntersectionObserver === 'undefined' ? Infinity : REFERENCE_ROWS_PER_BATCH));
+  const more = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sentinel = more.current;
+    if (sentinel === null) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShown((count) => count + REFERENCE_ROWS_PER_BATCH);
+      },
+      { rootMargin: '800px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [shown, unmatched.length]);
   if (unmatched.length === 0) {
     return null;
   }
@@ -1881,7 +1891,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
         Real rulebook text for this build's classes that the rules engine has not computed a
         derivation for yet. Shown so this content is never lost, only unwired.
       </p>
-      {unmatched.map((description) => (
+      {unmatched.slice(0, shown).map((description) => (
         <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.4rem 0' }}>
           <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem' }}>
             <span style={{ color: 'var(--color-text-muted)', flexShrink: 0, fontSize: '0.72rem', width: CLASS_FEATURE_GUTTER }}>
@@ -1900,6 +1910,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
           </p>
         </div>
       ))}
+      {shown < unmatched.length ? <div ref={more} aria-hidden="true" style={{ height: 1 }} /> : null}
     </div>
   );
 }
@@ -2480,7 +2491,7 @@ export function FeatsTab(props: {
  * (`list_available_character_traits`, see `traitsTabModel.ts`) adds each computed trait's prose,
  * its grants line and, for an open-choice trait, the skills Add asks for.
  */
-function TraitsSubTab(props: {
+export function TraitsSubTab(props: {
   characterId: string;
   selectedTraits: string[];
   onAdd: (traitId: string, skillChoice: string | null) => Promise<void>;
@@ -2691,10 +2702,12 @@ export function CharacterSheet(props: {
   const [hideUnmetFeats, setHideUnmetFeatsState] = useState(() => getHideUnmetFeats());
   // Set between the two steps of adding a chooser feat: the feat has been
   // picked, and the picker has reopened for the thing it names.
+  // `levelUp` is set when the feat is a level-up's pick: the level-up waits for the target too.
   const [pendingFeatTarget, setPendingFeatTarget] = useState<{
     featKey: string;
     featName: string;
     targetKind: string;
+    levelUp?: { classId: string; newClassLevel: number; hitPointEntry?: number };
   } | null>(null);
   // Set only while a level-up that grants a feat is waiting on the user to
   // pick one via the reused feat `ItemPickerModal` (see `handleLevelUpAccept`/
@@ -2841,79 +2854,19 @@ export function CharacterSheet(props: {
    * Seeded from `props.detail` so the browser preview (no Tauri runtime)
    * still renders its sample records.
    */
-  const [engineRecords, setEngineRecords] = useState<{
-    explanations: ExplanationDto[];
-    weaponDamage: WeaponDamageDto[];
-    resolvedRacialTraits: RaceSelectionResponse | null;
-    /** SD-35 AT-35-E2-002: the "Rules and features" lines, re-read with the rest. */
-    sheetLines: SheetLineDto[];
-    sheetRulesUnavailableReason: string | null;
-    /** SD-36 F6b: the engine's feat skill-bonus fold, re-read with the sheet lines. */
-    featSkillBonuses: FeatSkillBonusesDto;
-    /** SD-36 F7a: the engine's effective ability scores (the Abilities panel prints them). */
-    abilityScores: AbilityScoresDto | null;
-    /** SD-36 F7a: the persisted skill allocation; `null` until a read carries it. */
-    skillAllocations: SkillAllocationEntryDto[] | null;
-    /** What the character holds under an override; a mutation's response does not carry it. */
-    admittedUnderOverride: AdmittedRecordDto[];
-    /** SD-40 E2.8: the engine's known languages (`languages.known`); empty until a read carries them. */
-    knownLanguages: string[];
-    /** SD-40 E2.24: the engine's `flyManeuverability` words; `null` until a read carries them. */
-    flyManeuverability: string | null;
-    /** SD-40 E2.25: the engine's `conditionalNotes` (the Saving Throws box lists them); `undefined` until a read carries them. */
-    conditionalNotes: ConditionalNotesDto | undefined;
-    /** SD-40 E2.26: the engine's `resistances` (the Defense tab's Resistances panel); `undefined` until a read carries them. */
-    resistances: ResistancesDto | undefined;
-  }>({
-    explanations: props.detail?.explanations ?? [],
-    weaponDamage: props.detail?.weaponDamage ?? [],
-    resolvedRacialTraits: props.detail?.resolvedRacialTraits ?? null,
-    sheetLines: props.detail?.sheetLines ?? [],
-    sheetRulesUnavailableReason: props.detail?.sheetRulesUnavailableReason ?? null,
-    featSkillBonuses: props.detail?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
-    abilityScores: props.detail?.abilityScores ?? null,
-    skillAllocations: props.detail?.skillAllocations ?? null,
-    admittedUnderOverride: props.detail?.admittedUnderOverride ?? [],
-    knownLanguages: props.detail?.languages?.known ?? [],
-    flyManeuverability: props.detail?.flyManeuverability ?? null,
-    conditionalNotes: props.detail?.conditionalNotes,
-    resistances: props.detail?.resistances,
-  });
+  const [engineRecords, setEngineRecords] = useState<EngineRecords>(() => toEngineRecords(props.detail));
   useEffect(() => {
+    // The load screen already read this character with its engine records; reading it again doubles the open.
+    if (detailHoldsEngineRecordsFor(props.detail, props.row.characterId)) {
+      setEngineRecords(toEngineRecords(props.detail));
+      return;
+    }
     let cancelled = false;
-    setEngineRecords({
-      explanations: props.detail?.explanations ?? [],
-      weaponDamage: props.detail?.weaponDamage ?? [],
-      resolvedRacialTraits: props.detail?.resolvedRacialTraits ?? null,
-      sheetLines: props.detail?.sheetLines ?? [],
-      sheetRulesUnavailableReason: props.detail?.sheetRulesUnavailableReason ?? null,
-    featSkillBonuses: props.detail?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
-    abilityScores: props.detail?.abilityScores ?? null,
-    skillAllocations: props.detail?.skillAllocations ?? null,
-    admittedUnderOverride: props.detail?.admittedUnderOverride ?? [],
-    knownLanguages: props.detail?.languages?.known ?? [],
-    flyManeuverability: props.detail?.flyManeuverability ?? null,
-    conditionalNotes: props.detail?.conditionalNotes,
-    resistances: props.detail?.resistances,
-    });
+    setEngineRecords(toEngineRecords(props.detail));
     loadSavedCharacterDetail({ characterId: props.row.characterId })
       .then((loaded) => {
         if (!cancelled) {
-          setEngineRecords({
-            explanations: loaded.explanations,
-            weaponDamage: loaded.weaponDamage,
-            resolvedRacialTraits: loaded.resolvedRacialTraits,
-            sheetLines: loaded.sheetLines,
-            sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-          });
+          setEngineRecords(toEngineRecords(loaded));
         }
       })
       .catch(() => {
@@ -2924,6 +2877,57 @@ export function CharacterSheet(props: {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.row.characterId]);
+
+  // The one-time move (`decisions.md` D-10, D-11) runs at the open, inside the load: the sheet
+  // shows its loading note in place of the tabs until the move's writes and its reload end, so no tab click waits for
+  // them. A load whose move is saved reads the held list and plans, and writes nothing. A failed read leaves the move
+  // for the next open; the Gear tab shows its own read errors.
+  const [moveNote, setMoveNote] = useState<string[]>([]);
+  const [moveDoneFor, setMoveDoneFor] = useState<string | null>(null);
+  const moveStartedFor = useRef<string | null>(null);
+  // Set on close: the move stops before its next write; what it saved stays, and the next open goes on from the data.
+  const sheetClosed = useRef(false);
+  useEffect(() => {
+    sheetClosed.current = false;
+    return () => {
+      sheetClosed.current = true;
+    };
+  }, []);
+  useEffect(() => {
+    const characterId = props.row.characterId;
+    if (props.detail === null || customLoading || moveStartedFor.current === characterId) {
+      return;
+    }
+    moveStartedFor.current = characterId;
+    const encumbrance = props.detail.corpusDerived?.encumbrance;
+    const context = {
+      perItem: encumbrance?.perItem ?? [],
+      containerLoads: props.detail.containerLoads ?? [],
+      ignoreContainerCapacity: props.detail.ignoreContainerCapacity,
+      ignoreSlotLimits: customOverrides(custom).ignoreSlotLimits,
+    };
+    void oneTimeMoveAtOpen({ held: () => listHeldEquipment(characterId), catalog: loadGearCatalog }, context, {
+      move: (copy, location, quantity) => handleGearChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
+      reread: () => listHeldEquipment(characterId),
+      refresh: handleGearRefresh,
+      stopped: () => sheetClosed.current,
+    })
+      .then((result) => setMoveNote(result.lines))
+      .catch((cause: unknown) => setMoveNote([`Loose items may not have been moved: ${cause instanceof Error ? cause.message : String(cause)}. They move the next time the sheet opens.`]))
+      .finally(() => setMoveDoneFor(characterId));
+    // The detail, the custom record and the character are what can start the move; it starts once per character.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.detail, customLoading, props.row.characterId]);
+  const movePending = props.detail !== null && moveDoneFor !== props.row.characterId;
+
+  // The catalogs the Spells tab, the Class Features sub-tab and the Gear tab read, asked at the open: each loads once
+  // per app run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
+  useEffect(() => {
+    void listSpells({ nameContains: null, school: null }).catch(() => undefined);
+    void loadGearCatalog().catch(() => undefined);
+    void loadClassFeatureDescriptions().catch(() => undefined);
+    void loadClassFeatureFeatBridgeDescriptions().catch(() => undefined);
+  }, []);
 
   // SD-36 F7a: the persisted allocation, re-read with the engine records -- never a constant.
   const [skillAllocation, setSkillAllocation] = useState<Record<string, number>>(() =>
@@ -3042,12 +3046,28 @@ export function CharacterSheet(props: {
    * error rather than silently dropped or rolled back (there is nothing to
    * roll back; the level-up already happened).
    */
-  async function handleLevelUpFeatPick(entry: ItemPickerEntry) {
+  function handleLevelUpFeatPick(entry: ItemPickerEntry) {
     const pending = pendingFeatLevelUp;
     setPendingFeatLevelUp(null);
     if (!pending) {
       return;
     }
+    // A chooser feat names its target first (a weapon feat's save refuses it without one), and the
+    // level-up waits for that pick, so a cancelled target step levels nothing.
+    if (entry.chooserTargetKind) {
+      setPendingFeatTarget({ featKey: entry.key, featName: entry.name, targetKind: entry.chooserTargetKind, levelUp: pending });
+      setItemPickerOpen('featTarget');
+      return;
+    }
+    void completeLevelUpFeatPick(pending, entry.key, null);
+  }
+
+  /** The level-up, then its feat (with the target a chooser feat named). */
+  async function completeLevelUpFeatPick(
+    pending: { classId: string; newClassLevel: number; hitPointEntry?: number },
+    featId: string,
+    target: string | null
+  ) {
     setMutationError(null);
     try {
       const outcome = await levelUpCharacter({
@@ -3072,12 +3092,13 @@ export function CharacterSheet(props: {
 
       const featOutcome = await addFeatSelection({
         characterId: props.row.characterId,
-        featId: entry.key,
+        featId,
+        target,
         savedAt: new Date().toISOString(),
       });
       const featRefresh = toCharacterMutationRefresh(
         featOutcome,
-        [...(props.detail?.selectedFeats ?? []), entry.key],
+        [...(props.detail?.selectedFeats ?? []), featId],
         refresh.detail.spellsSelected
       );
       if (featRefresh.kind === 'blocked') {
@@ -3319,6 +3340,10 @@ export function CharacterSheet(props: {
       return;
     }
     setPendingFeatTarget(null);
+    if (pending.levelUp) {
+      void completeLevelUpFeatPick(pending.levelUp, pending.featKey, entry.key);
+      return;
+    }
     void commitFeatSelection(pending.featKey, entry.key, pending.targetKind);
   }
 
@@ -3409,26 +3434,11 @@ export function CharacterSheet(props: {
    * the property a removal has to survive.
    */
   async function republishFromDisk() {
-    const loaded = await loadSavedCharacterDetail({ characterId: props.row.characterId });
-    props.onDetailRefreshed(loaded);
-    setEngineRecords({
-      explanations: loaded.explanations,
-      weaponDamage: loaded.weaponDamage,
-      // Removing a feat can move a racial trait's stated magnitude just as
-      // surely as adding one — dropping `Fortunate One` takes halfling luck
-      // back from "4 times per day" to "Three".
-      resolvedRacialTraits: loaded.resolvedRacialTraits,
-      sheetLines: loaded.sheetLines,
-      sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-    });
+    await publishOneRead(
+      () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+      props.onDetailRefreshed,
+      (loaded) => setEngineRecords(toEngineRecords(loaded)),
+    );
   }
 
   /**
@@ -3457,7 +3467,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // G-3 inverse: a removal can make other held-able feats ineligible.
       announceEligibilityDelta(verdictsBefore, await featVerdictsForCharacter(), featId);
     } catch (cause: unknown) {
@@ -3484,7 +3493,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3508,7 +3516,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3529,7 +3536,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3537,22 +3543,29 @@ export function CharacterSheet(props: {
 
   /**
    * The gear screen's writes (a move, Drop, Discard, a set change): runs one with its `savedAt`,
-   * re-reads the sheet, and resolves to the refusal, word for word, or null when it saved.
+   * re-reads the sheet (unless `reload` is false: the one-time move reloads once, after its last write),
+   * and resolves to the refusal, word for word, or null when it saved.
    */
-  async function handleGearChange(write: (savedAt: string) => Promise<unknown>): Promise<string | null> {
+  async function handleGearChange(write: (savedAt: string) => Promise<unknown>, reload = true): Promise<string | null> {
     try {
       const outcome = (await write(new Date().toISOString())) as CreateCharacterOutcome | { kind?: undefined };
       if (outcome.kind === 'Blocked') {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
-      await republishFromDisk();
-      await refreshEngineRecords();
-      // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
-      setCustom(await loadCharacterCustom(props.row.characterId));
+      if (reload) {
+        await handleGearRefresh();
+      }
       return null;
     } catch (cause: unknown) {
       return cause instanceof Error ? cause.message : String(cause);
     }
+  }
+
+  /** The sheet's reload after gear writes. */
+  async function handleGearRefresh(): Promise<void> {
+    await republishFromDisk();
+    // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
+    setCustom(await loadCharacterCustom(props.row.characterId));
   }
 
   /** The gear screen's Sell: pieces of a stack at the pricing above, or the negotiated total (`decisions.md §26–§28`). */
@@ -3574,7 +3587,6 @@ export function CharacterSheet(props: {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       setMoney(await loadCharacterMoney(props.row.characterId));
       return null;
     } catch (cause: unknown) {
@@ -3597,7 +3609,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3628,7 +3639,6 @@ export function CharacterSheet(props: {
         return null;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // Selling an item back can return money (50% or 100% by price mode), so show the new balance.
       const balance = await loadCharacterMoney(props.row.characterId);
       setMoney(balance);
@@ -3649,7 +3659,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3824,7 +3833,11 @@ export function CharacterSheet(props: {
     setBio(next);
     try {
       await updateCharacterBio(props.row.characterId, next);
-      props.onDetailRefreshed(await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+      await publishOneRead(
+        () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+        props.onDetailRefreshed,
+        (loaded) => void refreshEngineRecords(loaded),
+      );
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : 'Could not save the languages.');
     }
@@ -3869,21 +3882,7 @@ export function CharacterSheet(props: {
   async function refreshEngineRecords(read?: LoadSavedCharacterResponse) {
     try {
       const loaded = read ?? (await loadSavedCharacterDetail({ characterId: props.row.characterId }));
-      setEngineRecords({
-        explanations: loaded.explanations,
-        weaponDamage: loaded.weaponDamage,
-        resolvedRacialTraits: loaded.resolvedRacialTraits,
-        sheetLines: loaded.sheetLines,
-        sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-      });
+      setEngineRecords(toEngineRecords(loaded));
     } catch {
       // Intentionally keeps the current records.
     }
@@ -4054,6 +4053,8 @@ export function CharacterSheet(props: {
   const cmd = engineValue(engineRecords.explanations, 'defense.combat_maneuver_defense');
   // SD-42 E4.20: the engine's ranged attack row (E4.17 (d)), beside Melee.
   const rangedAttackBonus = engineValue(engineRecords.explanations, 'combat.baseline_ranged_attack_bonus');
+  const meleeFurther = furtherAttacks(engineRecords.explanations, 'melee');
+  const rangedFurther = furtherAttacks(engineRecords.explanations, 'ranged');
 
   /**
    * This character's racial traits, resolved by `RaceCorpus::resolve` and
@@ -4142,8 +4143,9 @@ export function CharacterSheet(props: {
       ),
     loadFeatTargets: () => {
       const kind = pendingFeatTarget?.targetKind ?? null;
-      if (kind === 'Weapon') {
-        return listWeaponTargets().then(weaponTargetOptions);
+      if (kind === 'Weapon' && pendingFeatTarget) {
+        // The feat's own list: Slashing Grace's reads the character's Exotic Weapon Proficiency picks.
+        return listWeaponTargetsForFeat(pendingFeatTarget.featKey, exoticWeaponPicks(props.detail?.chosenFeatTargets ?? [])).then(weaponTargetOptions);
       }
       if (kind === 'Skill') {
         return Promise.resolve(skillTargetOptions());
@@ -4395,7 +4397,7 @@ export function CharacterSheet(props: {
       case 'armorClass':
         return <ArmorClassPanel ac={stats.ac} touch={touch} flatFooted={flatFooted} boxStyle={boxStyle} />;
       case 'attack':
-        return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
+        return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} meleeFurther={meleeFurther} rangedFurther={rangedFurther} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
       case 'speed':
         return (
           <SpeedPanel
@@ -4465,6 +4467,8 @@ export function CharacterSheet(props: {
                     detail={props.detail}
                     armorClass={ac}
                     onGearChange={handleGearChange}
+                    moveNote={moveNote}
+                    onCloseMoveNote={() => setMoveNote([])}
                     onGearSell={handleGearSell}
                     money={money}
                     moneyBusy={moneyBusy}
@@ -4563,6 +4567,10 @@ export function CharacterSheet(props: {
                 ) : name === 'Biography' ? (
                   <>
                     <FreeTextTab label="Biography" hint="Your character's story: who they are and the events of their life." value={bio.biography} onChange={(biography) => updateBio({ biography })} onBlur={() => void handleBioBlur()} />
+                    <div style={{ marginTop: '0.75rem' }}>
+                      <p style={bioFieldLabelStyle}>Languages</p>
+                      <LanguagesField known={engineRecords.knownLanguages} onCommit={(languages) => void handleLanguagesCommit(languages)} />
+                    </div>
                     <RestTextPanel characterId={props.row.characterId} overrideText={custom.restText} />
                   </>
                 ) : name === 'Notes' ? (
@@ -4579,6 +4587,10 @@ export function CharacterSheet(props: {
                   />
     )
     );
+  }
+
+  if (movePending) {
+    return <OneTimeMovePending onClose={props.onClose} />;
   }
 
   return (
@@ -4785,6 +4797,8 @@ export function CharacterSheet(props: {
         />
       ) : null}
       <ItemPickerModal
+        // A new kind (a feat's weapon step) mounts a fresh picker, which loads that kind's rows.
+        key={itemPickerOpen ?? 'closed'}
         open={itemPickerConfig !== null}
         title={itemPickerTitle}
         searchPlaceholder={itemPickerConfig?.searchPlaceholder ?? ''}
@@ -4802,7 +4816,13 @@ export function CharacterSheet(props: {
             : undefined
         }
         onClose={() => {
-          setItemPickerOpen(null);
+          // The picker closes after every pick; a pick that opened the next step (a feat's target)
+          // has already moved `itemPickerOpen` on, so only the picker that is closing is cleared.
+          const closing = itemPickerOpen;
+          setItemPickerOpen((open) => (open === closing ? null : open));
+          if (closing === 'featTarget') {
+            setPendingFeatTarget(null);
+          }
           setPendingFeatLevelUp(null);
           setPendingModifierAttachment(null);
         }}

@@ -48,7 +48,8 @@
 //! [`SelectedChoice`] with `choice_set_id` = [`trait_skill_choice_id`] of
 //! the trait's own `trait_id`, and `selection_id` = the chosen `skill:`
 //! wire id -- not a new parallel selection mechanism. See
-//! [`SKILL_CHOICE_TRAIT_BONUSES`] for the exact 5-record table and
+//! [`SKILL_CHOICE_TRAIT_BONUSES`] for the exact 6-record table (5 `ultimate_campaign`
+//! records and World Traveler, `advanced_players_guide`) and
 //! [`skill_choice_bonuses_from_traits`] for the compute path. An untrusted
 //! or stale `selection_id` outside the trait's own `skill_options` is
 //! never honored (same "omit rather than fabricate" posture as the flat
@@ -459,7 +460,8 @@ pub struct TraitSkillChoiceBonus {
     pub description: &'static str,
 }
 
-/// The 5-of-59 `ultimate_campaign` `trait_content` records whose corpus
+/// The 5-of-59 `ultimate_campaign` `trait_content` records, and World
+/// Traveler (`advanced_players_guide`), whose corpus
 /// `BONUS` token is a `%LIST` player choice constrained to a fixed,
 /// closed list of concrete named skills (never an open `TYPE=<Family>`
 /// subtype chooser -- see the module doc comment for what that excludes).
@@ -503,6 +505,17 @@ pub static SKILL_CHOICE_TRAIT_BONUSES: &[TraitSkillChoiceBonus] = &[
         skill_options: &["skill:knowledge_history", "skill:knowledge_local"],
         bonus: 1,
         description: "You have a passion for history and news concerning monastic disciplines. You gain a +1 trait bonus on checks with your choice of either Knowledge (local) or Knowledge (history), and the one you choose is always a class skill for you. In addition, you gain a +1 trait bonus on Diplomacy checks made to gather information about any person with levels in monk.",
+    },
+    // `advanced_players_guide`, not `ultimate_campaign`: `data/corpus/advanced_players_guide/ability/world_traveler.json`
+    // (`CHOOSE:NUMCHOICES=1|SKILL|Diplomacy|Knowledge (Local)|Sense Motive`, `BONUS:SKILL|LIST|1|TYPE=Trait`).
+    // Its description names the pick `%1`; the three options are written in its place.
+    TraitSkillChoiceBonus {
+        trait_id: "trait:trait_world_traveler",
+        corpus_key: "Trait ~ World Traveler",
+        name: "World Traveler",
+        skill_options: &["skill:diplomacy", "skill:knowledge_local", "skill:sense_motive"],
+        bonus: 1,
+        description: "Your family has taken the love of travel to an extreme, roaming the world extensively. You've seen dozens of cultures and have learned to appreciate the diversity of what the world has to offer. You gain a +1 trait bonus on Diplomacy, Knowledge (local), or Sense Motive (your choice), and it is always a class skill for you.",
     },
 ];
 
@@ -2345,12 +2358,13 @@ mod tests {
         }
     }
 
-    /// The choice table carries exactly 5 entries -- re-derive from the
+    /// The choice table carries exactly 6 entries (5 `ultimate_campaign`
+    /// records and World Traveler) -- re-derive from the
     /// corpus filter in the module doc comment's "Second slice" section if
     /// this ever needs to change.
     #[test]
-    fn choice_table_has_exactly_five_entries() {
-        assert_eq!(SKILL_CHOICE_TRAIT_BONUSES.len(), 5);
+    fn choice_table_has_exactly_six_entries() {
+        assert_eq!(SKILL_CHOICE_TRAIT_BONUSES.len(), 6);
     }
 
     /// No `trait_id` is shared between the flat table and the choice
@@ -2425,7 +2439,7 @@ mod tests {
 
     /// **The choice-slice classifier-facing entry point, executed, not
     /// asserted.** Must genuinely run the fixture and agree with the
-    /// transcribed table for every one of the 5 entries.
+    /// transcribed table for every one of the 6 entries.
     #[test]
     fn every_choice_entry_is_genuinely_grounded_by_fixture_execution() {
         for entry in SKILL_CHOICE_TRAIT_BONUSES {

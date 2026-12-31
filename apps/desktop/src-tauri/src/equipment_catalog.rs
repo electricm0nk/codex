@@ -695,9 +695,10 @@ pub fn build_equipment_catalog() -> EquipmentCatalogResponse {
     EquipmentCatalogResponse { entries, types_error }
 }
 
-#[tauri::command]
+/// The catalog, from the one build of the app run ([`built_catalog`]): nothing it reads changes while the app runs.
+#[tauri::command(async)]
 pub fn list_equipment_catalog() -> EquipmentCatalogResponse {
-    build_equipment_catalog()
+    built_catalog().clone()
 }
 
 /// Filter criteria for `list_equipment`. Every field is optional and

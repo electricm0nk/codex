@@ -3,6 +3,7 @@ import type { CharacterTraitOptionDto } from '../boundary/loadCharacterTraits';
 import type { AlternateTraitRow } from './alternateTraitSelection';
 import type { RacialTraitRow } from './racialTraitsModel';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
+import { FEAT_VARIANT_LABELS } from '../bookLabels';
 import {
   CHARACTER_TRAIT_LIMIT,
   TRAIT_GROUP_LABELS,
@@ -54,14 +55,20 @@ const feat = (over: Partial<FeatCatalogEntryDto> = {}): FeatCatalogEntryDto => (
 } as FeatCatalogEntryDto);
 
 function verifiesFeatItemsCarryTheDraftsVerdicts() {
-  const [ok, no, chooser, plain] = featItems([
+  const [ok, no, chooser, plain, weapon, weaponUnmet] = featItems([
     feat(),
     feat({ key: 'feat:improved_crit', name: 'Improved Critical', eligibility: { eligible: false, unavailableReason: 'BAB +8 required', met: [], unmet: ['BAB +8'], unverified: [], prerequisiteCount: 1 } }),
-    feat({ key: 'feat:weapon_focus', name: 'Weapon Focus', chooserTargetKind: 'Weapon' }),
+    feat({ key: 'feat:skill_focus', name: 'Skill Focus', chooserTargetKind: 'Skill' }),
     feat({ key: 'feat:dodge', name: 'Dodge', eligibility: undefined }),
+    feat({ key: 'feat:weapon_focus', name: 'Weapon Focus', chooserTargetKind: 'Weapon' }),
+    feat({ key: 'feat:exotic_weapon_proficiency', name: 'Exotic Weapon Proficiency', chooserTargetKind: 'Weapon', eligibility: { eligible: false, unavailableReason: 'BAB +1 required', met: [], unmet: ['BAB +1'], unverified: [], prerequisiteCount: 1 } }),
   ]);
+  // The create form asks a weapon feat's weapon under Feats, so a qualified weapon feat can be selected here.
+  assertEqual(weapon.qualified, true, 'a weapon feat the character qualifies for is selectable');
+  assertEqual(weaponUnmet.qualified, false, 'a weapon feat the character does not qualify for is not');
+  assertEqual(weaponUnmet.unqualifiedReason, 'BAB +1 required', 'with the engine\'s reason');
   assertEqual(ok.qualified, true, 'an eligible feat is qualified');
-  assert(ok.label.includes('Power Attack') && ok.label.includes('CRB'), 'label names the feat and its book');
+  assert(ok.label.includes('Power Attack') && ok.label.includes('Core Rulebook') && !ok.label.includes('Crb'), 'label names the feat and its book by title');
   assert((ok.description ?? '').includes('powerful attacks'), 'the description is carried');
   assert((ok.description ?? '').includes('Str 13'), 'with the prerequisites it meets');
   assertEqual(no.qualified, false, 'an ineligible feat is not qualified');
@@ -72,12 +79,20 @@ function verifiesFeatItemsCarryTheDraftsVerdicts() {
   assertEqual(featItems([feat(), feat()]).length, 1, 'a key listed twice is offered once');
 }
 
+function verifiesEveryFeatSourceTheCorpusServesNamesItsBookByTitle() {
+  for (const [variant, title] of Object.entries(FEAT_VARIANT_LABELS)) {
+    assert(title !== variant && title.length > 0, `variant ${variant} has a title that is not the variant name`);
+    const [item] = featItems([feat({ key: `feat:${variant}`, source: variant } as Partial<FeatCatalogEntryDto>)]);
+    assert(item.label.endsWith(`(${title})`), `${variant} reads as ${title}`);
+  }
+}
+
 function verifiesAlternateTraitsBecomeSelectableItemsAndStandardOnesBecomeInnate() {
   const items = alternateTraitItems([altRow()], [innateRow()]);
   assertEqual(items.length, 2, 'one alternate and one innate');
   const alt = items[0];
   assertEqual(alt.id, 'Dwarf ~ Saltbeard', 'the corpus key is the id');
-  assert(alt.label.includes('Saltbeard') && alt.label.includes('ARG'), 'label names the trait and its book');
+  assert(alt.label.includes('Saltbeard') && alt.label.includes('Advanced Race Guide') && !alt.label.includes('ARG'), 'label names the trait and its book by title');
   assert((alt.description ?? '').includes('+2 bonus on Survival'), 'the engine-rendered prose is the description');
   assert((alt.description ?? '').includes('Replaces Stability'), 'and says what it replaces');
   assertEqual(alt.qualified, true, 'an available alternate is qualified');
@@ -155,4 +170,5 @@ verifiesAnIncompleteDescriptionIsFlagged();
 verifiesTraitBonusSummaries();
 verifiesCharacterTraitsAreAllQualifiedAndCarryTheirNumbers();
 verifiesFeatItemsCarryTheDraftsVerdicts();
+verifiesEveryFeatSourceTheCorpusServesNamesItsBookByTitle();
 console.log('manageItems.test.ts: all assertions passed');

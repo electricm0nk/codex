@@ -1,4 +1,4 @@
-# Build steps (rules 1.1)
+# Build steps (rules 1.2)
 
 A pack says how a character is made with `creation_step` records. The app draws one screen per step, in `order`,
 from generic **screen pieces**: the pack describes its screens as data, never as code. The schema is

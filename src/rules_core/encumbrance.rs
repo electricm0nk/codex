@@ -1030,6 +1030,19 @@ mod tests {
         assert_eq!(gauntlet(&[carried("Full Plate")]), Some(1.0), "a suit carried, not worn");
     }
 
+    /// The suit as the `.pcg` import makes a worn `+4 adamantine full plate`: the record `Full Plate`
+    /// worn with its `+4` armour modifier, the carried gauntlet beside it. The modifier does not hide
+    /// the suit's types, so the gauntlet weighs nothing.
+    #[test]
+    fn a_gauntlet_beside_a_worn_magic_full_plate_weighs_nothing() {
+        let corpus = core_rulebook();
+        let suit = EquipmentSelection { applied_modifiers: vec!["Special Ability ~ +4 ~ Armor".to_owned()], ..held("Full Plate") };
+        let gauntlet = EquipmentSelection { active_state: ActiveState::SelectedInactive, equipped_or_active: false, ..held("Gauntlet (Spiked)") };
+        let load = compute_encumbrance(&[suit, gauntlet], &corpus, 16, SizeCategory::Medium, &[], &[]);
+        let weight = load.per_item.iter().find(|item| item.item_id == "Gauntlet (Spiked)").map(|item| item.weight_lbs);
+        assert_eq!(weight, Some(0.0), "{:?}", load.per_item);
+    }
+
     #[test]
     fn piece_quantity_absent_is_one_bundle() {
         assert_eq!(arrows_weighing(&[]).total_carried_weight_lbs, 3.0, "no entry: one bundle");

@@ -226,7 +226,7 @@ function verifiesTheSchoolAndLevelLineNamesTheBook() {
     describeSpellSchoolAndLevel(
       resolveSelectedSpellEntries([selection('Magic Missile')], CATALOG, CLASS_LEVELS)[0]
     ),
-    'CRB · Evocation · Wizard level 1',
+    'Core Rulebook · Evocation · Wizard level 1',
     'a fully populated row names its book, school and the level for its own class'
   );
 }
@@ -239,7 +239,7 @@ function verifiesARecordWithRealCorpusGapsClaimsNoSchoolOrLevel() {
   assertEqual(row.effectText, null, 'a corpus gap is reported as absent, not filled in');
   assertEqual(
     describeSpellSchoolAndLevel(row),
-    'APG',
+    "Advanced Player's Guide",
     'a row with a known book but no school/level names only the book, claiming neither'
   );
 }
@@ -269,14 +269,14 @@ function verifiesAWizardSeesHideousLaughterAtLevelTwoAndABardAtLevelOne() {
   assertEqual(wizardRow.classLevelStatus, 'class-level', 'the Wizard level is genuinely known');
   assertEqual(
     describeSpellSchoolAndLevel(wizardRow),
-    'CRB · Enchantment · Wizard level 2',
+    'Core Rulebook · Enchantment · Wizard level 2',
     'the level line names the class it applies to and shows that class’s real level'
   );
 
   assertEqual(bardRow.classLevel, 1, 'a Bard learns Hideous Laughter at 1');
   assertEqual(
     describeSpellSchoolAndLevel(bardRow),
-    'CRB · Enchantment · Bard level 1',
+    'Core Rulebook · Enchantment · Bard level 1',
     'the same spell reads differently for a different source class — no arbitration needed'
   );
 }
@@ -316,7 +316,7 @@ function verifiesAnUningestedSourceClassLabelsTheRecordLevelRatherThanClaimingIt
   assertEqual(row.classLevelStatus, 'class-list-unknown', 'the gap is named as a gap');
   assertEqual(
     describeSpellSchoolAndLevel(row),
-    'CRB · Enchantment · Lowest class level 1',
+    'Core Rulebook · Enchantment · Lowest class level 1',
     'the record level is shown only under a label saying what it actually measures'
   );
 }
@@ -347,7 +347,7 @@ function verifiesASpellOffTheClassListSaysSoRatherThanShowingALevel() {
   assertEqual(row.classLevelStatus, 'not-on-class-list', 'the two kinds of absence stay distinguishable');
   assertEqual(
     describeSpellSchoolAndLevel(row),
-    'CRB · Abjuration · Not on the Bard spell list',
+    'Core Rulebook · Abjuration · Not on the Bard spell list',
     'a spell no Bard can cast says so instead of showing the record level'
   );
 }
@@ -363,7 +363,7 @@ function verifiesNoClassLevelIsClaimedBeforeTheResponseLoads() {
   assertEqual(row.classLevelStatus, 'class-list-unknown', 'the loading state reads as unknown, not as a level');
   assertEqual(
     describeSpellSchoolAndLevel(row),
-    'CRB · Enchantment · Lowest class level 1',
+    'Core Rulebook · Enchantment · Lowest class level 1',
     'the pre-load line still labels the record level honestly'
   );
 }

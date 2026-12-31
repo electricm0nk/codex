@@ -8,6 +8,8 @@ export interface CharacterHubListRowSurface {
   raceLabel: string;
   classSummary: string;
   savedAtLabel: string;
+  /** The save time as the backend gives it (ISO 8601), to sort the Load list beside rule-pack rows. */
+  savedAt?: string;
   /** Campaign name — not yet persisted by the backend, so absent for real characters. */
   campaign?: string;
 }
@@ -47,6 +49,7 @@ export function toRowSurface(summary: CharacterSummaryDto): CharacterHubListRowS
     raceLabel: formatRaceLabel(summary.raceId),
     classSummary: summary.classSummary,
     savedAtLabel: formatSavedAt(summary.savedAt),
+    savedAt: summary.savedAt,
   };
 }
 

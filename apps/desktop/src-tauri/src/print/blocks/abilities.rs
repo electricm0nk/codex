@@ -38,8 +38,9 @@ pub(crate) fn chosen_abilities_at_root(root: &Path) -> Result<Vec<ChosenAbilitie
         .collect()
 }
 
-/// Each held pick once, at its first place, by its Selected name and rule text; a repeatable pick held more than
-/// once carries its count the way the sub-tab's Selected row does (`Minor Magic x2`).
+/// Each held pick once, at its first place, by the words the engine serves for it (`held_labels`, the words its
+/// Selected row reads: `+1 Skill Rank (Diplomacy)`) and its option's rule text; a repeatable pick held more than once
+/// carries its count the way the sub-tab's Selected row does (`Minor Magic x2`).
 fn held_picks(listed: &crate::abilities::AbilityOptionsDto) -> Vec<(String, Option<String>)> {
     let mut held: Vec<(&String, usize)> = Vec::new();
     for id in &listed.selected {
@@ -50,10 +51,11 @@ fn held_picks(listed: &crate::abilities::AbilityOptionsDto) -> Vec<(String, Opti
     }
     held.into_iter()
         .map(|(id, copies)| {
-            let (name, text) = match listed.options.iter().find(|option| &option.id == id) {
-                Some(option) => (option.label.clone(), option.description.clone()),
-                None => (id.clone(), None),
-            };
+            let name = listed.held_labels.get(id).cloned().unwrap_or_else(|| format!("{id} (no longer in the loaded rules)"));
+            // A pick naming a target (`<option id>|<target>`) or a level (`<option id>@<level>`) carries its option's text.
+            let base = codex::rules_core::ability_budget::split_target(id).0;
+            let base = codex::rules_core::ability_budget::favored_pick_of(base).map_or_else(|| base.to_owned(), |(record, _)| format!("{}:{record}", codex::rules_core::ability_budget::FAVORED_BONUS_POOL));
+            let text = listed.options.iter().find(|option| &option.id == id || option.id == base).and_then(|option| option.description.clone());
             (if copies > 1 { format!("{name} x{copies}") } else { name }, text)
         })
         .collect()
@@ -103,7 +105,7 @@ pub fn chosen_abilities(sources: &SheetSources) -> SheetBlock {
 #[cfg(test)]
 mod tests {
     use super::held_picks;
-    use crate::abilities::{AbilityOptionDto, AbilityOptionsDto};
+    use crate::abilities::{held_labels, AbilityOptionDto, AbilityOptionsDto};
 
     fn option(id: &str, label: &str, text: &str) -> AbilityOptionDto {
         AbilityOptionDto {
@@ -128,14 +130,28 @@ mod tests {
             budget: Vec::new(),
             options: vec![option("rogue_talent:minor_magic", "Minor Magic", "A cantrip."), option("rogue_talent:fast_stealth", "Fast Stealth", "Full speed.")],
             selected: vec!["rogue_talent:minor_magic".to_owned(), "rogue_talent:fast_stealth".to_owned(), "rogue_talent:minor_magic".to_owned(), "gone".to_owned()],
+            held_labels: Default::default(),
         };
+        let listed = AbilityOptionsDto { held_labels: held_labels(None, &listed.options, &listed.selected), ..listed };
         assert_eq!(
             held_picks(&listed),
             [
                 ("Minor Magic x2".to_owned(), Some("A cantrip.".to_owned())),
                 ("Fast Stealth".to_owned(), Some("Full speed.".to_owned())),
-                ("gone".to_owned(), None),
+                ("gone (no longer in the loaded rules)".to_owned(), None),
             ]
         );
+    }
+
+    /// A held GM award that names a skill prints by the award's name and the skill's name, with the award's text under
+    /// it, never the saved id (`gm_awards:<record>|skill:diplomacy`).
+    #[test]
+    fn print_chosen_abilities_a_skill_award_prints_its_name_and_its_skill() {
+        let package = crate::character_hub::sheet_rule_package_for(codex::rules_core::game_system::GameSystem::Pathfinder1e).as_ref().expect("package");
+        let award = AbilityOptionDto { pool: "gm_awards".to_owned(), ..option("gm_awards:core_rulebook:ability:1_skill_rank__40f367562f28f03e", "+1 Skill Rank", "One more rank.") };
+        let selected = vec![format!("{}|skill:diplomacy", award.id)];
+        let options = vec![award];
+        let listed = AbilityOptionsDto { budget: Vec::new(), held_labels: held_labels(Some(package), &options, &selected), options, selected };
+        assert_eq!(held_picks(&listed), [("+1 Skill Rank (Diplomacy)".to_owned(), Some("One more rank.".to_owned()))]);
     }
 }

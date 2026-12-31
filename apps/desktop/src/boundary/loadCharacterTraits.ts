@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
+import { catalogOnce } from './catalogOnce';
 
 /**
  * Desktop boundary over the character trait/drawback picker
@@ -100,7 +101,7 @@ export interface TraitAbilitySubstitutionDto {
   flatBonus: number;
 }
 
-export async function loadCharacterTraits(): Promise<CharacterTraitOptionDto[]> {
+export const loadCharacterTraits = catalogOnce(async (): Promise<CharacterTraitOptionDto[]> => {
   if (!hasTauriRuntime()) {
     throw new Error('Tauri runtime not available for loading character traits');
   }
@@ -110,4 +111,4 @@ export async function loadCharacterTraits(): Promise<CharacterTraitOptionDto[]> 
   } catch (cause: unknown) {
     throw new Error(`Failed to load character traits: ${formatError(cause)}`);
   }
-}
+});

@@ -1,4 +1,13 @@
-import { isWizardSpellBootstrap, publishOneRead, toCharacterMutationRefresh } from './characterSheetRefresh';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  detailHoldsEngineRecordsFor,
+  isWizardSpellBootstrap,
+  publishOneRead,
+  toCharacterMutationRefresh,
+  toEngineRecords,
+} from './characterSheetRefresh';
 import type { LoadSavedCharacterResponse } from '../boundary/loadSavedCharacterDetail';
 import { makeCharacterSummary } from '../testSupport/makeCharacterSummary';
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -19,6 +28,9 @@ async function main() {
   verifiesBlockedOutcomeWithNoBlockingDiagnosticsFallsBackToHonestMessage();
   verifiesWizardSpellBootstrapDetection();
   await verifiesOneReadReachesTheDetailAndTheEngineRecords();
+  verifiesEngineRecordsAreBuiltFromALoadedDetail();
+  verifiesTheMountReloadsOnlyWhenTheDetailLacksEngineRecords();
+  verifiesAGearWriteAsksForOneReload();
 }
 
 /**
@@ -160,6 +172,47 @@ async function verifiesOneReadReachesTheDetailAndTheEngineRecords() {
   assertEqual(loads, 1, 'one read of the character, not one per consumer');
   assert(detail.length === 1 && detail[0] === read, 'the detail gets the read');
   assert(engineRecords.length === 1 && engineRecords[0] === read, 'the engine records (the Weapons table) get the same read');
+}
+
+/** One pure helper builds the engine records from a loaded detail; a read that left a field out gets its empty value. */
+function verifiesEngineRecordsAreBuiltFromALoadedDetail() {
+  const loaded = {
+    explanations: [{ key: 'ac' }],
+    weaponDamage: [{ itemId: 'Longsword' }],
+    sheetLines: [{ id: 'a' }],
+    languages: { known: ['Common'] },
+    flyManeuverability: 'good',
+  } as unknown as LoadSavedCharacterResponse;
+  const records = toEngineRecords(loaded);
+  assert(records.explanations === loaded.explanations, 'explanations come from the read');
+  assert(records.weaponDamage === loaded.weaponDamage, 'weapon damage comes from the read');
+  assertEqual(records.knownLanguages[0], 'Common', 'known languages come from languages.known');
+  assertEqual(records.flyManeuverability, 'good', 'fly maneuverability comes from the read');
+  assert(records.abilityScores === null, 'a field the read left out is null');
+  assertEqual(records.admittedUnderOverride.length, 0, 'an override list the read left out is empty');
+}
+
+/** Opening a character loads the detail once (load screen); the sheet's mount must not read it a second time. */
+function verifiesTheMountReloadsOnlyWhenTheDetailLacksEngineRecords() {
+  const held = {
+    summary: { characterId: 'c1' },
+    explanations: [{ key: 'ac' }],
+    sheetLines: [],
+    sheetRulesUnavailableReason: null,
+  } as unknown as LoadSavedCharacterResponse;
+  assert(detailHoldsEngineRecordsFor(held, 'c1'), 'a loaded detail of the same character is not read again');
+  assert(!detailHoldsEngineRecordsFor(held, 'c2'), 'a detail of another character is read');
+  assert(!detailHoldsEngineRecordsFor(null, 'c1'), 'no detail (campaign sheet, browser preview) is read');
+  const afterWrite = { ...held, explanations: [] } as unknown as LoadSavedCharacterResponse;
+  assert(!detailHoldsEngineRecordsFor(afterWrite, 'c1'), 'a mutation response (no engine records) is read');
+}
+
+/** A gear write is the write and one reload: no gear handler follows the sheet's re-publish with a second read. */
+function verifiesAGearWriteAsksForOneReload() {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const source = readFileSync(join(here, 'CharacterSheet.tsx'), 'utf8');
+  const doubled = source.split('await republishFromDisk();\n      await refreshEngineRecords();').length - 1;
+  assertEqual(doubled, 0, 'handlers that re-publish from disk and then read the character again');
 }
 
 main().catch((error: unknown) => {

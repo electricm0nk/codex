@@ -984,6 +984,18 @@ pub(super) fn swashbuckler_derring_do_uses(dexterity_modifier: i16) -> i16 {
     dexterity_modifier
 }
 
+/// The picks of a race's favored class bonus to panache the character holds: the converted
+/// `PanachePointsFavoredBonus` (`acg_abilities_class.lst` line 1968), which every held pick raises by 1
+/// (the human's, elf's and kitsune's records alike). The same input the converted Panache Cap reads.
+fn panache_favored_bonus_picks(input: &CharacterInput) -> i16 {
+    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, var_id, CharacterFacts, EvalContext, Expr, HeldSeed};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let facts = CharacterFacts::from_record(input);
+    let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    let picks = evaluate_expr(&Expr::Var(var_id("PanachePointsFavoredBonus")), &held, package, &facts, EvalContext::default());
+    i16::try_from(picks.trunc()).unwrap_or(0)
+}
+
 /// Dodging Panache's dodge bonus to Armor Class:
 /// `BONUS:VAR|DodgingPanacheBonus|CHA`. Tier 1.
 ///
@@ -1322,8 +1334,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
 
     ground_swashbuckler_deeds(level, ability_modifiers, explanations);
 
+    let favored_picks = panache_favored_bonus_picks(input);
     let panache_max =
-        swashbuckler_panache_max(ability_modifiers.charisma, &input.chosen.selected_feats);
+        swashbuckler_panache_max(ability_modifiers.charisma, &input.chosen.selected_feats, favored_picks);
     explanations.push(ComputationExplanation {
         id: "class_feature.acg.swashbuckler.panache_max".to_owned(),
         value: panache_max,
@@ -1334,14 +1347,16 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
             //   Panache_Cap by the Internal Panache Tracker -- the base ability record itself only
             //   DEFINEs these to 0 (see swashbuckler_panache_max's own doc comment).
             "Swashbuckler level {level} Panache: max(1, Charisma modifier ({})) + Extra Panache feat \
-             ({:+}) = {panache_max} points at the start of each day. This grounds only the flat \
+             ({:+}) + favored class bonus (floor({favored_picks} picks / 4) = {:+}) = {panache_max} \
+             points at the start of each day. This grounds only the flat \
              daily maximum; spending/regaining Panache on Deeds is not modeled",
             ability_modifiers.charisma,
             extra_resource_feat_bonus(
                 &input.chosen.selected_feats,
                 EXTRA_PANACHE_FEAT_KEY,
                 EXTRA_PANACHE_POINTS
-            )
+            ),
+            favored_picks.max(0) / 4
         ),
     });
 
@@ -3680,6 +3695,102 @@ mod swashbuckler_dispatch_widening_safety_tests {
             "a non-Swashbuckler character must never ground any Swashbuckler explanation: {:?}",
             receipt.computation.explanations
         );
+    }
+
+    /// A made-up Human Swashbuckler 8 with Charisma 18 (modifier 4) whose favored class is swashbuckler,
+    /// holding `picks` of the human favored class bonus to panache, one per level.
+    fn favored_panache_swashbuckler(picks: u8) -> CharacterInput {
+        use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
+        let mut input = human_swashbuckler_input(8);
+        input.chosen.ability_scores.charisma = 18;
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: crate::rules_core::ability_budget::FAVORED_CLASS_CHOICE_ID.to_owned(),
+            selection_id: SWASHBUCKLER_CLASS_ID.to_owned(),
+        });
+        input.chosen.ability_selections.extend((1..=picks).map(|level| AbilitySelection {
+            subtab: "favored_class".to_owned(),
+            pool: crate::rules_core::ability_budget::FAVORED_BONUS_POOL.to_owned(),
+            record_key: "advanced_class_guide:race_trait:human_favored_class_bonus_panache".to_owned(),
+            level,
+            target: None,
+        }));
+        input
+    }
+
+    /// The panache maximum on every row a user reads: the hand-written Class Features row, the converted
+    /// "Panache" points line and the "[Max Points = N]" of the converted Panache text line.
+    fn panache_figures(input: &CharacterInput) -> (Option<i16>, Option<i32>, Option<String>) {
+        use crate::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue};
+        let receipt = build_pilot_headless_receipt(input);
+        let row = receipt.computation.explanations.iter().find(|e| e.id == "class_feature.acg.swashbuckler.panache_max").map(|e| e.value);
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet rule package loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input);
+        let seed = HeldSeed::from_character(input, &computation);
+        let facts = CharacterFacts::from_character(input, &computation).with_linked_picks(package, &seed);
+        let lines = render_sheet(package, &seed, &facts);
+        let points = lines.iter().find(|l| l.id == "advanced_class_guide:class_feature:display_panache_points").and_then(|l| {
+            l.also.iter().find_map(|(_, v)| match v {
+                SheetLineValue::Resolved(n) => Some(*n),
+                _ => None,
+            })
+        });
+        let max_text = lines
+            .iter()
+            .find(|l| l.id == "advanced_class_guide:class_feature:swashbuckler_panache")
+            .and_then(|l| l.prose.find("Max Points = ").map(|at| l.prose[at..].chars().take_while(|c| *c != ']').collect()));
+        (row, points, max_text)
+    }
+
+    /// Eight picks of the human favored class bonus to panache add floor(8/4) = 2 to the panache maximum
+    /// (`acg_abilities_class.lst:1975`, `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`): every row
+    /// a user reads says 4 + 2 = 6, the hand-written Class Features row included.
+    #[test]
+    fn the_favored_class_bonus_to_panache_reaches_every_panache_maximum_row() {
+        assert_eq!(
+            panache_figures(&favored_panache_swashbuckler(8)),
+            (Some(6), Some(6), Some("Max Points = 6".to_owned())),
+            "Charisma modifier 4 + floor(8 favored class picks / 4)"
+        );
+    }
+
+    /// With no favored class bonus to panache, every row reads max(1, Charisma modifier 4) = 4, as before;
+    /// three picks are under one point (floor(3/4) = 0).
+    #[test]
+    fn without_a_whole_point_of_favored_class_bonus_the_panache_maximum_reads_as_before() {
+        for picks in [0, 3] {
+            assert_eq!(
+                panache_figures(&favored_panache_swashbuckler(picks)),
+                (Some(4), Some(4), Some("Max Points = 4".to_owned())),
+                "{picks} picks"
+            );
+        }
+    }
+
+    /// A made-up Swashbuckler 10 / Gunslinger 1 (Wisdom 12, modifier 1) with the same eight picks: the
+    /// hand-written row (prefixed `multiclass.`) reads 6, the "Grit, Panache & Luck" line reads the panache
+    /// cap plus the grit limit, 6 + 1 = 7, and no separate panache points line is left.
+    #[test]
+    fn the_combined_pool_line_counts_the_same_panache_cap_as_the_panache_row() {
+        use crate::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue};
+        let mut input = favored_panache_swashbuckler(8);
+        input.chosen.class_levels = vec![
+            CharacterClassLevel { class_id: SWASHBUCKLER_CLASS_ID.to_owned(), level: 10 },
+            CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+        ];
+        let receipt = build_pilot_headless_receipt(&input);
+        let row = receipt.computation.explanations.iter().find(|e| e.id.ends_with("class_feature.acg.swashbuckler.panache_max")).map(|e| e.value);
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet rule package loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        let seed = HeldSeed::from_character(&input, &computation);
+        let facts = CharacterFacts::from_character(&input, &computation).with_linked_picks(package, &seed);
+        let lines = render_sheet(package, &seed, &facts);
+        let points = |id: &str| lines.iter().find(|l| l.id == id).map(|l| l.also.iter().filter_map(|(_, v)| match v {
+            SheetLineValue::Resolved(n) => Some(*n),
+            _ => None,
+        }).collect::<Vec<_>>());
+        assert_eq!(row, Some(6), "the hand-written row: 4 + floor(8 / 4)");
+        assert_eq!(points("advanced_class_guide:class_feature:display_combined_grit_panache_luck"), Some(vec![6 + 1]), "panache cap 6 + grit limit 1");
+        assert_eq!(points("advanced_class_guide:class_feature:display_panache_points"), None, "no separate panache points line");
     }
 }
 

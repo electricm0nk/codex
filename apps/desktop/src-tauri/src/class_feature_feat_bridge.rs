@@ -276,7 +276,7 @@ fn class_feature_feat_bridge_descriptions() -> &'static Vec<ClassFeatureDescript
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_class_feature_feat_bridge_descriptions() -> Vec<ClassFeatureDescriptionDto> {
     class_feature_feat_bridge_descriptions().clone()
 }

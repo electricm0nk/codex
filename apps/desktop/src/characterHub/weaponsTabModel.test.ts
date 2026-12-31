@@ -220,9 +220,43 @@ function verifiesTheRifleReadsItsAttacksBandsAndFirearmLinesFromTheEngineRows() 
   assertEqual(row.attacks, '+18/+13/+8', 'each iterative attack, in order');
   assertEqual(row.range, '80 ft.', 'the range increment row');
   assertEqual(row.bands.length, 5, 'a firearm reaches five bands');
-  assertEqual(JSON.stringify(row.bands[0]), JSON.stringify({ band: 1, reach: 'up to 80 ft.', attacks: '+18/+13/+8', touch: true }), 'band 1, against touch AC');
-  assertEqual(JSON.stringify(row.bands[1]), JSON.stringify({ band: 2, reach: '81-160 ft.', attacks: '+16/+11/+6', touch: false }), 'band 2, as the engine printed it');
+  assertEqual(JSON.stringify(row.bands[0]), JSON.stringify({ band: 1, distance: '80 ft.', value: '+18', touch: true }), 'band 1, against touch AC');
   assertEqual(JSON.stringify(row.firearm), JSON.stringify({ misfire: '1-2', capacity: '4' }), 'misfire and capacity');
+}
+
+/** The Attack cell holds every attack of the full attack (the named sword of the second sample reads +20/+15/+10). */
+function verifiesTheAttackCellHoldsEveryAttackOfTheFullAttack() {
+  const rows: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.longsword', value: 20, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.1', value: 20, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.2', value: 15, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.3', value: 10, detail: '' },
+  ];
+  assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, rows).rows[0].attackCell, '+20/+15/+10', 'every attack in the cell');
+  const single = [{ id: 'combat.weapon_attack_bonus.longsword', value: 7, detail: '' }];
+  assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, single).rows[0].attackCell, '+7', 'no iterative rows: the attack row alone');
+}
+
+/** A weapon of a two-weapon pair shows the pair's attacks (`combat.two_weapon_attack.<line>.<n>`) beside its single attack. */
+function verifiesAWeaponInATwoWeaponPairShowsThePairsAttacksBesideItsSingleAttack() {
+  const rows: ExplanationDto[] = [
+    { id: 'combat.weapon_attack_bonus.longsword', value: 11, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.1', value: 11, detail: '' },
+    { id: 'combat.weapon_iterative_attack.longsword.2', value: 6, detail: '' },
+    { id: 'combat.two_weapon_attack.longsword.1', value: 7, detail: '' },
+    { id: 'combat.two_weapon_attack.longsword.2', value: 2, detail: '' },
+  ];
+  const row = buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, rows).rows[0];
+  assertEqual(row.attackCell, '+11/+6 (two-weapon +7/+2)', 'the single attack, then the two-weapon attacks');
+  const alone = rows.filter((held) => !held.id.startsWith('combat.two_weapon_attack.'));
+  assertEqual(buildWeaponsTabSurface([longsword()], CORPUS_DERIVED, alone).rows[0].attackCell, '+11/+6', 'no pair: the single attack alone');
+}
+
+/** Each band prints its far distance and its own first-attack value (the pistol: 20 ft. +18, 40 ft. +16, 60 ft. +14). */
+function verifiesEachBandPrintsItsDistanceAndItsOwnValue() {
+  const rifle = longsword({ weaponItemId: 'item:rifle', weaponRecordKey: 'Rifle (Pepperbox)' });
+  const bands = buildWeaponsTabSurface([rifle], null, rifleRows()).rows[0].bands;
+  assertEqual(bands.map((b) => `${b.distance} ${b.value}`).join(', '), '80 ft. +18, 160 ft. +16, 240 ft. +14, 320 ft. +12, 400 ft. +10', 'distance and value per band');
 }
 
 /** No engine row, no number: a melee weapon's 0 increment reads as no range, and nothing is computed from the attack row. */
@@ -248,12 +282,16 @@ function verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine() {
     { id: 'combat.weapon_range_increment.dagger', value: 0, detail: '0: the Dagger swung; thrown, its range is its Dagger (Thrown) line\'s.' },
     { id: 'combat.weapon_attack_bonus.daggerthrown', value: 14, detail: 'thrown attack' },
     { id: 'combat.weapon_range_increment.daggerthrown', value: 10, detail: '10 ft.: range increment of the Dagger (Base), its record\'s Range line.' },
+    { id: 'combat.weapon_iterative_attack.daggerthrown.1', value: 14, detail: '' },
+    { id: 'combat.weapon_iterative_attack.daggerthrown.2', value: 9, detail: '' },
+    { id: 'combat.weapon_iterative_attack.daggerthrown.3', value: 4, detail: '' },
     { id: 'combat.weapon_range_band.daggerthrown.1', value: 14, detail: '+14/+9/+4: range band 1 of 5 (up to 10 ft.) with the Dagger (Base): each attack of the full attack -0, -2 per full range increment (10 ft.) past the first; a thrown weapon reaches 5 range increments.' },
   ];
   const row = buildWeaponsTabSurface([dagger], null, rows).rows[0];
   assertEqual(row.attack, '+12', 'the melee line\'s attack');
   assertEqual(row.range, '10 ft.', 'the thrown line\'s range increment');
-  assertEqual(JSON.stringify(row.bands), JSON.stringify([{ band: 1, reach: 'up to 10 ft.', attacks: '+14/+9/+4', touch: false }]), 'the thrown line\'s bands');
+  assertEqual(row.bandAttacks, '+14/+9/+4', 'the thrown line\'s full attack, shown once beside the bands');
+  assertEqual(JSON.stringify(row.bands), JSON.stringify([{ band: 1, distance: '10 ft.', value: '+14', touch: false }]), 'the thrown line\'s bands');
 }
 
 /** E3.9: a copy reads its own line's rows (`<copy_row>`), never another copy's. */
@@ -294,6 +332,9 @@ async function main() {
   verifiesAWeaponWithoutRangeOrFirearmRowsShowsNone();
   verifiesAThrownWeaponReadsItsRangeAndBandsFromItsThrownLine();
   verifiesACopyReadsItsOwnAttackRows();
+  verifiesTheAttackCellHoldsEveryAttackOfTheFullAttack();
+  verifiesAWeaponInATwoWeaponPairShowsThePairsAttacksBesideItsSingleAttack();
+  verifiesEachBandPrintsItsDistanceAndItsOwnValue();
   verifiesACopysOwnDieAndPropertiesShowAsWritten();
   verifiesDropNamesTheRowsOwnCopyAndMovesItToNotCarried();
   verifiesAGrantedAttackHasNothingToDrop();

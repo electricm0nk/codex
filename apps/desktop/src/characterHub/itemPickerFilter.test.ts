@@ -203,7 +203,8 @@ function verifiesSpellMappingUsesKeyAsNameAndCombinesBookSchoolAndLevel() {
   const [mapped] = mapSpellCatalogEntries([SPELL_ENTRIES[1]]);
   assertEqual(mapped.key, 'spell:fireball', 'key is preserved');
   assertEqual(mapped.name, 'spell:fireball', 'the spell catalog has no separate name field, so key doubles as the display name');
-  assert(mapped.detail.includes('CRB'), 'detail names the book the spell comes from');
+  assert(mapped.detail.includes('Core Rulebook'), 'detail names the book the spell comes from by its title');
+  assert(!mapped.detail.includes('CRB'), 'the book code does not show when the label list holds the title');
   assert(mapped.detail.includes('Evocation'), 'detail includes the school');
   assert(mapped.detail.includes('3'), 'detail includes the spell level');
   // The catalog record's level is the minimum across every class on the
@@ -213,7 +214,7 @@ function verifiesSpellMappingUsesKeyAsNameAndCombinesBookSchoolAndLevel() {
   // that class's real level instead (see `spellsTabModel.ts`).
   assertEqual(
     mapped.detail,
-    'CRB · Evocation · Lowest class level 3',
+    'Core Rulebook · Evocation · Lowest class level 3',
     'a cross-class browse labels the level as the record minimum, never a bare "Level N"'
   );
 }
@@ -222,9 +223,14 @@ function verifiesSpellMappingOmitsSchoolAndLevelTheCorpusDoesNotHave() {
   const [mapped] = mapSpellCatalogEntries([SPELL_ENTRIES[3]]);
   assertEqual(
     mapped.detail,
-    'APG',
+    "Advanced Player's Guide",
     'a record whose corpus row has no school or level shows only its book, never a fabricated school/level'
   );
+}
+
+function verifiesSpellMappingKeepsTheCodeOfABookTheLabelListLacks() {
+  const [mapped] = mapSpellCatalogEntries([{ ...SPELL_ENTRIES[1], book: 'ZZNOBOOK' }]);
+  assertEqual(mapped.detail, 'ZZNOBOOK · Evocation · Lowest class level 3', 'a book the generated labels lack keeps its code');
 }
 
 function verifiesFilterOverSpellEntriesMatchesBySchool() {
@@ -245,7 +251,7 @@ function verifiesFeatMappingLeadsWithTheBookThenCategoryThenDescription() {
   assertEqual(mapped.name, 'Extra Hex', 'name is preserved');
   assertEqual(
     mapped.detail,
-    'APG · General · You have learned the secrets of a new hex.',
+    "Advanced Player's Guide · General · You have learned the secrets of a new hex.",
     'detail leads with the book, then the category, then the real corpus description'
   );
 }
@@ -254,7 +260,7 @@ function verifiesFeatMappingOmitsADescriptionTheCorpusDoesNotHave() {
   const [mapped] = mapFeatCatalogEntries([FEAT_ENTRIES[2]]);
   assertEqual(
     mapped.detail,
-    'APG · Combat',
+    "Advanced Player's Guide · Combat",
     'a record whose corpus row states no description shows only book and category, never fabricated text'
   );
 }
@@ -272,13 +278,13 @@ function verifiesFeatMappingLabelsEveryBookTheCatalogActuallyServes() {
   const [arg] = mapFeatCatalogEntries([FEAT_ENTRIES[4]]);
   assertEqual(
     arg.detail,
-    'ARG · General · You have a pair of feathered wings.',
+    'Advanced Race Guide · General · You have a pair of feathered wings.',
     'an Advanced Race Guide feat names its book as ARG, not the raw RuleSetId variant "Arg"'
   );
   const [pu] = mapFeatCatalogEntries([FEAT_ENTRIES[5]]);
   assertEqual(
     pu.detail,
-    'PU · Alignment',
+    'Pathfinder Unchained · Alignment',
     'a Pathfinder Unchained feat names its book as PU, not the raw RuleSetId variant "Pu"'
   );
 }
@@ -290,18 +296,18 @@ function verifiesFeatMappingFallsBackToTheRawBookForAnUnknownVariant() {
   // fabricated label. Mirrors
   // `verifiesEquipmentMappingFallsBackToRawCategoryForUnknownVariant`.
   const [mapped] = mapFeatCatalogEntries([
-    { key: 'Some Future Feat', category: 'General', name: 'Some Future Feat', description: null, source: 'Um', chooserTargetKind: null },
+    { key: 'Some Future Feat', category: 'General', name: 'Some Future Feat', description: null, source: 'ZzNoSuchVariant', chooserTargetKind: null },
   ]);
   assertEqual(
     mapped.detail,
-    'Um · General',
+    'ZzNoSuchVariant · General',
     'an unknown/future book falls back to the raw RuleSetId variant rather than a fabricated label'
   );
 }
 
 function verifiesFilterOverFeatEntriesMatchesByBook() {
   const entries = mapFeatCatalogEntries(FEAT_ENTRIES);
-  const result = filterItemPickerEntries(entries, 'acg');
+  const result = filterItemPickerEntries(entries, 'class guide');
   assertEqual(result.length, 1, 'one feat matches an ACG book search');
   assertEqual(result[0].key, 'Extra Panache', 'the matching entry is the ACG panache feat');
 }
@@ -316,18 +322,18 @@ function verifiesCatalogCoverageNamesEveryBookInTheResponse() {
   const sentence = describeFeatCatalogCoverage(FEAT_ENTRIES);
   assertEqual(
     sentence,
-    'Add feats from the real feat catalog: 6 feats across 5 books (CRB, APG, ACG, ARG, PU).',
+    'Add feats from the real feat catalog: 6 feats across 5 books (Core Rulebook, Advanced Player\'s Guide, Advanced Class Guide, Advanced Race Guide, Pathfinder Unchained).',
     'the caption counts the records it was handed and names each book once, in response order'
   );
 }
 
 function verifiesCatalogCoverageFallsBackToTheRawBookForAnUnknownVariant() {
   const sentence = describeFeatCatalogCoverage([
-    { key: 'Future Feat', category: 'General', name: 'Future Feat', description: null, source: 'Um', chooserTargetKind: null },
+    { key: 'Future Feat', category: 'General', name: 'Future Feat', description: null, source: 'ZzNoSuchVariant', chooserTargetKind: null },
   ]);
   assertEqual(
     sentence,
-    'Add feats from the real feat catalog: 1 feat across 1 book (Um).',
+    'Add feats from the real feat catalog: 1 feat across 1 book (ZzNoSuchVariant).',
     'an unknown/future book is still counted, under its raw RuleSetId variant'
   );
 }
@@ -355,6 +361,7 @@ function main() {
   verifiesDescriptionSummaryIsBoundedAndMarksItsOwnTruncation();
   verifiesSpellMappingUsesKeyAsNameAndCombinesBookSchoolAndLevel();
   verifiesSpellMappingOmitsSchoolAndLevelTheCorpusDoesNotHave();
+  verifiesSpellMappingKeepsTheCodeOfABookTheLabelListLacks();
   verifiesFilterOverSpellEntriesMatchesBySchool();
   verifiesFeatMappingLeadsWithTheBookThenCategoryThenDescription();
   verifiesFeatMappingOmitsADescriptionTheCorpusDoesNotHave();

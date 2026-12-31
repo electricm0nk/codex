@@ -167,6 +167,8 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         // A class held at level 0 (a creature's casting class, its level printed empty) holds no level.
         if let Some(class) = key.strip_prefix("pcg.class.").filter(|_| !value.trim().is_empty()) {
             out.insert(format!("class.{}", catalog.class_id(class).map_or_else(|| fold(class), id_tail)), value.to_string());
+        } else if *key == "pcg.languages" {
+            out.insert("languages".into(), language_list(value.split(',')));
         } else if *key == "pcg.gold" {
             put(&mut out, "money".into(), value.trim().replace(',', "").parse::<f64>().ok().map(|gp| ((gp * 100.0).round() as i64).to_string()));
         } else if key.starts_with("pcg.gear.") {
@@ -191,7 +193,7 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         }
     }
     out.extend(gear.into_iter().map(|(k, v)| (k, v.to_string())));
-    out.extend(weight.into_iter().map(|(k, v)| (k, ((v * 100.0).round() / 100.0).to_string())));
+    out.extend(weight.into_iter().map(|(k, v)| (k, weight_text(v))));
     if starfinder {
         let mut unread = Vec::new();
         for (key, value) in &kv {
@@ -377,6 +379,12 @@ fn copy_bonus(selection: &EquipmentSelection) -> u8 {
     (1..=10u8).filter(|n| [Enhanceable::Armor, Enhanceable::Shield, Enhanceable::Weapon].iter().any(|kind| selection.applied_modifiers.contains(&kind.modifier_key(*n)))).max().unwrap_or(0)
 }
 
+/// A line's weight as PCGen's weight column prints it: two places (the game mode's `WEIGHTPATTERN:#.##`),
+/// a tie to the even place, as Java's `DecimalFormat` rounds by default; `{:.2}` rounds the same way.
+fn weight_text(lbs: f64) -> String {
+    format!("{lbs:.2}").parse::<f64>().map_or_else(|_| lbs.to_string(), |v| v.to_string())
+}
+
 /// What each copy weighs, keyed by its sets-file key (`CopyKey::map_key`): the record's weight times the
 /// pieces the file states, as the sheet's load weighs it (`compute_encumbrance_sized` with the copy's
 /// own size and weight). A copy is weighed wherever it is: a line's weight is its own, and what a bag
@@ -388,8 +396,12 @@ fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus:
     let quantities: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.quantity?))).collect();
     let sizes: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.size?))).collect();
     let overrides: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.weight_override_lbs?))).collect();
-    // An absent copy is weighed too: its line holds a weight whether or not it is carried.
-    let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection }).collect();
+    // An absent copy is weighed too: its line holds a weight whether or not it is carried. Every other
+    // copy keeps its state, so a worn suit still takes its gauntlet's weight (CRB Gauntlet).
+    let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| match selection.active_state {
+        ActiveState::Absent => EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection },
+        _ => selection,
+    }).collect();
     let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[], None);
     // `per_item` holds one row for each copy the corpus resolves and weighs, in order.
     let mut rows = load.per_item.iter();
@@ -442,6 +454,7 @@ fn codex_view(file: &ImportFile, books: &BTreeSet<String>) -> BTreeMap<String, S
         out.insert(class_field(&class.class_id), class.level.to_string());
     }
     out.insert("money".into(), file.money.total_copper.to_string());
+    out.insert("languages".into(), language_list(file.bio.languages.iter().map(String::as_str)));
     for feat in &chosen.selected_feats {
         out.insert(format!("feat.{}", id_tail(feat)), "held".into());
     }
@@ -498,8 +511,8 @@ fn codex_view(file: &ImportFile, books: &BTreeSet<String>) -> BTreeMap<String, S
         *gear.entry(line).or_insert(0) += u64::from(facts.quantity.unwrap_or(1) / record_base_quantity(&key.item_id));
     }
     out.extend(gear.into_iter().map(|(k, v)| (k, v.to_string())));
-    // Rounded to two places, as PCGen's line weight is read.
-    out.extend(weight.into_iter().map(|(k, v)| (k, ((v * 100.0).round() / 100.0).to_string())));
+    // In the text PCGen's weight column prints.
+    out.extend(weight.into_iter().map(|(k, v)| (k, weight_text(v))));
     if starfinder {
         // A weapon is named as its gear line is: a copy's custom name (`Cavitation pistol,
         // thermodynamic (Small)`), else its record.
@@ -798,7 +811,28 @@ fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -
         // PCGen exports no proficiency group for a weapon whose record carries none of the game mode's
         // weapon categories (it prints `Non-Standard`), so there is nothing to compare the record's with.
         .filter(|(f, p, _)| !(f.ends_with(".proficiency") && p == "absent"))
+        // An export made before the template held the language list (the committed ones) has none to compare.
+        .filter(|(f, p, _)| !(f == "languages" && p == "absent"))
+        .filter(|(f, p, _)| !(p == "absent" && is_not_carried_gear(f)))
         .collect()
+}
+
+/// A Not Carried gear line or its weight (`gear.<item>@notcarried`, `.weight`). Codex keeps Not Carried
+/// gear on import; PCGen's export lists only the set's entries, so a line it lacks is kept and not compared.
+fn is_not_carried_gear(field: &str) -> bool {
+    field.starts_with("gear.") && (field.ends_with("@notcarried") || field.ends_with("@notcarried.weight"))
+}
+
+/// How many of Codex's Not Carried gear lines [`compare`] leaves out (PCGen's export lacks them); a
+/// line's weight row is left out with it and not counted again.
+fn not_carried_left_out(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -> usize {
+    codex.keys().filter(|f| f.starts_with("gear.") && f.ends_with("@notcarried") && !pcgen.contains_key(*f)).count()
+}
+
+/// A language list as both sides are compared: each name trimmed, sorted, joined by `, ` (PCGen's
+/// `LANGUAGES` prints its sorted set so; Codex's bio holds the file's order).
+fn language_list<'a>(names: impl IntoIterator<Item = &'a str>) -> String {
+    names.into_iter().map(str::trim).filter(|name| !name.is_empty()).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>().join(", ")
 }
 
 /// The file's character name, as its export must carry it.
@@ -812,6 +846,8 @@ struct Compared {
     fields: usize,
     equal: usize,
     ruled: usize,
+    /// Not Carried gear lines PCGen's export lacks, left out of the comparison ([`not_carried_left_out`]).
+    not_carried: usize,
     /// Every difference no ruling covers: a `build, field, pcgen, codex` row of the committed list.
     differences: Vec<String>,
     /// An export key nothing reads; a ruled row that covers no difference.
@@ -845,7 +881,7 @@ fn gate(build: &str, pcg: &str, folder: &Path, export: &str, rows: &[Explained])
     }
     let mine: Vec<&Explained> = rows.iter().filter(|row| row.build == build).collect();
     let mut used = vec![false; mine.len()];
-    let mut out = Compared { fields: compared.len(), failures: unread.iter().map(|key| format!("{build}: the export's `{key}` is read by no arm of pcgen_view")).collect(), ..Compared::default() };
+    let mut out = Compared { fields: compared.len(), not_carried: not_carried_left_out(&pcgen, &codex), failures: unread.iter().map(|key| format!("{build}: the export's `{key}` is read by no arm of pcgen_view")).collect(), ..Compared::default() };
     for (field, pcgen, codex) in &compared {
         if pcgen == codex {
             out.equal += 1;
@@ -922,7 +958,7 @@ fn pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down() {
         };
         let export = std::fs::read_to_string(&export_path).unwrap_or_else(|e| panic!("{}: {e}; run run.sh", export_path.display()));
         let result = gate(&build, &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
-        println!("{build}: fields compared {}, equal {}, ruled {}, differences {}", result.fields, result.equal, result.ruled, result.differences.len());
+        println!("{build}: fields compared {}, equal {}, ruled {}, differences {}, Not Carried gear lines kept and not compared {}", result.fields, result.equal, result.ruled, result.differences.len(), result.not_carried);
         measured.extend(result.differences);
         failures.extend(result.failures);
         compared.insert(build);
@@ -939,28 +975,42 @@ fn pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down() {
     assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
 }
 
-/// The operator's file (`decisions.md §10`): its export and its ledger stay under
-/// `$HOME/workspace/outbox/codex/samples/parity/`; the build is called `operator` so no name is
-/// printed. Its differences are counted, not listed: nothing of the file enters the repo.
+/// Every operator sample (`decisions.md §10`, `common/operator_samples.rs`), each labelled
+/// `operator-<n>` so no name is printed. Its export and its list (`parity/explained.tsv`) stay beside
+/// it: nothing of the files enters the repo, and the differences are not held to the committed number.
+/// A sample with no export fails; a difference fails unless its list holds it as ruled; an open-work
+/// row is counted and fails; a listed row no longer measured fails.
 fn operator_file(failures: &mut Vec<String>) {
-    // `$CODEX_OPERATOR_PCG`, else the one `.pcg` in the samples folder (`common/operator_samples.rs`):
-    // no name is written here, so the repo never carries it.
-    let input = operator_samples::operator_samples_dir();
-    let pcg = operator_samples::operator_pcg();
-    let Ok(bytes) = std::fs::read(&pcg) else {
-        println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", pcg.display());
+    let samples = operator_samples::operator_samples();
+    if samples.is_empty() {
+        println!("SKIPPED: no operator .pcg under {} (decisions.md §10)", operator_samples::operator_samples_dir().display());
         return;
-    };
-    let stem = pcg.file_stem().unwrap().to_string_lossy().into_owned();
-    let dir = input.join("parity");
-    let Ok(export) = std::fs::read_to_string(dir.join(format!("{stem}.txt"))) else {
-        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator; decisions.md §10)", dir.display());
-        return;
-    };
-    let rows: Vec<Explained> = ledger(&dir.join("explained.tsv"), false).into_iter().filter(|row| row.build == "operator").collect();
-    let result = gate("operator", &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
-    println!("operator: fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
-    failures.extend(result.failures);
+    }
+    failures.extend(operator_samples::missing_exports(&samples));
+    let list = samples[0].export.with_file_name("explained.tsv");
+    let rows = operator_samples::operator_list(&list);
+    failures.extend(operator_samples::rows_for_no_sample(&rows, &samples));
+    for sample in &samples {
+        let (Ok(bytes), Ok(export)) = (std::fs::read(&sample.pcg), std::fs::read_to_string(&sample.export)) else {
+            println!("{}: no PCGen export (fails)", sample.label);
+            continue;
+        };
+        let result = gate(&sample.label, &String::from_utf8_lossy(&bytes), sample.pcg.parent().unwrap_or(Path::new(".")), &export, &[]);
+        let verdict = operator_samples::operator_verdict(&sample.label, &result.differences, &rows);
+        println!(
+            "{}: fields compared {}, equal {}, differences {}, ruled {}, open work rows {}, failing {}, Not Carried gear lines kept and not compared {}",
+            sample.label,
+            result.fields,
+            result.equal,
+            result.differences.len(),
+            verdict.explained,
+            verdict.open,
+            result.differences.len() - verdict.explained,
+            result.not_carried
+        );
+        failures.extend(result.failures);
+        failures.extend(verdict.failures);
+    }
 }
 
 fn view(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
@@ -1059,6 +1109,61 @@ fn pcg_import_parity_names_a_difference_the_list_does_not_hold() {
     assert_eq!(verdict(&BTreeSet::new(), &BTreeSet::new(), &listed, 3, 5), Vec::<String>::new());
 }
 
+/// Every operator sample is read, labelled by its sorted place; one with no export fails; a difference
+/// its list does not hold fails by name, and one its list holds as open work fails too.
+#[test]
+fn pcg_import_parity_every_operator_sample_is_read_and_held_to_its_list() {
+    let dir = std::env::temp_dir().join(format!("codex-operator-samples-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("parity")).unwrap();
+    for name in ["b sample.pcg", "a sample.pcg", "notes.txt"] {
+        std::fs::write(dir.join(name), "").unwrap();
+    }
+    std::fs::write(dir.join("parity/b sample.txt"), "").unwrap();
+    let samples = operator_samples::operator_samples_in(&dir, None);
+    let missing = operator_samples::missing_exports(&samples);
+    let narrowed = operator_samples::operator_samples_in(&dir, Some(&dir.join("b sample.pcg")));
+    let _ = std::fs::remove_dir_all(&dir);
+    assert_eq!(samples.iter().map(|s| s.label.as_str()).collect::<Vec<_>>(), ["operator-1", "operator-2"], "both samples, by sorted place");
+    assert_eq!(samples[1].export, dir.join("parity/b sample.txt"));
+    assert_eq!(missing, ["operator-1: PCGen's export is absent under parity/ (run.sh --operator)"], "the sample with no export fails, by label");
+    assert_eq!(narrowed.iter().map(|s| s.label.as_str()).collect::<Vec<_>>(), ["operator-2"], "$CODEX_OPERATOR_PCG keeps the file's place");
+
+    let row = |field: &str, why: &str, decision: &str| operator_samples::ListRow { build: "operator-2".into(), field: field.into(), pcgen: "2".into(), codex: "1".into(), why: why.into(), decision: decision.into() };
+    let rows = [row("hp", "ruled", "§4 of the operator's ruling"), row("ac", "fixable", "a card will fix it"), row("money", "ruled", "§4")];
+    let verdict = operator_samples::operator_verdict("operator-2", ["operator-2\thp\t2\t1", "operator-2\tac\t2\t1", "operator-2\tstat.STR\t2\t1"], &rows);
+    assert_eq!((verdict.explained, verdict.open), (1, 1));
+    assert!(verdict.failures.iter().any(|f| f == "a difference operator-2's list does not hold: operator-2\tstat.STR\t2\t1"), "{:?}", verdict.failures);
+    assert!(verdict.failures.iter().any(|f| f.starts_with("open work (fixable)") && f.ends_with("operator-2\tac\t2\t1")), "{:?}", verdict.failures);
+    assert!(verdict.failures.iter().any(|f| f.starts_with("a listed row no longer measured") && f.contains("money")), "{:?}", verdict.failures);
+    assert_eq!(verdict.failures.len(), 3, "{:?}", verdict.failures);
+}
+
+/// A `codex-rule` row lets a difference stand only when it names the Codex rule and its ruling.
+#[test]
+fn pcg_import_parity_a_codex_rule_row_explains_only_when_it_names_the_rule_and_the_ruling() {
+    let row = |why: &str, decision: &str| operator_samples::ListRow { build: "operator-1".into(), field: "f".into(), pcgen: "1".into(), codex: "2".into(), why: why.into(), decision: decision.into() };
+    assert!(row("codex-rule", "CR-1, decisions.md D-5").explains());
+    assert!(row("codex-rule", "CR-12 (decisions.md §5)").explains());
+    assert!(!row("codex-rule", "codex-rule: Codex holds one Craft skill").explains(), "an old row with no named rule is open work");
+    assert!(!row("codex-rule", "CR-1 only").explains(), "a rule with no ruling is open work");
+    assert!(!row("ruled", "the operator said so").explains(), "a ruled row names its section");
+    for open in ["fixable", "oracle-departs", "desktop-computes"] {
+        assert!(!row(open, "§4, CR-1, D-5").explains(), "{open} is open work");
+    }
+}
+
+/// Codex keeps a Not Carried gear line PCGen's export leaves out (it lists only the set's entries):
+/// the line and its weight are not compared, and are counted. A Carried line PCGen lacks still differs.
+#[test]
+fn pcg_import_parity_a_not_carried_gear_line_is_kept_and_not_compared() {
+    let pcgen = view(&[("gear.mule@notcarried", "1")]);
+    let codex = view(&[("gear.mule@notcarried", "1"), ("gear.rod@notcarried", "1"), ("gear.rod@notcarried.weight", "5"), ("gear.rope@carried", "1")]);
+    let differing: Vec<String> = compare(&pcgen, &codex).into_iter().filter(|(_, p, c)| p != c).map(|(f, _, _)| f).collect();
+    assert_eq!(differing, ["gear.rope@carried"], "only the Carried line PCGen lacks differs");
+    // One line left out (its weight row goes with it); the mule both sides hold is compared.
+    assert_eq!(not_carried_left_out(&pcgen, &codex), 1);
+}
+
 #[test]
 #[should_panic(expected = "the one reason a difference may stand is `ruled`")]
 fn pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused() {
@@ -1127,6 +1232,22 @@ fn pcg_import_parity_a_gear_line_weighs_what_the_sheets_load_weighs() {
     assert_eq!([weights.get(&keys[0].map_key()).copied(), weights.get(&keys[1].map_key()).copied(), weights.get(&keys[2].map_key()).copied()], [Some(25.0), Some(8.0), None], "{weights:?}");
 }
 
+/// A copy keeps its worn state while it is weighed: a carried spiked gauntlet beside a worn full plate
+/// is part of the suit and weighs 0 (CRB Gauntlet), as the sheet's load weighs it; an absent copy is
+/// still weighed at its record's weight.
+#[test]
+fn pcg_import_parity_a_gauntlet_beside_the_worn_suit_weighs_what_the_sheets_load_weighs() {
+    let selection = |item_id: &str, active_state: ActiveState| EquipmentSelection { item_id: item_id.to_owned(), equipped_or_active: active_state == ActiveState::EquippedActive, active_state, applied_modifiers: Vec::new() };
+    let suit = EquipmentSelection { applied_modifiers: vec!["Special Ability ~ +4 ~ Armor".to_owned()], ..selection("Full Plate", ActiveState::EquippedActive) };
+    let selections = [suit, selection("Gauntlet (Spiked)", ActiveState::SelectedInactive), selection("Longsword (Base)", ActiveState::Absent)];
+    let keys = copy_keys(selections.iter().map(|s| (s.item_id.as_str(), copy_bonus(s))));
+    let sets = EquipmentSets { schema: 1, active: "Default".to_owned(), sets: Vec::new(), copies: BTreeMap::new() };
+    let core = GameSystem::Pathfinder1e.package_roots(&repo_root()).corpus.join("core_rulebook");
+    let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
+    let weights = copy_weights(&selections, &sets, &corpus);
+    assert_eq!([weights.get(&keys[1].map_key()).copied(), weights.get(&keys[2].map_key()).copied()], [Some(0.0), Some(4.0)], "{weights:?}");
+}
+
 /// PCGen prints a race with the SUBRACE of a template it holds after the race's own name
 /// (`Dragon (Gold) (Great Wyrm)`: the age template `Great Wyrm`, `ce_templates.lst:948`). A race
 /// record's name holds one parenthesised part at most, so a second one is the template's, not the race.
@@ -1154,6 +1275,16 @@ fn pcg_import_parity_a_create_items_line_weighs_its_records_weight() {
     assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-1", 1), Some(0.0));
     assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-2", 3), Some(4.5));
     assert_eq!(custom_copy_weight(&records, "Longsword (Base)", 1), None);
+}
+
+/// A line's weight reads as PCGen prints it: 0.125 lb is 0.12 and 0.375 lb is 0.38 (a tie goes to
+/// the even place), so a Small item of 0.125 lb is no difference; two weights apart by 0.014 lb still are.
+#[test]
+fn pcg_import_parity_a_weight_reads_as_pcgen_prints_it() {
+    assert_eq!([0.125, 0.375, 0.625, 1.0, 2.5, 0.02].map(weight_text), ["0.12", "0.38", "0.62", "1", "2.5", "0.02"]);
+    let (pcgen, _) = pcgen_view("pcg.gear.0=Cap|long=Cap|qty=1|location=Equipped|wt=0.12\n", false);
+    assert_eq!(pcgen.get("gear.cap@equipped.weight").map(String::as_str), Some(weight_text(0.125).as_str()));
+    assert_ne!(weight_text(0.134), weight_text(0.12));
 }
 
 /// A natural attack is a line in PCGen's gear list and no gear of the sheet's.
@@ -1221,4 +1352,34 @@ fn pcg_import_parity_a_starfinder_gear_line_weighs_its_records_bulk() {
     assert_eq!(sf_bulk_weight(package, "core:equipment:no_such_item", 1), None);
     // An augmentation states no bulk: it is part of the body, 0 (`sf_loadout`'s rule), as PCGen prints it.
     assert_eq!(sf_bulk_weight(package, "core:equipment:personal_upgrade_mk_3", 1), Some(0.0));
+}
+
+/// PCGen's language list (`pcg.languages=`, its `LANGUAGES` token, sorted and joined by `, `) is the
+/// `languages` field, read in sorted order on both sides; the skill points left (`pcg.skillpoints.unused=`)
+/// are the desktop gate's, no field here.
+#[test]
+fn pcg_import_parity_the_language_list_is_read_and_compared_with_the_bio_languages() {
+    let export = "pcg.skillpoints.unused=3\npcg.languages=Common, Elven, Sylvan\n";
+    let (pcgen, unread) = pcgen_view(export, false);
+    assert!(unread.is_empty(), "{unread:?}");
+    assert_eq!(pcgen.get("languages").map(String::as_str), Some("Common, Elven, Sylvan"), "{pcgen:?}");
+    assert!(!pcgen.keys().any(|key| key.contains("skillpoints")), "{pcgen:?}");
+    // A Starfinder export reads it too, and its key is no unread key.
+    let (sf, unread) = pcgen_view(export, true);
+    assert!(unread.is_empty() && sf.contains_key("languages"), "{sf:?} {unread:?}");
+    // Codex's bio languages, in file order, are compared as a sorted list: a missing one differs.
+    let codex = view(&[("languages", &language_list(["Sylvan", "Common"]))]);
+    let languages = |compared: Vec<(String, String, String)>| compared.into_iter().filter(|(field, _, _)| field == "languages").collect::<Vec<_>>();
+    assert_eq!(languages(compare(&pcgen, &codex)), [("languages".to_owned(), "Common, Elven, Sylvan".to_owned(), "Common, Sylvan".to_owned())]);
+    assert_eq!(language_list(["Sylvan", "Elven", "Common"]), "Common, Elven, Sylvan");
+}
+
+/// A committed export made before the template held the language list compares no languages: the key
+/// is compared only where the export holds it.
+#[test]
+fn pcg_import_parity_an_export_without_the_language_key_makes_no_row() {
+    let (pcgen, _) = pcgen_view("pcg.gold=10\n", false);
+    let compared = compare(&pcgen, &view(&[("money", "1000"), ("languages", "Common")]));
+    assert!(compared.contains(&("money".to_owned(), "1000".to_owned(), "1000".to_owned())), "{compared:?}");
+    assert!(!compared.iter().any(|(field, _, _)| field == "languages"), "{compared:?}");
 }

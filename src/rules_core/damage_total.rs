@@ -157,7 +157,21 @@ impl DiceExpression {
         }
         Some(DiceExpression { count, die_size })
     }
+
+    /// A die as a copy's file writes it, with an optional flat term: `1d6+3` -> (1d6, 3),
+    /// `1d4-1` -> (1d4, -1), `2d4` -> (2d4, 0). `None` for anything else (`1d6 fire`).
+    pub fn parse_with_flat(raw: &str) -> Option<(DiceExpression, i16)> {
+        let raw = raw.trim();
+        let (die, flat) = match raw.find(['+', '-']) {
+            Some(at) => (&raw[..at], raw[at..].strip_prefix('+').unwrap_or(&raw[at..]).parse().ok()?),
+            None => (raw, 0),
+        };
+        Some((DiceExpression::parse(die)?, flat))
+    }
 }
+
+/// The source name of the flat term a copy's written die adds (`1d6+3`: +3), on its damage parts.
+pub const WRITTEN_DIE_FLAT_TERM: &str = "the flat term of the die its file writes";
 
 /// One resolved weapon's base damage dice, with its corpus provenance.
 /// This is the base-dice slice of the eventual `DamageRoll`
@@ -391,9 +405,24 @@ pub fn resolve_str_damage_modifier(
     str_modifier: i16,
     hand: WeaponHandSlot,
 ) -> Option<DamageRollStrModifier> {
+    str_damage_modifier_held(None, weapon_item_id, corpus, str_modifier, hand)
+}
+
+/// [`resolve_str_damage_modifier`] at the wield category `character` holds the weapon at
+/// ([`held_wield_category`]); with no character, the record's own.
+fn str_damage_modifier_held(
+    character: Option<&CharacterInput>,
+    weapon_item_id: &str,
+    corpus: &SourcePackageContent,
+    str_modifier: i16,
+    hand: WeaponHandSlot,
+) -> Option<DamageRollStrModifier> {
     let (record, table_cell) =
         equipment_id_resolve(weapon_item_id, RuleSetId::Crb, corpus)?;
-    let wield_category = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category)?;
+    let wield_category = match character {
+        Some(character) => held_wield_category(character, record, corpus)?,
+        None => record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category)?,
+    };
     let weapon_record_key = record.identity.clone();
     let str_damage_modifier = str_damage_modifier_for(str_modifier, wield_category, hand);
 
@@ -420,6 +449,64 @@ fn str_damage_modifier_for(str_modifier: i16, wield: WieldCategory, hand: Weapon
         (_, WeaponHandSlot::OffHand) => str_modifier.div_euclid(2),
         (WieldCategory::Light, WeaponHandSlot::Primary)
         | (WieldCategory::OneHanded, WeaponHandSlot::Primary) => str_modifier,
+    }
+}
+
+/// The steps the weapon's own wield-category chain moves it by, from its sheet-rule record (else
+/// its base item's): a bonus to `weapon wieldcategory` gated on a rules variable at 1 or more. In
+/// the book data that variable is the weapon's exotic-use flag (`EstocExoticUse`), which the book
+/// sets from Exotic Weapon Proficiency in that weapon in a line the corpus does not hold. `None`
+/// for a weapon with no such chain; a chain gated on anything else (a feat, a score) is not read.
+fn exotic_wield_chain_steps(record: &CorpusEquipmentRecord) -> Option<i32> {
+    use crate::rules_core::sheet_rule::{Applies, BonusTarget, Cmp, Expr, SheetValue};
+    let package = crate::rules_core::corpus_loader::live_sheet_rules()?;
+    let chain_of = |key: &str| {
+        let id = package.find("equipment", &slug(key))?;
+        package.siblings_of(id).into_iter().filter_map(|id| package.rule(id)).find_map(|rule| {
+            let gated = matches!(&rule.applies, Applies::Compare { lhs: Expr::Var(_), op: Cmp::Gte, rhs: Expr::Const(1) });
+            match (&rule.target, &rule.value) {
+                (Some(BonusTarget::Other(target)), SheetValue::Number(Expr::Const(steps))) if gated && target == "weapon wieldcategory" => Some(*steps),
+                _ => None,
+            }
+        })
+    };
+    chain_of(&record.identity).or_else(|| chain_of(record.base_item.as_deref()?))
+}
+
+/// Whether the character's Exotic Weapon Proficiency names this weapon, or the weapon its
+/// proficiency names (`PROFICIENCY:WEAPON|Sword (Bastard)` on a bound blade).
+fn holds_exotic_proficiency_in(character: &CharacterInput, record: &CorpusEquipmentRecord) -> bool {
+    let feats = crate::rules_core::pilot_compute::effective_character_feats(character);
+    let names = weapon_and_proficiency_names(record);
+    crate::rules_core::feat_effects::exotic_weapon_proficiency_targets(&feats, &character.chosen.selected_choices)
+        .iter()
+        .any(|target| names.contains(&normalize_weapon_identity(target)))
+}
+
+/// Whether the weapon has an exotic wield chain the character does not meet: held at its record's
+/// heavier category, and so (the estoc's own words) without the finesse its record allows with the pick.
+pub fn exotic_wield_withheld(character: &CharacterInput, record: &CorpusEquipmentRecord) -> bool {
+    exotic_wield_chain_steps(record).is_some() && !holds_exotic_proficiency_in(character, record)
+}
+
+/// [`exotic_wield_withheld`] for a weapon in hand known by its item and its CRB table key.
+pub fn exotic_wield_withheld_in_hand(character: &CharacterInput, item_id: &str, table_key: Option<&str>) -> bool {
+    exotic_wield_withheld(character, &held_weapon_record(item_id, table_key))
+}
+
+/// The wield category this character holds the weapon at: its record's (else its base item's),
+/// moved by the record's own exotic wield chain when the character's Exotic Weapon Proficiency
+/// names the weapon (an estoc, a bastard sword, a katana, a dwarven waraxe: two-handed, one-handed
+/// with the pick). `None` when the record states no wield category.
+pub fn held_wield_category(character: &CharacterInput, record: &CorpusEquipmentRecord, corpus: &SourcePackageContent) -> Option<WieldCategory> {
+    let stated = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category)?;
+    let ladder = [WieldCategory::Light, WieldCategory::OneHanded, WieldCategory::TwoHanded];
+    match exotic_wield_chain_steps(record) {
+        Some(steps) if holds_exotic_proficiency_in(character, record) => {
+            let at = ladder.iter().position(|wield| *wield == stated)? as i32;
+            Some(ladder[(at + steps).clamp(0, 2) as usize])
+        }
+        _ => Some(stated),
     }
 }
 
@@ -615,7 +702,7 @@ pub fn threat_range_doubled_by(
     let improved = reaches(&crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices))
         || reaches(granted_targets);
     let keen = applied_modifiers.iter().chain(&record.eqmod_references).any(|modifier| is_keen(modifier, corpus));
-    let wield = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category);
+    let wield = held_wield_category(character, record, corpus);
     if improved {
         Some("Improved Critical")
     } else if swashbuckler_weapon_training_reaching(character, record, applied_modifiers, wield).is_some() {
@@ -979,7 +1066,7 @@ pub fn resolve_weapon_damage_breakdown(
     equipment_effects: &EquipmentEffects,
     str_modifier: i16,
 ) -> Vec<WeaponDamageBreakdown> {
-    weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[] })
+    weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[], both_hands: &[] })
 }
 
 /// SD-41 E1.4: the in-hand rows of [`resolve_weapon_damage_breakdown`] (unchanged, first), then
@@ -1024,9 +1111,19 @@ pub fn resolve_weapon_damage_breakdown_with_copies(
 /// (ruling D-42). A copy with no recorded hand, such as a second weapon bought beside the first, is
 /// swung alone and takes full Strength, even when a slot assigner shows it in the off hand.
 pub fn recorded_off_hand_copies(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey]) -> Vec<CopyKey> {
+    recorded_copies_at(set, copies, crate::rules_core::body_slots::BodySlot::WieldOff)
+}
+
+/// The copies `set` records as held in both hands (an imported `EQUIPSET:Both Hands` line, or the
+/// player's move to the both-hands slot).
+pub fn recorded_both_hands_copies(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey]) -> Vec<CopyKey> {
+    recorded_copies_at(set, copies, crate::rules_core::body_slots::BodySlot::WieldTwoHanded)
+}
+
+fn recorded_copies_at(set: &crate::saved_character::equipment_sets::EquipmentSet, copies: &[CopyKey], slot: crate::rules_core::body_slots::BodySlot) -> Vec<CopyKey> {
     use crate::saved_character::equipment_sets::{location_of, Location};
-    let off_hand = Location::Slot { slot: crate::rules_core::body_slots::BodySlot::WieldOff };
-    copies.iter().filter(|copy| location_of(set, copy) == off_hand).cloned().collect()
+    let at = Location::Slot { slot };
+    copies.iter().filter(|copy| location_of(set, copy) == at).cloned().collect()
 }
 
 /// [`resolve_weapon_damage_breakdown_with_copies`] with `off_hand`, the copies whose hand is recorded
@@ -1044,7 +1141,27 @@ pub fn resolve_weapon_damage_breakdown_with_hands(
     bow_ratings: &[(CopyKey, i16)],
     off_hand: &[CopyKey],
 ) -> Vec<WeaponDamageBreakdown> {
-    let copies = CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand };
+    resolve_weapon_damage_breakdown_with_grips(character, corpus, equipment_effects, str_modifier, quantities, sizes, damage_overrides, bow_ratings, off_hand, &[])
+}
+
+/// [`resolve_weapon_damage_breakdown_with_hands`] with `both_hands`, the copies recorded as held in
+/// both hands ([`recorded_both_hands_copies`]). Exotic Weapon Proficiency lets a weapon be used in
+/// one hand; it does not make a two-handed grip one-handed, so such a copy keeps its record's own
+/// wield category, and with it 1.5 times Strength (CRB p.187).
+#[allow(clippy::too_many_arguments)]
+pub fn resolve_weapon_damage_breakdown_with_grips(
+    character: &CharacterInput,
+    corpus: &SourcePackageContent,
+    equipment_effects: &EquipmentEffects,
+    str_modifier: i16,
+    quantities: &[(CopyKey, u32)],
+    sizes: &[(CopyKey, crate::rules_core::size::SizeCategory)],
+    damage_overrides: &[(CopyKey, String)],
+    bow_ratings: &[(CopyKey, i16)],
+    off_hand: &[CopyKey],
+    both_hands: &[CopyKey],
+) -> Vec<WeaponDamageBreakdown> {
+    let copies = CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand, both_hands };
     let mut rows = weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::EquippedActive, &copies);
     rows.extend(weapon_rows(character, corpus, equipment_effects, str_modifier, ActiveState::SelectedInactive, &copies));
     rows.extend(granted_attack_rows(character, corpus, str_modifier));
@@ -1081,7 +1198,7 @@ pub fn granted_attack_selections(character: &CharacterInput) -> Vec<EquipmentSel
 fn granted_attack_rows(character: &CharacterInput, corpus: &SourcePackageContent, str_modifier: i16) -> Vec<WeaponDamageBreakdown> {
     let mut granted = character.clone();
     granted.chosen.equipment_selections = granted_attack_selections(character);
-    let none = CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[] };
+    let none = CopyFactsIn { quantities: &[], sizes: &[], damage_overrides: &[], bow_ratings: &[], off_hand: &[], both_hands: &[] };
     let dice = crate::rules_core::pilot_compute::alchemist_bomb_damage_dice(class_level(character, ALCHEMIST_CLASS_ID));
     weapon_rows(&granted, corpus, &EquipmentEffects::default(), str_modifier, ActiveState::EquippedActive, &none)
         .into_iter()
@@ -1676,7 +1793,8 @@ fn piercing_melee(character: &CharacterInput, record: &CorpusEquipmentRecord, ap
     // With no wield category, the record's TYPE words (`Light`, `OneHanded`) say it.
     let light_or_one_handed = match wield {
         Some(wield) => matches!(wield, WieldCategory::Light | WieldCategory::OneHanded),
-        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded"),
+        // An exotic wield chain the character does not meet holds it at its heavier category.
+        None => tags.iter().any(|tag| tag == "Light" || tag == "OneHanded") && !exotic_wield_withheld(character, record),
     };
     let one_handed_piercing_melee =
         light_or_one_handed && tags.iter().any(|tag| tag == "Melee") && tags.iter().any(|tag| tag == "Piercing");
@@ -2132,6 +2250,7 @@ struct CopyFactsIn<'a> {
     damage_overrides: &'a [(CopyKey, String)],
     bow_ratings: &'a [(CopyKey, i16)],
     off_hand: &'a [CopyKey],
+    both_hands: &'a [CopyKey],
 }
 
 /// One breakdown per weapon selection in `state`, in input order.
@@ -2143,7 +2262,7 @@ fn weapon_rows(
     state: ActiveState,
     copies: &CopyFactsIn,
 ) -> Vec<WeaponDamageBreakdown> {
-    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand } = copies;
+    let CopyFactsIn { quantities, sizes, damage_overrides, bow_ratings, off_hand, both_hands } = copies;
     let feat_effects: Vec<DamageRollFeatEffect> = character
         .chosen
         .selected_feats
@@ -2172,8 +2291,9 @@ fn weapon_rows(
             let size = sizes.iter().find(|(copy, _)| *copy == key).map(|(_, size)| *size);
             let damage_override = damage_overrides.iter().find(|(copy, _)| *copy == key).map(|(_, die)| die.clone());
             // The copy's own die is its size's already (PCGen writes the die the copy deals).
+            let written = damage_override.as_deref().and_then(DiceExpression::parse_with_flat);
             let die = match (&damage_override, size) {
-                (Some(written), _) => DiceExpression::parse(written.trim()),
+                (Some(_), _) => written.map(|(die, _)| die),
                 (None, None) => Some(base_dice.base_dice),
                 (None, Some(size)) => weapon_damage_for_size(base_dice.base_dice, size),
             };
@@ -2186,8 +2306,17 @@ fn weapon_rows(
             });
 
             let hand = if off_hand.contains(&key) { WeaponHandSlot::OffHand } else { WeaponHandSlot::Primary };
-            let strength = resolve_str_damage_modifier(weapon_item_id, corpus, str_modifier, hand);
+            // Held in both hands, the weapon keeps its record's category: the exotic pick frees a hand, not the grip.
+            let held_by = Some(character).filter(|_| !both_hands.contains(&key));
+            let strength = str_damage_modifier_held(held_by, weapon_item_id, corpus, str_modifier, hand);
             let mut feat_effects = feat_effects.clone();
+            if let Some((_, flat)) = written.filter(|(_, flat)| *flat != 0) {
+                feat_effects.push(DamageRollFeatEffect {
+                    feat_key: WRITTEN_DIE_FLAT_TERM.to_owned(),
+                    damage_bonus: flat,
+                    table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "equipment".to_owned(), row_key: weapon_item_id.to_owned(), column_key: "damage_override".to_owned() },
+                });
+            }
             if let Some(record) = equipment_converted_resolve(weapon_item_id, corpus) {
                 let wield = strength.as_ref().map(|part| part.wield_category);
                 let bow_rating = bow_ratings.iter().find(|(copy, _)| *copy == key).map(|(_, rating)| *rating);
@@ -2334,7 +2463,9 @@ pub fn weapon_copy_lines(breakdowns: &[WeaponDamageBreakdown]) -> Vec<String> {
 /// `None` when the row states no die.
 pub fn weapon_base_damage_row(line: &str, breakdown: &WeaponDamageBreakdown) -> Option<ComputationExplanation> {
     let (die, key) = match (&breakdown.base_dice, &breakdown.damage_override) {
-        (Some(dice), _) => (format!("{}d{}", dice.base_dice.count, dice.base_dice.die_size), dice.weapon_record_key.clone()),
+        // The die as its file writes it, flat term and all (`1d6+3`).
+        (Some(dice), Some(written)) => (written.trim().to_owned(), dice.weapon_record_key.clone()),
+        (Some(dice), None) => (format!("{}d{}", dice.base_dice.count, dice.base_dice.die_size), dice.weapon_record_key.clone()),
         (None, Some(written)) => (written.trim().to_owned(), breakdown.weapon_item_id.clone()),
         (None, None) => return None,
     };
@@ -3104,6 +3235,27 @@ mod carried_weapon_tests {
             resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(first, "1d6 fire".to_owned())], &[])
         });
         assert_eq!((words[0].base_dice.as_ref(), words[0].damage_override.as_deref()), (None, Some("1d6 fire")), "{words:#?}");
+    }
+
+    /// A copy whose file writes its die with a flat term (`_DAMAGE|1d6+3`, `1d4-1`) rolls the die and
+    /// adds the term to its damage total; its base damage row prints the die as written.
+    #[test]
+    fn a_written_die_with_a_flat_term_rolls_the_die_and_adds_the_term() {
+        let sword = || vec![select("Longsword (Base)", ActiveState::EquippedActive, &[])];
+        let first = || CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 };
+        let plus = rows(sword(), |i, c, e, s| resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 }, "1d6+3".to_owned())], &[]));
+        let minus = rows(sword(), |i, c, e, s| resolve_weapon_damage_breakdown_with_copies(i, c, e, s, &[], &[], &[(CopyKey { item_id: "Longsword (Base)".to_owned(), bonus: 0, ordinal: 0 }, "1d4-1".to_owned())], &[]));
+        assert_eq!(plus[0].copy, Some(first()));
+        for (held, written, die, flat) in [(plus, "1d6+3", DiceExpression { count: 1, die_size: 6 }, 3_i16), (minus, "1d4-1", DiceExpression { count: 1, die_size: 4 }, -1)] {
+            assert_eq!(held[0].base_dice.as_ref().map(|dice| dice.base_dice), Some(die), "{written}: {held:#?}");
+            let strength = held[0].str_modifier.as_ref().map(|part| (part.str_damage_modifier, "OneHanded".to_owned()));
+            let str_value = strength.as_ref().map_or(0, |(value, _)| *value);
+            let bonuses: Vec<(String, i16)> = held[0].feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+            let total = weapon_damage_total_row("Longsword (Base)", Some(die), strength, None, None, &bonuses).expect("a die, a total");
+            assert_eq!(total.value, str_value + flat, "{written}: {}", total.detail);
+            let base = weapon_base_damage_row("longsword", &held[0]).expect("a base damage row");
+            assert!(base.detail.starts_with(&format!("{written}:")), "{written}: {}", base.detail);
+        }
     }
 
     /// SD-42 E4.2: with no override for a copy — none at all, or one naming another copy — the rows,
@@ -4542,5 +4694,164 @@ mod weapon_copy_terms_tests {
     fn a_range_stated_by_two_books_reads_once() {
         let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet-rule package loads");
         assert_eq!(weapon_range_increment(package, &corpus(), "Holy Water (Flask)"), Some(10));
+    }
+}
+
+/// A weapon whose record makes it one step lighter with Exotic Weapon Proficiency in it (its own
+/// wield-category chain): two-handed without the pick, one-handed with it, and the finesse and
+/// one-handed damage rules follow the hand it is held in.
+#[cfg(test)]
+mod exotic_wield_tests {
+    use super::*;
+    use crate::rules_core::character_input::{load_character_input_fixture, EquipmentSelection, SelectedChoice};
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::equipment_effects::compute_equipment_effects;
+    use std::path::Path;
+
+    const EWP: &str = "Exotic Weapon Proficiency";
+    const EWP_CHOICE: &str = "choice:exotic_weapon_proficiency_target";
+
+    fn corpus() -> SourcePackageContent<'static> {
+        load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_combat", dir: Path::new("data/corpus/ultimate_combat") },
+            BookCorpusRoot { book_id: "melee_tactics_toolbox", dir: Path::new("data/corpus/melee_tactics_toolbox") },
+        ])
+    }
+
+    /// Strength 14 (+2), Dexterity 22 (+6), the weapon in hand.
+    fn character(class_level: &str, feats: &[&str], choices: &[(&str, &str)], item: &str) -> CharacterInput {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level={class_level}\n\
+             ability=strength:14\nability=dexterity:22\nability=constitution:14\nability=intelligence:12\n\
+             ability=wisdom:11\nability=charisma:18\n"
+        ))
+        .character_input
+        .expect("the fixture loads");
+        input.chosen.selected_feats = feats.iter().map(|feat| (*feat).to_owned()).collect();
+        input.chosen.selected_choices =
+            choices.iter().map(|(set, id)| SelectedChoice { choice_set_id: (*set).to_owned(), selection_id: (*id).to_owned() }).collect();
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: item.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        }];
+        input
+    }
+
+    fn weapon(input: &CharacterInput, corpus: &SourcePackageContent, str_modifier: i16) -> WeaponDamageBreakdown {
+        let effects = compute_equipment_effects(&input.chosen.equipment_selections, corpus);
+        resolve_weapon_damage_breakdown(input, corpus, &effects, str_modifier).remove(0)
+    }
+
+    /// The wield category and the Strength on damage the weapon's line reads.
+    fn wield(input: &CharacterInput, corpus: &SourcePackageContent) -> (WieldCategory, i16) {
+        let part = weapon(input, corpus, 2).str_modifier.expect("a weapon with a wield category");
+        (part.wield_category, part.str_damage_modifier)
+    }
+
+    fn damage_total(input: &CharacterInput, corpus: &SourcePackageContent, str_modifier: i16) -> ComputationExplanation {
+        let weapon = weapon(input, corpus, str_modifier);
+        let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+        weapon_damage_total_row(
+            &weapon.weapon_item_id,
+            weapon.base_dice.as_ref().map(|dice| dice.base_dice),
+            weapon.str_modifier.as_ref().map(|part| (part.str_damage_modifier, format!("{:?}", part.wield_category))),
+            None,
+            Some(0),
+            &bonuses,
+        )
+        .expect("a weapon with dice has a total")
+    }
+
+    /// The attack row of the weapon in hand, as the sheet reads it.
+    fn attack_row(input: &CharacterInput, corpus: &SourcePackageContent) -> ComputationExplanation {
+        let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input);
+        crate::rules_core::pilot_compute_corpus::corpus_weapon_attack_rows(&base, input, corpus)
+            .into_iter()
+            .find(|row| row.id.starts_with("combat.weapon_attack_bonus."))
+            .expect("the weapon in hand has an attack row")
+    }
+
+    #[test]
+    fn an_estoc_is_two_handed_without_the_exotic_pick_and_one_handed_with_it() {
+        let corpus = corpus();
+        assert_eq!(wield(&character("class:fighter:6", &[], &[], "Estoc"), &corpus), (WieldCategory::TwoHanded, 3), "Strength x1.5");
+        let picked = character("class:fighter:6", &[EWP], &[(EWP_CHOICE, "weapon:Estoc")], "Estoc");
+        assert_eq!(wield(&picked, &corpus), (WieldCategory::OneHanded, 2), "Strength x1");
+        let elsewhere = character("class:fighter:6", &[EWP], &[(EWP_CHOICE, "weapon:Spiked Chain")], "Estoc");
+        assert_eq!(wield(&elsewhere, &corpus), (WieldCategory::TwoHanded, 3), "the pick names another weapon");
+    }
+
+    #[test]
+    fn slashing_grace_on_an_estoc_adds_dexterity_only_with_the_exotic_pick() {
+        let corpus = corpus();
+        let grace = ("choice:slashing_grace_target", "weapon:Estoc");
+        let with = character("class:fighter:6", &[EWP, "Slashing Grace"], &[(EWP_CHOICE, "weapon:Estoc"), grace], "Estoc");
+        let row = damage_total(&with, &corpus, 0);
+        assert_eq!(row.value, 6, "Dexterity +6 in place of Strength: {}", row.detail);
+        assert!(row.detail.contains("Slashing Grace"), "{}", row.detail);
+        let without = character("class:fighter:6", &["Slashing Grace"], &[grace], "Estoc");
+        let row = damage_total(&without, &corpus, 0);
+        assert_eq!(row.value, 0, "two-handed: Slashing Grace does nothing: {}", row.detail);
+    }
+
+    #[test]
+    fn an_estoc_without_the_exotic_pick_takes_no_finesse() {
+        let corpus = corpus();
+        let finesse = |feats: &[&str], choices: &[(&str, &str)]| attack_row(&character("class:fighter:6", feats, choices, "Estoc"), &corpus).detail;
+        let without = finesse(&["Weapon Finesse"], &[]);
+        assert!(without.contains("governing ability modifier (+2)"), "Weapon Finesse: Strength governs: {without}");
+        let with = finesse(&["Weapon Finesse", EWP], &[(EWP_CHOICE, "weapon:Estoc")]);
+        assert!(with.contains("governing ability modifier (+6)"), "Weapon Finesse: Dexterity: {with}");
+
+        let swashbuckler = |feats: &[&str], choices: &[(&str, &str)]| attack_row(&character("class:swashbuckler:10", feats, choices, "Estoc"), &corpus).detail;
+        let without = swashbuckler(&[], &[]);
+        assert!(!without.contains("Swashbuckler Finesse"), "{without}");
+        assert!(!without.contains("Swashbuckler Weapon Training"), "{without}");
+        let with = swashbuckler(&[EWP], &[(EWP_CHOICE, "weapon:Estoc")]);
+        assert!(with.contains("Swashbuckler Finesse"), "{with}");
+    }
+
+    /// The Strength on damage of the one weapon in hand, its copy recorded at `slot` in the set.
+    fn strength_held_at(input: &CharacterInput, corpus: &SourcePackageContent, slot: crate::rules_core::body_slots::BodySlot) -> (WieldCategory, i16) {
+        use crate::saved_character::equipment_sets::{EquipmentSet, Location, SetEntry};
+        let item = &input.chosen.equipment_selections[0].item_id;
+        let key = CopyKey { item_id: item.clone(), bonus: 0, ordinal: 0 };
+        let set = EquipmentSet { name: "Default".to_owned(), locations: vec![SetEntry { copy: key.clone(), location: Location::Slot { slot } }] };
+        let keys = [key];
+        let effects = compute_equipment_effects(&input.chosen.equipment_selections, corpus);
+        let rows = resolve_weapon_damage_breakdown_with_grips(
+            input, corpus, &effects, 2, &[], &[], &[], &[],
+            &recorded_off_hand_copies(&set, &keys), &recorded_both_hands_copies(&set, &keys),
+        );
+        let part = rows[0].str_modifier.as_ref().expect("a weapon with a wield category");
+        (part.wield_category, part.str_damage_modifier)
+    }
+
+    /// Exotic Weapon Proficiency lets the katana be used in one hand; held in both hands (the
+    /// `EQUIPSET:Both Hands` line of an imported file) it keeps 1.5 times Strength.
+    #[test]
+    fn a_katana_held_in_both_hands_keeps_strength_and_a_half_with_the_exotic_pick() {
+        use crate::rules_core::body_slots::BodySlot;
+        let corpus = corpus();
+        let picked = character("class:fighter:6", &[EWP], &[(EWP_CHOICE, "weapon:Katana")], "Katana");
+        assert_eq!(strength_held_at(&picked, &corpus, BodySlot::WieldTwoHanded), (WieldCategory::TwoHanded, 3), "both hands: Strength x1.5");
+        assert_eq!(strength_held_at(&picked, &corpus, BodySlot::WieldMain), (WieldCategory::OneHanded, 2), "one hand: Strength x1");
+        let unpicked = character("class:fighter:6", &[], &[], "Katana");
+        assert_eq!(strength_held_at(&unpicked, &corpus, BodySlot::WieldTwoHanded), (WieldCategory::TwoHanded, 3), "no pick: Strength x1.5");
+    }
+
+    /// The same rule read off a second, third and fourth weapon's own chain.
+    #[test]
+    fn a_bastard_sword_is_one_handed_with_the_exotic_pick() {
+        let corpus = corpus();
+        for (item, target) in [("Bastard Sword (Base)", "weapon:Bastard Sword"), ("Dwarven Waraxe (Base)", "weapon:Dwarven Waraxe"), ("Katana", "weapon:Katana")] {
+            assert_eq!(wield(&character("class:fighter:6", &[], &[], item), &corpus), (WieldCategory::TwoHanded, 3), "{item}");
+            let picked = character("class:fighter:6", &[EWP], &[(EWP_CHOICE, target)], item);
+            assert_eq!(wield(&picked, &corpus), (WieldCategory::OneHanded, 2), "{item}");
+        }
+        assert_eq!(wield(&character("class:fighter:6", &[EWP], &[(EWP_CHOICE, "weapon:Estoc")], "Greatsword (Base)"), &corpus), (WieldCategory::TwoHanded, 3), "no chain");
     }
 }

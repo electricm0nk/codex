@@ -369,9 +369,43 @@ fn entries<'a>(map: Option<&'a Value>, key: &str) -> impl Iterator<Item = (usize
     map.and_then(|m| m.get(key)).and_then(Value::as_array).into_iter().flatten().enumerate()
 }
 
+/// The marks of a `marks` entry, `count` of its spots, as one locked, printing annotation over
+/// them, drawn in page space (its box is its rectangle): page content, so no field changes.
+fn draw_marks(doc: &mut Document, page: ObjectId, at: &str, spots: &codex_pack::MarkSpots, shape: &str, count: usize) -> Result<(), String> {
+    let r = spots.size / 2.0;
+    let (first, last) = (spots.centres[0], spots.centres[spots.centres.len() - 1]);
+    let bbox: Vec<Object> = vec![(first.0 - r).into(), (first.1 - r).into(), (last.0 + r).into(), (last.1 + r).into()];
+    let op = |name: &str, n: &[f32]| Operation::new(name, n.iter().map(|v| Object::Real(*v)).collect());
+    // A cross's stroke is a sixth of its size; a dot is four Bézier quarters (k = 0.5523).
+    let mut ops = vec![op("g", &[0.0]), op("G", &[0.0]), op("w", &[spots.size / 6.0])];
+    let k = 0.5523 * r;
+    for &(x, y) in spots.centres.iter().take(count) {
+        match shape {
+            "box" => ops.extend([op("re", &[x - r, y - r, spots.size, spots.size]), op("f", &[])]),
+            "cross" => ops.extend([op("m", &[x - r, y - r]), op("l", &[x + r, y + r]), op("m", &[x - r, y + r]), op("l", &[x + r, y - r]), op("S", &[])]),
+            _ => ops.extend([
+                op("m", &[x + r, y]),
+                op("c", &[x + r, y + k, x + k, y + r, x, y + r]),
+                op("c", &[x - k, y + r, x - r, y + k, x - r, y]),
+                op("c", &[x - r, y - k, x - k, y - r, x, y - r]),
+                op("c", &[x + k, y - r, x + r, y - k, x + r, y]),
+                op("f", &[]),
+            ]),
+        }
+    }
+    let content = Content { operations: ops }.encode().map_err(|e| e.to_string())?;
+    let ap = doc.add_object(Stream::new(dictionary! { "Type" => "XObject", "Subtype" => "Form", "BBox" => bbox.clone() }, content));
+    let annotation = doc.add_object(dictionary! {
+        "Type" => "Annot", "Subtype" => "Stamp", "F" => FOOT_FLAGS, "Rect" => bbox, "P" => page,
+        "NM" => lopdf::text_string(at), "AP" => dictionary! { "N" => ap },
+    });
+    annotate(doc, page, annotation)
+}
+
 /// The sheet form filled from the field map (`form/fields.json`, or none) and saved: each `fields`
 /// entry's value and appearance is its engine value; a `widgets` entry draws one widget only and
-/// leaves the field's value alone; a `groups` entry marks its check boxes up to its number. Every
+/// leaves the field's value alone; a `groups` entry marks its check boxes up to its number; a
+/// `marks` entry draws that many marks of its own at its page position, changing no field. Every
 /// page carries the foot line, and the copy sets `NeedAppearances` false so a viewer draws the
 /// appearances written here rather than rebuilding them from the field values.
 pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String, foot_line: &str) -> Result<FilledForm, String> {
@@ -467,13 +501,42 @@ pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String,
             cut.push((first, value, warning));
         }
     }
+    let pages: Vec<ObjectId> = doc.get_pages().into_values().collect();
+    for (i, entry) in entries(map, "marks") {
+        let at = format!("marks/{i}");
+        let spots = codex_pack::mark_spots(entry).ok_or_else(|| format!("form/fields.json::{at}: the entry has no page, place or max."))?;
+        let page = *usize::try_from(spots.page).ok().and_then(|p| pages.get(p.checked_sub(1)?)).ok_or_else(|| format!("form/fields.json::{at}: the sheet form has no page {}.", spots.page))?;
+        let fill = entry.get("fill").unwrap_or(&Value::Null);
+        // A track fills to its current, as a group does.
+        let target = match fill.pointer("/track/name").and_then(Value::as_str) {
+            Some(track) => serde_json::json!({ "row": format!("{track}.current") }),
+            None => fill.clone(),
+        };
+        let value = values(&target);
+        let most = spots.centres.len();
+        // The rule of a group: a number the spot cannot show draws what it can and is never dropped.
+        let (count, shown) = match value.trim().parse::<i64>() {
+            Ok(n) if n < 0 => (0, false),
+            Ok(n) if n as u64 > most as u64 => (most, false),
+            Ok(n) => (n as usize, true),
+            Err(_) => (0, false),
+        };
+        if count > 0 {
+            draw_marks(&mut doc, page, &at, &spots, entry.get("shape").and_then(Value::as_str).unwrap_or("dot"), count)?;
+        }
+        if !shown {
+            let label = format!("{at} (page {})", spots.page);
+            let which = if count == 0 { "no mark is drawn" } else { "every mark is drawn" };
+            let warning = format!("form/fields.json::{label}: the number {value} is not one its {most} marks can show; {which} and the whole value prints on page");
+            cut.push((label, value, warning));
+        }
+    }
     let root = doc.trailer.get(b"Root").and_then(Object::as_reference).map_err(|e| e.to_string())?;
     match doc.get_dictionary(root).map_err(|e| e.to_string())?.get(b"AcroForm").ok().cloned() {
         Some(Object::Reference(acro)) => doc.get_dictionary_mut(acro).map_err(|e| e.to_string())?.set("NeedAppearances", false),
         Some(Object::Dictionary(_)) => doc.get_dictionary_mut(root).and_then(|c| c.get_mut(b"AcroForm")).and_then(Object::as_dict_mut).map_err(|e| e.to_string())?.set("NeedAppearances", false),
         _ => {}
     }
-    let pages: Vec<ObjectId> = doc.get_pages().into_values().collect();
     for page in pages {
         foot(&mut doc, font, page, foot_line)?;
     }
@@ -803,6 +866,72 @@ pub(crate) mod tests {
     #[test]
     fn a_group_number_past_its_boxes_marks_every_box_and_prints_on_an_added_page() {
         assert_cannot_show(&fill_group("5"), "5", true);
+    }
+
+    /// The drawing operations of each mark annotation (`/NM` `marks/<i>`) on page `page`, by entry.
+    fn mark_ops(pdf: &[u8], page: u32) -> BTreeMap<String, Vec<Operation>> {
+        let doc = Document::load_mem(pdf).unwrap();
+        let id = doc.get_pages()[&page];
+        doc.get_page_annotations(id)
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|a| {
+                let name = lopdf::decode_text_string(a.get(b"NM").ok()?).ok()?;
+                let ap = a.get(b"AP").ok()?.as_dict().ok()?.get(b"N").ok()?.as_reference().ok()?;
+                let ops = Content::decode(&doc.get_object(ap).ok()?.as_stream().ok()?.content).ok()?.operations;
+                Some((name, ops))
+            })
+            .collect()
+    }
+
+    fn paints(ops: &[Operation]) -> usize {
+        ops.iter().filter(|o| o.operator == "f" || o.operator == "S").count()
+    }
+
+    #[test]
+    fn fill_with_a_marks_entry_draws_that_many_marks_at_its_position_and_changes_no_field() {
+        let form = test_form(&[("Box 1", [10, 700, 100, 720], 0)]);
+        let map = |shape: &str, fill: Value| serde_json::json!({"fields": {"Box 1": {"row": "Grit"}}, "marks": [{"page": 2, "x": 100, "y": 200, "shape": shape, "size": 10, "max": 6, "fill": fill}]});
+        let rows = [row("Grit", "4"), row("Wounds", "4"), row("Oil.current", "2"), row("Oil.max", "5")];
+        let values = |t: &Value| field_text(t, &rows, &[], &BTreeMap::new());
+        let filled = fill(&form, Some(&map("box", serde_json::json!({"row": "Wounds"}))), values, "f").unwrap();
+        assert!(filled.warnings.is_empty(), "{:?}", filled.warnings);
+        // The printed sheet for a reader to look at: MARKS_SHEET_PDF=<path> writes it.
+        if let Ok(path) = std::env::var("MARKS_SHEET_PDF") {
+            std::fs::write(path, &filled.pdf).unwrap();
+        }
+        let ops = mark_ops(&filled.pdf, 2);
+        let boxes: Vec<Vec<f32>> = ops["marks/0"].iter().filter(|o| o.operator == "re").map(|o| o.operands.iter().map(|n| n.as_float().unwrap()).collect()).collect();
+        let want: Vec<Vec<f32>> = (0..4).map(|i| vec![95.0 + 15.0 * i as f32, 195.0, 10.0, 10.0]).collect();
+        assert_eq!(boxes, want, "4 marks for the row's 4: the first centred at 100, 200, each next 1.5 sizes to the right");
+        assert_eq!(paints(&ops["marks/0"]), 4);
+        assert!(mark_ops(&filled.pdf, 1).is_empty(), "no mark on page 1");
+        let bare = fill(&form, Some(&serde_json::json!({"fields": {"Box 1": {"row": "Grit"}}})), values, "f").unwrap();
+        assert_eq!(read_back(&filled.pdf), read_back(&bare.pdf), "the marks change no field");
+        assert_eq!(Document::load_mem(&filled.pdf).unwrap().get_pages().len(), 2, "no page added");
+
+        // Every shape draws one mark per point; a track fills to its current.
+        for shape in ["dot", "box", "cross"] {
+            let got = fill(&form, Some(&map(shape, serde_json::json!({"track": {"kind": "track", "name": "Oil"}}))), values, "f").unwrap();
+            assert_eq!(paints(&mark_ops(&got.pdf, 2)["marks/0"]), 2, "{shape}: Oil's current, 2");
+        }
+        // A row of 0 draws none.
+        let none = fill(&form, Some(&map("box", serde_json::json!({"row": "Grit"}))), |_| "0".into(), "f").unwrap();
+        assert!(mark_ops(&none.pdf, 2).values().all(|o| paints(o) == 0) && none.warnings.is_empty());
+        // A number the spot cannot show draws what it can and prints whole on an added page.
+        for (value, drawn) in [("9", 6), ("-1", 0), ("not computed", 0)] {
+            let over = fill(&form, Some(&map("box", serde_json::json!({"row": "Wounds"}))), |_| value.into(), "f").unwrap();
+            assert_eq!(mark_ops(&over.pdf, 2).values().map(|o| paints(o)).sum::<usize>(), drawn, "{value}");
+            assert_eq!(over.warnings.len(), 1, "{value}: {:?}", over.warnings);
+            assert!(over.warnings[0].contains("marks/0") && over.warnings[0].contains("page 3"), "{}", over.warnings[0]);
+            let doc = Document::load_mem(&over.pdf).unwrap();
+            assert!(stream_text(&doc.get_page_content(doc.get_pages()[&3]).unwrap()).contains(value), "{value}");
+        }
+        // A page the form does not have stops the print, named.
+        let mut off = map("box", serde_json::json!({"row": "Wounds"}));
+        off["marks"][0]["page"] = 3.into();
+        let err = fill(&form, Some(&off), values, "f").err().expect("refused");
+        assert!(err.contains("marks/0") && err.contains("page 3"), "{err}");
     }
 
     #[test]

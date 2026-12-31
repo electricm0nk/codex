@@ -29,8 +29,10 @@
 
 #let boxes = 4
 
-// The columns every line shares: the name, then the attack, damage, critical and range boxes.
-#let columns = (1fr, 0.95cm, 1.4cm, 1.4cm, 1.1cm)
+// The columns every line shares: the name, then the attack, damage, critical and range boxes. The
+// attack box holds a full attack of four values of two digits (`+20/+15/+10/+5`) on one line.
+#let attack-width = 2.4cm
+#let columns = (1fr, attack-width, 1.4cm, 1.4cm, 1.1cm)
 
 #let line-of(first, values, compact: false) = grid(
   columns: columns,
@@ -101,5 +103,13 @@
       lines: weapons.len(),
       empty: weapons.map(r => r.values.slice(0, boxes).filter(v => v == "").len()).sum(default: 0),
     )) <weapons-look>
+    // Each Attack cell's measured width against its box, at the size it prints (`weapons-look-sets`).
+    #context {
+      let measured = weapons.map(r => r.values.at(0)).filter(v => v.contains("/")).map(v => {
+        let width = measure(text(size: if compact { 8pt } else { 8.5pt }, weight: "bold", v)).width
+        (text: v, width: width / 1pt, room: attack-width / 1pt, fits: width <= attack-width)
+      })
+      [#metadata((sets: measured)) <weapons-look-sets>]
+    }
   ]
 }

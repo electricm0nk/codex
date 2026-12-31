@@ -432,6 +432,57 @@ pub fn load_character(app_data_dir: &Path, character_id: &str) -> Result<PackVie
     compute_character(app_data_dir, character)
 }
 
+/// Deletes a saved character's one file. An id with no saved file is refused, so a screen never
+/// reports a delete that removed nothing.
+pub fn delete_character(app_data_dir: &Path, character_id: &str) -> Result<(), Vec<String>> {
+    let path = character_path(app_data_dir, character_id)?;
+    fs::remove_file(&path).map_err(|err| match err.kind() {
+        std::io::ErrorKind::NotFound => vec![format!("No saved character `{character_id}`.")],
+        _ => vec![format!("{}: {err}", path.display())],
+    })
+}
+
+/// A saved character copied under a new id, labelled `<label> (Copy)`.
+pub fn clone_character(app_data_dir: &Path, character_id: &str) -> Result<PackView, Vec<String>> {
+    let source = load_character(app_data_dir, character_id)?;
+    let mut copy = source.character;
+    copy.display_label = format!("{} (Copy)", print_label(&copy, &load_pack(app_data_dir, &copy.game_system)?.name));
+    copy.character_id = uuid::Uuid::new_v4().to_string();
+    save_character(app_data_dir, copy)
+}
+
+/// Writes a saved character's file content to `file_path` (the shape `import_character` reads).
+pub fn export_character(app_data_dir: &Path, character_id: &str, file_path: &Path) -> Result<(), Vec<String>> {
+    let character = load_character(app_data_dir, character_id)?.character;
+    let json = serde_json::to_vec_pretty(&character).map_err(|err| vec![err.to_string()])?;
+    fs::write(file_path, json).map_err(|err| vec![format!("{}: {err}", file_path.display())])
+}
+
+/// What `import_character` found in the file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind")]
+pub enum PackImport {
+    Imported { view: PackView },
+    /// The file is JSON but not a pack character (a core export file): the caller tries the core import.
+    NotPackCharacter,
+}
+
+/// Imports a pack character file under a fresh id. A pack that is not stored is refused with the
+/// lines the pack store gives, and nothing is saved.
+pub fn import_character(app_data_dir: &Path, file_path: &Path) -> Result<PackImport, Vec<String>> {
+    let bytes = fs::read(file_path).map_err(|err| vec![format!("{}: {err}", file_path.display())])?;
+    let value: Value = serde_json::from_slice(&bytes).map_err(|err| vec![format!("{}: {err}", file_path.display())])?;
+    if value.get("game_system").is_none() || value.get("choices").is_none() {
+        return Ok(PackImport::NotPackCharacter);
+    }
+    let mut character: PackCharacter = serde_json::from_value(value).map_err(|err| vec![format!("{}: {err}", file_path.display())])?;
+    if character.schema_version > PACK_CHARACTER_SCHEMA_VERSION {
+        return Err(vec![format!("{}: saved by a newer app (version {}). Update the app.", file_path.display(), character.schema_version)]);
+    }
+    character.character_id = uuid::Uuid::new_v4().to_string();
+    save_character(app_data_dir, character).map(|view| PackImport::Imported { view })
+}
+
 /// The title a character's printed sheet carries: its label, or `<pack name> character`.
 fn print_label(character: &PackCharacter, pack_name: &str) -> String {
     if character.display_label.is_empty() { format!("{pack_name} character") } else { character.display_label.clone() }
@@ -574,6 +625,30 @@ pub fn pack_save_character(app: tauri::AppHandle, character: PackCharacter) -> R
 #[tauri::command]
 pub fn pack_load_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
     load_character(&app_data(&app)?, &character_id)
+}
+
+/// Deletes a saved character (`delete_character`).
+#[tauri::command]
+pub fn pack_delete_character(app: tauri::AppHandle, character_id: String) -> Result<(), Vec<String>> {
+    delete_character(&app_data(&app)?, &character_id)
+}
+
+/// Copies a saved character as `<label> (Copy)` (`clone_character`).
+#[tauri::command]
+pub fn pack_clone_character(app: tauri::AppHandle, character_id: String) -> Result<PackView, Vec<String>> {
+    clone_character(&app_data(&app)?, &character_id)
+}
+
+/// Writes a saved character to the file the save dialog chose (`export_character`).
+#[tauri::command]
+pub fn pack_export_character(app: tauri::AppHandle, character_id: String, file_path: String) -> Result<(), Vec<String>> {
+    export_character(&app_data(&app)?, &character_id, Path::new(&file_path))
+}
+
+/// Imports the file the open dialog chose (`import_character`).
+#[tauri::command]
+pub fn pack_import_character(app: tauri::AppHandle, file_path: String) -> Result<PackImport, Vec<String>> {
+    import_character(&app_data(&app)?, Path::new(&file_path))
 }
 
 /// The saved characters of a stored pack, to open one again (`list_characters`).
@@ -835,6 +910,33 @@ mod tests {
         let opened = load_character(&app, "wren-saved-before").expect("the old file opens");
         let want: Vec<Row> = serde_json::from_value(expected()["rows"].clone()).unwrap();
         assert_eq!((opened.rows, opened.errors), (want, vec![]));
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// Delete removes the character's one file, so its id no longer lists or loads; an id that is
+    /// not a character id, and an id with no saved file, are refused (never a quiet success).
+    #[test]
+    fn delete_removes_the_saved_file_and_refuses_a_bad_or_missing_id() {
+        let app = scratch("character-delete");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let kept = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let gone = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let file = app.join(CHARACTERS_DIR).join(format!("{gone}.json"));
+        assert!(file.exists());
+
+        delete_character(&app, &gone).expect("the delete");
+        assert!(!file.exists(), "the file is removed");
+        let listed: Vec<String> = list_characters(&app, "lantern-road").unwrap().into_iter().map(|c| c.character_id).collect();
+        assert_eq!(listed, vec![kept.clone()], "the id no longer lists; the other stays");
+        assert!(load_character(&app, &gone).is_err(), "it no longer loads");
+
+        let errors = delete_character(&app, &gone).unwrap_err();
+        assert!(errors.iter().any(|e| e.contains(&gone)), "a second delete is refused: {errors:?}");
+        for bad in ["../escape", "Upper", "", "-dash", "a/b"] {
+            let errors = delete_character(&app, bad).unwrap_err();
+            assert!(errors.iter().any(|e| e.contains("is not a character id")), "{bad}: {errors:?}");
+        }
+        assert!(app.join(CHARACTERS_DIR).join(format!("{kept}.json")).exists(), "the kept file stays");
         fs::remove_dir_all(&app).unwrap();
     }
 
@@ -1229,6 +1331,65 @@ mod tests {
             rows.len(),
             printed.values().sum::<usize>()
         );
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    fn saved_sample(app: &Path) -> PackView {
+        store_pack(app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        save_character(app, sample(app).character).expect("saves")
+    }
+
+    #[test]
+    fn clone_makes_a_new_id_labelled_copy_with_the_same_choices() {
+        let app = scratch("character-clone");
+        let made = saved_sample(&app);
+        let copy = clone_character(&app, &made.character.character_id).expect("clones");
+        assert_ne!(copy.character.character_id, made.character.character_id);
+        assert_eq!(copy.character.display_label, format!("{} (Copy)", print_label(&made.character, "Lantern Road")));
+        assert_eq!(copy.character.choices, made.character.choices);
+        assert_eq!(copy.rows, made.rows);
+        assert_eq!(list_characters(&app, "lantern-road").unwrap().len(), 2, "the copy is a row of the list");
+        assert!(clone_character(&app, "absent").is_err());
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn export_then_import_gives_a_fresh_id_with_equal_choices_and_rows() {
+        let app = scratch("character-export");
+        let made = saved_sample(&app);
+        let file = app.join("out.json");
+        export_character(&app, &made.character.character_id, &file).expect("exports");
+        let PackImport::Imported { view: back } = import_character(&app, &file).expect("imports") else { panic!("a pack character file imports") };
+        assert_ne!(back.character.character_id, made.character.character_id);
+        assert_eq!(back.character.choices, made.character.choices);
+        assert_eq!(back.character.display_label, made.character.display_label);
+        assert_eq!(back.rows, made.rows);
+        assert_eq!(list_characters(&app, "lantern-road").unwrap().len(), 2);
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn import_of_a_core_export_file_is_not_a_pack_character_and_no_error() {
+        let app = scratch("character-import-core");
+        let file = app.join("core.json");
+        fs::write(&file, br#"{"displayLabel":"Aldric","characterInput":{"sourcePackageId":"core","chosen":{}}}"#).unwrap();
+        assert!(matches!(import_character(&app, &file), Ok(PackImport::NotPackCharacter)));
+        fs::write(&file, b"not json at all").unwrap();
+        assert!(import_character(&app, &file).is_err(), "a file that is no JSON is an error, not a core file");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    #[test]
+    fn import_of_a_file_whose_pack_is_not_stored_gives_lines_and_saves_nothing() {
+        let app = scratch("character-import-nopack");
+        let made = saved_sample(&app);
+        let file = app.join("out.json");
+        export_character(&app, &made.character.character_id, &file).unwrap();
+        store::remove(&app, "lantern-road").unwrap();
+        let before = fs::read_dir(characters_dir(&app)).unwrap().count();
+        let lines = import_character(&app, &file).expect_err("no stored pack is not a success");
+        assert!(lines.iter().any(|l| l.contains("lantern-road")), "{lines:?}");
+        assert_eq!(fs::read_dir(characters_dir(&app)).unwrap().count(), before);
         fs::remove_dir_all(&app).unwrap();
     }
 }

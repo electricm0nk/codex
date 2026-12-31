@@ -489,6 +489,57 @@ pub fn load_population(repo: &Path, tree: &PinnedTree) -> Result<Vec<RecordRef>,
     }
     mark_class_selections(&entries, &joined_entries, &mut out);
     out.extend(favored_class_bonus_records(tree, &entries, &joined_entries, &inv.units)?);
+    let class_abilities = class_ability_records(tree, &out)?;
+    out.extend(class_abilities);
+    Ok(out)
+}
+
+/// The `CATEGORY:Class` ability rows no record holds, each as an `ability` record of its book
+/// read from its own row (id `<book>:ability:<slug of its name>`). Such a row is a class's own
+/// ability: the class line grants it (`ABILITY:Class|AUTOMATIC|<Class>`) and its `.MOD` rows
+/// carry the class's grants, its class skills among them. A book that states the row with no
+/// token but its category (the Advanced Class Guide's `acg_abilities_globalvar.lst:5-14`) has no
+/// corpus record and no inventory unit for it, so the class's grant resolved to nothing and its
+/// class skills hung under the same-named favored-class record, which nothing grants. A clash
+/// with an existing id is an error.
+fn class_ability_records(tree: &PinnedTree, records: &[RecordRef]) -> Result<Vec<RecordRef>, String> {
+    let held: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
+    let ids: BTreeSet<&str> = records.iter().map(|r| r.id.as_str()).collect();
+    let mut out = Vec::new();
+    for file in tree.files.iter().filter(|f| f.family == closure::FileFamily::Ability && !f.is_pfs) {
+        for (i, raw) in file.lines.iter().enumerate() {
+            let line = i + 1;
+            let id = closure::row_identity(raw);
+            let (head, _) = closure::tokenize_row(raw);
+            if id.shape != closure::RowShape::Plain || id.category != "CLASS" || head.to_ascii_uppercase().starts_with("ABILITYCATEGORY:") || held.contains(&(file.rel_path.as_str(), line)) {
+                continue;
+            }
+            let rid = format!("{}:ability:{}", file.book, slug(&head));
+            if ids.contains(rid.as_str()) {
+                return Err(format!("{}:{line}: class ability record id {rid} is already a record", file.rel_path));
+            }
+            out.push(RecordRef {
+                id: rid,
+                book: file.book.clone(),
+                kind: "ability".to_string(),
+                name: head.clone(),
+                key: head,
+                category: "Class".to_string(),
+                type_facet: String::new(),
+                rel_path: file.rel_path.clone(),
+                line,
+                shipped_tokens: None,
+                prerequisites: Vec::new(),
+                copy_base_key: None,
+                license_pi: false,
+                pi_fields: Vec::new(),
+                description: None,
+                class_name: None,
+                class_selection_of: None,
+                joined: true,
+            });
+        }
+    }
     Ok(out)
 }
 

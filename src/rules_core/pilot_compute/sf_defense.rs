@@ -256,7 +256,8 @@ pub(crate) struct Contribution {
 /// Every held, open row whose target `wants` accepts, evaluated by the one evaluator: a number
 /// is a contribution; words, dice or a situational gate are not added ([`SfNotFolded`]).
 /// A `Chosen` target is offered to `wants` once per option the character chose: as an
-/// `Ability` target when the option names an ability (`CHOOSE:PCSTAT`), else as a `Skill`.
+/// `Ability` target when the option names an ability (`CHOOSE:PCSTAT`), else as a `Skill`. A `ChosenSkillRanks`
+/// target (ranks, not a bonus) is offered as itself, never as a `Skill`: the skill fold reads it as ranks.
 pub(crate) fn held_rows(
     package: &SheetRulePackage,
     sf: &SfHeld,

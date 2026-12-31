@@ -1181,7 +1181,7 @@ fn bonus_targets(ctx: &mut RecordCtx, sub: &str, target: &str) -> Result<Vec<(Bo
         "DOMAIN" => vec![(BonusTarget::Other("domains".into()), "domains".into())],
         "SKILLRANK" => {
             if t.contains("%LIST") || t.contains("%CHOICE") {
-                vec![(chosen(ctx), "ranks in the chosen skill".into())]
+                vec![(BonusTarget::ChosenSkillRanks(ctx.choice_id.clone().unwrap_or_else(|| ctx.record.id.clone())), "ranks in the chosen skill".into())]
             } else {
                 vec![(BonusTarget::Other(format!("ranks in {}", t.to_ascii_lowercase())), format!("ranks in {t}"))]
             }
@@ -1548,6 +1548,14 @@ fn cited_rows(closure: &Closure, record: &RecordRef) -> Vec<String> {
     }
     rows
 }
+
+/// A base term the rule floors where the pinned data states no floor: `(variable, base variable,
+/// minimum)`. A contribution `BONUS:VAR|<variable>|<base variable>` converts as
+/// `max(minimum, <base variable>)`. Grit: the limit, like the points, is the ability modifier with
+/// a minimum of 1 (the lead ruling of 2026-12-30); the data's `BONUS:VAR|GunslingerGritLimit|WIS`
+/// states none. The floor sits on the read of the whole base, so an archetype that swaps the
+/// ability through a `CHA - WIS` term is floored on its total, and a flat bonus adds after it.
+const BASE_TERM_FLOORS: &[(&str, &str, i32)] = &[("GritLimit", "GunslingerGritLimit", 1)];
 
 pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef, closure: &Closure) -> Converted {
     let mut ctx = RecordCtx::new(tree, index, record, closure);
@@ -3056,6 +3064,10 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                         }
                         let id = super::ctx::var_id(name);
                         out.var_labels.entry(id.clone()).or_insert_with(|| name.trim().to_string());
+                        let expr = match BASE_TERM_FLOORS.iter().find(|(var, base, _)| name.trim().eq_ignore_ascii_case(var) && formula.trim().eq_ignore_ascii_case(base)) {
+                            Some((_, _, floor)) => Expr::max(Expr::Const(*floor), expr.clone()),
+                            None => expr.clone(),
+                        };
                         out.var_contribs.push((id, name.trim().to_ascii_uppercase(), VarContribution { rule_id: ctx.record.id.clone(), expr: expr.clone(), bonus_type: bonus_type.clone(), when: when.clone() }));
                         if name.trim().eq_ignore_ascii_case("AC_Natural_Armor") {
                             acc.lines.push(Line {
@@ -4604,6 +4616,37 @@ mod token_lowering_tests {
         }
     }
 
+    /// The GM awards `+1 Skill Rank` (`BONUS:SKILLRANK|%LIST|1`) and `+1 Skill Bonus` (`BONUS:SKILL|%LIST|1`,
+    /// `cr_abilities.lst:438`, `:439`) both offer a skill; the record says which one adds ranks: the rank award targets
+    /// the ranks of the chosen skill, the bonus award the chosen skill itself.
+    #[test]
+    fn a_skill_rank_bonus_on_the_chosen_skill_targets_its_ranks_and_a_skill_bonus_the_skill() {
+        let index = index_of(vec![record("book:ability:award", "Award", "GM Award", "")]);
+        let target = |bonus: &str| {
+            let c = convert(&empty_tree(), &index, "book:ability:award", vec![row(&[("CHOOSE", "SKILL|ALL"), ("BONUS", bonus)], ClosureRowKind::Base, None)]);
+            c.rules.into_iter().find_map(|r| r.target).expect("a target")
+        };
+        let rank = target("SKILLRANK|%LIST|1");
+        let bonus = target("SKILL|%LIST|1");
+        assert_eq!(bonus, BonusTarget::Chosen("book:ability:award".into()));
+        assert_ne!(rank, bonus, "the rank award and the bonus award must not share a record shape");
+    }
+
+    /// Starfinder's `+1 Skill Rank` (`BONUS:SKILLRANK|%LIST|1`, `scr_abilities.lst:2414`) is a rank in the chosen
+    /// skill as Pathfinder's is; its `+1 Skill Bonus` shape (`BONUS:SKILL|%LIST|1`) stays a bonus on the skill.
+    #[test]
+    fn a_starfinder_skill_rank_bonus_on_the_chosen_skill_targets_its_ranks() {
+        let index = index_of(vec![record("book:ability:award", "Award", "GM Award", "")]);
+        let mut tree = empty_tree();
+        tree.system = GameSystem::Starfinder1e;
+        let target = |bonus: &str| {
+            let c = convert(&tree, &index, "book:ability:award", vec![row(&[("CHOOSE", "SKILL|ALL"), ("BONUS", bonus)], ClosureRowKind::Base, None)]);
+            c.rules.into_iter().find_map(|r| r.target).expect("a target")
+        };
+        assert_eq!(target("SKILLRANK|%LIST|1"), BonusTarget::ChosenSkillRanks("book:ability:award".into()));
+        assert_eq!(target("SKILL|%LIST|1"), BonusTarget::Chosen("book:ability:award".into()));
+    }
+
     /// Psionic Body's `BONUS:HP|CURRENTMAX|2*COUNT[FEATTYPE=Psionic]` (`up_feats.lst:249`): +2 hit
     /// points per held feat typed Psionic, a hit-point row over a held count.
     #[test]
@@ -4975,5 +5018,75 @@ mod declared_pi_name_label_tests {
     #[test]
     fn a_mod_row_declaring_the_name_product_identity_renames_the_record() {
         assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES")], ClosureRowKind::Mod).label, NEUTRAL);
+    }
+}
+
+#[cfg(test)]
+mod grit_limit_minimum_tests {
+    use super::ability_type_selector_tests::{empty_tree, index_of, record};
+    use super::super::closure::ClosureRow;
+    use super::*;
+    use codex::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue, SheetRulePackage, VarTable};
+
+    /// The grit limit is the ability modifier with a minimum of 1, as the points are; a flat
+    /// bonus (the favored class quarter, a feat's +2) is added after the minimum. A made-up grit
+    /// record with the pinned data's two tokens: a Wisdom modifier of 0 gives a limit of 1, and
+    /// one of 3 gives 3.
+    #[test]
+    fn the_converted_grit_limit_is_the_wisdom_modifier_with_a_minimum_of_one() {
+        let grit = record("book:class_feature:grit", "Gunslinger ~ Grit", "Special Ability", "");
+        let index = index_of(vec![grit.clone()]);
+        let closure = Closure {
+            rows: vec![ClosureRow {
+                cite: "book/abilities.lst:1".into(),
+                row: None,
+                tokens: [("BONUS", "VAR|GunslingerGritLimit|WIS"), ("BONUS", "VAR|GritLimit|GunslingerGritLimit"), ("BONUS", "VAR|GritLimit|2")]
+                    .iter()
+                    .map(|(k, v)| (k.to_string(), v.to_string()))
+                    .collect(),
+                kind: ClosureRowKind::Base,
+                level_gate: None,
+            }],
+            ..Closure::default()
+        };
+        // The pinned data declares both variables (`DEFINE:GunslingerGritLimit|0`, `DEFINE:GritLimit|0`).
+        let mut tree = empty_tree();
+        for name in ["GUNSLINGERGRITLIMIT", "GRITLIMIT"] {
+            tree.define_index.insert(name.into(), vec![super::super::closure::RowRef { file: 0, line: 1 }]);
+        }
+        let converted = convert_record(&tree, &index, &grit, &closure);
+        let mut package = SheetRulePackage::new();
+        let mut principal = converted.rules.first().expect("principal rule").clone();
+        principal.id = grit.id.clone();
+        package.insert_rule(principal);
+        let mut tables: BTreeMap<VarId, VarTable> = BTreeMap::new();
+        for (id, _, contribution) in &converted.var_contribs {
+            tables
+                .entry(id.clone())
+                .or_insert_with(|| serde_json::from_value(serde_json::json!({"var": id, "declared_by": [grit.id], "provenance": {}, "contributions": []})).unwrap())
+                .contributions
+                .push(contribution.clone());
+        }
+        for table in tables.into_values() {
+            package.insert_var(table);
+        }
+        let line: SheetRule = serde_json::from_value(serde_json::json!({
+            "id": "book:class_feature:limit_line", "label": "limit", "value": {"Number": {"Var": codex::rules_core::sheet_rule::var_id("GritLimit")}},
+            "applies": "Always", "print": true, "pool": "special_ability", "subject": "Character", "repeatable": false,
+            "granted_by": [{"by": {"Rule": grit.id}, "when": "Always"}],
+            "provenance": {"book": "book", "kind": "class_feature", "closure_rows": [], "oracle_pin": "", "converter_version": ""}
+        }))
+        .unwrap();
+        package.insert_rule(line);
+        package.finish();
+        let limit = |wisdom_mod: i64| {
+            let mut facts = CharacterFacts { level: 1, ..Default::default() };
+            facts.ability_mods[4] = wisdom_mod;
+            let seed = HeldSeed { rule_ids: vec![grit.id.clone()], ..Default::default() };
+            render_sheet(&package, &seed, &facts).into_iter().find(|l| l.id == "book:class_feature:limit_line").map(|l| l.value)
+        };
+        assert_eq!(limit(0), Some(SheetLineValue::Resolved(1 + 2)), "a Wisdom modifier of 0: the minimum 1, then the flat +2");
+        assert_eq!(limit(-1), Some(SheetLineValue::Resolved(1 + 2)), "a Wisdom modifier of -1");
+        assert_eq!(limit(3), Some(SheetLineValue::Resolved(3 + 2)), "a Wisdom modifier of 3");
     }
 }

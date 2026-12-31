@@ -4,9 +4,9 @@ import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } fro
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
 import { assert, assertEqual } from '../testSupport/asserts';
 import { gearPlaces } from './gearPlaces';
-import { OneTimeMoveNote, oneTimeMoves, runOneTimeMove } from './gearOneTimeMove';
+import type { GearCatalog } from './gearKind';
+import { ONE_TIME_MOVE_LOADING, OneTimeMoveNote, OneTimeMovePending, oneTimeMoveAtOpen, oneTimeMoves, runOneTimeMove, type OneTimeMoveCalls } from './gearOneTimeMove';
 import { gearScreenModel, type GearModel, type GearRow } from './gearScreenModel';
-import type { WearCalls } from './gearWear';
 
 // The one-time move (`decisions.md` D-10, D-11): when the gear tabs open, every row carried in no container that is
 // not a slotless wearable moves into the carried container with the most room, else to the Stash, and a note names
@@ -24,7 +24,8 @@ const where = (location: LocationDto): string => (location.kind === 'slot' ? `sl
 function recorder(start: PlacedEquipmentCopyDto[], refuse: Record<string, string> = {}) {
   let list = start.map((row) => ({ ...row }));
   const log: string[] = [];
-  const calls: WearCalls = {
+  const calls: OneTimeMoveCalls = {
+    refresh: async () => undefined,
     move: async (copy, to) => {
       const at = list.find((row) => row.copies.some((candidate) => candidate.itemId === copy.itemId));
       log.push(`${at?.name ?? copy.itemId} -> ${where(to)}`);
@@ -108,9 +109,46 @@ void (async () => {
   // 6. A call that throws is a failed move too, named with its message.
   {
     const rec = recorder(WITH_BAG);
-    const throwing: WearCalls = { ...rec.calls, move: async () => Promise.reject(new Error('disk full')) };
+    const throwing: OneTimeMoveCalls = { ...rec.calls, move: async () => Promise.reject(new Error('disk full')) };
     const result = await runOneTimeMove(modelOf(WITH_BAG), slotlessWearable, throwing);
     assertEqual(result.lines.join(' | '), 'Short Sword: not moved. disk full', 'thrown: the note carries the message');
+  }
+
+  // 8. Three items to move, one refused: three writes, a re-read of the held list after each, and one sheet reload,
+  // after the last write; the refused item is in the note and the others still move.
+  {
+    const rows = [...WITH_BAG, held('Rope', { kind: 'carried' }), held('Torch', { kind: 'carried' })];
+    const rec = recorder(rows, { Rope: 'Blocked: Sack is sealed' });
+    const order: string[] = [];
+    const calls = {
+      move: async (copy: CopyKeyDto, to: LocationDto) => {
+        order.push('write');
+        return rec.calls.move(copy, to);
+      },
+      reread: async () => {
+        order.push('reread');
+        return rec.calls.reread();
+      },
+      refresh: async () => {
+        order.push('reload');
+      },
+    };
+    const result = await runOneTimeMove(modelOf(rows), slotlessWearable, calls);
+    assertEqual(order.join(' '), 'write reread write reread write reread reload', 'three moves: a write and a re-read each, one reload after the last');
+    assertEqual(
+      result.lines.join(' | '),
+      'Short Sword: moved into Sack. | Rope: not moved. Blocked: Sack is sealed | Torch: moved into Sack.',
+      'three moves: the refused item is named and does not stop the others',
+    );
+    const none: string[] = [];
+    await runOneTimeMove(modelOf(WITH_BAG.slice(0, 1)), slotlessWearable, { ...calls, refresh: async () => void none.push('reload') });
+    assertEqual(none.length, 0, 'nothing to move: no reload');
+
+    // A reload that fails leaves the moves saved and the note whole, with one line for the reload.
+    const again = recorder(rows);
+    const failed = await runOneTimeMove(modelOf(rows), slotlessWearable, { ...again.calls, refresh: async () => Promise.reject(new Error('read failed')) });
+    assertEqual(failed.lines.at(-1), 'The sheet did not reload: read failed', 'failed reload: named in the note');
+    assertEqual(failed.lines.length, 4, 'failed reload: the three item lines stay');
   }
 
   // 7. The note: a list of the lines and a Close button; nothing when there is nothing to say.
@@ -122,7 +160,109 @@ void (async () => {
     assertEqual(renderToStaticMarkup(createElement(OneTimeMoveNote, { lines: [], onClose: noop })), '', 'note: renders nothing with no lines');
   }
 
-  console.log('gearOneTimeMove.test.ts: 7 cases passed');
+  // 9. A character whose move is saved: a later load's first Gear visit plans from the saved list and sends no write
+  // and asks for no sheet reload.
+  {
+    const rec = recorder(WITH_BAG);
+    await runOneTimeMove(modelOf(WITH_BAG), slotlessWearable, rec.calls);
+    const order: string[] = [];
+    const later = await runOneTimeMove(modelOf(rec.now()), slotlessWearable, {
+      move: async () => (order.push('write'), null),
+      reread: async () => (order.push('reread'), rec.now()),
+      refresh: async () => void order.push('reload'),
+    });
+    assertEqual(order.join(' '), '', 'move saved: the next load sends no write, no re-read and no reload');
+    assertEqual(later.lines.length, 0, 'move saved: no note');
+  }
+
+  // 10. The move runs at the open, inside the load: the open reads the held list and the catalog, plans from them, and
+  // resolves only after the last write and the reload. The sheet shows its loading note until then, so no tab can be
+  // clicked while the move writes or reloads, and the first Gear visit holds no write.
+  {
+    const rec = recorder(WITH_BAG);
+    const order: string[] = [];
+    const catalog = new Map() as GearCatalog;
+    const opened = await oneTimeMoveAtOpen(
+      {
+        held: async () => (order.push('held'), rec.now()),
+        catalog: async () => (order.push('catalog'), catalog),
+      },
+      { perItem: [], containerLoads: LOADS },
+      {
+        move: async (copy, to) => (order.push('write'), rec.calls.move(copy, to)),
+        reread: async () => (order.push('reread'), rec.calls.reread()),
+        refresh: async () => void order.push('reload'),
+      },
+      (row, given) => given === catalog && slotlessWearable(row),
+    );
+    order.push('sheet shown');
+    assertEqual(order.join(' '), 'held catalog write reread reload sheet shown', 'at the open: the reads, the write and the reload all end before the sheet shows');
+    assertEqual(opened.lines.join(' | '), 'Short Sword: moved into Sack.', 'at the open: the note names the sword and the bag');
+
+    // A load whose move is saved: the open reads and plans, and sends no write and no reload.
+    const later: string[] = [];
+    const again = await oneTimeMoveAtOpen(
+      { held: async () => rec.now(), catalog: async () => catalog },
+      { perItem: [], containerLoads: LOADS },
+      { move: async () => (later.push('write'), null), reread: async () => (later.push('reread'), rec.now()), refresh: async () => void later.push('reload') },
+      (row) => slotlessWearable(row),
+    );
+    assertEqual(later.join(' '), '', 'at the open, move saved: no write, no re-read, no reload');
+    assertEqual(again.lines.length, 0, 'at the open, move saved: no note');
+
+    // The note the sheet shows while the move runs is a loading note, so the open waits for it.
+    assert(/^Loading\b[^\n]{0,60}[….]$/.test(ONE_TIME_MOVE_LOADING), `the open's note while the move runs is a loading note: '${ONE_TIME_MOVE_LOADING}'`);
+  }
+
+  // 11. A failed move at the open ends with a note, never a rejection with none (a thrown read of the held list or of the
+  // catalog moves nothing; a thrown read after a saved write names the saved item and the ones left for the next open).
+  {
+    const catalog = new Map() as GearCatalog;
+    const ctx = { perItem: [], containerLoads: LOADS };
+    const rec0 = recorder(WITH_BAG);
+    const readFailed = await oneTimeMoveAtOpen({ held: async () => { throw new Error('held read failed'); }, catalog: async () => catalog }, ctx, rec0.calls, slotlessWearable);
+    assert(readFailed.lines.length === 1 && readFailed.lines[0].includes('held read failed') && /not moved/i.test(readFailed.lines[0]) && /next time|again|next open/i.test(readFailed.lines[0]), `held read thrown: one plain note: ${readFailed.lines.join('|')}`);
+    const catFailed = await oneTimeMoveAtOpen({ held: async () => rec0.now(), catalog: async () => { throw new Error('catalog failed'); } }, ctx, rec0.calls, slotlessWearable);
+    assert(catFailed.lines.length === 1 && catFailed.lines[0].includes('catalog failed'), 'catalog read thrown: one note');
+    assertEqual(rec0.log.length, 0, 'failed reads: no write was sent');
+
+    const two = [...WITH_BAG, held('Dagger', { kind: 'carried' }, 'wield_off')];
+    const rec = recorder(two);
+    const afterSave = await oneTimeMoveAtOpen({ held: async () => rec.now(), catalog: async () => catalog }, ctx, {
+      ...rec.calls,
+      reread: async () => { throw new Error('reread failed'); },
+    }, slotlessWearable);
+    assert(afterSave.lines.some((line) => line.includes('moved') && !line.includes('not moved')), `reread thrown: the saved item is named as moved: ${afterSave.lines.join('|')}`);
+    assert(afterSave.lines.some((line) => line.includes('reread failed')), 'reread thrown: the message is shown');
+    assertEqual(rec.log.length, 1, 'reread thrown: no further write is sent on a list that is not read');
+
+    const writeThrown = await oneTimeMoveAtOpen({ held: async () => rec0.now(), catalog: async () => catalog }, ctx, { ...rec0.calls, move: async () => { throw new Error('write failed'); } }, slotlessWearable);
+    assert(writeThrown.lines.some((line) => line.includes('not moved') && line.includes('write failed')), 'write thrown: named');
+  }
+
+  // 12. While the move is pending the sheet shows the loading note and a Close control that closes the character.
+  {
+    let closed = 0;
+    const el = OneTimeMovePending({ onClose: () => void (closed += 1) });
+    const markup = renderToStaticMarkup(el);
+    assert(markup.includes(ONE_TIME_MOVE_LOADING), 'pending: the loading note shows');
+    assert(/<button[^>]*data-testid="one-time-move-pending-close"[^>]*>Close<\/button>/.test(markup), 'pending: has a Close button');
+    const button = (el.props.children as unknown[]).flat().find((child) => (child as { type?: string })?.type === 'button') as { props: { onClick: () => void } };
+    button.props.onClick();
+    assertEqual(closed, 1, 'pending: Close calls the close it is given');
+  }
+
+  // 13. A closed sheet stops the move before the next write; the saved writes stay and the rest is left for the next open.
+  {
+    const two = [...WITH_BAG, held('Dagger', { kind: 'carried' }, 'wield_off')];
+    const rec = recorder(two);
+    let stop = false;
+    const stopped = await runOneTimeMove(modelOf(two), slotlessWearable, { ...rec.calls, move: async (c, t) => { const r = await rec.calls.move(c, t); stop = true; return r; }, stopped: () => stop });
+    assertEqual(rec.log.length, 1, 'closed: one write, then the move stops');
+    assertEqual(stopped.lines.length, 1, 'closed: only the saved item is named');
+  }
+
+  console.log('gearOneTimeMove.test.ts: 13 cases passed');
 })().catch((error: unknown) => {
   console.error(error);
   process.exit(1);

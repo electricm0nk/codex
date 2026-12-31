@@ -2,8 +2,9 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { assert } from '../testSupport/asserts';
 import type { PcgImportReport } from '../boundary/importPcg';
-import type { PackCharacterRow } from '../packs/build/packCharacterList';
-import { ImportFileChoices, ImportReportPrompt, PackCharacterRows, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
+import { loadListRows, savedAtLabel, type PackCharacterRow } from '../packs/build/packCharacterList';
+import type { CharacterHubListRowSurface } from './buildCharacterHubListSurface';
+import { deleteLoadListRow, importCodexFile, ImportFileChoices, ImportReportPrompt, LoadListRowsView, PackPreview, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
 
 const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   sourceFile: 'pf_Rogue.pcg',
@@ -92,35 +93,110 @@ function verifiesThePcgenVersionIsTheVersionLine() {
   assert(pcgenVersionOf(report()) === null, 'none in the file');
 }
 
-function verifiesAPackCharacterRowShowsItsPackAndOpensItThere() {
-  const pack = { packId: 'lantern-road', name: 'Lantern Road', version: '1.0.0', maker: null, license: null, source: null, errors: [], offered: false };
-  const row: PackCharacterRow = { pack, packName: 'Lantern Road', character: { character_id: 'pc-7', label: 'Wren', pack_version: '1.0.0', saved_at_ms: 1765280000000 } };
-  const opened: PackCharacterRow[] = [];
-  const props = { rows: [row], errors: ['Grey Moor: not JSON'], onOpen: (r: PackCharacterRow) => opened.push(r) };
-  const html = renderToStaticMarkup(createElement(PackCharacterRows, props));
-  assert(html.includes('Rule-pack characters'), `the pack rows are headed: ${html}`);
-  assert(html.includes('Wren') && html.includes('Lantern Road'), `the row names the character and its pack: ${html}`);
-  assert(html.includes('aria-label="Open Wren (Lantern Road)"'), `the row has its Open: ${html}`);
-  assert(html.includes('Grey Moor: not JSON'), `a failing pack's error line shows: ${html}`);
-  // The Open target: the row itself (its pack and character id), handed to the hub.
-  const tree = PackCharacterRows(props) as { props: { children: unknown } };
-  const buttons: { props: { onClick: () => void } }[] = [];
-  const walk = (node: unknown): void => {
-    if (Array.isArray(node)) return node.forEach(walk);
-    if (node && typeof node === 'object' && 'props' in node) {
-      const element = node as unknown as { type: unknown; props: { children?: unknown; onClick: () => void } };
-      if (element.type === 'button') buttons.push(element);
+const packRow: PackCharacterRow = {
+  pack: { packId: 'lantern-road', name: 'Lantern Road', version: '1.0.0', maker: null, license: null, source: null, errors: [], offered: false },
+  packName: 'Lantern Road',
+  character: { character_id: 'pc-7', label: 'Wren', pack_version: '1.0.0', saved_at_ms: Date.parse('2026-12-20T10:00:00.000Z') },
+};
+const coreRow: CharacterHubListRowSurface = {
+  characterId: 'core-1',
+  displayLabel: 'Aldric',
+  gameSystemLabel: 'Pathfinder 1e',
+  raceLabel: 'Human',
+  classSummary: 'class:fighter:1',
+  savedAtLabel: 'Dec 27, 2026',
+  savedAt: '2026-12-27T10:00:00.000Z',
+};
+
+function buttonsOf(node: unknown): { props: { onClick: () => void; children?: unknown } }[] {
+  const found: { props: { onClick: () => void } }[] = [];
+  const walk = (n: unknown): void => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (n && typeof n === 'object' && 'props' in n) {
+      const element = n as { type: unknown; props: { children?: unknown; onClick: () => void } };
+      if (typeof element.type === 'function') return walk((element.type as (p: unknown) => unknown)(element.props));
+      if (element.type === 'button') found.push(element);
       walk(element.props.children);
     }
   };
-  walk(tree);
-  assert(buttons.length === 1, `one Open button: ${buttons.length}`);
-  buttons[0].props.onClick();
-  assert(opened.length === 1 && opened[0].pack.packId === 'lantern-road' && opened[0].character.character_id === 'pc-7', 'Open hands the pack and the character to open');
-  assert(renderToStaticMarkup(createElement(PackCharacterRows, { rows: [], errors: [], onOpen: () => {} })) === '', 'no pack character: nothing');
+  walk(node);
+  return found;
 }
 
-verifiesAPackCharacterRowShowsItsPackAndOpensItThere();
+function verifiesARulePackCharacterIsOneRowOfTheOneListAndSelects() {
+  const rows = loadListRows([coreRow], [packRow]);
+  const picked: string[] = [];
+  const props = { rows, selectedKey: null, onSelect: (key: string) => picked.push(key), packErrors: ['Grey Moor: not JSON'] };
+  const html = renderToStaticMarkup(createElement(LoadListRowsView, props));
+  assert(!html.includes('Rule-pack characters'), `no separate section: ${html}`);
+  assert(!html.includes('>Open<'), `no Open button of its own: ${html}`);
+  assert(html.indexOf('Aldric') < html.indexOf('Wren'), `one list, newest first: ${html}`);
+  assert(html.includes('Lantern Road'), `the pack row names its pack: ${html}`);
+  assert(html.includes(`Last modified: ${savedAtLabel(packRow.character.saved_at_ms)}`), `the pack row date in the one format: ${html}`);
+  assert(html.includes('Grey Moor: not JSON'), `a failing pack's error line shows: ${html}`);
+  const buttons = buttonsOf(LoadListRowsView(props));
+  assert(buttons.length === 2, `one button per row: ${buttons.length}`);
+  buttons[1].props.onClick();
+  assert(picked.join(',') === 'pack:pc-7', `a click selects the pack row by kind and id: ${picked}`);
+}
+
+function verifiesThePackPreviewShowsItsPackNameAndEngineRowsAndNoPortrait() {
+  const row = loadListRows([], [packRow])[0];
+  if (row.kind !== 'pack') throw new Error('a pack row');
+  const html = renderToStaticMarkup(
+    createElement(PackPreview, { row, detail: { rows: [{ id: 'grit', label: 'Grit', value: '4', parts: [] }], errors: ['Gear: Tin Lantern is gone'] }, error: null }),
+  );
+  assert(html.includes('Wren') && html.includes('Lantern Road'), `the name and the pack: ${html}`);
+  assert(html.includes('>Grit</span> 4<'), `an engine row: ${html}`);
+  assert(html.includes('Gear: Tin Lantern is gone'), `the load's error lines: ${html}`);
+  assert(!html.includes('<img'), `no portrait: ${html}`);
+  const failed = renderToStaticMarkup(createElement(PackPreview, { row, detail: null, error: 'no pack' }));
+  assert(failed.includes('no pack'), `a failed load says why: ${failed}`);
+}
+
+async function verifiesDeleteOfAPackRowNeverReachesTheCoreDeleteAndRereadsTheList() {
+  const calls: string[] = [];
+  const deps = {
+    deleteCore: async (id: string) => (calls.push(`core:${id}`), { ok: true }),
+    deletePack: async (id: string) => void calls.push(`pack:${id}`),
+    reloadCore: () => void calls.push('reload-core'),
+    reloadPack: () => void calls.push('reload-pack'),
+  };
+  const [core, pack] = [loadListRows([coreRow], [])[0], loadListRows([], [packRow])[0]];
+  assert((await deleteLoadListRow(pack, deps)) === 'Deleted Wren.', 'the pack row is deleted');
+  assert(calls.join(',') === 'pack:pc-7,reload-pack', `the pack delete and the pack list read again, no core delete: ${calls}`);
+  calls.length = 0;
+  assert((await deleteLoadListRow(core, deps)) === 'Deleted Aldric.', 'the core row is deleted');
+  assert(calls.join(',') === 'core:core-1,reload-core', `the core delete and the core list read again: ${calls}`);
+  calls.length = 0;
+  const refused = await deleteLoadListRow(pack, { ...deps, deletePack: async () => Promise.reject(['No saved character `pc-7`.']) });
+  assert(refused === 'No saved character `pc-7`.', `a refused delete says why: ${refused}`);
+  assert(calls.length === 0, `a refused delete re-reads nothing and says no Deleted: ${calls}`);
+}
+
+async function verifiesACodexFileIsAskedOfThePackImportFirstAndOnlyAThatIsNotAPackCharacterReachesTheCoreImport() {
+  const calls: string[] = [];
+  const view = { character: { display_label: 'Wren' }, rows: [], errors: [] } as never;
+  const core = async (path: string) => (calls.push(`core:${path}`), { kind: 'Saved' } as never);
+  const imported = await importCodexFile('a.json', { importPack: async (p) => (calls.push(`pack:${p}`), { kind: 'Imported', view }), importCore: core });
+  assert(imported.kind === 'pack' && calls.join(',') === 'pack:a.json', `a pack file stops at the pack import: ${calls}`);
+  calls.length = 0;
+  const other = await importCodexFile('b.json', { importPack: async () => ({ kind: 'NotPackCharacter' }), importCore: core });
+  assert(other.kind === 'core' && calls.join(',') === 'core:b.json', `a core file goes on to the core import: ${calls}`);
+  let refused = '';
+  try {
+    await importCodexFile('c.json', { importPack: async () => Promise.reject(['The pack `x` is not stored.']), importCore: core });
+  } catch (cause) {
+    refused = String(cause);
+  }
+  assert(refused.includes('not stored'), `a pack that is not stored gives its lines, not a success: ${refused}`);
+  assert(calls.length === 1, 'the core import is not reached after a refusal');
+}
+
+verifiesARulePackCharacterIsOneRowOfTheOneListAndSelects();
+await verifiesACodexFileIsAskedOfThePackImportFirstAndOnlyAThatIsNotAPackCharacterReachesTheCoreImport();
+verifiesThePackPreviewShowsItsPackNameAndEngineRowsAndNoPortrait();
+await verifiesDeleteOfAPackRowNeverReachesTheCoreDeleteAndRereadsTheList();
 verifiesTheImportButtonOffersBothKindsOfFile();
 verifiesTheReportPromptShowsTheExactTextAndAsks();
 verifiesTheReportPromptShowsTheOutcomeInItsOwnWords();

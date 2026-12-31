@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:manifest",
-  "x-rules-version": "1.1",
+  "x-rules-version": "1.2",
   "x-limits": {
     "pack_bytes": 524288000,
     "image_bytes": 5242880,

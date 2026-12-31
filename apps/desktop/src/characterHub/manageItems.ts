@@ -1,3 +1,4 @@
+import { EQUIPMENT_BOOK_LABELS, FEAT_VARIANT_LABELS, SPELL_BOOK_LABELS } from '../bookLabels';
 import type { FeatCatalogEntryDto } from '../boundary/listFeats';
 import type { CharacterTraitOptionDto } from '../boundary/loadCharacterTraits';
 import type { AlternateTraitRow } from './alternateTraitSelection';
@@ -54,7 +55,7 @@ export function alternateTraitItems(rows: AlternateTraitRow[], innate: RacialTra
       row.droppedArgs.length > 0 ? `\n\nThe engine could not resolve ${row.droppedArgs.join(', ')}, so this description is incomplete.` : '';
     return {
       id: row.alternate.key,
-      label: `${row.alternate.name} (${row.alternate.book}${row.alternate.sourcePage === null ? '' : ` ${row.alternate.sourcePage}`})`,
+      label: `${row.alternate.name} (${EQUIPMENT_BOOK_LABELS[row.alternate.book] ?? SPELL_BOOK_LABELS[row.alternate.book] ?? FEAT_VARIANT_LABELS[row.alternate.book] ?? row.alternate.book}${row.alternate.sourcePage === null ? '' : ` ${row.alternate.sourcePage}`})`,
       description: `${row.description}\n\n${replaces}${incomplete}`,
       qualified: row.disabledReason === null,
       ...(row.disabledReason === null ? {} : { unqualifiedReason: row.disabledReason }),
@@ -121,8 +122,6 @@ export function characterTraitItems(options: CharacterTraitOptionDto[]): Transfe
   });
 }
 
-const FEAT_BOOK_LABELS: Record<string, string> = { Crb: 'CRB', Apg: 'APG', Acg: 'ACG', Arg: 'ARG', Pu: 'PU' };
-
 /**
  * Feats for the Manage dialog, with the draft character's verdicts. A feat that needs a target
  * (a weapon, skill or school) is listed but not selectable here: its target is chosen on the sheet.
@@ -137,7 +136,7 @@ export function featItems(entries: FeatCatalogEntryDto[]): TransferItem[] {
     }
     seen.add(entry.key);
     const verdict = entry.eligibility;
-    const book = FEAT_BOOK_LABELS[entry.source] ?? entry.source;
+    const book = FEAT_VARIANT_LABELS[entry.source] ?? entry.source;
     const lines = [entry.description ?? 'No description available.'];
     if (verdict !== undefined && verdict.met.length > 0) {
       lines.push(`Prerequisites met: ${verdict.met.join('; ')}.`);
@@ -148,7 +147,8 @@ export function featItems(entries: FeatCatalogEntryDto[]): TransferItem[] {
     if (verdict !== undefined && verdict.unverified.length > 0) {
       lines.push(`Could not be checked: ${verdict.unverified.join('; ')}.`);
     }
-    const needsTarget = entry.chooserTargetKind !== null;
+    // A weapon feat's weapon is asked under Feats on the create form; other targets are chosen on the sheet.
+    const needsTarget = entry.chooserTargetKind !== null && entry.chooserTargetKind !== 'Weapon';
     const eligible = verdict === undefined || verdict.eligible;
     items.push({
       id: entry.key,

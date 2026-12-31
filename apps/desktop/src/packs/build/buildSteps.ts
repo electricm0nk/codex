@@ -136,6 +136,11 @@ export function packListCharacters(packId: string): Promise<SavedPackCharacter[]
   return invoke<SavedPackCharacter[]>('pack_list_characters', { packId });
 }
 
+/** Deletes a saved character's file; an id with no saved file rejects with the command's error lines. */
+export function packDeleteCharacter(characterId: string): Promise<void> {
+  return invoke<void>('pack_delete_character', { characterId });
+}
+
 /** A saved character, computed against the newest stored copy of its pack (a dropped record is a warning row). */
 export function packLoadCharacter(characterId: string): Promise<PackView> {
   return invoke<PackView>('pack_load_character', { characterId });
@@ -161,4 +166,18 @@ export interface PackPrintRequest {
 /** Save PDF or Print for a saved pack character; a refusal rejects with the command's error lines. */
 export function packPrint(request: PackPrintRequest): Promise<SavedSheetPdf> {
   return invoke<SavedSheetPdf>('pack_print', { request });
+}
+
+export function packCloneCharacter(characterId: string): Promise<PackView> {
+  return invoke<PackView>('pack_clone_character', { characterId });
+}
+
+export function packExportCharacter(characterId: string, filePath: string): Promise<void> {
+  return invoke<void>('pack_export_character', { characterId, filePath });
+}
+
+export type PackImport = { kind: 'Imported'; view: PackView } | { kind: 'NotPackCharacter' };
+
+export function packImportCharacter(filePath: string): Promise<PackImport> {
+  return invoke<PackImport>('pack_import_character', { filePath });
 }

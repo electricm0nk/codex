@@ -512,7 +512,7 @@ fn filter_feat_catalog_for(
 
 /// Returns the all-book feat catalog narrowed by `filter` — see
 /// `FeatCatalogFilter`'s own doc comment for the supported fields.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feats(filter: FeatCatalogFilter) -> FeatCatalogResponse {
     filter_feat_catalog(&filter)
 }
@@ -1394,9 +1394,141 @@ pub fn list_weapon_targets() -> Vec<WeaponTargetDto> {
     build_weapon_target_list()
 }
 
+/// The weapons one weapon chooser feat may name, for a character whose Exotic Weapon Proficiency
+/// picks are `exotic_picks`. `None` for a feat that takes no weapon.
+///
+/// - Exotic Weapon Proficiency: the exotic weapons of the loaded books ([`exotic_weapon_targets`]).
+/// - Weapon Focus: the core weapon table and those exotic weapons (it is Slashing Grace's prerequisite).
+/// - Slashing Grace: the core weapon table, and the estoc for a character with Exotic Weapon
+///   Proficiency (Estoc). That is a Codex rule (the operator's): the book's feat takes a slashing
+///   weapon, and the estoc is a piercing one that the exotic pick makes one-handed.
+/// - Every other weapon feat: the core weapon table, as before.
+pub fn weapon_targets_for_feat(feat_id: &str, exotic_picks: &[String]) -> Option<Vec<WeaponTargetDto>> {
+    use codex::rules_core::feat_effects::{chooser_contract_for_feat, ChooserTargetKind};
+    let contract = chooser_contract_for_feat(feat_id)?;
+    if contract.target_kind != ChooserTargetKind::Weapon {
+        return None;
+    }
+    let exotic = exotic_weapon_targets();
+    let mut list = match contract.feat_key {
+        "Exotic Weapon Proficiency" => return Some(exotic.to_vec()),
+        "Weapon Focus" => [build_weapon_target_list(), exotic.to_vec()].concat(),
+        "Slashing Grace" => {
+            let mut list = build_weapon_target_list();
+            if exotic_picks.iter().any(|pick| pick.trim().eq_ignore_ascii_case(ESTOC)) {
+                list.extend(exotic.iter().filter(|target| target.key == ESTOC).cloned());
+            }
+            list
+        }
+        _ => return Some(build_weapon_target_list()),
+    };
+    let mut seen = std::collections::BTreeSet::new();
+    list.retain(|target| seen.insert(target.key.to_ascii_lowercase()));
+    Some(list)
+}
+
+/// The estoc's catalog key, the one weapon Slashing Grace takes past its list (see above).
+const ESTOC: &str = "Estoc";
+
+/// Why the save refuses this weapon feat pick, or `None` when it may be saved: a weapon feat needs
+/// a weapon, and one on its own list ([`weapon_targets_for_feat`]). A feat that takes no weapon is
+/// never refused here (skill and school feats are not checked).
+pub fn weapon_target_refusal(feat_id: &str, target: Option<&str>, exotic_picks: &[String]) -> Option<String> {
+    let list = weapon_targets_for_feat(feat_id, exotic_picks)?;
+    match target.map(str::trim).filter(|target| !target.is_empty()) {
+        None => Some(format!("{feat_id} needs a weapon: choose one from its list")),
+        Some(target) if list.iter().any(|entry| entry.key.eq_ignore_ascii_case(target)) => None,
+        Some(target) => Some(format!("'{target}' is not a weapon {feat_id} can take: choose one from its list")),
+    }
+}
+
+/// The exotic weapons of the loaded books: every catalog weapon typed `Exotic`, a magic item and a
+/// `(Base)` template row left out (the template's own weapon is in the list), each key once.
+/// PCGen's Exotic Weapon Proficiency picks from the same set (`CHOOSE:WEAPONPROFICIENCY|ANY[TYPE=Exotic]`).
+pub fn exotic_weapon_targets() -> &'static [WeaponTargetDto] {
+    static LIST: std::sync::OnceLock<Vec<WeaponTargetDto>> = std::sync::OnceLock::new();
+    LIST.get_or_init(|| {
+        let Ok(types) = codex::rules_core::equipment_types::equipment_types() else { return Vec::new() };
+        let mut seen = std::collections::BTreeSet::new();
+        let mut list: Vec<WeaponTargetDto> = codex::rules_core::equipment_resolver::equipment_catalog_rows()
+            .iter()
+            .filter(|row| !row.key.ends_with(" (Base)"))
+            .filter(|row| types.get(row.key).is_some_and(|tags| {
+                let has = |word: &str| tags.iter().any(|tag| tag == word);
+                has("Weapon") && has("Exotic") && !has("Magic")
+            }))
+            .filter(|row| seen.insert(row.key))
+            .map(|row| WeaponTargetDto { key: row.key.to_owned(), detail: exotic_weapon_detail(row.key) })
+            .collect();
+        list.sort_by(|a, b| a.key.cmp(&b.key));
+        list
+    })
+}
+
+/// `"2d4 · threat 18-20/x2"` from the weapon's record, or `"Exotic weapon"` where it states none.
+fn exotic_weapon_detail(key: &str) -> String {
+    let record = codex::rules_core::equipment_resolver::equipment_converted_resolve(key, crate::corpus_fixtures::corpus_fixture_bundle());
+    match record.and_then(|record| Some((record.base_damage_dice.as_ref()?, record.critical_threat_range?, record.critical_multiplier?))) {
+        Some((dice, (low, high), multiplier)) => format!("{}d{} · threat {low}-{high}/x{multiplier}", dice.count, dice.die_size),
+        None => "Exotic weapon".to_owned(),
+    }
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ListWeaponTargetsForFeatRequest {
+    pub feat_id: String,
+    /// The character's Exotic Weapon Proficiency picks (on the sheet, or chosen so far at creation).
+    #[serde(default)]
+    pub exotic_picks: Vec<String>,
+}
+
+/// The weapon list of one weapon chooser feat; an error for a feat that takes no weapon. Async: the
+/// first call reads the type tags and the weapon records, off the main thread.
+#[tauri::command(async)]
+pub fn list_weapon_targets_for_feat(request: ListWeaponTargetsForFeatRequest) -> Result<Vec<WeaponTargetDto>, String> {
+    weapon_targets_for_feat(&request.feat_id, &request.exotic_picks).ok_or_else(|| format!("{} takes no weapon", request.feat_id))
+}
+
 #[cfg(test)]
 mod weapon_target_tests {
     use super::*;
+
+    fn keys(feat: &str, exotic_picks: &[&str]) -> Vec<String> {
+        let picks: Vec<String> = exotic_picks.iter().map(|pick| (*pick).to_owned()).collect();
+        weapon_targets_for_feat(feat, &picks).expect("a weapon chooser feat").into_iter().map(|target| target.key).collect()
+    }
+
+    /// Exotic Weapon Proficiency picks from the exotic weapons of the loaded books: the estoc (Melee
+    /// Tactics Toolbox), the CRB's bastard sword, and no weapon typed martial and not exotic.
+    #[test]
+    fn the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon() {
+        let list = keys("Exotic Weapon Proficiency", &[]);
+        for exotic in ["Estoc", "Sword (Bastard)", "Chain (Spiked)", "Katana"] {
+            assert!(list.iter().any(|key| key == exotic), "{exotic} is an exotic weapon: {list:?}");
+        }
+        let types = codex::rules_core::equipment_types::equipment_types().as_ref().expect("the type tags");
+        for key in &list {
+            let tags = types.get(key).unwrap_or_else(|| panic!("{key} has type tags"));
+            assert!(tags.iter().any(|tag| tag == "Exotic"), "{key} is not exotic: {tags:?}");
+        }
+        assert!(!list.iter().any(|key| key == "Longsword"), "the longsword is martial only");
+        let estoc = weapon_targets_for_feat("feat:exotic_weapon_proficiency", &[]).unwrap().into_iter().find(|target| target.key == "Estoc").unwrap();
+        assert_eq!(estoc.detail, "2d4 · threat 18-20/x2");
+    }
+
+    /// The Codex rule the operator gave: Slashing Grace takes the estoc only for a character with
+    /// Exotic Weapon Proficiency (Estoc). Weapon Focus, its prerequisite, takes the estoc for anyone.
+    #[test]
+    fn the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick() {
+        assert!(!keys("Slashing Grace", &[]).iter().any(|key| key == "Estoc"));
+        assert!(!keys("Slashing Grace", &["Katana"]).iter().any(|key| key == "Estoc"));
+        let with_pick = keys("Slashing Grace", &["Estoc"]);
+        assert!(with_pick.iter().any(|key| key == "Estoc"), "{with_pick:?}");
+        assert!(with_pick.iter().any(|key| key == "Longsword"), "the core list stays");
+        assert!(keys("Weapon Focus", &[]).iter().any(|key| key == "Estoc"));
+        assert!(weapon_targets_for_feat("Skill Focus", &[]).is_none(), "a skill feat takes no weapon");
+    }
 
     #[test]
     fn the_weapon_target_list_is_the_real_ingested_table() {

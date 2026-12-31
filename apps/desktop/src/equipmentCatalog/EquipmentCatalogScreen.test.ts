@@ -2,6 +2,7 @@ import { BOOK_LABELS, BOOK_ORDER, formatBookList, hasDescription } from './Equip
 import { loadEquipmentCatalogRuntime, loadEquipmentCatalogWithNotice } from './equipmentCatalogRuntime';
 import { typesWarning } from './EquipmentCatalogScreen';
 import { assert, assertEqual } from '../testSupport/asserts';
+import { EQUIPMENT_BOOK_LABELS } from '../bookLabels';
 
 /**
  * The equipment catalog screen's book surface must cover every book the Rust
@@ -40,18 +41,22 @@ function testEveryOrderedBookHasARealDisplayLabel() {
   }
 }
 
-function testLabelsDefineNoBookTheCatalogDoesNotServe() {
-  assertEqual(
-    Object.keys(BOOK_LABELS).sort().join(','),
-    [...CHAINED_BOOK_CODES].sort().join(','),
-    'BOOK_LABELS defines exactly the served books'
-  );
+function testEveryServedCodeHasATitleThatDiffersFromTheCode() {
+  const codes = Object.keys(BOOK_LABELS);
+  assert(codes.length >= 100, `the corpus serves many equipment books (${codes.length})`);
+  for (const code of CHAINED_BOOK_CODES) {
+    assert(code in BOOK_LABELS, `the chained book ${code} is labelled`);
+  }
+  for (const code of codes) {
+    assert(BOOK_LABELS[code].length > 0 && BOOK_LABELS[code] !== code, `book ${code} has a title, not its code`);
+  }
+  assertEqual(BOOK_LABELS, EQUIPMENT_BOOK_LABELS, 'the screen reads the generated labels');
 }
 
 function testTheNewlyReachedBooksAreLabelledWithTheirRealNames() {
   assertEqual(BOOK_LABELS.ARG, 'Advanced Race Guide', "ARG's display label");
   assertEqual(BOOK_LABELS.PU, 'Pathfinder Unchained', "PU's display label");
-  assertEqual(BOOK_LABELS.B1, 'Bestiary 1', "B1's display label");
+  assertEqual(BOOK_LABELS.B1, 'Bestiary (Player Options Only)', "B1's display label");
 }
 
 function testFormatBookListReadsAsProseOverTheRealLabels() {
@@ -63,14 +68,14 @@ function testFormatBookListReadsAsProseOverTheRealLabels() {
   );
   assertEqual(
     formatBookList(BOOK_ORDER),
-    "Core Rulebook, Advanced Player's Guide, Advanced Class Guide, Bestiary 1, " +
+    "Core Rulebook, Advanced Player's Guide, Advanced Class Guide, Bestiary (Player Options Only), " +
       'Advanced Race Guide and Pathfinder Unchained',
     'every served book'
   );
 }
 
 function testFormatBookListNeverInventsALabelForAnUnknownCode() {
-  assertEqual(formatBookList(['UM']), 'UM', 'an unlabelled code falls back to the wire code');
+  assertEqual(formatBookList(['ZZ_NONE']), 'ZZ_NONE', 'an unlabelled code falls back to the wire code');
 }
 
 function testFormatBookListOfNothingIsEmptyRatherThanAFabricatedBook() {
@@ -131,7 +136,7 @@ async function main() {
   testDescriptionPresenceIsDecidedByRealContentNotByPresenceOfAField();
   testBookOrderCoversEveryServedBookInChainOrder();
   testEveryOrderedBookHasARealDisplayLabel();
-  testLabelsDefineNoBookTheCatalogDoesNotServe();
+  testEveryServedCodeHasATitleThatDiffersFromTheCode();
   testTheNewlyReachedBooksAreLabelledWithTheirRealNames();
   testFormatBookListReadsAsProseOverTheRealLabels();
   testFormatBookListNeverInventsALabelForAnUnknownCode();

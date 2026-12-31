@@ -304,6 +304,19 @@ fn kind_gate(kind: &str) {
         assert_eq!(favored.len(), 754, "race alternate favored class bonus records outside the inventory");
         converted.retain(|id| !favored.contains(id));
     }
+    // A `CATEGORY:Class` ability row no inventory unit holds (`class_ability_records`): the Advanced
+    // Class Guide's nine globalvar class abilities, which state no token but their category.
+    if kind == "ability" {
+        let class_abilities: BTreeSet<String> = files
+            .iter()
+            .filter(|(rel, _)| rel.split('/').nth(1) == Some("ability"))
+            .filter_map(|(_, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).ok()?.into_iter().next())
+            .filter(|r| r.pool == "class" && !units.contains(&r.id))
+            .map(|r| r.id)
+            .collect();
+        assert_eq!(class_abilities.len(), 9, "class ability records outside the inventory: {class_abilities:?}");
+        converted.retain(|id| !class_abilities.contains(id));
+    }
     let refused: BTreeSet<String> = refused_ids().into_iter().filter(|id| id.split(':').nth(1) == Some(kind)).collect();
     let both: Vec<_> = converted.intersection(&refused).take(5).collect();
     assert!(both.is_empty(), "{kind}: converted AND refused: {both:?}");
@@ -512,7 +525,9 @@ fn package_on_disk_is_fresh_and_clean() {
     // 49,450 + 4,037 + 754 = 54,241.
     // **54,241 -> 59,323**: the book lane batches 1 to 4 bring the added-books inventory to 9,119 units
     // (same command): 49,450 + 9,119 + 754.
-    assert_eq!(r.report.records, 67_290, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
+    // **67,290 -> 67,299**: + the 9 `CATEGORY:Class` ability rows no unit holds (`load_population`'s
+    // `class_ability_records`; the Advanced Class Guide's `acg_abilities_globalvar.lst:5-14` less Bloodrager).
+    assert_eq!(r.report.records, 67_299, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records + the class ability records");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());

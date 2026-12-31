@@ -409,6 +409,8 @@ pub enum BonusTarget {
     SkillGroup(Tag),
     /// The thing the player chose on this rule (an ability score, a skill, a spell).
     Chosen(ChoiceId),
+    /// Ranks in the skill the player chose on this rule (PCGen `BONUS:SKILLRANK|%LIST`), not a bonus on its total.
+    ChosenSkillRanks(ChoiceId),
     Other(String),
 }
 
@@ -1141,6 +1143,9 @@ pub struct SheetRulePackage {
     renamed: BTreeMap<u64, String>,
     /// Every `class_feature` slug with its join words, in slug order, made once (`sheet_line_join`).
     pub(crate) class_feature_words: std::sync::OnceLock<Vec<(String, Vec<String>)>>,
+    /// Which build of the indexes this is: a fresh number at each [`SheetRulePackage::finish`], 0 while a
+    /// change has not been finished. The kept held sets ([`held_set`]) are keyed by it.
+    generation: u64,
 }
 
 /// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
@@ -1455,6 +1460,7 @@ impl SheetRulePackage {
             system,
             renamed: BTreeMap::new(),
             class_feature_words: std::sync::OnceLock::new(),
+            generation: 0,
         }
     }
 
@@ -1464,15 +1470,19 @@ impl SheetRulePackage {
     }
 
     pub fn insert_rule(&mut self, rule: SheetRule) {
+        self.generation = 0;
         self.rules.insert(rule.id.clone(), rule);
     }
 
     pub fn insert_var(&mut self, table: VarTable) {
+        self.generation = 0;
         self.vars.insert(table.var.clone(), table);
     }
 
     /// Build the indexes; call once after the last insert.
     pub fn finish(&mut self) {
+        static GENERATIONS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        self.generation = GENERATIONS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         self.by_kind_slug.clear();
         self.grants_from_rule.clear();
         self.fact_granted = FactGranted::default();
@@ -1511,7 +1521,9 @@ impl SheetRulePackage {
                     self.grants_from_rule.entry(granter.clone()).or_default().push(id.clone())
                 }
             }
-            self.fact_granted.file(id, rule);
+        }
+        for (id, rule) in &self.rules {
+            self.fact_granted.file(id, rule, &self.always_held);
         }
     }
 
@@ -1521,6 +1533,7 @@ impl SheetRulePackage {
 
     /// Install the renamed table (`_id_aliases.json`: [`renamed_id_key`] -> new slug).
     pub fn set_renamed(&mut self, renamed: BTreeMap<String, String>) {
+        self.generation = 0;
         self.renamed = renamed_table_of(renamed);
     }
 
@@ -2925,20 +2938,42 @@ struct FactGranted {
     by_race: BTreeMap<String, Vec<RuleId>>,
     by_deity: BTreeMap<RuleId, Vec<RuleId>>,
     by_choice: BTreeMap<ChoiceId, Vec<RuleId>>,
-    /// Read for every character: a class grant at level 0 (met with no level in the class), and a rule that
-    /// also has a rule granter (`HeldSet::holds` reads counts-as, which the `grants_from_rule` walk does not).
+    /// Read for every character: a class grant at level 0 (met with no level in the class), and a rule a
+    /// granter grants that the held-set walk cannot reach from what is held (a `class` record, held by the
+    /// class levels alone; an always-held record's `#` line).
     always: Vec<RuleId>,
+    /// `granter rule id -> the fact-granted rules it also grants`: read for a granter the character only
+    /// counts as holding (`HeldSet::counts_as`), which the `grants_from_rule` walk over the held rules does
+    /// not visit.
+    by_counted_rule: BTreeMap<RuleId, Vec<RuleId>>,
 }
 
 impl FactGranted {
-    fn file(&mut self, id: &RuleId, rule: &SheetRule) {
+    fn file(&mut self, id: &RuleId, rule: &SheetRule, always_held: &BTreeSet<RuleId>) {
         let fact_based = |by: &Granter| matches!(by, Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_));
         if !rule.granted_by.iter().any(|grant| fact_based(&grant.by)) {
             return;
         }
-        if rule.granted_by.iter().any(|grant| matches!(grant.by, Granter::Rule(_) | Granter::Class { at_level: 0, .. })) {
+        // `HeldSet::holds` and `SheetRulePackage::is_always_held` meet such a granter without it being a held rule.
+        let unwalked = |granter: &str| {
+            let principal = granter.split('#').next().unwrap_or(granter);
+            split_rule_id(granter).1 == "class" || always_held.contains(principal)
+        };
+        if rule.granted_by.iter().any(|grant| match &grant.by {
+            Granter::Class { at_level: 0, .. } => true,
+            Granter::Rule(granter) => unwalked(granter),
+            _ => false,
+        }) {
             self.always.push(id.clone());
             return;
+        }
+        for grant in &rule.granted_by {
+            if let Granter::Rule(granter) = &grant.by {
+                let granted = self.by_counted_rule.entry(granter.clone()).or_default();
+                if granted.last() != Some(id) {
+                    granted.push(id.clone());
+                }
+            }
         }
         for grant in &rule.granted_by {
             let bucket = match &grant.by {
@@ -2967,10 +3002,67 @@ impl FactGranted {
     }
 }
 
+/// How many held sets a thread keeps ([`held_set`]): one sheet compute of a multiclass caster asks for 9
+/// distinct ones (`one_compute_builds_the_held_set_once`).
+const HELD_SETS_KEPT: usize = 32;
+
+std::thread_local! {
+    /// The last held sets this thread built, newest first, by (package generation, seed, facts).
+    static HELD_SETS: std::cell::RefCell<std::collections::VecDeque<(u64, HeldSeed, CharacterFacts, HeldSet)>> =
+        const { std::cell::RefCell::new(std::collections::VecDeque::new()) };
+}
+
+/// The held set of `seed` and `facts`. One sheet compute asks for it from many readers (the sheet lines, the
+/// unprinted lines, the casting tables, the spell lines, the record rows): the held set is a function of the
+/// finished package, the seed and the facts alone, so each distinct one is built once per thread and every
+/// later reader is handed a copy of it. A package with an unfinished change (generation 0) is never kept.
 pub fn held_set(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts) -> HeldSet {
-    let held = held_set_skipping(package, seed, facts, &BTreeSet::new());
+    let generation = package.generation;
+    if generation != 0
+        && let Some(kept) = HELD_SETS.with(|kept| {
+            kept.borrow().iter().find(|(g, s, f, _)| *g == generation && s == seed && f == facts).map(|(_, _, _, held)| held.clone())
+        })
+    {
+        return kept;
+    }
+    #[cfg(test)]
+    held_set_builds::record(seed, facts);
+    let held = held_set_skipping(package, seed, facts, &BTreeSet::new(), &BTreeSet::new());
     let replaced = replaced_joins(package, seed, facts, &held);
-    if replaced.is_empty() { held } else { held_set_skipping(package, seed, facts, &replaced) }
+    let closed = closed_negated_grants(package, facts, &held);
+    let held = if replaced.is_empty() && closed.is_empty() { held } else { held_set_skipping(package, seed, facts, &replaced, &closed) };
+    if generation != 0 {
+        HELD_SETS.with(|kept| {
+            let mut kept = kept.borrow_mut();
+            kept.push_front((generation, seed.clone(), facts.clone(), held.clone()));
+            kept.truncate(HELD_SETS_KEPT);
+        });
+    }
+    held
+}
+
+/// Test-only: the held sets built on this thread between [`held_set_builds::start`] and
+/// [`held_set_builds::take`], as their (seed, facts).
+#[cfg(test)]
+pub(crate) mod held_set_builds {
+    use super::{CharacterFacts, HeldSeed};
+    use std::cell::RefCell;
+    std::thread_local! {
+        static BUILDS: RefCell<Option<Vec<(HeldSeed, CharacterFacts)>>> = const { RefCell::new(None) };
+    }
+    pub(crate) fn record(seed: &HeldSeed, facts: &CharacterFacts) {
+        BUILDS.with(|b| {
+            if let Some(builds) = b.borrow_mut().as_mut() {
+                builds.push((seed.clone(), facts.clone()));
+            }
+        });
+    }
+    pub(crate) fn start() {
+        BUILDS.with(|b| *b.borrow_mut() = Some(Vec::new()));
+    }
+    pub(crate) fn take() -> Vec<(HeldSeed, CharacterFacts)> {
+        BUILDS.with(|b| b.borrow_mut().take().unwrap_or_default())
+    }
 }
 
 /// The rules the computation's class-feature explanations join to (`HeldSeed::class_features`) whose converted
@@ -3025,8 +3117,37 @@ fn below_its_class_level(package: &SheetRulePackage, id: &RuleId, class: &str, s
     at_levels.peek().is_some() && at_levels.all(|at| level < at)
 }
 
-/// [`held_set`], with the class-feature joins in `skip` left out of the seed.
-fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, skip: &BTreeSet<RuleId>) -> HeldSet {
+/// The records the fixpoint added through a grant that holds only while something is NOT held
+/// (`Not(Holds tag 2)`: the separate panache points line) and that no held granter grants once the
+/// fixpoint is done: a later round brought in what closes the gate. The fixpoint only adds, so they
+/// stay in it unless the second run leaves them out.
+/// shortcut: one second run; a record whose leaving opens its own gate again is not re-checked.
+fn closed_negated_grants(package: &SheetRulePackage, facts: &CharacterFacts, held: &HeldSet) -> BTreeSet<RuleId> {
+    fn negates(when: &Applies) -> bool {
+        match when {
+            Applies::Not(_) => true,
+            Applies::All(terms) | Applies::AtLeast { of: terms, .. } => terms.iter().any(negates),
+            _ => false,
+        }
+    }
+    held.rules
+        .iter()
+        .filter(|(id, entry)| {
+            let Some(rule) = package.rule(id) else { return false };
+            let from_held = |grant: &&Grant| matches!(&grant.by, Granter::Rule(g) if held.holds(g) || package.is_always_held(g));
+            if entry.via.is_none() || !rule.granted_by.iter().filter(from_held).any(|grant| negates(&grant.when)) {
+                return false;
+            }
+            let ev = Evaluator::new(package, held, facts, EvalContext { holder_class: entry.holder_class.clone(), ..Default::default() });
+            !rule.granted_by.iter().filter(from_held).any(|grant| ev.applies(&grant.when).includes())
+        })
+        .map(|(id, _)| id.clone())
+        .collect()
+}
+
+/// [`held_set`], with the class-feature joins in `skip` left out of the seed and the records in
+/// `closed` left out of the fixpoint.
+fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, skip: &BTreeSet<RuleId>, closed: &BTreeSet<RuleId>) -> HeldSet {
     let mut held = HeldSet::default();
     let add = |held: &mut HeldSet, id: &RuleId, entry: HeldRule| {
         if !held.rules.contains_key(id) {
@@ -3122,9 +3243,14 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
             }
         }
         candidates.extend(package.fact_granted.candidates(&seed_classes, facts).cloned());
+        for counted in &held.counts_as {
+            if let Some(granted) = package.fact_granted.by_counted_rule.get(counted) {
+                candidates.extend(granted.iter().cloned());
+            }
+        }
         let mut additions: Vec<(RuleId, HeldRule)> = Vec::new();
         for id in candidates {
-            if held.rules.contains_key(&id) {
+            if held.rules.contains_key(&id) || closed.contains(&id) {
                 continue;
             }
             let Some(rule) = package.rule(&id) else { continue };
@@ -4115,15 +4241,40 @@ mod evaluate_tests {
         let classes = vec![("fighter".to_string(), 3)];
         let facts = CharacterFacts { level: 3, class_levels: classes.clone(), race: Some("human".into()), ..Default::default() };
         let handed: BTreeSet<&str> = package.fact_granted.candidates(&classes, &facts).map(String::as_str).collect();
-        assert_eq!(
-            handed,
-            BTreeSet::from(["core_rulebook:class_feature:by_rule_too", "core_rulebook:class_feature:fighter_five", "core_rulebook:class_feature:fighter_one"])
-        );
+        assert_eq!(handed, BTreeSet::from(["core_rulebook:class_feature:fighter_five", "core_rulebook:class_feature:fighter_one"]));
         let elf = CharacterFacts { race: Some("elf".into()), ..facts.clone() };
         assert!(package.fact_granted.candidates(&classes, &elf).any(|id| id == "core_rulebook:race_trait:elf_one"));
         let held = held_set(&package, &HeldSeed { classes: classes.clone(), ..Default::default() }, &facts);
         assert!(held.holds("core_rulebook:class_feature:fighter_one") && !held.holds("core_rulebook:class_feature:fighter_five"));
         assert!(!held.holds("core_rulebook:class_feature:wizard_0"));
+    }
+
+    /// A rule granted by a fact and by a rule is read only when one of them can grant it: through the fact's
+    /// list, through the held granter's grants, or through a granter the character only counts as holding.
+    /// Read for every character, it was one of the fact-granted rules each held set's every round looked at.
+    #[test]
+    fn a_rule_a_fact_and_a_rule_grant_is_read_only_when_one_of_them_can_grant_it() {
+        let mut package = SheetRulePackage::new();
+        let rule = |id: &str, by: Vec<Granter>, grants: Vec<Effect>| {
+            let mut rule = rule_with_value(SheetValue::Text);
+            rule.id = id.into();
+            rule.granted_by = by.into_iter().map(|by| Grant { by, when: Applies::Always }).collect();
+            rule.grants = grants;
+            rule
+        };
+        let both = "core_rulebook:class_feature:by_rule_too";
+        package.insert_rule(rule(both, vec![Granter::Rule("core_rulebook:feat:x".into()), Granter::Deity("core_rulebook:deity:y".into())], vec![]));
+        package.insert_rule(rule("core_rulebook:feat:x", vec![], vec![]));
+        package.insert_rule(rule("core_rulebook:feat:serves_as_x", vec![], vec![Effect::CountsAs(CountsAs::Rule("core_rulebook:feat:x".into()))]));
+        package.finish();
+        let facts = CharacterFacts { level: 1, race: Some("human".into()), ..Default::default() };
+        assert!(package.fact_granted.candidates(&[], &facts).all(|id| id != both), "not read for a character neither can grant it to");
+        assert!(!held_set(&package, &HeldSeed::default(), &facts).holds(both));
+        let with_deity = CharacterFacts { deity: Some("core_rulebook:deity:y".into()), ..facts.clone() };
+        assert!(held_set(&package, &HeldSeed::default(), &with_deity).holds(both), "the deity grants it");
+        let feat = |feat: &str| HeldSeed { feats: vec![feat.into()], ..Default::default() };
+        assert!(held_set(&package, &feat("x"), &facts).holds(both), "the held feat grants it");
+        assert!(held_set(&package, &feat("serves_as_x"), &facts).holds(both), "a feat that counts as the granter grants it");
     }
 
     /// An option gated "taken < 1" on a var ANOTHER rule declares, to which the option only
@@ -4589,6 +4740,75 @@ mod evaluate_tests {
         assert_eq!(rage.condition.as_deref(), Some("when active"), "a Situational term of the copy stays the line's condition");
     }
 
+    /// A record held through a grant that holds only while a count stays low (`Not(Holds tag 2)`: the
+    /// separate panache points line, which leaves once grit and panache are both held) leaves the set
+    /// when a later round of the fixpoint brings the second tagged record in. Here panache is seeded
+    /// and grit arrives one round later, through the record that grants it.
+    #[test]
+    fn a_record_held_while_a_count_is_low_leaves_once_a_later_round_raises_the_count() {
+        let mut package = SheetRulePackage::new();
+        let shared = |id: &str| {
+            let mut r = rule_with_value(SheetValue::Text);
+            r.id = format!("book:class_feature:{id}");
+            r.tags = vec!["GritShared".into()];
+            r
+        };
+        let two = Applies::Holds { what: Holdable::RuleTag { pool: "special_ability".into(), tag: "GritShared".into() }, count: 2 };
+        let mut gunslinger = rule_with_value(SheetValue::Text);
+        gunslinger.id = "book:class_feature:gunslinger".into();
+        let mut grit = shared("grit");
+        grit.granted_by = vec![Grant { by: Granter::Rule(gunslinger.id.clone()), when: Applies::Always }];
+        let panache = shared("panache");
+        let mut points = rule_with_value(SheetValue::Number(Expr::Const(6)));
+        points.id = "book:class_feature:panache_points".into();
+        points.granted_by = vec![Grant { by: Granter::Rule(panache.id.clone()), when: Applies::Not(Box::new(two.clone())) }];
+        let mut combined = rule_with_value(SheetValue::Number(Expr::Const(6)));
+        combined.id = "book:class_feature:combined".into();
+        combined.granted_by = vec![Grant { by: Granter::Rule(panache.id.clone()), when: two }];
+        for r in [gunslinger, grit, panache, points, combined] {
+            package.insert_rule(r);
+        }
+        package.finish();
+        let held = |ids: &[&str]| {
+            let seed = HeldSeed { rule_ids: ids.iter().map(|id| format!("book:class_feature:{id}")).collect(), ..Default::default() };
+            let set = held_set(&package, &seed, &CharacterFacts { level: 11, ..Default::default() });
+            ["panache_points", "combined"].map(|id| set.holds(&format!("book:class_feature:{id}")))
+        };
+        assert_eq!(held(&["panache", "gunslinger"]), [false, true], "grit arrives a round later: the points line leaves");
+        assert_eq!(held(&["panache"]), [true, false], "panache alone keeps its points line");
+    }
+
+    /// On the live package, a made-up Swashbuckler 10 / Gunslinger 1 (Charisma 18, Wisdom 14) prints one
+    /// "Grit, Panache & Luck" line whose points are the panache cap plus the grit limit (4 + 2), and no
+    /// separate grit or panache points line. A Swashbuckler 10 alone prints no combined line and its
+    /// panache points line reads 4. With Wisdom 10 (modifier 0) the grit limit takes its minimum of 1:
+    /// the line reads 4 + 1.
+    #[test]
+    fn the_live_combined_pool_line_sums_the_panache_cap_and_the_grit_limit() {
+        use crate::rules_core::character_input::CharacterClassLevel;
+        let lines_with_wisdom = |classes: &[(&str, u8)], wisdom: i16| {
+            let (mut input, _) = fighter();
+            input.chosen.class_levels = classes.iter().map(|(c, l)| CharacterClassLevel { class_id: format!("class:{c}"), level: *l }).collect();
+            (input.chosen.ability_scores.charisma, input.chosen.ability_scores.wisdom) = (18, wisdom);
+            let computation = compute_pilot_base_chassis(&input);
+            let seed = HeldSeed::from_character(&input, &computation);
+            let facts = CharacterFacts::from_character(&input, &computation).with_linked_picks(package(), &seed);
+            render_sheet(package(), &seed, &facts)
+        };
+        let lines_for = |classes: &[(&str, u8)]| lines_with_wisdom(classes, 14);
+        let points = |lines: &[SheetLine], id: &str| lines.iter().find(|l| l.id == id).map(|l| l.also.iter().map(|(_, v)| v.clone()).collect::<Vec<_>>());
+        const COMBINED: &str = "advanced_class_guide:class_feature:display_combined_grit_panache_luck";
+        const PANACHE: &str = "advanced_class_guide:class_feature:display_panache_points";
+        const GRIT: &str = "ultimate_combat:class_feature:display_grit_points";
+        let both = lines_for(&[("swashbuckler", 10), ("gunslinger", 1)]);
+        assert_eq!(both.iter().find(|l| l.id == COMBINED).map(|l| l.label.as_str()), Some("Grit, Panache & Luck"));
+        assert_eq!([points(&both, COMBINED), points(&both, PANACHE), points(&both, GRIT)], [Some(vec![SheetLineValue::Resolved(6)]), None, None]);
+        let alone = lines_for(&[("swashbuckler", 10)]);
+        assert_eq!([points(&alone, COMBINED), points(&alone, PANACHE)], [None, Some(vec![SheetLineValue::Resolved(4)])]);
+        let low_wisdom = lines_with_wisdom(&[("swashbuckler", 10), ("gunslinger", 1)], 10);
+        assert_eq!(points(&low_wisdom, COMBINED), Some(vec![SheetLineValue::Resolved(4 + 1)]), "Wisdom modifier 0: the grit limit's minimum of 1");
+    }
+
     /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
     /// counts three times toward a gate that counts held records; a record that is not repeatable, seeded twice,
     /// counts once. PCGen applies a held ability's every `BONUS` once per association
@@ -4966,6 +5186,62 @@ mod evaluate_tests {
             let rounds = line.also.iter().find(|(printed, _)| printed.contains("rounds")).map(|(_, v)| v.clone());
             assert_eq!(rounds, Some(SheetLineValue::Resolved(expected)), "bard {level}: {:?}", line.also);
         }
+    }
+
+    /// On the live package the rules read for every character are only the two shapes no fact list and no
+    /// held granter reaches: a class grant at level 0, and a rule a `class` record or an always-held record's
+    /// `#` line grants. It prints how many that is beside how many the old filter (every fact-granted rule
+    /// with a rule granter) read.
+    #[test]
+    fn the_rules_read_for_every_character_are_only_those_no_fact_or_held_granter_reaches() {
+        let package = package();
+        let fact_based = |by: &Granter| matches!(by, Granter::Class { .. } | Granter::Race(_) | Granter::Deity(_) | Granter::Choice(_));
+        let old = package
+            .rules
+            .values()
+            .filter(|rule| rule.granted_by.iter().any(|g| fact_based(&g.by)))
+            .filter(|rule| rule.granted_by.iter().any(|g| matches!(g.by, Granter::Rule(_) | Granter::Class { at_level: 0, .. })))
+            .count();
+        for id in &package.fact_granted.always {
+            let rule = package.rule(id).expect("an always-read rule is in the package");
+            assert!(
+                rule.granted_by.iter().any(|g| match &g.by {
+                    Granter::Class { at_level: 0, .. } => true,
+                    Granter::Rule(granter) => split_rule_id(granter).1 == "class" || package.is_always_held(granter),
+                    _ => false,
+                }),
+                "{id} is read for every character though a fact list or a held granter reaches it"
+            );
+        }
+        eprintln!("fact-granted rules read for every character: {} (the old filter read {old})", package.fact_granted.always.len());
+        assert!(package.fact_granted.always.len() < old, "fewer rules are read for every character");
+    }
+
+    /// One sheet compute of a multiclass caster (the chassis with its casting rows, the sheet lines, the
+    /// unprinted lines, the held-record rows) asks for the same held set from many readers; each distinct
+    /// (seed, facts) it asks for is built once and every later reader is handed that one.
+    #[test]
+    fn one_compute_builds_the_held_set_once() {
+        let package = package();
+        let text = "case_id=held-set-once\nsource_package_id=pf1.core_rulebook\nrace_id=race:human\n\
+                    class_level=class:bard:5\nclass_level=class:wizard:3\n\
+                    ability=strength:10\nability=dexterity:14\nability=constitution:12\nability=intelligence:16\nability=wisdom:10\nability=charisma:16\n\
+                    choice=choice:human_ability_bonus:ability:charisma\n";
+        let input = load_character_input_fixture(text).character_input.expect("the multiclass caster loads");
+        held_set_builds::start();
+        let computation = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &[]);
+        let unprinted = computation.held_unprinted_lines(&input, package, &[]);
+        let _rows = computation.held_record_rows(&input, package, &[]);
+        let builds = held_set_builds::take();
+        assert!(!computation.sheet_lines.is_empty() && !unprinted.is_empty(), "the compute read the held set");
+        let mut distinct: Vec<&(HeldSeed, CharacterFacts)> = Vec::new();
+        for build in &builds {
+            if !distinct.contains(&build) {
+                distinct.push(build);
+            }
+        }
+        eprintln!("held-set builds in one compute: {} of {} distinct inputs", builds.len(), distinct.len());
+        assert_eq!(builds.len(), distinct.len(), "a held set was built more than once for the same seed and facts");
     }
 
     /// SD-36 Epic F1-2 (review finding 1): `Effect::GatedFactGrant` is a NEW variant, never a

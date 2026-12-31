@@ -2745,7 +2745,45 @@ pub fn apply_human_ability_bonus(
     explanations: &mut Vec<ComputationExplanation>,
 ) -> AbilityScores {
     let scores = human_ability_bonus(input, explanations);
-    apply_class_ability_boosts(input, scores, explanations)
+    let scores = apply_class_ability_boosts(input, scores, explanations);
+    apply_misc_pick_ability_bonuses(input, scores, explanations)
+}
+
+/// The saved Misc sub-tab picks whose record raises an ability score (a GM award's `+1 CON Score Bonus`): each adds
+/// its value once per saved pick, counted from the saved picks (the held set keeps one entry per record). One
+/// `ability_selection.misc.<ability>` row per raised score.
+fn apply_misc_pick_ability_bonuses(input: &CharacterInput, mut scores: AbilityScores, explanations: &mut Vec<ComputationExplanation>) -> AbilityScores {
+    use crate::rules_core::sheet_rule::{Ability, BonusTarget, Expr, SheetValue};
+    let misc = crate::rules_core::ability_budget::SubTab::Misc.id();
+    let mut picks = input.chosen.ability_selections.iter().filter(|pick| pick.subtab == misc).peekable();
+    if picks.peek().is_none() {
+        return scores;
+    }
+    let Ok(package) = crate::rules_core::sheet_rule_package::package().as_ref() else { return scores };
+    let mut raised: std::collections::BTreeMap<&'static str, i16> = std::collections::BTreeMap::new();
+    for pick in picks {
+        let Some(rule) = package.rule(&pick.record_key) else { continue };
+        let (Some(BonusTarget::Ability(ability)), SheetValue::Number(Expr::Const(value))) = (&rule.target, &rule.value) else { continue };
+        let word = match ability {
+            Ability::Str => "strength",
+            Ability::Dex => "dexterity",
+            Ability::Con => "constitution",
+            Ability::Int => "intelligence",
+            Ability::Wis => "wisdom",
+            Ability::Cha => "charisma",
+        };
+        *raised.entry(word).or_insert(0) += i16::try_from(*value).unwrap_or(0);
+    }
+    for (ability, bonus) in raised.into_iter().filter(|(_, bonus)| *bonus != 0) {
+        let Some(score) = ability_score_for(&scores, ability) else { continue };
+        scores = with_ability_score(scores, ability, score + bonus);
+        explanations.push(ComputationExplanation {
+            id: format!("ability_selection.misc.{ability}"),
+            value: bonus,
+            detail: format!("Misc sub-tab picks (GM awards): {ability} {score} {bonus:+} = {}", score + bonus),
+        });
+    }
+    scores
 }
 
 fn human_ability_bonus(
@@ -5021,5 +5059,36 @@ mod class_ability_boost_tests {
         assert_eq!(row(&eight, "ability_modifier.constitution"), Some(2), "Con 12 + 2");
         assert_eq!(row(&eight, "ability_modifier.intelligence"), Some(1), "Int 10 + 2");
         assert_eq!(row(&sorcerer_dragon_disciple(0), "class_feature.dragon_disciple.ability_boost.strength"), None);
+    }
+
+    /// A GM award (`+1 CON Score Bonus`, a Misc sub-tab pick) raises its score by its value once per saved pick, so
+    /// two picks give +2; the modifier, hit points and saves read the raised score. A Class Features pick of the
+    /// same record adds nothing: only the Misc sub-tab's picks fold here.
+    #[test]
+    fn a_saved_misc_pick_raises_its_ability_once_per_pick() {
+        const CON_AWARD: &str = "core_rulebook:ability:1_con_score_bonus__6aa4ec4db6fe0d14";
+        let plain = sorcerer_dragon_disciple(0);
+        let mut awarded = plain.clone();
+        for _ in 0..2 {
+            awarded.chosen.ability_selections.push(crate::rules_core::character_input::AbilitySelection {
+                subtab: "misc".to_owned(),
+                pool: "gm_awards".to_owned(),
+                record_key: CON_AWARD.to_owned(),
+                level: 5,
+                target: None,
+            });
+        }
+        assert_eq!(apply_human_ability_bonus(&plain, &mut Vec::new()).constitution, 12);
+        assert_eq!(apply_human_ability_bonus(&awarded, &mut Vec::new()).constitution, 14, "Con 12 + 2 picks");
+        assert_eq!(row(&awarded, "ability_modifier.constitution"), Some(2));
+        assert_eq!(row(&awarded, "ability_selection.misc.constitution"), Some(2));
+        let fortitude = |input: &CharacterInput| row(input, "defense.total_save.fortitude");
+        assert_eq!(fortitude(&awarded).zip(fortitude(&plain)).map(|(with, without)| with - without), Some(1));
+        let mut class_feature = plain.clone();
+        class_feature.chosen.ability_selections = awarded.chosen.ability_selections.iter().cloned().map(|mut pick| {
+            pick.subtab = "class_features".to_owned();
+            pick
+        }).collect();
+        assert_eq!(apply_human_ability_bonus(&class_feature, &mut Vec::new()).constitution, 12);
     }
 }

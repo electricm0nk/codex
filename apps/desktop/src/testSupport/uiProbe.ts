@@ -63,6 +63,15 @@ export interface UiProbeLastCommand {
   ok: boolean;
   error?: string;
   matchedName?: string;
+  /** When the webview executed it (Date.now()): a timed tab click's start (scripts/ui-smoke/lib/tabTiming.mjs). */
+  at?: number;
+}
+
+/** One backend command the app sent: its name, and when it was sent and answered (Date.now()); no `end` while pending. */
+export interface UiProbeCommandRecord {
+  cmd: string;
+  start: number;
+  end?: number;
 }
 
 export interface UiProbeSnapshot {
@@ -84,6 +93,12 @@ export interface UiProbeSnapshot {
   boxes: Array<{ id: string; fullyVisible: boolean }>;
   /** Each box whose content is taller than it and scrolls (its data-testid, else its first class, else its tag). */
   scrolling: string[];
+  /** The selected tab of each tab bar: an `aria-selected="true"` element, or the one bold button of a row of buttons. */
+  selectedTabs: string[];
+  /** The last backend commands the app sent (the probe's own two left out), oldest first. */
+  commands: UiProbeCommandRecord[];
+  /** When the observer last saw a DOM mutation (Date.now()), before the report debounce. */
+  mutatedAt: number;
   lastCommand?: UiProbeLastCommand;
 }
 
@@ -293,6 +308,85 @@ function collectScrolling(root: Element): string[] {
   return names;
 }
 
+function collectSelectedTabs(root: Element): string[] {
+  const names = Array.from(root.querySelectorAll('[aria-selected="true"]'), nameOf);
+  // shortcut: the sheet's top tab bar marks its tab by font weight only (no aria-selected), so a row of 3+
+  // buttons with exactly one bold is read as a tab bar; drop this once that bar carries aria-selected.
+  root.querySelectorAll('div:not([role="tablist"])').forEach((bar) => {
+    const kids = Array.from(bar.children);
+    if (kids.length < 3 || !kids.every((kid) => kid instanceof HTMLButtonElement)) return;
+    const bold = kids.filter((kid) => Number(window.getComputedStyle(kid).fontWeight) >= 700);
+    if (bold.length === 1) names.push(nameOf(bold[0]!));
+  });
+  return names;
+}
+
+// The probe's own commands; every other command is recorded (a timed tab's command time).
+const PROBE_COMMANDS = new Set(['record_ui_probe', 'poll_ui_probe_command']);
+const COMMAND_LOG_MAX = 300;
+const commandLog: UiProbeCommandRecord[] = [];
+let lastMutationAt = 0;
+
+/** The command a Tauri IPC request goes to (`ipc://localhost/<cmd>`, `http://ipc.localhost/<cmd>` on Windows); null for any other fetch. */
+export function ipcCommandOf(input: unknown): string | null {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : (input as { url?: unknown } | null)?.url;
+  const match = typeof url === 'string' ? /^(?:ipc:\/\/localhost|https?:\/\/ipc\.localhost)\/([^?#]+)/.exec(url) : null;
+  return match ? decodeURIComponent(match[1]!) : null;
+}
+
+type FetchLike = (input: never, init?: never) => Promise<Response>;
+
+/**
+ * `fetchImpl` with each Tauri command it posts recorded in `log`: its start when sent, its end when its
+ * answer's body has been read (or the request failed), then `onEnd`. The probe's own commands and any
+ * other fetch pass through unrecorded.
+ */
+export function recordingFetch<F extends FetchLike>(fetchImpl: F, log: UiProbeCommandRecord[], onEnd: () => void): F {
+  return ((input: never, init?: never) => {
+    const cmd = ipcCommandOf(input);
+    if (cmd === null || PROBE_COMMANDS.has(cmd)) return fetchImpl(input, init);
+    const record: UiProbeCommandRecord = { cmd, start: Date.now() };
+    log.push(record);
+    if (log.length > COMMAND_LOG_MAX) log.splice(0, log.length - COMMAND_LOG_MAX);
+    const done = () => {
+      if (record.end != null) return;
+      record.end = Date.now();
+      onEnd();
+    };
+    return fetchImpl(input, init).then(
+      (response) => {
+        // Tauri reads the answer with one of these; the command ends when that read does.
+        for (const read of ['json', 'text', 'arrayBuffer'] as const) {
+          const original = response[read].bind(response) as () => Promise<unknown>;
+          Object.defineProperty(response, read, { value: () => original().finally(done) });
+        }
+        return response;
+      },
+      (error: unknown) => {
+        done();
+        throw error;
+      },
+    );
+  }) as F;
+}
+
+/**
+ * Records each backend command's start and end, and reports when one ends (a command can end without
+ * changing the DOM, and a pending one blocks a timed tab's settle). Tauri defines
+ * `window.__TAURI_INTERNALS__.invoke` read-only, so the probe wraps the `fetch` that invoke's custom-protocol
+ * IPC posts each command with.
+ * shortcut: a command sent by Tauri's postMessage fallback (after a custom-protocol failure) is not recorded;
+ * record it there too if a screen run ever shows that fallback in its log.
+ */
+function recordCommands(onEnd: () => void): void {
+  try {
+    window.fetch = recordingFetch(window.fetch.bind(window), commandLog, onEnd);
+  } catch (error) {
+    // The probe must never crash the app it observes: without the records a timed tab fails, nothing else does.
+    console.warn('ui probe: backend commands are not recorded', error);
+  }
+}
+
 function buildSnapshot(root: Element): UiProbeSnapshot {
   const headings = collectHeadings(root);
   return {
@@ -307,6 +401,9 @@ function buildSnapshot(root: Element): UiProbeSnapshot {
     fieldValues: Array.from(root.querySelectorAll('textarea'), (el) => el.value),
     boxes: collectBoxes(root),
     scrolling: collectScrolling(root),
+    selectedTabs: collectSelectedTabs(root),
+    commands: commandLog.map((record) => ({ ...record })),
+    mutatedAt: lastMutationAt,
   };
 }
 
@@ -424,8 +521,9 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable || (cmd.by === 'testid' && (el as HTMLElement).tabIndex >= 0)) {
           (el as HTMLElement).focus();
         }
+        const at = Date.now();
         (el as HTMLElement).click();
-        return { id: cmd.id, ok: true, matchedName };
+        return { id: cmd.id, ok: true, matchedName, at };
       }
       case 'type': {
         // No `target`: types into whatever currently has focus, matching
@@ -582,7 +680,11 @@ export function installUiProbe(): void {
     debounceHandle = setTimeout(report, 150);
   };
 
-  const observer = new MutationObserver(scheduleReport);
+  recordCommands(scheduleReport);
+  const observer = new MutationObserver(() => {
+    lastMutationAt = Date.now();
+    scheduleReport();
+  });
   observer.observe(observedRoot, { attributes: true, characterData: true, childList: true, subtree: true });
   // A window resize moves boxes without a DOM mutation; the rows' `fullyVisible` / `noScroll` read them after one.
   window.addEventListener('resize', scheduleReport);

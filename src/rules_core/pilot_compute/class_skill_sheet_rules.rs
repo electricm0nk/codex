@@ -288,7 +288,6 @@ fn canonical_member_picks(package: &SheetRulePackage, class_slug: &str, class_le
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rules_core::pilot_compute::{unread_record_selected_class_skill_ids, unread_record_selected_class_skills};
 
     fn known(slug: &str) -> ClassSkillView {
         match class_skill_view(slug, 1) {
@@ -382,28 +381,60 @@ mod tests {
         assert!(psion.default_pick_groups.contains("Knowledge"), "{psion:?}");
     }
 
+    /// A multiclass character's main class credits its own class skills: the two Advanced Class
+    /// Guide classes at the levels a sample holds them answer Known with their record's list.
+    #[test]
+    fn swashbuckler_and_skald_at_their_sample_levels_read_their_class_skill_records() {
+        let cases = [
+            ("swashbuckler", 10u8, &["diplomacy", "escape_artist", "sense_motive"][..], &[][..]),
+            ("skald", 8, &["appraise", "spellcraft", "use_magic_device"][..], &["Knowledge"][..]),
+        ];
+        // Both answers print before any assert, so one red class never hides the other's answer.
+        let answers: Vec<_> = cases.iter().map(|(slug, level, ..)| class_skill_view(slug, *level)).collect();
+        for ((slug, level, ..), answer) in cases.iter().zip(&answers) {
+            println!("{slug} {level}: {answer:?}");
+        }
+        for ((slug, level, skills, groups), answer) in cases.iter().zip(answers) {
+            let ClassSkillAnswer::Known(view) = answer else { panic!("{slug} {level}: {answer:?}") };
+            for skill in *skills {
+                assert!(view.contains(skill), "{slug} {level}: {skill}: {view:?}");
+            }
+            for group in *groups {
+                assert!(view.groups.contains(*group), "{slug} {level}: {group}: {view:?}");
+            }
+        }
+    }
+
     #[test]
     fn a_class_with_no_converted_record_is_unknown_never_empty() {
         assert!(matches!(class_skill_view("no_such_class", 1), ClassSkillAnswer::Unknown { .. }));
     }
 
-    /// The oracle fallback rows exist only for classes the reader cannot answer. When the
-    /// converter closes a class's `Class|<Class>` edge, its row starts shadowing nothing and this
-    /// test names it for deletion.
+    /// The Advanced Class Guide classes whose `CATEGORY:Class` ability sits in the book's
+    /// globalvar file answer from that converted record at every level (no fallback row
+    /// stands in for them), and their oracle rows for Climb / Intimidate / Swim hold
+    /// (`acg_abilities_class.lst`, each class's `CSKILL:` row).
     #[test]
-    fn every_fallback_row_is_a_class_the_reader_cannot_answer() {
-        let mut rows = 0;
-        for class_id in unread_record_selected_class_skill_ids() {
-            rows += 1;
-            let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
+    fn every_globalvar_class_ability_class_answers_its_class_skills() {
+        let rows = [
+            ("arcanist", [false, false, false]),
+            ("brawler", [true, true, true]),
+            ("hunter", [true, true, true]),
+            ("investigator", [true, true, false]),
+            ("shaman", [false, false, false]),
+            ("skald", [true, true, true]),
+            ("slayer", [true, true, true]),
+            ("swashbuckler", [true, true, true]),
+            ("warpriest", [true, true, true]),
+        ];
+        for (slug, want) in rows {
             for level in 1..=20 {
-                assert!(
-                    matches!(class_skill_view(slug, level), ClassSkillAnswer::Unknown { .. }),
-                    "{class_id} {level}: the reader now answers; delete its fallback row"
-                );
+                let ClassSkillAnswer::Known(view) = class_skill_view(slug, level) else {
+                    panic!("{slug} {level}: the reader must answer from the converted class ability");
+                };
+                let got = ["climb", "intimidate", "swim"].map(|s| view.contains(s));
+                assert_eq!(got, want, "{slug} {level}: climb, intimidate, swim");
             }
-            assert!(unread_record_selected_class_skills(class_id).is_some());
         }
-        assert_eq!(rows, 9);
     }
 }

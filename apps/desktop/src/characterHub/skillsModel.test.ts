@@ -8,6 +8,7 @@ import {
   persistedFromAllocation,
   skillIdFor,
   SKILLS,
+  sheetSkillRanks,
   sheetSkillTotal,
   skillPointsSpent,
   skillRows,
@@ -92,21 +93,16 @@ function verifiesNewlyOfferedClassesHaveTheirClassSkills() {
 
 /**
  * Denominator: the 59 roster classes, each at level 1, as `list_class_facts` serves them. The
- * engine answers 50; the 9 ACG classes are Unknown by one mechanism (their class line's
- * `Class|<Class>` grant is an unresolved reference in the converted package, so the reader's walk
- * never reaches the class's own `<Class> ~ Class Skills` record) and each is NAMED with that reason.
+ * engine answers all 59 (the 9 Advanced Class Guide classes through their converted
+ * `CATEGORY:Class` ability); a class it could not answer would be NAMED with its reason.
  */
 function verifiesEveryRosterClassIsAnsweredOrNamed() {
   const served = classFactsWire().classes.filter((facts) => facts.level === 1);
   assertEqual(served.length, 59, 'every roster class served once at level 1');
   const answered = served.filter((facts) => facts.classSkills.status === 'known').map((facts) => facts.classId);
   const unknown = served.filter((facts) => facts.classSkills.status === 'unknown').map((facts) => facts.classId);
-  assertEqual(answered.length, 50, 'roster classes the engine answers');
-  assertEqual(
-    unknown.join(','),
-    'class:arcanist,class:brawler,class:hunter,class:investigator,class:shaman,class:skald,class:slayer,class:swashbuckler,class:warpriest',
-    'the 9 Unknown roster classes'
-  );
+  assertEqual(answered.length, 59, 'roster classes the engine answers');
+  assertEqual(unknown.join(','), '', 'no Unknown roster class');
   for (const classId of unknown) {
     const named = lookup([classId]).unanswered;
     assertEqual(named.length, 1, `${classId} is named`);
@@ -260,6 +256,18 @@ function verifiesTheSkillTotalIsTheLoadResponsesRow() {
   assertEqual(sheetSkillTotal(explanations, 'Climb'), null, 'no total row: Unknown');
 }
 
+/** A skill's ranks are the engine's `skill.ranks.<id>` row, whatever the bought ranks are; no row is null. */
+function verifiesTheSkillRanksAreTheLoadResponsesRow() {
+  const explanations = [
+    { id: 'skill.ranks.bluff', value: 7, detail: '7 ranks in bluff' },
+    { id: 'skill.ranks.perform_dance', value: 0, detail: '0 ranks in perform_dance' },
+    { id: 'skill.total.climb', value: 5, detail: 'not the ranks row' },
+  ];
+  assertEqual(sheetSkillRanks(explanations, 'Bluff'), 7, 'the row, award included');
+  assertEqual(sheetSkillRanks(explanations, 'Perform (Dance)'), 0, 'a specialty reads its own row; 0 is a value');
+  assertEqual(sheetSkillRanks(explanations, 'Climb'), null, 'no ranks row: null');
+}
+
 /**
  * Craft, Perform and Profession are one skill per specialty: a specialty id reads as its book name,
  * keys the allocation by that name, round-trips to the same id, reads its own `skill.total` row and
@@ -311,6 +319,7 @@ async function main() {
   verifiesNewlyOfferedClassesHaveTheirClassSkills();
   verifiesEveryRosterClassIsAnsweredOrNamed();
   verifiesTheSkillTotalIsTheLoadResponsesRow();
+  verifiesTheSkillRanksAreTheLoadResponsesRow();
   verifiesLoadingAndFailureNameEveryClass();
   verifiesTotalSkillPointsAvailableReadsTheRoster();
   verifiesElowenPersistedAllocationLeavesNothingUnallocated();

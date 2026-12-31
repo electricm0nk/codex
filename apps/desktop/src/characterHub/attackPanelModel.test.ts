@@ -1,4 +1,4 @@
-import { buildAttackTiles } from './attackPanelModel';
+import { buildAttackTiles, furtherAttacks } from './attackPanelModel';
 import { assert, assertEqual } from '../testSupport/asserts';
 
 /**
@@ -24,5 +24,17 @@ assertEqual(absent[2].value, '', 'ranged absent → the empty box');
 assertEqual(absent[3].value, '—', 'CMB absent → dash');
 assertEqual(absent[4].value, '—', 'CMD absent → dash');
 assertEqual(buildAttackTiles({ baseAttackBonus: 0, melee: 0, ranged: -2, cmb: null, cmd: null })[2].value, '-2', 'negative ranged keeps its sign');
+
+// The Melee and Ranged tiles read their whole set: the baseline row, then each `..._iterative_attack.<n>` row (n from 2), in n order.
+const baseline = [
+  { id: 'combat.baseline_melee_iterative_attack.3', value: 1, detail: '' },
+  { id: 'combat.baseline_melee_iterative_attack.2', value: 6, detail: '' },
+  { id: 'combat.baseline_ranged_iterative_attack.2', value: 5, detail: '' },
+];
+assertEqual(furtherAttacks(baseline, 'melee').join(','), '6,1', 'melee further attacks, in n order');
+const set = buildAttackTiles({ baseAttackBonus: 11, melee: 11, ranged: 10, cmb: null, cmd: null, meleeFurther: [6, 1], rangedFurther: [5] });
+assertEqual(set[1].value, '+11/+6/+1', 'the Melee tile reads the baseline iterative attack rows joined by /');
+assertEqual(set[2].value, '+10/+5', 'the Ranged tile reads its set');
+assertEqual(furtherAttacks([], 'melee').length, 0, 'no rows, no further attacks');
 
 console.log('attackPanelModel tests passed');

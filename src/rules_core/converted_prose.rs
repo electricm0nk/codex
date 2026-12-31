@@ -384,10 +384,8 @@ fn id_of_the_one_disambiguated_variant(book_dir: &str, kind: &str, key: &str) ->
     }
     let prefix = format!("{bare}__");
     let mut found: Option<String> = None;
-    for (id, rule) in &package.rules {
-        if !id.starts_with(&prefix) {
-            continue;
-        }
+    // The ids under the prefix sit together in the ordered map: read only them, not every rule of the package.
+    for (id, rule) in package.rules.range(prefix.clone()..).take_while(|(id, _)| id.starts_with(&prefix)) {
         if catalog_description(package, rule).is_none() {
             continue;
         }
@@ -417,6 +415,30 @@ fn id_by_name(kind: &str, key: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The disambiguated-variant step reads only the ids under its `<bare>__` prefix (a range of the
+    /// ordered map); for every such prefix the package holds, that range is exactly the ids a walk of
+    /// every rule finds, so the step answers as the walk did.
+    #[test]
+    fn the_variant_range_holds_every_id_under_its_prefix() {
+        let package = package().expect("the converted package loads");
+        let prefixes: std::collections::BTreeSet<String> =
+            package.rules.keys().filter_map(|id| id.find("__").map(|at| id[..at + 2].to_string())).collect();
+        assert!(!prefixes.is_empty(), "the package holds disambiguated variants");
+        // The walk: every id, filed under each of its own `..__` heads the package holds as a prefix.
+        let mut walk: BTreeMap<&str, Vec<&String>> = BTreeMap::new();
+        for id in package.rules.keys() {
+            for (at, _) in id.match_indices("__") {
+                if let Some(prefix) = prefixes.get(&id[..at + 2]) {
+                    walk.entry(prefix.as_str()).or_default().push(id);
+                }
+            }
+        }
+        for prefix in &prefixes {
+            let range: Vec<&String> = package.rules.range(prefix.clone()..).take_while(|(id, _)| id.starts_with(prefix.as_str())).map(|(id, _)| id).collect();
+            assert_eq!(range, walk[prefix.as_str()], "{prefix}: the range and the walk differ");
+        }
+    }
 
     /// The package has to be loadable at all, or every catalog in this crate serves `None` and
     /// every population ratchet below reads zero for a reason that has nothing to do with the

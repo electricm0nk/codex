@@ -96,6 +96,8 @@ mod sf_level_up;
 mod sf_oracle_parity;
 #[path = "../src/sf_sheet_print.rs"]
 mod sf_sheet_print;
+#[path = "../src/sheet_compute_cache.rs"]
+mod sheet_compute_cache;
 #[path = "../src/spell_catalog.rs"]
 mod spell_catalog;
 #[path = "../src/stub_adapter.rs"]

@@ -2940,9 +2940,16 @@ pub(super) fn push_warpriest_other_features_deferred_diagnostic(
 /// `PanachePoints`, the start-of-day count this engine does not
 /// separately compute); its prose "your maximum panache increases by
 /// two" matches the token exactly.
-pub(super) fn swashbuckler_panache_max(charisma_modifier: i16, selected_feats: &[String]) -> i16 {
+///
+/// A race's favored class bonus to panache adds a quarter point per pick:
+/// `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`
+/// (`acg_abilities_class.lst` line 1975), each pick raising
+/// `PanachePointsFavoredBonus` by 1 (the human's, `acg_abilities_race.lst`
+/// lines 283-284). `favored_bonus_picks` is that count.
+pub(super) fn swashbuckler_panache_max(charisma_modifier: i16, selected_feats: &[String], favored_bonus_picks: i16) -> i16 {
     charisma_modifier.max(1)
         + extra_resource_feat_bonus(selected_feats, EXTRA_PANACHE_FEAT_KEY, EXTRA_PANACHE_POINTS)
+        + favored_bonus_picks.max(0) / 4
 }
 
 /// PF1 Advanced Class Guide Swashbuckler Charmed Life uses per day:
